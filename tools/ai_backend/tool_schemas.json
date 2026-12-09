@@ -1,5 +1,5 @@
 {
- "version": "03.2-aaa3292f3455",
+ "version": "03.2-eee49520ff0a",
  "generatedFrom": "src/design/assistant.js + src/mix/tools.js (MODEL_TOOLS)",
  "generatedBy": "tools/phase02_2/export_tool_schemas.py",
  "note": "Generated. The version is a digest of the definitions; regenerate after changing the tools of the page.",
@@ -754,7 +754,7 @@
   },
   {
    "name": "readMixContext",
-   "description": "Summary of the current scope: area, light as area per interval, soil where stated, unknown areas, what is hypothetical. Conditions, not suitability.",
+   "description": "Summary of the current scope: area, light as area per interval, soil where stated, unknown areas, what is hypothetical; the priority each bed is read by, its zones with their areas, and the calculated distance to a path. Conditions, not suitability.",
    "input_schema": {
     "type": "object",
     "additionalProperties": false,

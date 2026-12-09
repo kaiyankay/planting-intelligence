@@ -16,6 +16,7 @@
 // Stop, the provider failed, the rounds ran out. In each case what was already shown stays labelled as it is, the board the
 // designer had is put back if the turn produced no new proposal, and nothing was applied.
 import { runMixTool, MODEL_TOOLS, summaryForModel, MixError, mixForModel, mark } from '../mix/index.js';
+import { CONVO_SENT } from '../mix/session.js';
 import { AiError } from '../design/provider.js';
 
 export const MIX_MAX_ROUNDS = 6;             // rounds of one turn when the server does not say (the local server enforces its own cap)
@@ -32,12 +33,13 @@ export function mixLimits(provider) {
 const targetMark = (session) => { const t = session.target(), m = t.mixId ? session.mix(t.mixId) : null; return mark([t.level === 'proposals' ? 'site' : t.level, t.mixId, t.memberId, t.scope, m ? m.revision : null]); };
 
 // What travels with the first round: the target of the bar, the scope summary the engine builds for a model, the designer's own
-// notes, what is on the board and in the palette (names and states only), and the conversation so far. No plant knowledge: a
-// model asks for that with the reading tools.
+// notes, what is on the board and in the palette (names and states only), and the conversation of the CURRENT design intention
+// (2026-12-09; earlier intentions of the project stay with it and are not sent). No plant knowledge: a model asks for that with
+// the reading tools.
 export function mixContextForModel(session, { limits = null } = {}) {
   const t = session.target(), ctx = session.context(), m = t.mixId ? session.mix(t.mixId) : null, st = (x) => ({ placement: x.validation ? x.validation.ruleState || x.validation.placementState : null, site: x.validation && x.validation.suitability ? x.validation.suitability.state : null });
   const H = session.held;
-  return { schema: 'planting-intelligence/mix-turn-context', version: '1.1', step: 'mix', target: { level: t.level, mixId: t.mixId || null, memberId: t.memberId || null, revision: m ? m.revision : null },
+  return { schema: 'planting-intelligence/mix-turn-context', version: '1.2', step: 'mix', intention: session.intentionForModel(), target: { level: t.level, mixId: t.mixId || null, memberId: t.memberId || null, revision: m ? m.revision : null },
     scope: ctx.ok ? summaryForModel(ctx) : { unavailable: true, reason: 'no bed in the scope' },
     designerNotes: session.designerNotes(),
     palette: session.palette.map((id) => { const x = session.mix(id); return { mixId: id, name: x.name, revision: x.revision, readiness: x.validation ? x.validation.readiness : null, ...st(x) }; }),
@@ -45,7 +47,7 @@ export function mixContextForModel(session, { limits = null } = {}) {
     ...(session.proposals.length ? { proposalsNote: 'draft proposals on the board; a new submitMixProposal replaces them' } : {}),
     ...(H ? { waitingForDesigner: { heldId: H.id, mixes: H.mixes, newPlants: H.newPlants, statements: H.knowledge.reduce((n, k) => n + k.events.filter((e) => e.type === 'add_claim').length, 0), note: 'a submission with new plants is waiting for the designer to confirm; it is not on the board yet' } } : {}),
     ...(m ? { openMix: mixForModel(session, m) } : {}),
-    conversation: session.convo.slice(-10).map((c) => ({ role: c.role, text: c.text, ...(c.did ? { did: c.did } : {}) })),
+    conversation: session.intentionConvo().slice(-CONVO_SENT).map((c) => ({ role: c.role, text: c.text, ...(c.did ? { did: c.did } : {}) })),
     ...(limits ? { limits: { requestsThisTurn: limits.rounds, note: 'tool calls of one reply are answered together; the last request should be your short final text' } } : {}) };
 }
 
@@ -55,9 +57,12 @@ export function mixContextForModel(session, { limits = null } = {}) {
 export async function runMixTurn({ provider, session, text, sessionId, turnId, signal = null, onProgress = () => {} }) {
   const limits = mixLimits(provider), fixture = provider.describe().backend === 'fixture';
   const out = { rounds: 0, stop: null, message: null, calls: [], rejected: [], proposalsTaken: false, held: false, previews: [], fixture, usage: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 }, budget: null, model: null, limits, restoredBoard: false };
-  const before = session.draftSnapshot(), at = targetMark(session), T = { newPlants: new Map() }, userTexts = [...session.convo.filter((c) => c.role === 'user').map((c) => c.text), text];
+  const before = session.draftSnapshot(), at = targetMark(session), T = { newPlants: new Map() }, userTexts = [...session.intentionConvo().filter((c) => c.role === 'user').map((c) => c.text), text];
   let body = { sessionId, turnId, step: 'mix', text, context: mixContextForModel(session, { limits }) }, open = false;
-  const settle = () => { if (!out.proposalsTaken && !out.held && before.proposals.length && !session.proposals.length) { session.restoreDraft(before); out.restoredBoard = true; } };
+  // a turn that produced nothing puts back the board the designer had, if that board belongs to the SAME design intention (2026-12-09):
+  // a board of an earlier intention is not brought back with its intent over the new words
+  const sameIntention = !session.thread || !before.intent || !before.intent.threadId || before.intent.threadId === session.thread.id;
+  const settle = () => { if (!out.proposalsTaken && !out.held && before.proposals.length && !session.proposals.length && sameIntention) { session.restoreDraft(before); out.restoredBoard = true; } };
   const drop = async () => { if (open) { open = false; try { await provider.cancel({ sessionId, turnId, step: 'mix' }); } catch { /* the server forgets the turn by itself */ } } };
   try { const r = await rounds(); settle(); return r; } catch (e) { await drop(); settle(); e.partial = out; throw e; }
 

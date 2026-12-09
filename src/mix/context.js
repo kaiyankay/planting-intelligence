@@ -10,7 +10,7 @@
 // What comes out keeps the raw values (as area per value or per interval, never only a mean), the evidence status of every
 // field as area, the unknown area of every field, and what is hypothetical (sample beds, an assumed soil scenario). A lawn that
 // was only selected is not a bed: without beds the context is an explicit empty state, never a made-up site.
-import { MixError, r4, mark, sum } from './util.js';
+import { MixError, r4, mark, sum, isNum } from './util.js';
 import { siteRegionRef } from './region.js';
 import { prioritiesOf } from '../design/contract.js';
 
@@ -110,5 +110,30 @@ export function summaryForModel(ctx) {
     light: { ...num(f.sunHours), basis: ctx.sun.meaning }, slopePct: num(f.slopePct), underTreeCrownM2: f.underCrown.values.under,
     soil: { moisture: f.soilMoisture.knownAreaM2 > 0 ? f.soilMoisture.values : 'unknown', pH: f.soilPH.knownAreaM2 > 0 ? num(f.soilPH) : 'unknown', drainage: f.drainage.knownAreaM2 > 0 ? f.drainage.values : 'unknown', texture: f.texture.knownAreaM2 > 0 ? f.texture.values : 'unknown' },
     unknown: ctx.unknowns.map((u) => `${u.label}: ${Math.round(u.share * 100)} % of the scope`), hypothetical: ctx.hypothetical.map((h) => h.note), notVerified: ctx.notVerified,
+    ...spatialForModel(ctx),
     note: 'conditions, not suitability; unknown stays unknown; ask the read tools for detail' };
+}
+// 2026-12-09 · WHERE inside the scope, as Phase 02 computed it (nothing is computed anew, nothing is added to the site):
+//   priority      how each bed of the scope divides its ground (the designer's Priority in Zones: global or the bed's own), with
+//                 the thresholds of its rule
+//   zones         the real Bed x class overlaps of the scope with their areas: the places a mix, or a role of it, can be aimed at
+//   pathDistance  the calculated distance from the ground to the nearest path, as area on either side of each threshold a
+//                 priority of these beds uses (no threshold is invented: without one only the range is given)
+// A model reads this to understand a spatial wish ("low near the paths"); placing plants in a zone is the engine's and the
+// designer's, in Composition.
+export function spatialForModel(ctx, { maxZones = 40 } = {}) {
+  const names = new Map(); for (const P of ctx.priorities || []) (P.bedIds || []).forEach((id, i) => names.set(id, (P.bedNames || [])[i] || id));
+  const cls = new Map((ctx.classes || []).map((c) => [c.classKey, c])), byZone = new Map();
+  for (const f of ctx.fragments || []) { const k = `${f.bedId}/${f.classKey}`; byZone.set(k, (byZone.get(k) || 0) + f.areaM2); }
+  const bedArea = new Map(); for (const f of ctx.fragments || []) bedArea.set(f.bedId, (bedArea.get(f.bedId) || 0) + f.areaM2);
+  const zones = [...byZone].filter(([, a]) => a > 1e-4).map(([zoneId, a]) => { const [bedId, classKey] = [zoneId.slice(0, zoneId.indexOf('/')), zoneId.slice(zoneId.indexOf('/') + 1)], c = cls.get(classKey) || {};
+    return { zoneId, bed: names.get(bedId) || bedId, class: c.classId || null, label: c.label || null, areaM2: r4(a), shareOfBed: bedArea.get(bedId) ? r4(a / bedArea.get(bedId)) : null }; }).sort((a, b) => a.bed.localeCompare(b.bed) || b.areaM2 - a.areaM2);
+  const priority = (ctx.priorities || []).map((P) => ({ beds: P.bedNames || P.bedIds || [], priority: P.schemeLabel || P.scheme, setFor: P.own ? 'these beds (their own)' : 'the whole project (global)', dividesBy: (P.axes || []).map((x) => ({ field: x.field, label: x.label, thresholds: x.limits || null, unit: x.unit || null, groups: x.groups || null })) }));
+  const F = ctx.fields && ctx.fields.distPathM, limits = [...new Set((ctx.priorities || []).flatMap((P) => (P.axes || []).filter((x) => x.field === 'proximity.path').flatMap((x) => x.limits || [])))].sort((a, b) => a - b);
+  let pathDistance = null;
+  if (F) { const frs = (ctx.fragments || []).filter((f) => isNum(f.conditions.distPathM)), at = (L) => ({ thresholdM: L, closerM2: r4(sum(frs.filter((f) => f.conditions.distPathM < L), (f) => f.areaM2)), fartherM2: r4(sum(frs.filter((f) => f.conditions.distPathM >= L), (f) => f.areaM2)) });
+    pathDistance = F.knownAreaM2 > 0 ? { minM: F.min, maxM: F.max, knownM2: F.knownAreaM2, unknownM2: F.unknownAreaM2, basis: Object.keys(F.evidence).join(', '), byThreshold: limits.map(at),
+      ...(limits.length ? {} : { note: 'no priority of these beds divides the ground by distance to a path; only the range is given' }) } : { unknownM2: F.unknownAreaM2, note: 'distance to a path is not known for this scope' }; }
+  return { priority, zones: zones.slice(0, maxZones), ...(zones.length > maxZones ? { zonesLeftOut: zones.length - maxZones } : {}), pathDistance,
+    zonesNote: 'zones are the real overlaps of each bed with the classes of its priority (Phase 02), with their areas. A mix, or a role of a mix meant for one part of the ground, can be aimed at a zone; the designer places it there in Composition and the engine positions the plants.' };
 }

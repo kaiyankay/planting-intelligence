@@ -235,7 +235,8 @@ export function installRecipe(MixUI) {
     toSub(sub) { this.sub = sub; this.methodForm = null; this.note = null; if (sub === 'landing') this.fitTick = (this.fitTick || 0) + 1; this.ui.refresh(); if (this.board) this.board.scrollTop = 0; },
     backLink() { return this.h('button', { class: 'backlink', 'data-intention-back': '', onclick: () => this.toSub('landing') }, '← Intention'); },
     landingView() {
-      const h = this.h, go = { plants: () => this.plantsEntry(), methods: () => this.toSub('methods'), open: () => this.toSub('open') };
+      const h = this.h, start = (id) => { if (this.s) { this.s.startIntention(id, ENTRIES.find((e) => e[0] === id)[1]); this.save(); } },   // 2026-12-09: each entry begins a design intention of its own
+        go = { plants: () => { start('plants'); this.plantsEntry(); }, methods: () => { start('methods'); this.toSub('methods'); }, open: () => { start('open'); this.toSub('open'); } };
       return h('div', { class: 'intention landing', 'data-mix-intention': 'landing' }, h('h1', {}, 'How would you like to start?'),
         h('div', { class: 'entries3', role: 'group', 'aria-label': 'Where to start', 'data-entries': '' }, ENTRIES.map(([id, title, line]) => h('button', { class: 'entry3', 'data-entry': id, disabled: !!this.busy, onclick: go[id] }, h('span', { class: 'eart' }, html(entryArt(id))), h('b', {}, title), h('span', { class: 'eline' }, line), h('span', { class: 'go', 'aria-hidden': 'true' }, '→')))), this.noteEl());
     },

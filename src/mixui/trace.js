@@ -30,12 +30,24 @@ function join(from, to, hgt = 22) {
 const cols = (n) => Array.from({ length: n }, (_, i) => (i + 0.5) / n);
 
 // what the trace reads, gathered once: { m, V, M, sys, roles, ctx, cls, intent, origin, chosenSystem, sourcesById }
+// The words a mix answers (2026-12-09). They are read from the mix's OWN intent: its first words (originalText; for an intent the
+// page set, only the designer's own words it kept) and the follow-ups said in the same design intention up to the proposal. The
+// words now in Discover belong to the current board only: they are used for a mix that is on that board, never for an older one.
+export function wordsOf(s, m, intent, mx) {
+  const own = !intent ? '' : intent.method === 'manual' ? ((intent.requests || []).find((r) => r.facet === 'your words') || {}).text || '' : String(intent.originalText || '');
+  const n = m.proposal && typeof m.proposal.followUpsSeen === 'number' ? m.proposal.followUpsSeen : undefined, follow = intent && Array.isArray(intent.followUps) ? intent.followUps.slice(0, n).map((f) => f.text).filter(Boolean) : [];
+  const onBoard = (s.proposals || []).some((x) => x.id === m.id), board = onBoard && mx.disc ? mx.disc.words || '' : '';
+  if (own || board) return { words: own || board, followUps: own ? follow : [], wordsFrom: own ? 'intent' : 'board' };
+  // a mix made by hand and changed from a live turn keeps the designer's words with each revision they made
+  const asked = (m.history || []).map((h) => h.request && h.request.text).filter(Boolean);
+  return { words: asked[0] || '', followUps: asked.slice(1), wordsFrom: asked.length ? 'mix_history' : null };
+}
 export function traceData(mx, m, { V, M, sys, roles }) {
   const s = mx.s, ctx = s.context(m.scope), cls = (s.out && s.out.versions && s.out.versions.classification) || null;
   const ids = (m.intentRefs || []).map((r) => (typeof r === 'string' ? r : r && r.id)), intent = s.intents.find((i) => ids.includes(i.id)) || null, I = mx.cardInfo ? mx.cardInfo.get(m.id) : null;
   const origin = m.method === 'live_model' ? 'model' : m.method === 'deterministic_prototype' || m.method === 'knowledge_candidate' ? 'rule' : (I && I.kind === 'example') || m.method === 'test_fixture' ? 'example' : 'hand';
   const rels = s.store.relationsAmong(m.members.map((x) => x.plantId)), nameOf = (pid) => { const p = s.store.plant(pid); return p ? p.name : pid; };
-  return { rels: rels.map((r) => ({ id: r.id, type: r.type, a: r.a, b: r.b, aName: nameOf(r.a), bName: nameOf(r.b), statement: r.statement, sourceId: r.source && r.source.id, status: r.evidenceStatus })), cand: (m.proposal && m.proposal.candidate) || null, dir: (m.proposal && m.proposal.direction) || null, m, V, M, sys, roles, ctx, cls, intent, origin, chosenSystem: mx.disc ? mx.disc.system : null, words: (mx.disc && mx.disc.words) || (origin === 'model' && intent && typeof intent.text === 'string' ? intent.text : '') || '',      /* a model's proposal answers the designer's own words: they are the intention, also when the board was not built by rule */ sourcesById: new Map((V.sources.sources || []).map((x) => [x.id, x])) };
+  return { rels: rels.map((r) => ({ id: r.id, type: r.type, a: r.a, b: r.b, aName: nameOf(r.a), bName: nameOf(r.b), statement: r.statement, sourceId: r.source && r.source.id, status: r.evidenceStatus })), cand: (m.proposal && m.proposal.candidate) || null, dir: (m.proposal && m.proposal.direction) || null, m, V, M, sys, roles, ctx, cls, intent, origin, chosenSystem: mx.disc ? mx.disc.system : null, ...wordsOf(s, m, intent, mx),      /* a model's proposal answers the designer's own words: they are the intention, also when the board was not built by rule */ sourcesById: new Map((V.sources.sources || []).map((x) => [x.id, x])) };
 }
 
 // the community through the year: per month how many plants flower on record; plants without a monthly record are counted apart
@@ -64,7 +76,7 @@ function detailOf(D, id) {
   if (id === 'intention') {
     if (origin === 'example') return { title: 'Design intention', tag: 'of the example', rows: [['Origin', 'Hand-written example, not a proposal for your words']], notes: [m.rationale && (m.rationale.text || m.rationale) ? `Its author describes it as: “${m.rationale.text || m.rationale}”` : 'Its author recorded no description.', D.words ? `Your words (“${D.words.slice(0, 140)}”) were kept with the project; this example was not chosen by them.` : null].filter(Boolean) };
     const rq = intent ? intent.requests || [] : [];
-    return { title: 'Design intention', tag: intent && intent.method === 'manual' ? 'read by no model' : 'as interpreted', rows: [['Words', D.words ? `“${D.words.slice(0, 200)}”` : 'none given'], ...rq.map((r) => [cap(r.facet || r.kind), r.text])], notes: [intent && intent.note ? intent.note : null].filter(Boolean) };
+    return { title: 'Design intention', tag: intent && intent.method === 'manual' ? 'read by no model' : 'as interpreted', rows: [['Words', D.words ? `“${D.words.slice(0, 200)}”` : 'none given'], ...(D.followUps || []).map((t, i) => [(D.followUps.length > 1 ? `Follow-up ${i + 1}` : 'Follow-up'), `“${t.slice(0, 200)}”`]), ...rq.map((r) => [cap(r.facet || r.kind), r.text])], notes: [intent && intent.note ? intent.note : null].filter(Boolean) };
   }
   if (id === 'system') {
     const ref = m.structureRef, src = ref && ref.source ? `${ref.source.id === 'course-gpas-2024' ? 'course deck, ' : ''}${ref.source.locator || ref.source.id}` : null;

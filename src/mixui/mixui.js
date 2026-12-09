@@ -228,10 +228,12 @@ class MixUI {
     this.busy = true; A.note = null; this.abort = typeof AbortController !== 'undefined' ? new AbortController() : null; this.progress = { round: 1, of: mixLimits(this.ui.provider).rounds, phase: 'asking' }; this.renderBar(A, A.el);
     this.liveId = this.liveId || 'mix' + Math.random().toString(36).slice(2, 10); this.liveTurns = (this.liveTurns || 0) + 1;
     if (!fx) { s.requests.network++; s.requests.model++; }
-    const had = !!this.review; s.say('user', text);
+    const had = !!this.review; s.say('user', text); s.noteFollowUp(text);
     try {
       const r = await runMixTurn({ provider: this.ui.provider, session: s, text, sessionId: this.liveId, turnId: 't' + this.liveTurns, signal: this.abort ? this.abort.signal : null, onProgress: (p) => { this.progress = p; this.renderBar(A, A.el); } }); this.lastLive = r;
       A.drafts.mix.text = ''; s.setDraft(''); if (r.proposalsTaken) { this.view = 'board'; this.pending = null; }
+      // the words a proposal answers: its intent's first words and the follow-ups said up to this turn (2026-12-09)
+      if (r.proposalsTaken && s.intent) for (const m of s.proposals) if (m.proposal && (m.intentRefs || []).some((x) => (typeof x === 'string' ? x : x && x.id) === s.intent.id)) m.proposal.followUpsSeen = (s.intent.followUps || []).length;
       // one review of everything that was prepared; a review that was still waiting is replaced, and that is said
       this.review = null; this.pending = null; if (r.previews.length) this.review = this.makeReview(r, fx);
       if (r.held) this.heldAccept = 'all';
@@ -254,13 +256,15 @@ class MixUI {
   // ================================================================ TO CONFIRM · one review of what a turn prepared
   makeReview(r, fixture) { const s = this.s, R = buildReview(s, r.previews), word = { mix: (p) => `${p.ops.length} change${p.ops.length === 1 ? '' : 's'} to ${shortName(s.mix(p.mixId).name)}`, knowledge: () => 'statements about plants', observation: () => 'your observation', preference: () => 'a preference to remember' };
     for (const p of R.parts) { p.title = word[p.kind](p); p.on = true; p.accept = 'all'; }
-    return { id: 'rv' + Date.now().toString(36), at: s.now(), fixture: !!fixture, message: r.message || null, parts: R.parts, basis: R.basis }; }
+    return { id: 'rv' + Date.now().toString(36), at: s.now(), fixture: !!fixture, message: r.message || null, parts: R.parts, basis: R.basis, said: ((s.intentionConvo().filter((c) => c.role === 'user').pop()) || {}).text || null }; }
   reviewParts() { return this.review ? this.review.parts : []; }
   // tick or untick one model statement of a part (accepting is the designer's; unticked statements stay pending)
   toggleAccept(part, claimId, all) { const cur = part.accept === 'all' ? all.slice() : (part.accept || []).slice(), i = cur.indexOf(claimId); if (i >= 0) cur.splice(i, 1); else cur.push(claimId); part.accept = cur; this.ui.refresh(); }
   applyReview(partId = null) {
     const R = this.review, s = this.s; if (!R) return null; const todo = R.parts.filter((p) => (partId ? p.id === partId : p.on)), done = [];
-    for (const p of todo) { try { const x = applyPart(s, p, { accept: p.accept }); done.push(p); s.say('event', `the designer confirmed: ${p.title}`, x.accepted.length ? `${x.accepted.length} model statement(s) accepted to work with (unverified)` : null); }
+    for (const p of todo) { try { const x = applyPart(s, p, { accept: p.accept }); done.push(p);
+        // 2026-12-09: a change confirmed from a live turn keeps the designer's words with the revision it made (the mix's own record of what it answers)
+        const mm = p.kind === 'mix' && p.mixId ? s.mix(p.mixId) : null, last = mm && mm.history && mm.history[mm.history.length - 1]; if (last && R.said && !last.request) last.request = { text: R.said.slice(0, 700), by: 'designer', via: R.fixture ? 'test fixture turn' : 'live turn' }; s.say('event', `the designer confirmed: ${p.title}`, x.accepted.length ? `${x.accepted.length} model statement(s) accepted to work with (unverified)` : null); }
       catch (e) { if (!(e instanceof MixError)) throw e; R.parts = R.parts.filter((q) => !done.includes(q)); this.note = { kind: 'warn', text: `${cap(p.title)} could not be applied: ${e.message}`, code: e.code }; this.save(); this.ui.refresh(); return { applied: done.length, error: e.code }; } }
     R.parts = R.parts.filter((q) => !done.includes(q)); if (!R.parts.length) this.review = null; this.stale = s.recheck();
     this.note = { kind: 'info', text: done.length ? `Applied: ${done.map((p) => p.title).join('; ')}. Undo takes it back${done.length > 1 ? ', one step for each' : ''}.` : 'Nothing was selected.' }; this.save(); this.ui.refresh(); return { applied: done.length };

@@ -38,7 +38,8 @@ import { MixError, clone, slug, mark } from './util.js';
 import { plantChoicesForModel } from './prefs.js';
 import { memberOrderOf } from './shape.js';
 
-export const CONVO_KEPT = 16;   // entries of the conversation that are kept and sent along
+export const CONVO_KEPT = 60;   // entries of the conversation kept with the project (2026-12-09: 16 -> 60, so earlier design tasks stay traceable)
+export const CONVO_SENT = 10;   // entries of the CURRENT design intention that travel with a request
 
 export const SESSION_FORMAT = 'planting-intelligence/mix-session';
 export const QUESTIONS = {
@@ -61,6 +62,11 @@ export class MixSession {
     // Final AI Integration: a submission waiting for the designer (it names plants the base does not hold), what was said in
     // this stage (for the context of the next turn), and the note of a draft that was put back after a reload
     this.held = null; this.heldSeq = 0; this.convo = []; this.restored = null;
+    // 2026-12-09 · the current DESIGN INTENTION (one design task: Plants, Methods or Open exploration, started on the landing of
+    // stage 03). Its conversation is what travels with a request; the conversation of earlier tasks stays with the project and is
+    // not sent. Shared knowledge (the knowledge base, the designer's notes, plant choices) and the saved palette are not part of it
+    // and stay available to every task.
+    this.thread = null;
   }
   now() { return this._clock ? this._clock() : new Date().toISOString(); }
   on(fn) { this.listeners.add(fn); return () => this.listeners.delete(fn); }
@@ -96,7 +102,7 @@ export class MixSession {
   personal() { return this.store.preferences({ scope: 'personal' }).concat(this.store.preferences({ scope: 'project', projectId: this.region.siteId })); }
   async ask(input, { adapter = this.adapter } = {}) {
     const ctx = this.context(); if (!ctx.ok && ctx.empty) throw new MixError('NO_BEDS', ctx.message);
-    const it = await interpret(input, ctx, this.personal(), { adapter, contextSummary: ctx.ok ? summaryForModel(ctx) : null });
+    const it = await interpret(input, ctx, this.personal(), { adapter, contextSummary: ctx.ok ? summaryForModel(ctx) : null }); if (this.thread) it.threadId = this.thread.id;
     this.intents = this.intents.filter((x) => x.id !== it.id).concat(it); this.intent = it; this.retrieval = null; this.proposals = []; this.proposalInfo = null; this._emit('intent'); return it;
   }
   retrieveNow(opts = {}) { if (!this.intent) throw new MixError('NO_INTENT', 'nothing has been asked yet'); this.retrieval = retrieve(this.intent, this.context(), this.store, opts); return this.retrieval; }
@@ -326,7 +332,7 @@ export class MixSession {
   canPlaceAs(mixId, kind, application = null) { return canPlaceAs(this.exportPalette({ includeDelta: false }), mixId, kind, { spatialOutput: this.out, application }); }
   // local persistence of this browser: palette and intents; the knowledge delta is saved by the store itself
   state() { const I = this.proposalInfo, d = I && I.draft && this.proposals.length ? { doc: I.draft.doc, method: I.method, labelArg: I.draft.labelArg, source: I.submission ? I.submission.source : null, idStart: I.draft.idStart, scope: I.draft.scope, at: I.draft.at, intentId: I.intentId } : null;
-    return { format: SESSION_FORMAT, version: '1.0.0', savedAt: this.now(), siteId: this.region.siteId, scope: this.scope, intents: this.intents, mixes: this.mixes, palette: this.palette, mixSeq: this.mixSeq, knowledgeRevision: this.store.revision, draft: d, held: this.held, convo: this.convo.slice(-CONVO_KEPT) }; }
+    return { format: SESSION_FORMAT, version: '1.0.0', savedAt: this.now(), siteId: this.region.siteId, scope: this.scope, intents: this.intents, mixes: this.mixes, palette: this.palette, mixSeq: this.mixSeq, knowledgeRevision: this.store.revision, draft: d, held: this.held, convo: this.convo.slice(-CONVO_KEPT), thread: this.thread }; }
   save() { if (!this.storage) return false; try { this.storage.setItem(this.storageKey, JSON.stringify(this.state())); this.store.save(); return true; } catch { return false; } }
   // ================================================================ Final AI Integration
   // ---- drafts: rebuilt from the submission itself, never patched --------------------------------------------------------------
@@ -417,8 +423,27 @@ export class MixSession {
     return { preferences: prefs.slice(-max), observations: obs, ...(plantChoices ? { plantChoices } : {}), note: 'The designer\'s own. An observation is what they saw in their practice, about that plant in that context: not a fact about the species. A preference was remembered because they asked for it.' };
   }
   // ---- what was said in this stage (kept short; travels with the next request so that a follow-up can refer to it) --------------
-  say(role, text, did = null) { const e = { at: this.now(), role, text: String(text || '').slice(0, 700), ...(did ? { did } : {}) }; this.convo.push(e); if (this.convo.length > CONVO_KEPT) this.convo.splice(0, this.convo.length - CONVO_KEPT); return e; }
+  say(role, text, did = null) { const e = { at: this.now(), role, text: String(text || '').slice(0, 700), ...(did ? { did } : {}), ...(this.thread ? { thread: this.thread.id } : {}) }; this.convo.push(e); if (this.convo.length > CONVO_KEPT) this.convo.splice(0, this.convo.length - CONVO_KEPT); return e; }
+  // ---- design intentions (2026-12-09) ----------------------------------------------------------------------------------------------
+  // A new intention begins when the designer chooses one of the three entries. Nothing is cleared: the conversation so far, the
+  // palette, the board and the knowledge stay; only what travels with the next request is this intention's own.
+  startIntention(entry, label = null) {
+    const prev = this.thread, id = 'th.' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    this.thread = { id, entry: String(entry || 'open'), label: label ? String(label).slice(0, 120) : null, startedAt: this.now(), after: prev ? prev.id : null };
+    this.convo.push({ at: this.thread.startedAt, role: 'event', text: `A new design intention began (${this.thread.entry}${label ? ': ' + this.thread.label : ''})`, thread: id, intentionStart: true }); if (this.convo.length > CONVO_KEPT) this.convo.splice(0, this.convo.length - CONVO_KEPT);
+    this._emit('intention'); return this.thread;
+  }
+  // the conversation of the current intention (before any intention was started: what was said without one, as before)
+  intentionConvo() { const cur = this.thread ? this.thread.id : null; return this.convo.filter((c) => (c.thread || null) === cur && !c.intentionStart); }
+  // a later sentence of the designer in the same intention is kept with its intent: it is part of what the proposals answer
+  noteFollowUp(text) { const it = this.intent, t = String(text || '').trim(); if (!it || !t || !this.thread || it.threadId !== this.thread.id || t === String(it.originalText || '').trim()) return null;
+    const f = { text: t.slice(0, 700), at: this.now() }; it.followUps = [...(it.followUps || []), f]; return f; }
+  intentionForModel() {
+    const T = this.thread, mine = this.intentionConvo(), earlier = new Set(this.convo.filter((c) => c.thread && (!T || c.thread !== T.id)).map((c) => c.thread)).size + (this.convo.some((c) => !c.thread) && T ? 1 : 0);
+    return { entry: T ? T.entry : null, startedAt: T ? T.startedAt : null, turnsSoFar: mine.filter((c) => c.role === 'user').length, earlierIntentionsInProject: earlier,
+      note: T ? 'The designer started this design intention from the entry named here. `conversation` holds this intention only. Earlier intentions of the project are not part of it: their wishes and plant lists do not apply unless the designer refers to them now. Their results are the saved mixes under `palette`; read one with readMix when the designer names it. Shared knowledge (the knowledge base, designerNotes) applies to every intention.' : 'No intention was started explicitly; `conversation` is what was said in this stage.' };
+  }
 
   load() { if (!this.storage) return false; let raw = null; try { raw = this.storage.getItem(this.storageKey); } catch { return false; } if (!raw) return false; const s = JSON.parse(raw); if (s.format !== SESSION_FORMAT || s.siteId !== this.region.siteId) return false; this.store.load(); this.mixes = s.mixes; this.palette = s.palette; this.intents = s.intents; this.mixSeq = s.mixSeq; this.scope = checkScope(s.scope, this.out).length ? { kind: 'allBeds' } : s.scope; this.recheck();
-    this.convo = Array.isArray(s.convo) ? s.convo.slice(-CONVO_KEPT) : []; this._restoreDraft(s); return true; }
+    this.convo = Array.isArray(s.convo) ? s.convo.slice(-CONVO_KEPT) : []; this.thread = s.thread && s.thread.id ? s.thread : null; this._restoreDraft(s); return true; }
 }
