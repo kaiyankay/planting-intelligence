@@ -69,6 +69,10 @@ export class MixSession {
     this.thread = null;
   }
   now() { return this._clock ? this._clock() : new Date().toISOString(); }
+  // the next id for a NEW mix of the palette (2026-12-09): never one a draft proposal on the board holds. A board proposal's id is the
+  // id it keeps when it is kept, so a palette mix under the same id would make the draft look kept, and the detail view and Keep
+  // would open the other mix.
+  _nextMixId() { const used = new Set([...this.mixes.map((m) => m.id), ...this.proposals.map((m) => m.id)]); let id; do { id = 'mix.' + String(++this.mixSeq).padStart(3, '0'); } while (used.has(id)); return id; }
   on(fn) { this.listeners.add(fn); return () => this.listeners.delete(fn); }
   _emit(type, detail = {}) { for (const fn of this.listeners) fn({ type, ...detail }); }
   note(kind, text, meta = {}) { this.log.push({ at: this.now(), kind, text, ...meta }); if (this.log.length > 200) this.log.shift(); }
@@ -168,13 +172,13 @@ export class MixSession {
   create({ name, members, pattern = null, scope = this.scope }) {
     if (pattern !== null && pattern !== undefined && !['area_fill', 'points', 'row', 'custom', 'unknown'].includes(pattern)) throw new MixError('BAD_VALUE', 'pattern is area_fill, points, row, custom, unknown, or left out');
     if (!Array.isArray(members) || !members.length) throw new MixError('BAD_EDIT', 'a mix needs at least one member');
-    const id = 'mix.' + String(++this.mixSeq).padStart(3, '0'); let mix = { id, revision: 1, name: String(name || 'New mix').slice(0, 80), method: 'manual', intentRefs: [], scope: clone(scope), weightBasis: 'relative_count', members: [], recipeRefs: [], relationships: [], placementRules: { ...(pattern ? { pattern, spatialInput: pattern === 'row' ? 'line' : pattern === 'points' ? 'points' : pattern === 'area_fill' ? 'area' : 'unknown' } : { pattern: null }), packingRatio: null, seed: null, bufferM: null, layerSequence: [], geometryRef: null }, validation: null, structureRef: null, proposal: null, history: [] };
+    const id = this._nextMixId(); let mix = { id, revision: 1, name: String(name || 'New mix').slice(0, 80), method: 'manual', intentRefs: [], scope: clone(scope), weightBasis: 'relative_count', members: [], recipeRefs: [], relationships: [], placementRules: { ...(pattern ? { pattern, spatialInput: pattern === 'row' ? 'line' : pattern === 'points' ? 'points' : pattern === 'area_fill' ? 'area' : 'unknown' } : { pattern: null }), packingRatio: null, seed: null, bufferM: null, layerSequence: [], geometryRef: null }, validation: null, structureRef: null, proposal: null, history: [] };
     const first = members[0], shell = { ...mix, members: [{ id: 'm0', plantId: '-', role: '-', weight: 1, parameterBasis: [], claimRefs: [] }] };
     let r = applyEdit(shell, { type: 'batch', ops: members.map((x) => ({ type: 'add_member', plant: x.plant, role: x.role, ...(x.coverShare !== undefined ? { coverShare: x.coverShare } : { weight: x.weight ?? 1 }) })) }, { store: this.store, region: this.region, at: this.now() }); void first;
     mix = r.mix; mix.members = mix.members.filter((x) => x.id !== 'm0'); mix.revision = 1; mix.history = [];
     this._checkpoint('create ' + mix.name); this._derive(mix); mix.claimPins = pinClaims(mix, this.store); this.mixes.push(mix); this.palette.push(mix.id); this._emit('palette'); return mix;
   }
-  duplicate(mixId, name = null) { const src = this._need(mixId); this._checkpoint('copy ' + src.name); const m = clone(src); m.id = 'mix.' + String(++this.mixSeq).padStart(3, '0'); m.revision = 1; m.name = name || src.name + ' (copy)'; m.copiedFrom = { mixId: src.id, revision: src.revision }; m.history = []; this.mixes.push(m); this.palette.push(m.id); this._emit('palette'); return m; }
+  duplicate(mixId, name = null) { const src = this._need(mixId); this._checkpoint('copy ' + src.name); const m = clone(src); m.id = this._nextMixId(); m.revision = 1; m.name = name || src.name + ' (copy)'; m.copiedFrom = { mixId: src.id, revision: src.revision }; m.history = []; this.mixes.push(m); this.palette.push(m.id); this._emit('palette'); return m; }
   remove(mixId) { const m = this.mixes.find((x) => x.id === mixId); if (!m) throw new MixError('NO_MIX', `no mix ${mixId} in the palette`); this._checkpoint('remove ' + m.name); this.mixes = this.mixes.filter((x) => x.id !== mixId); this.palette = this.palette.filter((id) => id !== mixId); if (this.openMixId === mixId) { this.openMixId = null; this.memberId = null; } this._emit('palette'); }
   // keep a saved mix as a personal recipe in the knowledge base: explicit, and still not a claim that it performs
   promote(mixId) { const m = this._need(mixId); return this.apply({ label: 'keep as personal recipe', knowledge: { type: 'add_recipe', recipe: { name: m.name, fromMix: { mixId: m.id, revision: m.revision }, place: 'place:ubc_vancouver', members: m.members.map((x) => ({ plantId: x.plantId, role: x.role, weight: x.weight })) } } }); }
@@ -306,7 +310,7 @@ export class MixSession {
         let k = 2; while (this.intents.some((x) => x.id === `${i.id}~${k}`)) k++; const id = `${i.id}~${k}`; intentMap.set(i.id, id); this.intents.push({ ...i, id, importedId: i.id }); report.renamedIntents.push({ from: i.id, to: id }); }
       for (const m of r.mixes) { m.intentRefs = (m.intentRefs || []).map((x) => (typeof x === 'string' ? intentMap.get(x) || x : x && intentMap.has(x.id) ? { ...x, id: intentMap.get(x.id) } : x));
         const twin = this.mixes.find((x) => content(x) === content(m)); if (twin) { report.alreadyHere.push({ file: m.id, here: twin.id, name: m.name }); continue; }
-        if (this.mixes.some((x) => x.id === m.id)) { const was = m.id; m.id = 'mix.' + String(++this.mixSeq).padStart(3, '0'); m.importedId = was; report.renamedMixIds.push({ from: was, to: m.id }); }
+        if (this.mixes.some((x) => x.id === m.id) || this.proposals.some((x) => x.id === m.id)) { const was = m.id; m.id = this._nextMixId(); m.importedId = was; report.renamedMixIds.push({ from: was, to: m.id }); }
         this.mixes.push(m); this.palette.push(m.id); report.added.push({ id: m.id, name: m.name }); }
     }
     this.mixSeq = Math.max(this.mixSeq, ...this.mixes.map((m) => Number(m.id.split('.')[1]) || 0));
@@ -343,6 +347,11 @@ export class MixSession {
     const chk = checkMixProposals(D.doc, { store: this.store, out: this.out, scope: D.scope, intent: this.intent });
     if (!chk.ok || chk.newPlants.length || !this.context(D.scope).ok) { this.proposals = []; this.proposalInfo = null; this._emit('proposals'); return { rebuilt: false, dropped: true, errors: chk.errors }; }
     this.proposals = this._buildProposals(chk, I.method, D.labelArg, I.submission ? I.submission.source : null, D.idStart, D.scope); if (I.submission) I.submission.warnings = chk.warnings;
+    // a draft whose ids a DIFFERENT mix of the palette now holds (an import or a new mix took them while the draft waited) moves to
+    // free ids; a draft that was kept keeps its id (the palette copy is its twin: same name and plants)
+    const same = (a, b) => a.name === b.name && a.members.map((x) => x.plantId).join() === b.members.map((x) => x.plantId).join();
+    if (this.proposals.some((p) => { const k = this.mixes.find((x) => x.id === p.id); return k && !same(k, p); })) { const top = Math.max(this.mixSeq, ...this.mixes.map((m) => Number(m.id.split('.')[1]) || 0)); D.idStart = top + 1;
+      this.proposals = this._buildProposals(chk, I.method, D.labelArg, I.submission ? I.submission.source : null, D.idStart, D.scope); this.note('draft', `the waiting draft moved to ${this.proposals.map((p) => p.id).join(', ')}: its ids are held by other mixes of the palette`); }
     if (this.openMixId && !this.mix(this.openMixId)) { this.openMixId = null; this.memberId = null; }
     this._emit('proposals'); return { rebuilt: true };
   }
