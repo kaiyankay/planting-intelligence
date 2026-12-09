@@ -29,6 +29,8 @@ export const PARAMETER_RULES = { 'P-S1': { field: 'spacing', text: 'Provisional 
 export function mixForContract(mix) {
   const m = clone(mix), { proposal, why, history, memberSeq, ...rest } = m; void why;
   rest.members = rest.members.map(({ why: w, replaces, ...mm }) => ({ ...mm, ...(replaces ? { replaces } : {}), ...(w ? { selection: { requests: (w.requests || []).map((r) => r.requestId), regional: w.regional ? w.regional.level : null, fromPool: !!w.fromPool, named: !!w.named, cited: w.cited || [] } } : {}) }));
+  // a reference is its id (contract: strings); mixes built before 2026-12-09 may hold { id, kind } here
+  if (Array.isArray(rest.compositionRefs)) rest.compositionRefs = rest.compositionRefs.map((x) => (x && typeof x === 'object' ? x.id : x)).filter(Boolean);
   rest.provenance = { method: mix.method, label: (proposal && proposal.label) || { deterministic_prototype: 'Offline prototype composer · test tool · not AI, not a recommendation', manual: 'Made by hand', ...PROPOSAL_METHODS }[mix.method] || mix.method, proposal: proposal ? { status: proposal.status, structureId: proposal.structureId, openRoles: proposal.openRoles, optionalOpen: proposal.optionalOpen || [], assumptions: proposal.assumptions, label: proposal.label || null, source: proposal.source || null, submission: proposal.submission || null } : null, history: history || [], memberSeq: memberSeq || null };
   return rest;
 }
@@ -94,9 +96,14 @@ export function staleness(fingerprint, scope, out) {
 export function readPalette(doc, { store, out = null, applyDelta = true } = {}) {
   if (!doc || doc.schema !== PALETTE_SCHEMA_ID) throw new MixError('BAD_FILE', 'not a mix palette file');
   if (!PALETTE_VERSIONS_READ.includes(doc.schemaVersion)) throw new MixError('BAD_FILE', `mix palette version ${doc.schemaVersion} is not read by this engine (${PALETTE_VERSIONS_READ.join(', ')})`);
-  let delta = null;
-  if (applyDelta && doc.knowledgeDelta && doc.knowledgeDelta.events && doc.knowledgeDelta.events.length) delta = store.import(doc.knowledgeDelta, { mode: 'merge' });
-  const chk = checkPalette(doc, { store, out }); if (!chk.ok) throw new MixError('BAD_FILE', 'the palette file cannot be used: ' + chk.errors.slice(0, 4).join('; '), chk);
+  // the knowledge of the file is merged on a scratch copy, the palette is checked against that copy, and only a usable file is
+  // taken: a refused file (an ambiguous plant, a reference that does not resolve) leaves the knowledge here exactly as it was
+  // a file written before 2026-12-09 may hold composition references as { id, kind }: they are read as their ids, and that is said
+  let legacyRefs = 0; doc = { ...doc, mixes: (doc.mixes || []).map((m) => Array.isArray(m.compositionRefs) && m.compositionRefs.some((x) => x && typeof x === 'object') ? (legacyRefs++, { ...m, compositionRefs: m.compositionRefs.map((x) => (x && typeof x === 'object' ? x.id : x)).filter(Boolean) }) : m) };
+  let delta = null, K = null;
+  if (applyDelta && doc.knowledgeDelta && doc.knowledgeDelta.events && doc.knowledgeDelta.events.length) K = store.previewImport(doc.knowledgeDelta, { mode: 'merge', from: `palette file exported ${doc.exportedAt || '(no date)'} · ${(doc.mixes || []).map((m) => m.name).slice(0, 4).join(', ')}` });
+  const chk = checkPalette(doc, { store: K ? K.store : store, out }); if (!chk.ok) throw new MixError('BAD_FILE', 'the palette file cannot be used: ' + chk.errors.slice(0, 4).join('; '), chk);
+  if (K) delta = store.adoptImport(K);
   const mixes = doc.mixes.map((m) => { const { provenance, ...rest } = clone(m); return { ...rest, proposal: provenance && provenance.proposal ? { optionalOpen: [], ...provenance.proposal, order: 'not_ranked' } : null, history: (provenance && provenance.history) || [], memberSeq: (provenance && provenance.memberSeq) || undefined }; });
-  return { mixes, palette: doc.palette.slice(), intents: clone(doc.intents).map((i) => ({ ...i, status: 'interpreted', open: !i.requests.some((r) => r.kind !== 'open'), unread: [], label: null, contextKey: null })), warnings: [...chk.warnings, ...(doc.schemaVersion !== PALETTE_VERSION ? [`written as mix palette ${doc.schemaVersion}; read as ${PALETTE_VERSION}: re-check the mixes to get placement state and suitability`] : [])], delta, fingerprint: clone(doc.spatialFingerprint), knowledgeRevision: doc.knowledgeRevision, fromVersion: doc.schemaVersion };
+  return { mixes, palette: doc.palette.slice(), intents: clone(doc.intents).map((i) => ({ ...i, status: 'interpreted', open: !i.requests.some((r) => r.kind !== 'open'), unread: [], label: null, contextKey: null })), warnings: [...chk.warnings, ...(legacyRefs ? [`${legacyRefs} mix(es) written with composition references as objects (before 2026-12-09); read as their ids`] : []), ...(doc.schemaVersion !== PALETTE_VERSION ? [`written as mix palette ${doc.schemaVersion}; read as ${PALETTE_VERSION}: re-check the mixes to get placement state and suitability`] : [])], delta, fingerprint: clone(doc.spatialFingerprint), knowledgeRevision: doc.knowledgeRevision, fromVersion: doc.schemaVersion };
 }

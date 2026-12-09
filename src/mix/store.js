@@ -23,7 +23,25 @@ export const LAYER_FORMAT = 'planting-intelligence/knowledge-layer';
 const ANNOTATION = new Set(['commonNames', 'commonNameBasis', 'references']);
 const annotationOnly = (L) => !(L.claims || []).length && (L.plants || []).every((p) => Object.keys(p).every((k) => k === 'id' || ANNOTATION.has(k)));
 export const LAYERS_FORMAT = 'planting-intelligence/knowledge-layers';
-export const EVENT_TYPES = ['add_plant', 'add_claim', 'add_observation', 'add_preference', 'add_source', 'add_recipe', 'add_relation', 'accept_claim', 'exclude', 'include', 'batch'];
+export const EVENT_TYPES = ['add_plant', 'add_claim', 'add_observation', 'add_preference', 'add_source', 'add_recipe', 'add_relation', 'accept_claim', 'annotate_plant', 'exclude', 'include', 'batch'];
+// annotate_plant (2026-12-09): what an incremental merge may add to a plant the USER added. It FILLS what is not recorded (a growth
+// form the plant has none of) and ADDS names (common names, aliases); it never overwrites a recorded value and never touches the
+// identity (name, scientific name, cultivar, rank) or a plant of the seed / a layer. A different recorded value is a conflict the
+// import reports; it is not applied.
+export const ANNOTATE_FIELDS = ['commonNames', 'aliases', 'growthForm', 'growthFormBasis'];
+const sameName = (a, b) => norm(a) === norm(b);
+// two records of a plant added by name are the same entity only when everything that says WHICH plant it is agrees
+const sameIdentity = (a, b) => sameName(a.name, b.name) && norm(a.scientificName || '') === norm(b.scientificName || '') && norm(a.cultivar || '') === norm(b.cultivar || '') && (a.taxonRank || 'unreviewed') === (b.taxonRank || 'unreviewed');
+// what a record of the same plant would add to the one held here (fill-only), and where the two disagree
+function annotationOf(here, file) {
+  const set = {}, conflicts = [], add = (k) => { const have = (here[k] || []).map(norm), extra = (file[k] || []).filter((n) => n && !have.includes(norm(n))); if (extra.length) set[k] = extra; };
+  add('commonNames'); add('aliases');
+  if (file.growthForm && !here.growthForm) { set.growthForm = file.growthForm; set.growthFormBasis = file.growthFormBasis || 'stated by the user'; }
+  else if (file.growthForm && here.growthForm && file.growthForm !== here.growthForm) conflicts.push({ field: 'growthForm', here: here.growthForm, file: file.growthForm });
+  return { set, conflicts };
+}
+function annotated(p, set) { const q = { ...p }; for (const k of ['commonNames', 'aliases']) if (set[k]) q[k] = [...(p[k] || []), ...set[k].filter((n) => !(p[k] || []).map(norm).includes(norm(n)))];
+  if (set.growthForm && !p.growthForm) { q.growthForm = set.growthForm; q.growthFormBasis = set.growthFormBasis || 'stated by the user'; } return q; }
 // Who a claim of the delta comes from, and what that allows (R1). Nothing here is ever "verified" by being typed in.
 //   user_reported            the user's own statement                       used at once, shown as theirs
 //   user_cited_unverified    the user names a source                        used at once, shown as cited and unverified
@@ -109,6 +127,8 @@ export class KnowledgeStore {
     for (const e of flat) { if (e.type === 'exclude') this.excluded.set(e.target, e.reason || null); if (e.type === 'include') this.excluded.delete(e.target); if (e.type === 'accept_claim') this.accepted.add(e.target); }
     this.idAliases = S.idAliases || {};
     this.plantList = [...S.plants, ...flat.filter((e) => e.type === 'add_plant').map((e) => e.plant)];
+    const notes = flat.filter((e) => e.type === 'annotate_plant'); if (notes.length) { const at = new Map(this.plantList.map((p, i) => [p.id, i]));
+      for (const a of notes) { const i = at.get(a.target); if (i === undefined || this.plantList[i].origin !== 'user') continue; this.plantList[i] = { ...annotated(this.plantList[i], a.set), annotatedBy: [...(this.plantList[i].annotatedBy || []), { event: a.id, fields: Object.keys(a.set), from: a.from || null }] }; } }
     this.claimList = [...S.claims, ...flat.filter((e) => e.type === 'add_claim' || e.type === 'add_observation').map((e) => e.claim)];
     this.relationList = [...S.relations, ...flat.filter((e) => e.type === 'add_relation').map((e) => e.relation)];
     this.sourceList = [...S.sources, ...flat.filter((e) => e.type === 'add_source').map((e) => e.source)];
@@ -256,6 +276,11 @@ export class KnowledgeStore {
       taken.recipes.add(id); const roles = [...new Set(r.members.map((m) => m.role).filter(Boolean))];
       out.recipe = { id, name, kind: 'personal_recipe', place: r.place || null, version: null, style: null, sourceIds: ['me'], roles: roles.map((n) => ({ id: `${id}:${slug(n)}`, name: n, kind: 'design_role', note: 'role given in the mix this recipe was saved from' })), members: r.members.map((m) => ({ plantId: m.plantId, roleId: m.role ? `${id}:${slug(m.role)}` : null, weight: m.weight ?? null })), proportions: r.proportions || null, fromMix: r.fromMix || null, note: r.note || 'A mix the user chose to keep as a personal recipe. It records what they composed, not that it performed.', origin: 'user' }; return out;
     }
+    if (e.type === 'annotate_plant') { const t = String(e.target || ''), p = this.plantsById.get(t); if (!p && !taken.plants.has(t)) throw new MixError('NO_TARGET', `no plant ${t}`);
+      if (p && p.origin !== 'user') throw new MixError('BAD_EVENT', `${t} is not a plant the user added: a plant of the knowledge base is not annotated by an import`);
+      const set = {}; for (const [k, v] of Object.entries(e.set || {})) { if (!ANNOTATE_FIELDS.includes(k)) throw new MixError('BAD_EVENT', `annotate_plant cannot set ${k}`); set[k] = Array.isArray(v) ? v.map((x) => String(x).slice(0, 120)) : v === null ? null : String(v).slice(0, 120); }
+      if (!Object.keys(set).length) throw new MixError('BAD_EVENT', 'nothing to annotate');
+      out.target = t; out.set = set; out.from = e.from ? String(e.from).slice(0, 300) : null; out.note = 'fills what was not recorded and adds names; nothing recorded is overwritten'; return out; }
     if (e.type === 'accept_claim') { const t = String(e.target || ''), c = this.claimsById.get(t); if (!c && !taken.claims.has(t)) throw new MixError('NO_TARGET', `no claim ${t}`); if (c && !this.isPending(c)) throw new MixError('NO_TARGET', `${t} is not a pending model statement`); out.target = t; out.note = 'accepted by the user to work with; not verified'; return out; }
     // exclude / include: the user's own view of one record; the source record is not changed and not declared wrong
     const t = String(e.target || ''); if (!this.claimsById.has(t) && !this.relationList.some((r) => r.id === t)) throw new MixError('NO_TARGET', `no record ${t}`);
@@ -271,15 +296,74 @@ export class KnowledgeStore {
   // ---- files and local persistence ------------------------------------------------------------------------------------------
   export() { return { format: DELTA_FORMAT, version: DELTA_VERSION, exportedAt: this.now(), seedRevision: this.seedRevision, revision: this.revision, note: 'The additions of one user in one browser. The seed is not in this file and was not changed.', events: clone(this.events) }; }
   // Replace or extend the delta from a file. Every event is checked in order on a scratch copy first: all of it is taken, or none.
-  import(doc, { mode = 'replace' } = {}) {
+  // MERGE (2026-12-09) is incremental: what is already here is not taken twice, and what is new joins it.
+  //   the same event (id and content)                       -> left out
+  //   a plant this store holds under the same id, added by the user, whose identity agrees (name, scientific name, cultivar,
+  //   rank)                                                 -> REUSED, not added again; what the file records and this store does
+  //                                                            not (a growth form, a common name) is added as annotate_plant;
+  //                                                            a different recorded value is reported as a conflict, not applied
+  //   a plant name that stands here for another entity, for several, or for a plant of the knowledge base
+  //                                                         -> the import is REFUSED (IDENTITY_AMBIGUOUS): never merged by name
+  //   a claim, source, relation or recipe already held (same id, same content) -> left out; same id, other content -> the one here is
+  //                                                            kept and the difference reported
+  //   a claim on the same plant and field with another value or source -> kept BESIDE the one here, with its own source and status
+  //   an acceptance of a statement already accepted, an exclusion already in force -> left out
+  //   an event whose id is taken here by another event       -> renumbered; its id in the file is kept as importedId
+  import(doc, { mode = 'replace', from = null } = {}) { return this.adoptImport(this.previewImport(doc, { mode, from })); }
+  // the import on a scratch copy: -> { store (the scratch), report }. Nothing here is changed; throws MixError if any event fails.
+  previewImport(doc, { mode = 'replace', from = null } = {}) {
     if (!doc || doc.format !== DELTA_FORMAT) throw new MixError('BAD_FILE', 'not a knowledge delta file'); if (!Array.isArray(doc.events)) throw new MixError('BAD_FILE', 'the file has no events');
     const scratch = new KnowledgeStore(this.seed, { clock: this._clock }); if (mode === 'merge') for (const e of this.events) scratch._take(e);
-    const have = new Set(scratch.events.map((e) => e.id)); let added = 0;
-    for (const e of doc.events) { if (mode === 'merge' && have.has(e.id) && scratch.events.some((x) => x.id === e.id && mark(x) === mark(e))) continue; scratch._take(e); added++; }
-    this.events = scratch.events; this.seq = Math.max(this.seq, ...this.events.map((e) => Number(String(e.id).slice(3)) || 0), 0); this.redoStack.length = 0; this._index(); this._emit({ type: 'import', added });
-    return { added, events: this.events.length, revision: this.revision, otherSeed: doc.seedRevision !== this.seedRevision ? doc.seedRevision : null };
+    const R = { mode, from, added: 0, reused: [], annotated: [], skipped: [], conflicts: [], renumbered: [], alsoRecorded: [] };
+    for (const e of doc.events) {
+      if (mode !== 'merge') { scratch._take(e); R.added++; continue; }
+      if (scratch.events.some((x) => x.id === e.id && mark(x) === mark(e))) { R.skipped.push({ event: e.id, why: 'the same event is here' }); continue; }
+      const list = e.type === 'batch' ? (e.events || []).flatMap((x) => scratch._reconcile(x, R, from)) : scratch._reconcile(e, R, from);
+      if (!list.length) { R.skipped.push({ event: e.id, why: 'everything in it is here already' }); continue; }
+      const ev = e.type === 'batch' ? { type: 'batch', label: e.label, turnId: e.turnId, events: list } : { ...list[0], label: e.label, turnId: e.turnId };
+      ev.at = e.at; ev.id = e.id; if (!e.id || scratch.events.some((x) => x.id === e.id)) { ev.id = 'ke.' + String(Math.max(0, ...scratch.events.map((x) => Number(String(x.id).slice(3)) || 0)) + 1).padStart(4, '0'); if (e.id) { ev.importedId = e.id; R.renumbered.push({ from: e.id, to: ev.id }); } }
+      if (from) ev.importedFrom = String(from).slice(0, 300);
+      scratch._take(ev); R.added++;
+    }
+    return { store: scratch, report: R };
   }
-  _take(e) { const n = this._normal(e); n.id = e.id || 'ke.' + String(++this.seq).padStart(4, '0'); n.at = e.at || this.now(); if (this.events.some((x) => x.id === n.id)) throw new MixError('DUPLICATE', `event ${n.id} twice`); this.events.push(n); this._index(); }
+  // take what previewImport prepared (its scratch is this store's state plus the file)
+  adoptImport(P) {
+    const scratch = P.store; this.events = scratch.events; this.seq = Math.max(this.seq, ...this.events.map((e) => Number(String(e.id).slice(3)) || 0), 0); this.redoStack.length = 0; this._index(); this._emit({ type: 'import', added: P.report.added });
+    return { ...P.report, events: this.events.length, revision: this.revision, otherSeed: null };
+  }
+  // one event of a file, against what this (scratch) store holds now: -> the events to take for it (none, it, or an annotation)
+  _reconcile(x, R, from) {
+    const has = (list, id) => list.some((q) => q.id === id);
+    if (x.type === 'add_plant') {
+      const p = x.plant || {}, res = this.resolve(p.name); if (res.status === 'unknown' || res.reason === 'species_not_held') return [x];
+      const fileId = p.id || 'my:' + slug(p.name), here = res.matches.length === 1 ? this.plant(res.matches[0]) : null;
+      if (!here || here.id !== fileId || here.origin !== 'user' || !sameIdentity(here, p)) {
+        const why = !here ? `the name stands here for ${res.matches.length} entities (${res.matches.join(', ')})` : here.origin !== 'user' ? `the name stands here for ${here.id}, a plant of the knowledge base, while the file adds it by name as ${fileId}` : here.id !== fileId ? `the name stands here for ${here.id}, the file adds ${fileId}` : `the plant ${here.id} is here with another identity (${[['scientific name', 'scientificName'], ['cultivar', 'cultivar'], ['rank', 'taxonRank']].filter(([, k]) => norm(here[k] || '') !== norm(p[k] || '')).map(([w, k]) => `${w} ${here[k] || 'none'} / ${p[k] || 'none'}`).join(', ') || 'name'})`;
+        throw new MixError('IDENTITY_AMBIGUOUS', `"${p.name}" was not merged: ${why}. A plant is never merged by its name alone; nothing was imported. Resolve which plant it is first (rename it in one project, or keep the projects apart).`, { name: p.name, fileId, matches: res.matches }); }
+      R.reused.push({ plantId: here.id, name: here.name }); const A = annotationOf(here, p);
+      for (const c of A.conflicts) R.conflicts.push({ kind: 'plant_value', plantId: here.id, ...c, kept: 'here', note: 'the value recorded here is kept; the file\'s is reported, not applied' });
+      if (!Object.keys(A.set).length) return [];
+      R.annotated.push({ plantId: here.id, fields: Object.keys(A.set) }); return [{ type: 'annotate_plant', target: here.id, set: A.set, from }];
+    }
+    if (x.type === 'annotate_plant') { const here = this.plant(x.target); if (!here) return [x]; const A = annotationOf(here, annotated({}, x.set)); for (const c of A.conflicts) R.conflicts.push({ kind: 'plant_value', plantId: here.id, ...c, kept: 'here' }); if (!Object.keys(A.set).length) return []; R.annotated.push({ plantId: here.id, fields: Object.keys(A.set) }); return [{ ...x, set: A.set }]; }
+    if (x.type === 'add_claim' || x.type === 'add_observation') {
+      const c = x.claim || {}, h = c.id ? this.claim(c.id) : null;
+      if (h) { const same = mark({ v: h.value, s: h.statement, src: h.source && h.source.id, st: h.evidenceStatus, sub: h.subjects }) === mark({ v: c.value, s: c.statement, src: c.source && c.source.id, st: c.evidenceStatus, sub: c.subjects });
+        if (same) { R.skipped.push({ record: c.id, why: 'the same record is here' }); return []; } R.conflicts.push({ kind: 'record', id: c.id, kept: 'here', note: 'a record with this id and other content is here; the one here is kept' }); return []; }
+      const subj = (c.subjects || [c.subject])[0], others = c.field ? this.claimsOf(subj, { field: c.field, includePending: true }).filter((q) => q.statement !== c.statement) : [];
+      if (others.length) R.alsoRecorded.push({ plantId: subj, field: c.field, added: c.id || null, status: c.evidenceStatus || null, source: c.source && c.source.id, beside: others.map((q) => ({ id: q.id, status: this.statusOf(q), source: q.source && q.source.id })) });
+      return [x];
+    }
+    if (x.type === 'add_source') { const h = this.source(x.source && x.source.id); if (!h) return [x]; if (h.title !== x.source.title || (h.url || null) !== (x.source.url || null)) R.conflicts.push({ kind: 'source', id: h.id, kept: 'here' }); else R.skipped.push({ record: h.id, why: 'the same source is here' }); return []; }
+    if (x.type === 'add_relation' || x.type === 'add_recipe') { const o = x.relation || x.recipe || {}, list = x.type === 'add_relation' ? this.relationList : this.recipeList; if (!o.id || !has(list, o.id)) return [x]; R.skipped.push({ record: o.id, why: 'a record with this id is here' }); return []; }
+    if (x.type === 'add_preference') { const p = x.preference || {}, id = p.id || 'my:pref:' + fnv(stable([p.text, p.scope, p.kind, p.query || null])); if (!has(this.preferenceList, id)) return [x]; R.skipped.push({ record: id, why: 'the same preference is remembered here' }); return []; }
+    if (x.type === 'accept_claim') { const c = this.claim(x.target); if (this.accepted.has(x.target)) { R.skipped.push({ record: x.target, why: 'already accepted here' }); return []; } if (c && !this.isPending(c)) { R.skipped.push({ record: x.target, why: 'not a pending model statement here' }); return []; } return [x]; }
+    if (x.type === 'exclude' && this.excluded.has(x.target)) { R.skipped.push({ record: x.target, why: 'already left out here' }); return []; }
+    if (x.type === 'include' && !this.excluded.has(x.target)) { R.skipped.push({ record: x.target, why: 'not left out here' }); return []; }
+    return [x];
+  }
+  _take(e) { const n = this._normal(e); n.id = e.id || 'ke.' + String(++this.seq).padStart(4, '0'); n.at = e.at || this.now(); if (e.importedId) n.importedId = e.importedId; if (e.importedFrom) n.importedFrom = e.importedFrom; if (this.events.some((x) => x.id === n.id)) throw new MixError('DUPLICATE', `event ${n.id} twice`); this.events.push(n); this._index(); }
   save() { if (!this.storage) return false; try { this.storage.setItem(this.storageKey, JSON.stringify(this.export())); return true; } catch { return false; } }
   load() { if (!this.storage) return false; let raw = null; try { raw = this.storage.getItem(this.storageKey); } catch { return false; } if (!raw) return false; this.import(JSON.parse(raw)); return true; }
   clearSaved() { if (this.storage) try { this.storage.removeItem(this.storageKey); } catch { /* storage not available */ } }
@@ -304,6 +388,7 @@ export function describeEvent(e) {
   if (e.type === 'add_plant') return `adds the plant "${e.plant.name}" as a provisional name (nothing known about it)`;
   if (e.type === 'add_claim') return e.claim.proposedBy === 'model' ? `keeps a model statement on ${e.claim.subject}: ${e.claim.field} (${e.claim.evidenceStatus === 'model_unsourced' ? 'no source' : 'source named by the model, not checked'}); pending: nothing is computed from it until the user accepts it` : `adds a ${e.claim.source.id === 'me' ? 'user-reported' : 'cited, unverified'} claim on ${e.claim.subject}: ${e.claim.field}`;
   if (e.type === 'accept_claim') return `accepts the model statement ${e.target} to work with (still not verified)`;
+  if (e.type === 'annotate_plant') return `adds to ${e.target} what was not recorded (${Object.keys(e.set).join(', ')}); nothing recorded is overwritten`;
   if (e.type === 'add_observation') return `records an observation from the user's own practice on ${e.claim.subjects.join(', ')} (${e.claim.context.scope}); not a fact about the species`;
   if (e.type === 'add_preference') return `remembers a ${e.preference.scope} preference (${e.preference.kind}): "${e.preference.text}"`;
   if (e.type === 'add_source') return `adds the source ${e.source.id}`;

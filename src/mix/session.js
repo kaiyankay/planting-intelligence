@@ -285,9 +285,26 @@ export class MixSession {
   check(doc = this.exportPalette()) { return checkPalette(doc, { store: this.store, out: this.out }); }
   importPalette(doc, { mode = 'replace' } = {}) {
     const r = readPalette(doc, { store: this.store, out: this.out }); this._checkpoint('import palette');
-    if (mode === 'replace') { this.mixes = r.mixes; this.palette = r.palette; } else for (const m of r.mixes) { if (this.mixes.some((x) => x.id === m.id)) { m.id = 'mix.' + String(++this.mixSeq).padStart(3, '0'); } this.mixes.push(m); this.palette.push(m.id); }
-    this.mixSeq = Math.max(this.mixSeq, ...this.mixes.map((m) => Number(m.id.split('.')[1]) || 0)); for (const i of r.intents) if (!this.intents.some((x) => x.id === i.id)) this.intents.push(i);
-    this.openMixId = null; this.memberId = null; this._emit('palette'); return { mixes: r.mixes.length, warnings: r.warnings, stale: this.recheck() };
+    // MERGE keeps every reference of the file pointing at what it meant (2026-12-09):
+    //   an intent whose id is here with other words is taken under a new id, and the mixes of the file follow it (never re-aimed at
+    //   the intent of another design task); a mix that is here already (same content) is not added twice; a mix id that is taken
+    //   gets the next free id. Nothing that is here is changed.
+    const sameIntent = (a, b) => mark([a.originalText, (a.requests || []).map((q) => [q.text, q.kind])]) === mark([b.originalText, (b.requests || []).map((q) => [q.text, q.kind])]);
+    // the design content of a mix (what it is, not where it was read): two mixes with the same content are the same design
+    const content = (m) => mark({ name: m.name, method: m.method, revision: m.revision, scope: m.scope, roles: m.roles || null, placementRules: m.placementRules || null, members: (m.members || []).map((x) => [x.id, x.plantId, x.role || null, x.roleId || null, x.weight ?? null, x.proportion || null, x.radiusM ?? null, x.spacing || null]) });
+    const report = { added: [], alreadyHere: [], renamedMixIds: [], renamedIntents: [] };
+    if (mode === 'replace') { this.mixes = r.mixes; this.palette = r.palette; for (const i of r.intents) if (!this.intents.some((x) => x.id === i.id)) this.intents.push(i); }
+    else {
+      const intentMap = new Map();
+      for (const i of r.intents) { const here = this.intents.find((x) => x.id === i.id); if (!here) { this.intents.push(i); continue; } if (sameIntent(here, i)) continue;
+        let k = 2; while (this.intents.some((x) => x.id === `${i.id}~${k}`)) k++; const id = `${i.id}~${k}`; intentMap.set(i.id, id); this.intents.push({ ...i, id, importedId: i.id }); report.renamedIntents.push({ from: i.id, to: id }); }
+      for (const m of r.mixes) { m.intentRefs = (m.intentRefs || []).map((x) => (typeof x === 'string' ? intentMap.get(x) || x : x && intentMap.has(x.id) ? { ...x, id: intentMap.get(x.id) } : x));
+        const twin = this.mixes.find((x) => content(x) === content(m)); if (twin) { report.alreadyHere.push({ file: m.id, here: twin.id, name: m.name }); continue; }
+        if (this.mixes.some((x) => x.id === m.id)) { const was = m.id; m.id = 'mix.' + String(++this.mixSeq).padStart(3, '0'); m.importedId = was; report.renamedMixIds.push({ from: was, to: m.id }); }
+        this.mixes.push(m); this.palette.push(m.id); report.added.push({ id: m.id, name: m.name }); }
+    }
+    this.mixSeq = Math.max(this.mixSeq, ...this.mixes.map((m) => Number(m.id.split('.')[1]) || 0));
+    this.openMixId = null; this.memberId = null; this._emit('palette'); return { mixes: mode === 'replace' ? r.mixes.length : report.added.length, ...report, knowledge: r.delta, warnings: r.warnings, stale: this.recheck() };
   }
   // Which saved mixes are out of date for the current spatial design? Marks them stale; keeps their composition; recomputes nothing.
   recheck() {
