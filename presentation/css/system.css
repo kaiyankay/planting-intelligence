@@ -1,0 +1,115 @@
+/* Planting Intelligence · Narrative R1 · system
+   Tokens are the Tool's own (src/site/app.css :root, src/site/studio.css :root): white paper, green-grey ink, hairlines,
+   Instrument Sans. One addition of meaning, not of palette: --warm (the Tool's --st-warm) marks what the DESIGNER does. */
+@font-face { font-family: "Instrument Sans"; src: url("../fonts/InstrumentSans-wdth-wght.ttf") format("truetype"); font-weight: 400 700; font-stretch: 75% 100%; font-style: normal; font-display: swap; }
+@font-face { font-family: "Instrument Sans"; src: url("../fonts/InstrumentSans-Italic-wdth-wght.ttf") format("truetype"); font-weight: 400 700; font-stretch: 75% 100%; font-style: italic; font-display: swap; }
+
+:root {
+  --paper: #ffffff; --ink: #30392e; --ink-2: #3b3f38; --quiet: #677062; --index: #8f998a; --faint: #b4b8b0;
+  --line: #e0e4dc; --hair: #dadcd6; --sel: #e9eee4; --chip: #f4f5f2; --wash: #f7f8f5;
+  --green: #354a32; --rule: #526e44; --leaf: #77896d; --warm: #ad8464; --warm-ink: #8a6244; --warm-wash: #f6efe6; --accent: #d4573b;
+  --cool: #55606e; --cool-wash: #eef0f3;
+  --font: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Arial, sans-serif;
+  /* one unit for the whole board: 14.4 px on 1440 x 900, 11.5 px on 1280 x 720 */
+  --u: min(1vw, 1.6vh); --bar: max(44px, calc(var(--u) * 3.5)); --gx: calc(var(--u) * 5);
+  --t-title: calc(var(--u) * 2.75); --t-name: calc(var(--u) * 1.64); --t-head: calc(var(--u) * 1.22); --t-state: calc(var(--u) * 1.7); --t-label: max(12.5px, calc(var(--u) * 1.06)); --t-body: max(12px, calc(var(--u) * .98)); --t-small: max(11px, calc(var(--u) * .82));
+  --ease: cubic-bezier(.16, 1, .3, 1); --ease-io: cubic-bezier(.65, 0, .35, 1);
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none; background: var(--paper); }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font); font-size: var(--t-body); line-height: 1.35; font-feature-settings: "kern"; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; }
+::selection { background: var(--sel); color: var(--green); }
+h1, h2, h3, p, figure { margin: 0; }
+button { font: inherit; color: inherit; }
+a { color: inherit; }
+svg text { font-family: var(--font); }
+.latin { font-style: italic; }
+.num { font-variant-numeric: tabular-nums; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+
+/* ---------------------------------------------------------------------------------------------- top bar (the Tool's) */
+.bar { position: fixed; z-index: 30; inset: 0 0 auto 0; height: var(--bar); display: flex; align-items: stretch; gap: calc(var(--u) * 2.6); padding: 0 calc(var(--u) * 2); background: rgba(255, 255, 255, .94); border-bottom: 1px solid transparent; transition: border-color .3s; }
+.bar .brand { display: flex; align-items: center; font-size: calc(var(--u) * 1.22); font-weight: 600; letter-spacing: -.025em; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.bar nav { display: flex; align-items: stretch; gap: calc(var(--u) * 1.7); min-width: 0; }
+.bar nav button { position: relative; border: 0; background: none; padding: 0; cursor: pointer; color: var(--quiet); font-size: var(--t-body); white-space: nowrap; display: flex; align-items: center; gap: .5em; }
+.bar nav button i { font-style: normal; font-size: .78em; color: var(--index); font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+.bar nav button::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1.5px; background: var(--rule); transform: scaleX(0); transform-origin: left; transition: transform .45s var(--ease); }
+.bar nav button[aria-current="step"] { color: var(--ink); font-weight: 600; }
+.bar nav button[aria-current="step"]::after { transform: scaleX(1); }
+.bar nav button:hover { color: var(--ink); }
+.bar .right { margin-left: auto; display: flex; align-items: center; gap: calc(var(--u) * 1.4); color: var(--quiet); font-size: var(--t-small); }
+.bar .right button, .bar .right a { border: 0; background: none; padding: 4px 2px; cursor: pointer; color: var(--quiet); text-decoration: none; }
+.bar .right button:hover, .bar .right a:hover { color: var(--ink); }
+kbd { font: inherit; font-size: .86em; border: 1px solid var(--hair); border-radius: 4px; padding: 0 .38em; color: var(--quiet); background: #fff; }
+
+/* ---------------------------------------------------------------------------------------------- pages
+   Presentation Mode: one page on the screen at a time. The page leaves quickly and the next settles in a little later,
+   so two boards never read as one. */
+#deck { position: fixed; inset: 0; }
+.scene { position: absolute; inset: 0; visibility: hidden; opacity: 0; transition: opacity .22s var(--ease-io), visibility 0s linear .22s; }
+.scene.on { visibility: visible; opacity: 1; z-index: 1; transition: opacity .48s var(--ease-io) .14s, visibility 0s; }
+.scene { overflow: hidden; padding: calc(var(--bar) + var(--u) * 1.9) var(--gx) calc(var(--u) * 3.2); display: flex; flex-direction: column; }
+.scene > h1, .head h1 { font-size: var(--t-title); font-weight: 520; letter-spacing: -.032em; line-height: 1.05; color: var(--ink); }
+.head { display: flex; align-items: baseline; gap: calc(var(--u) * 1.6); flex: none; }
+.head .sub { font-size: var(--t-label); color: var(--quiet); }
+.statement { font-size: var(--t-state); font-weight: 500; letter-spacing: -.022em; color: var(--ink); line-height: 1.15; }
+.tag { font-size: var(--t-small); color: var(--index); letter-spacing: .01em; }
+.fig { position: relative; flex: 1; min-height: 0; }
+.fig > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
+
+
+/* shared state helpers: a part is present on the steps it names, [data-on] is set by the deck */
+[data-show] { opacity: 0; transition: opacity .5s var(--ease-io); pointer-events: none; }
+[data-show][data-on] { opacity: 1; pointer-events: auto; }
+.rise { transform: translateY(calc(var(--u) * .7)); transition: opacity .6s var(--ease-io), transform .7s var(--ease); }
+.rise[data-on] { transform: none; }
+
+/* ---------------------------------------------------------------------------------------------- presentation controls
+   Quiet furniture at the foot of the board: the page number on the left; on the right the steps of the page, Pause /
+   Resume, End and Replay. While nobody moves the mouse the buttons step out of the picture (the dots and the number stay). */
+.pageno { position: fixed; z-index: 25; left: calc(var(--u) * 2); bottom: calc(var(--u) * 1.25); color: var(--index); font-size: var(--t-small); font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+.present { position: fixed; z-index: 25; right: calc(var(--u) * 1.6); bottom: calc(var(--u) * .85); display: flex; align-items: center; gap: 4px; color: var(--quiet); font-size: var(--t-small); }
+.present[hidden] { display: none; }
+.present .dots { display: flex; gap: 1px; margin-right: 6px; } .present .dots[hidden] { display: none; }
+.present .dots button { width: 16px; height: 22px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+.present .dots button::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--line); transition: background .3s var(--ease-io), transform .3s var(--ease); }
+.present .dots button.done::before { background: var(--faint); }
+.present .dots button[aria-current="true"]::before { background: var(--rule); transform: scale(1.35); }
+.present > button { display: inline-flex; align-items: center; gap: .45em; border: 0; background: none; border-radius: 999px; padding: 4px 9px; cursor: pointer; color: var(--quiet); transition: color .2s, background .2s, opacity .4s var(--ease-io); }
+.present > button:hover { color: var(--ink); background: var(--chip); }
+.present > button svg { width: 10px; height: 10px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; } .present > button svg .f { fill: currentColor; stroke: none; }
+.present > button[hidden] { display: none; }
+.present[data-status="paused"] [data-do="toggle"], .present[data-status="held"] [data-do="toggle"] { color: var(--warm-ink); background: var(--warm-wash); }
+body.idle { cursor: none; }
+body.idle .present > button { opacity: 0; pointer-events: none; }
+body.idle[data-status="paused"] .present [data-do="toggle"], body.idle[data-status="held"] .present [data-do="toggle"] { opacity: 1; pointer-events: auto; }
+.blank { position: fixed; inset: 0; z-index: 60; background: var(--paper); cursor: none; } .blank[hidden] { display: none; }
+
+/* ---------------------------------------------------------------------------------------------- notes and sources (off the board) */
+.notes { position: fixed; z-index: 40; top: var(--bar); right: 0; bottom: 0; width: min(430px, 92vw); background: #fff; border-left: 1px solid var(--line); padding: 22px 26px 28px; overflow: auto; transform: translateX(102%); transition: transform .45s var(--ease); font-size: 14px; line-height: 1.5; }
+.notes.open { transform: none; box-shadow: -18px 0 40px -30px rgba(48, 57, 46, .35); }
+.notes h2 { font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--index); margin: 0 0 8px; }
+.notes h3 { font-size: 17px; font-weight: 600; letter-spacing: -.01em; margin: 0 0 12px; }
+.notes p { margin: 0 0 12px; max-width: 62ch; }
+.notes section + section { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
+.notes a { color: var(--rule); text-underline-offset: 2px; display: block; margin: 0 0 6px; }
+.notes .close { position: absolute; top: 12px; right: 14px; border: 0; background: none; font-size: 20px; line-height: 1; cursor: pointer; color: var(--quiet); padding: 6px; }
+.notes .tabs { display: inline-flex; border: 1px solid var(--hair); border-radius: 999px; padding: 2px; margin-bottom: 18px; }
+.notes .tabs button { border: 0; background: none; padding: 4px 12px; border-radius: 999px; cursor: pointer; color: var(--quiet); font-size: 12.5px; }
+.notes .tabs button[aria-pressed="true"] { background: var(--chip); color: var(--ink); }
+.notes .time { color: var(--index); font-size: 12px; }
+
+/* small controls, the Tool's pill and segmented control */
+.seg { display: inline-flex; border: 1px solid var(--hair); border-radius: 999px; padding: 2px; background: #fff; }
+.seg button { border: 0; background: none; padding: .32em .95em; border-radius: 999px; cursor: pointer; color: var(--quiet); font-size: var(--t-small); white-space: nowrap; transition: background .2s, color .2s; }
+.seg button[aria-pressed="true"] { background: var(--sel); color: var(--green); font-weight: 600; }
+.pill { border: 1px solid var(--hair); background: #fff; border-radius: 999px; padding: .36em 1em; cursor: pointer; font-size: var(--t-small); color: var(--ink); transition: border-color .2s, background .2s, color .2s; }
+.pill:hover { border-color: var(--faint); }
+.pill.go { background: var(--green); border-color: var(--green); color: #fff; }
+.pill.go:hover { background: #2b3d29; }
+
+@media (prefers-reduced-motion: reduce) {
+  .scene, .scene.on { transition: none !important; }
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+}
+.notes code { font-size: .92em; background: var(--chip); padding: 0 .3em; border-radius: 3px; }

@@ -1,0 +1,809 @@
+{
+ "format": "pi-narrative/knowledge",
+ "builtFrom": "data/knowledge (seed + public layers) of this repository at its checked-out commit",
+ "counts": {
+  "plants": 287,
+  "claimsSeed": 772,
+  "claimsWithLayers": 7010,
+  "sources": 58,
+  "relations": 41,
+  "recipes": 8,
+  "recipesWithMembers": 7,
+  "recipeMembers": {
+   "A beds — Block plan": 53,
+   "B beds — Matrix plan": 42,
+   "Bird Border hedgerow": 9,
+   "C beds — Organic grouping plan": 34,
+   "East Meadow": 75,
+   "West Meadow": 56,
+   "Rain Garden": 29,
+   "Triangles (Matrix)": 0
+  },
+  "robertsonPlants": 38,
+  "surveyRespondents": 15,
+  "mvRecords": 7,
+  "structures": [
+   {
+    "name": "Matrix based",
+    "roles": [
+     "Long-lived matrix",
+     "Emergent forbs",
+     "Groundcovers",
+     "Dynamic fillers"
+    ]
+   },
+   {
+    "name": "True meadow",
+    "roles": [
+     "Cool season growers",
+     "Warm season growers",
+     "Nitrogen fixers",
+     "Dynamic fillers"
+    ]
+   },
+   {
+    "name": "Maximal color",
+    "roles": [
+     "Base blocks",
+     "Emergents",
+     "Ephemerals",
+     "Dynamic fillers"
+    ]
+   },
+   {
+    "name": "Under trees",
+    "roles": [
+     "Clumping species",
+     "Clonal spreading species",
+     "Winter present species",
+     "Color theme plants",
+     "Ephemerals"
+    ]
+   },
+   {
+    "name": "Single-species row",
+    "roles": [
+     "Row plant"
+    ]
+   }
+  ],
+  "knowledgeRevision": "kb-7a960ebedad7",
+  "layersRead": [
+   "usda_characteristics",
+   "core_plant_traits",
+   "horticultural_research"
+  ]
+ },
+ "threads": [
+  {
+   "id": "achillea-millefolium",
+   "common": "Yarrow",
+   "latin": "Achillea millefolium",
+   "growthForm": "forb",
+   "rows": {
+    "library": {
+     "state": "record",
+     "records": [
+      {
+       "claim": "achillea-millefolium:exposure:mobot01",
+       "field": "exposure",
+       "text": "Full sun",
+       "statement": "Missouri Botanical Garden: full sun.",
+       "source": "mobot",
+       "sourceTitle": "Missouri Botanical Garden Plant Finder",
+       "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?kempercode=b282",
+       "place": "place:st_louis",
+       "status": "unverified",
+       "context": "species; Missouri Botanical Garden Plant Finder, St. Louis (USDA zone 6) growing conditions"
+      },
+      {
+       "claim": "achillea-millefolium:water_drainage:mobot01",
+       "field": "water_drainage",
+       "text": "Dry to medium water",
+       "statement": "Missouri Botanical Garden: dry to medium water.",
+       "source": "mobot",
+       "sourceTitle": "Missouri Botanical Garden Plant Finder",
+       "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?kempercode=b282",
+       "place": "place:st_louis",
+       "status": "unverified",
+       "context": "species; Missouri Botanical Garden Plant Finder, St. Louis (USDA zone 6) growing conditions"
+      },
+      {
+       "claim": "achillea-millefolium:mature_height:mobot01",
+       "field": "mature_height",
+       "text": "0.6–0.9 m tall",
+       "statement": "Missouri Botanical Garden gives a height of 2–3 ft (0.6–0.9 m).",
+       "source": "mobot",
+       "sourceTitle": "Missouri Botanical Garden Plant Finder",
+       "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?kempercode=b282",
+       "place": "place:st_louis",
+       "status": "unverified",
+       "context": "species; Missouri Botanical Garden Plant Finder, St. Louis (USDA zone 6) growing conditions"
+      }
+     ],
+     "scope": "Missouri Botanical Garden; three more databases agree or differ on record"
+    },
+    "literature": {
+     "state": "design",
+     "text": "Emergent forb in a matrix-based mix",
+     "scope": "A role in a mix is a design proposal, never a fact about the species",
+     "basis": "role structure \"Matrix based\" (course deck, 2024); the Main Mall mixes place Yarrow as an emergent forb"
+    },
+    "recipes": {
+     "state": "related",
+     "text": "Cultivars only: 'Terra Cotta' in the Matrix plan, 'Moonshine' in the Block plan",
+     "members": [
+      {
+       "recipe": "system:mix.A-block",
+       "recipeName": "A beds — Block plan",
+       "plantId": "taxon:achillea-moonshine",
+       "role": "block",
+       "legend": "Ach",
+       "place": "place:detroit",
+       "sources": [
+        "S-OGD-BA-2020",
+        "S-OGD-FA-2019"
+       ]
+      },
+      {
+       "recipe": "system:mix.A-block",
+       "recipeName": "A beds — Block plan",
+       "plantId": "taxon:achillea-filipendulina-parker-s-variety",
+       "role": "emergent",
+       "legend": "AC",
+       "place": "place:detroit",
+       "sources": [
+        "S-OGD-BA-2020",
+        "S-OGD-FA-2019"
+       ]
+      },
+      {
+       "recipe": "system:mix.B-matrix",
+       "recipeName": "B beds — Matrix plan",
+       "plantId": "taxon:achillea-millefolium-terra-cotta",
+       "role": "group",
+       "legend": "Ach",
+       "place": "place:detroit",
+       "sources": [
+        "S-OGD-BB-2020",
+        "S-OGD-FB-2019",
+        "S-OGD-PL-2026"
+       ]
+      }
+     ],
+     "scope": "Oudolf Garden Detroit, 2019–2020 · the species itself is not in a recipe"
+    },
+    "robertson": {
+     "state": "record",
+     "records": [
+      {
+       "claim": "obs:robertson-1929:achillea-millefolium",
+       "field": "has_observation",
+       "text": "50 insect taxa listed as flower visitors",
+       "statement": "Robertson (1929) lists 50 insect taxa visiting flowers of Achillea millefolium near Carlinville, Illinois.",
+       "source": "robertson-1929",
+       "sourceTitle": "Robertson, C. (1929) Flowers and insects: lists of visitors of four hundred and fifty-three flowers. Carlinville, IL",
+       "url": null,
+       "place": "place:illinois",
+       "status": "name-match lead",
+       "context": "Carlinville, Illinois, USA; Robertson's observations (c. 1884–1916); presence lists, observer effort not standardised"
+      }
+     ],
+     "scope": "Carlinville, Illinois · c. 1884–1916 · name-match lead, not local evidence"
+    },
+    "local": {
+     "state": "context",
+     "records": [
+      {
+       "claim": "mvw:trees-shrubs-flowers",
+       "field": "has_water_rule",
+       "text": "Stage 1: trees, shrubs and flowers may be watered any day by hand, soaker hose or drip",
+       "statement": "Under Stage 1, trees, shrubs and flowers may be watered any day at any time by container, soaker hose, drip irrigation or a hose with a spring-loaded nozzle; sprinklers only 5–9 am.",
+       "source": "mv-water-restrictions",
+       "sourceTitle": "Metro Vancouver — Lawn Watering Restrictions",
+       "url": "https://metrovancouver.org/current-conditions/water-restrictions",
+       "place": "place:vancouver",
+       "status": "documented",
+       "context": "Residential trees, shrubs and flower beds, Metro Vancouver, May 1 – Oct 15"
+      },
+      {
+       "claim": "mvw:restriction-period",
+       "field": "has_water_rule",
+       "text": "Restrictions apply May 1 to October 15",
+       "statement": "Metro Vancouver's regional lawn watering restrictions apply every year from May 1 to October 15.",
+       "source": "mv-water-restrictions",
+       "sourceTitle": "Metro Vancouver — Lawn Watering Restrictions",
+       "url": "https://metrovancouver.org/current-conditions/water-restrictions",
+       "place": "place:vancouver",
+       "status": "documented",
+       "context": "Metro Vancouver region (all member jurisdictions)"
+      }
+     ],
+     "scope": "A rule for the region and the planting type, not a record about this plant"
+    },
+    "survey": {
+     "state": "record",
+     "records": [
+      {
+       "claim": "achillea-millefolium:behaviour_with_others:sv02",
+       "field": "behaviour_with_others",
+       "text": "Spreads vigorously under certain conditions, use cautiously; large swathes can be beautiful",
+       "statement": "Spreads vigorously under certain conditions so use cautiously. However, large swathes of yarrow can be beautiful.",
+       "source": "survey-r08",
+       "sourceTitle": "anonymous survey response r08",
+       "url": null,
+       "place": "place:vancouver",
+       "status": "verified",
+       "context": "survey d2 note (mixed); location not recorded"
+      },
+      {
+       "claim": "achillea-millefolium:vancouver_context:sv02",
+       "field": "vancouver_context",
+       "text": "Native species that does well in this local climate",
+       "statement": "Native species that does well in this local climate",
+       "source": "survey-r05",
+       "sourceTitle": "anonymous survey response r05",
+       "url": null,
+       "place": "place:vancouver",
+       "status": "verified",
+       "context": "survey d2 note (observed); location not recorded"
+      }
+     ],
+     "scope": "Two respondents · attributed observations, not verified facts"
+    }
+   }
+  },
+  {
+   "id": "taxon:monarda-bradburiana",
+   "common": "Eastern beebalm",
+   "latin": "Monarda bradburiana",
+   "growthForm": "forb",
+   "rows": {
+    "library": {
+     "state": "record",
+     "records": [
+      {
+       "claim": "taxon:monarda-bradburiana:exposure:res01",
+       "field": "exposure",
+       "text": "NC State Extension Gardener Plant Toolbox: Monarda bradburiana — full sun, part sun/part shade (in cultivation (North Carolina extension guidance)).",
+       "statement": "NC State Extension Gardener Plant Toolbox: Monarda bradburiana — full sun, part sun/part shade (in cultivation (North Carolina extension guidance)).",
+       "source": "ncstate_toolbox",
+       "sourceTitle": "NC State Extension Gardener Plant Toolbox",
+       "url": "https://plants.ces.ncsu.edu/plants/monarda-bradburiana/",
+       "place": "place:north_america",
+       "status": "unverified",
+       "context": "horticultural specification from NC State Extension Gardener Plant Toolbox; in cultivation (North Carolina extension guidance)"
+      },
+      {
+       "claim": "taxon:monarda-bradburiana:mature_height:res01",
+       "field": "mature_height",
+       "text": "NC State Extension Gardener Plant Toolbox: Monarda bradburiana — 0.3–0.61 m (in cultivation (North Carolina extension guidance)).",
+       "statement": "NC State Extension Gardener Plant Toolbox: Monarda bradburiana — 0.3–0.61 m (in cultivation (North Carolina extension guidance)).",
+       "source": "ncstate_toolbox",
+       "sourceTitle": "NC State Extension Gardener Plant Toolbox",
+       "url": "https://plants.ces.ncsu.edu/plants/monarda-bradburiana/",
+       "place": "place:north_america",
+       "status": "unverified",
+       "context": "horticultural specification from NC State Extension Gardener Plant Toolbox; in cultivation (North Carolina extension guidance)"
+      },
+      {
+       "claim": "taxon:monarda-bradburiana:mature_height:res02",
+       "field": "mature_height",
+       "text": "North Creek Nurseries plant library: Monarda bradburiana — 0.3–0.61 m.",
+       "statement": "North Creek Nurseries plant library: Monarda bradburiana — 0.3–0.61 m.",
+       "source": "north_creek",
+       "sourceTitle": "North Creek Nurseries plant library",
+       "url": "https://northcreeknurseries.com/plant-name/Monarda-bradburiana-",
+       "place": "place:north_america",
+       "status": "unverified",
+       "context": "horticultural specification from North Creek Nurseries plant library"
+      }
+     ],
+     "scope": "As recorded; values not re-read for this board"
+    },
+    "literature": {
+     "state": "none",
+     "text": "No design role on record"
+    },
+    "recipes": {
+     "state": "record",
+     "text": "Member of three plans: Block, Matrix, Organic grouping",
+     "members": [
+      {
+       "recipe": "system:mix.A-block",
+       "recipeName": "A beds — Block plan",
+       "plantId": "taxon:monarda-bradburiana",
+       "role": "block",
+       "legend": "MON",
+       "place": "place:detroit",
+       "sources": [
+        "S-OGD-BA-2020",
+        "S-OGD-FA-2019"
+       ]
+      },
+      {
+       "recipe": "system:mix.B-matrix",
+       "recipeName": "B beds — Matrix plan",
+       "plantId": "taxon:monarda-bradburiana",
+       "role": "group",
+       "legend": "M",
+       "place": "place:detroit",
+       "sources": [
+        "S-OGD-BB-2020",
+        "S-OGD-FB-2019",
+        "S-OGD-PL-2026"
+       ]
+      },
+      {
+       "recipe": "system:mix.C-grouping",
+       "recipeName": "C beds — Organic grouping plan",
+       "plantId": "taxon:monarda-bradburiana",
+       "role": "group",
+       "legend": "MON",
+       "place": "place:detroit",
+       "sources": [
+        "S-OGD-BC-2020",
+        "S-OGD-FC-2019"
+       ]
+      }
+     ],
+     "scope": "Oudolf Garden Detroit, 2019–2020 · a drawing role in that plan, not an ecological role"
+    },
+    "robertson": {
+     "state": "record",
+     "records": [
+      {
+       "claim": "obs:robertson-1929:monarda-bradburiana",
+       "field": "has_observation",
+       "text": "36 insect taxa listed as flower visitors",
+       "statement": "Robertson (1929) lists 36 insect taxa visiting flowers of Monarda bradburiana near Carlinville, Illinois.",
+       "source": "robertson-1929",
+       "sourceTitle": "Robertson, C. (1929) Flowers and insects: lists of visitors of four hundred and fifty-three flowers. Carlinville, IL",
+       "url": null,
+       "place": "place:illinois",
+       "status": "name-match lead",
+       "context": "Carlinville, Illinois, USA; Robertson's observations (c. 1884–1916); presence lists, observer effort not standardised"
+      }
+     ],
+     "scope": "Carlinville, Illinois · c. 1884–1916 · name-match lead, not local evidence"
+    },
+    "local": {
+     "state": "context",
+     "records": [
+      {
+       "claim": "mvw:trees-shrubs-flowers",
+       "field": "has_water_rule",
+       "text": "Stage 1: trees, shrubs and flowers may be watered any day by hand, soaker hose or drip",
+       "statement": "Under Stage 1, trees, shrubs and flowers may be watered any day at any time by container, soaker hose, drip irrigation or a hose with a spring-loaded nozzle; sprinklers only 5–9 am.",
+       "source": "mv-water-restrictions",
+       "sourceTitle": "Metro Vancouver — Lawn Watering Restrictions",
+       "url": "https://metrovancouver.org/current-conditions/water-restrictions",
+       "place": "place:vancouver",
+       "status": "documented",
+       "context": "Residential trees, shrubs and flower beds, Metro Vancouver, May 1 – Oct 15"
+      },
+      {
+       "claim": "mvw:restriction-period",
+       "field": "has_water_rule",
+       "text": "Restrictions apply May 1 to October 15",
+       "statement": "Metro Vancouver's regional lawn watering restrictions apply every year from May 1 to October 15.",
+       "source": "mv-water-restrictions",
+       "sourceTitle": "Metro Vancouver — Lawn Watering Restrictions",
+       "url": "https://metrovancouver.org/current-conditions/water-restrictions",
+       "place": "place:vancouver",
+       "status": "documented",
+       "context": "Metro Vancouver region (all member jurisdictions)"
+      }
+     ],
+     "scope": "A rule for the region and the planting type, not a record about this plant"
+    },
+    "survey": {
+     "state": "none",
+     "text": "Not named by a respondent"
+    }
+   }
+  },
+  {
+   "id": "gaultheria-shallon",
+   "common": "Salal",
+   "latin": "Gaultheria shallon",
+   "growthForm": "shrub",
+   "rows": {
+    "library": {
+     "state": "record",
+     "records": [
+      {
+       "claim": "gaultheria-shallon:exposure:eflora01",
+       "field": "exposure",
+       "text": "E-Flora BC habitat records include shaded understory and open-canopy coniferous forest.",
+       "statement": "E-Flora BC habitat records include shaded understory and open-canopy coniferous forest.",
+       "source": "eflora",
+       "sourceTitle": "E-Flora BC: Electronic Atlas of the Flora of British Columbia",
+       "url": "https://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Gaultheria%20shallon",
+       "place": "place:bc",
+       "status": "unverified",
+       "context": "BC; E-Flora BC atlas page; inferred from habitat classes, not a cultivation rating"
+      },
+      {
+       "claim": "gaultheria-shallon:water_drainage:rhs01",
+       "field": "water_drainage",
+       "text": "RHS: moist but well-drained to well-drained.",
+       "statement": "RHS: moist but well-drained to well-drained.",
+       "source": "rhs",
+       "sourceTitle": "Royal Horticultural Society — Plants (plant profiles)",
+       "url": "https://www.rhs.org.uk/plants/7686/gaultheria-shallon/details",
+       "place": "place:uk",
+       "status": "unverified",
+       "context": "species; RHS plant profile, UK growing conditions"
+      },
+      {
+       "claim": "gaultheria-shallon:mature_height:eflora01",
+       "field": "mature_height",
+       "text": "E-Flora BC: creeping to erect shrub, typically to 1.5 m, occasionally 3 m.",
+       "statement": "E-Flora BC: creeping to erect shrub, typically to 1.5 m, occasionally 3 m.",
+       "source": "eflora",
+       "sourceTitle": "E-Flora BC: Electronic Atlas of the Flora of British Columbia",
+       "url": "https://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Gaultheria%20shallon",
+       "place": "place:bc",
+       "status": "unverified",
+       "context": "BC; E-Flora BC atlas page"
+      }
+     ],
+     "scope": "As recorded; values not re-read for this board"
+    },
+    "literature": {
+     "state": "design",
+     "text": "Evergreen groundcover layer under a canopy",
+     "scope": "A model inference on record, marked as such",
+     "basis": "Gaultheria shallon is often used as an evergreen groundcover beneath Acer palmatum; both accept filtered shade and acidic soil (model placeholder, unverified).",
+     "relation": "rel:acer-palmatum:gaultheria-shallon:m1"
+    },
+    "recipes": {
+     "state": "none",
+     "text": "Not in a Detroit recipe"
+    },
+    "robertson": {
+     "state": "none",
+     "text": "No visitor list on record"
+    },
+    "local": {
+     "state": "context",
+     "records": [
+      {
+       "claim": "mvw:trees-shrubs-flowers",
+       "field": "has_water_rule",
+       "text": "Stage 1: trees, shrubs and flowers may be watered any day by hand, soaker hose or drip",
+       "statement": "Under Stage 1, trees, shrubs and flowers may be watered any day at any time by container, soaker hose, drip irrigation or a hose with a spring-loaded nozzle; sprinklers only 5–9 am.",
+       "source": "mv-water-restrictions",
+       "sourceTitle": "Metro Vancouver — Lawn Watering Restrictions",
+       "url": "https://metrovancouver.org/current-conditions/water-restrictions",
+       "place": "place:vancouver",
+       "status": "documented",
+       "context": "Residential trees, shrubs and flower beds, Metro Vancouver, May 1 – Oct 15"
+      },
+      {
+       "claim": "mvw:restriction-period",
+       "field": "has_water_rule",
+       "text": "Restrictions apply May 1 to October 15",
+       "statement": "Metro Vancouver's regional lawn watering restrictions apply every year from May 1 to October 15.",
+       "source": "mv-water-restrictions",
+       "sourceTitle": "Metro Vancouver — Lawn Watering Restrictions",
+       "url": "https://metrovancouver.org/current-conditions/water-restrictions",
+       "place": "place:vancouver",
+       "status": "documented",
+       "context": "Metro Vancouver region (all member jurisdictions)"
+      }
+     ],
+     "scope": "A rule for the region and the planting type, not a record about this plant"
+    },
+    "survey": {
+     "state": "record",
+     "records": [
+      {
+       "claim": "gaultheria-shallon:ecological_value:sv01",
+       "field": "ecological_value",
+       "text": "Salal — Common native shrub species, have ecological values.",
+       "statement": "Salal — Common native shrub species, have ecological values.",
+       "source": "survey-r07",
+       "sourceTitle": "anonymous survey response r07",
+       "url": null,
+       "place": "place:vancouver",
+       "status": "verified",
+       "context": "Metro Vancouver, hypothetical plant list (survey d1)"
+      },
+      {
+       "claim": "gaultheria-shallon:landscape_use:01",
+       "field": "landscape_use",
+       "text": "Gaultheria shallon — evergreen ground cover.",
+       "statement": "Gaultheria shallon — evergreen ground cover.",
+       "source": "survey-r03",
+       "sourceTitle": "anonymous survey response r03",
+       "url": null,
+       "place": "place:vancouver",
+       "status": "verified",
+       "context": "Metro Vancouver, hypothetical plant list (survey d1)"
+      }
+     ],
+     "scope": "2 respondents · attributed observations"
+    }
+   }
+  }
+ ],
+ "mix": {
+  "name": "Part-shade grass matrix",
+  "origin": "Live Intention B, Phase 03 Live Design 2026-12-09; shares as in the mix",
+  "members": [
+   {
+    "id": "taxon:carex-sprengelii",
+    "common": "Sprengel's sedge",
+    "latin": "Carex sprengelii",
+    "role": "Grassy matrix",
+    "share": 50,
+    "growthForm": "grass",
+    "water": [
+     {
+      "claim": "taxon:carex-sprengelii:water_drainage:res01",
+      "labels": [
+       "moist"
+      ],
+      "source": "izel_plants",
+      "sourceTitle": "Izel Native Plants",
+      "statement": "Izel Native Plants: Carex sprengelii — moist soil (in cultivation)."
+     },
+     {
+      "claim": "taxon:carex-sprengelii:water_drainage:res02",
+      "labels": [
+       "dry",
+       "average",
+       "moist"
+      ],
+      "source": "prairie_moon",
+      "sourceTitle": "Prairie Moon Nursery plant pages",
+      "statement": "Prairie Moon Nursery plant pages: Carex sprengelii — dry, average, moist soil (in cultivation)."
+     }
+    ],
+    "drought": [],
+    "heightMaxM": 0.762
+   },
+   {
+    "id": "carex-oshimensis",
+    "common": "Oshima sedge",
+    "latin": "Carex oshimensis",
+    "role": "Grassy matrix",
+    "share": 20,
+    "growthForm": "sedge",
+    "water": [
+     {
+      "claim": "carex-oshimensis:water_drainage:res01",
+      "labels": [
+       "moist"
+      ],
+      "source": "clemson_hgic",
+      "sourceTitle": "Clemson Cooperative Extension Home & Garden Information Center",
+      "statement": "Clemson Cooperative Extension Home & Garden Information Center: Carex oshimensis — moist soil (in cultivation)."
+     },
+     {
+      "claim": "carex-oshimensis:water_drainage:res02",
+      "labels": [
+       "average",
+       "moist"
+      ],
+      "source": "rhs",
+      "sourceTitle": "Royal Horticultural Society — Plants (plant profiles)",
+      "statement": "Royal Horticultural Society plant pages: Carex oshimensis — average, moist soil (in cultivation)."
+     }
+    ],
+    "drought": [],
+    "heightMaxM": 0.457
+   },
+   {
+    "id": "iris-tenax",
+    "common": "Toughleaf iris",
+    "latin": "Iris tenax",
+    "role": "Emerging flowers",
+    "share": 10,
+    "growthForm": "forb",
+    "water": [
+     {
+      "claim": "iris-tenax:water_drainage:res01",
+      "labels": [
+       "dry",
+       "average"
+      ],
+      "source": "great_plant_picks",
+      "sourceTitle": "Great Plant Picks (Elisabeth C. Miller Botanical Garden)",
+      "statement": "Great Plant Picks (Elisabeth C. Miller Botanical Garden): Iris tenax — dry, average soil (Great Plant Picks quick facts; gardens west of the Cascades, Eugene OR to Vancouver BC)."
+     }
+    ],
+    "drought": [
+     {
+      "claim": "iris-tenax:drought_tolerance:usda02",
+      "level": "medium",
+      "source": "usda_plants"
+     }
+    ],
+    "heightMaxM": 0.46
+   },
+   {
+    "id": "achillea-millefolium",
+    "common": "Yarrow",
+    "latin": "Achillea millefolium",
+    "role": "Emerging flowers",
+    "share": 10,
+    "growthForm": "forb",
+    "water": [
+     {
+      "claim": "achillea-millefolium:water_drainage:eflora01",
+      "labels": [
+       "wide_range"
+      ],
+      "source": "eflora",
+      "sourceTitle": "E-Flora BC: Electronic Atlas of the Flora of British Columbia",
+      "statement": "E-Flora BC: habitat mesic to dry; BEC plot soil moisture regime runs from very xeric to hydric with a mesic-to-dry average."
+     },
+     {
+      "claim": "achillea-millefolium:water_drainage:mobot01",
+      "labels": [
+       "average"
+      ],
+      "source": "mobot",
+      "sourceTitle": "Missouri Botanical Garden Plant Finder",
+      "statement": "Missouri Botanical Garden: dry to medium water."
+     },
+     {
+      "claim": "achillea-millefolium:water_drainage:rhs01",
+      "labels": [
+       "average"
+      ],
+      "source": "rhs",
+      "sourceTitle": "Royal Horticultural Society — Plants (plant profiles)",
+      "statement": "RHS: moist but well-drained to well-drained."
+     },
+     {
+      "claim": "achillea-millefolium:water_drainage:usdaplants01",
+      "labels": [
+       "average"
+      ],
+      "source": "usda_plants",
+      "sourceTitle": "USDA PLANTS Database",
+      "statement": "USDA PLANTS: moisture use medium, drought tolerance medium, anaerobic tolerance none."
+     },
+     {
+      "claim": "achillea-millefolium:water_drainage:res01",
+      "labels": [
+       "dry",
+       "wet"
+      ],
+      "source": "ncstate_toolbox",
+      "sourceTitle": "NC State Extension Gardener Plant Toolbox",
+      "statement": "NC State Extension Gardener Plant Toolbox: Achillea millefolium — dry, wet soil (in cultivation (North Carolina extension guidance))."
+     }
+    ],
+    "drought": [
+     {
+      "claim": "achillea-millefolium:drought_tolerance:usda01",
+      "level": "medium",
+      "source": "usda_plants"
+     }
+    ],
+    "heightMaxM": 1.0
+   },
+   {
+    "id": "taxon:persicaria-amplexicaulis-firetail",
+    "common": "Persicaria 'Firetail'",
+    "latin": "Persicaria amplexicaulis 'Firetail'",
+    "role": "Emerging flowers",
+    "share": 10,
+    "growthForm": "forb",
+    "water": [
+     {
+      "claim": "taxon:persicaria-amplexicaulis-firetail:water_drainage:res01",
+      "labels": [
+       "moist"
+      ],
+      "source": "great_plant_picks",
+      "sourceTitle": "Great Plant Picks (Elisabeth C. Miller Botanical Garden)",
+      "statement": "Great Plant Picks (Elisabeth C. Miller Botanical Garden): Persicaria amplexicaulis 'Firetail' — moist soil (Great Plant Picks quick facts; gardens west of the Cascades, Eugene OR to Vancouver BC)."
+     },
+     {
+      "claim": "taxon:persicaria-amplexicaulis-firetail:water_drainage:res02",
+      "labels": [
+       "wet"
+      ],
+      "source": "ncstate_toolbox",
+      "sourceTitle": "NC State Extension Gardener Plant Toolbox",
+      "statement": "NC State Extension Gardener Plant Toolbox: Persicaria amplexicaulis 'Firetail' — wet soil (in cultivation (North Carolina extension guidance))."
+     }
+    ],
+    "drought": [],
+    "heightMaxM": 1.219
+   }
+  ]
+ },
+ "localRules": [
+  {
+   "claim": "mvw:alternative-water",
+   "field": "has_water_rule",
+   "text": "The restrictions do not cover rainwater, grey water, recycled water or other water from outside the GVWD/municipal supply.",
+   "statement": "The restrictions do not cover rainwater, grey water, recycled water or other water from outside the GVWD/municipal supply.",
+   "source": "mv-water-restrictions",
+   "sourceTitle": "Metro Vancouver — Lawn Watering Restrictions",
+   "url": "https://metrovancouver.org/current-conditions/water-restrictions",
+   "place": "place:vancouver",
+   "status": "documented",
+   "context": "Metro Vancouver"
+  },
+  {
+   "claim": "mvw:lawn-seed-establishment",
+   "field": "has_water_guidance",
+   "text": "Grass seed needs water for at least three weeks to establish, so Metro Vancouver advises overseeding at least a month before restrictions start on May 1.",
+   "statement": "Grass seed needs water for at least three weeks to establish, so Metro Vancouver advises overseeding at least a month before restrictions start on May 1.",
+   "source": "mv-seasonal-lawn-care",
+   "sourceTitle": "Metro Vancouver — Seasonal Lawn Care",
+   "url": "https://metrovancouver.org/services/water/seasonal-lawn-care",
+   "place": "place:vancouver",
+   "status": "documented",
+   "context": "Lawn seeding/overseeding, Metro Vancouver"
+  },
+  {
+   "claim": "mvw:lawn-weekly-water",
+   "field": "has_water_guidance",
+   "text": "Metro Vancouver advises that an established lawn needs as little as about 2 cm of water a week (rain or watering).",
+   "statement": "Metro Vancouver advises that an established lawn needs as little as about 2 cm of water a week (rain or watering).",
+   "source": "mv-seasonal-lawn-care",
+   "sourceTitle": "Metro Vancouver — Seasonal Lawn Care",
+   "url": "https://metrovancouver.org/services/water/seasonal-lawn-care",
+   "place": "place:vancouver",
+   "status": "documented",
+   "context": "Established lawns, Metro Vancouver; guidance, not a regulation"
+  },
+  {
+   "claim": "mvw:new-lawn-permit",
+   "field": "has_water_rule",
+   "text": "Watering a new lawn (or one treated for chafer beetle) outside the permitted times needs a municipal permit; the page gives no comparable rule for newly planted perennials or shrubs.",
+   "statement": "Watering a new lawn (or one treated for chafer beetle) outside the permitted times needs a municipal permit; the page gives no comparable rule for newly planted perennials or shrubs.",
+   "source": "mv-water-restrictions",
+   "sourceTitle": "Metro Vancouver — Lawn Watering Restrictions",
+   "url": "https://metrovancouver.org/current-conditions/water-restrictions",
+   "place": "place:vancouver",
+   "status": "documented",
+   "context": "Metro Vancouver, during restrictions"
+  },
+  {
+   "claim": "mvw:residential-lawn",
+   "field": "has_water_rule",
+   "text": "Under Stage 1, residential lawns may be watered one day a week set by address parity (even: Saturday, odd: Sunday): automatic systems 5–7 am, manual watering 6–9 am.",
+   "statement": "Under Stage 1, residential lawns may be watered one day a week set by address parity (even: Saturday, odd: Sunday): automatic systems 5–7 am, manual watering 6–9 am.",
+   "source": "mv-water-restrictions",
+   "sourceTitle": "Metro Vancouver — Lawn Watering Restrictions",
+   "url": "https://metrovancouver.org/current-conditions/water-restrictions",
+   "place": "place:vancouver",
+   "status": "documented",
+   "context": "Residential lawns, Metro Vancouver, May 1 – Oct 15"
+  },
+  {
+   "claim": "mvw:restriction-period",
+   "field": "has_water_rule",
+   "text": "Metro Vancouver's regional lawn watering restrictions apply every year from May 1 to October 15.",
+   "statement": "Metro Vancouver's regional lawn watering restrictions apply every year from May 1 to October 15.",
+   "source": "mv-water-restrictions",
+   "sourceTitle": "Metro Vancouver — Lawn Watering Restrictions",
+   "url": "https://metrovancouver.org/current-conditions/water-restrictions",
+   "place": "place:vancouver",
+   "status": "documented",
+   "context": "Metro Vancouver region (all member jurisdictions)"
+  },
+  {
+   "claim": "mvw:trees-shrubs-flowers",
+   "field": "has_water_rule",
+   "text": "Under Stage 1, trees, shrubs and flowers may be watered any day at any time by container, soaker hose, drip irrigation or a hose with a spring-loaded nozzle; sprinklers only 5–9 am.",
+   "statement": "Under Stage 1, trees, shrubs and flowers may be watered any day at any time by container, soaker hose, drip irrigation or a hose with a spring-loaded nozzle; sprinklers only 5–9 am.",
+   "source": "mv-water-restrictions",
+   "sourceTitle": "Metro Vancouver — Lawn Watering Restrictions",
+   "url": "https://metrovancouver.org/current-conditions/water-restrictions",
+   "place": "place:vancouver",
+   "status": "documented",
+   "context": "Residential trees, shrubs and flower beds, Metro Vancouver, May 1 – Oct 15"
+  }
+ ]
+}

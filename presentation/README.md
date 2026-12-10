@@ -1,0 +1,168 @@
+# Planting Intelligence · Interactive Narrative (Final Presentation Polish)
+
+A presentation for a spoken preface of about three minutes, the Demo film, and a closing page. Seven pages, in the order
+of the talk, one page on the screen at a time. Static files, no build step, no framework, no network call other than its
+own files, no AI call.
+
+This round is on the branch `feature/narrative-presentation-polish`, in a git repository started from the migration
+package of `feature/narrative-refinement` (`c52cfd8`). The package carried no git history, so the first commit
+(`baseline/c52cfd8-snapshot`) is a snapshot of those files, not a descendant of `c52cfd8`. Earlier rounds, in the
+original repository: R1 `feature/narrative-production` (`080092e`), R2 `feature/narrative-visual-r2` (`606c063`), R3
+`feature/narrative-visual-r3` (`7cdd99a`), Independent Creative Direction `feature/narrative-creative-direction`
+(`8b0730d`), Targeted Visual and Research Refinement `feature/narrative-refinement` (`c52cfd8`).
+
+## Open it
+
+```bash
+python3 -I narrative/tools/serve.py --port 8890
+```
+
+Then open http://localhost:8890/ in a desktop browser (made for 1920 × 1080, 1440 × 900 and 1280 × 800), and press `F`
+for full screen. On a Mac, `START_NARRATIVE.command` beside this folder does the same.
+
+## Presentation Mode
+
+The Narrative opens in Presentation Mode: no site bar, no step dots, no Pause or Replay on the screen; the board has the
+whole screen and the keys do the rest. Inside a page the animation plays by itself; between pages the presenter decides.
+
+- Turning forward to a page (one `→`) plays its whole sequence from the start, with no click, every time, then holds the
+  complete final board. Nothing loops and nothing turns the page by itself.
+- Every board is composed once on a 1440 × 900 sheet and scaled whole to the window: a browser window with its toolbar,
+  full screen, or a 16:9 projector show the same composition, never reflowed or cut (white paper fills the difference).
+- 02 Research Position and 06 Demo are still boards: they open complete. Pages 01, 03A, 03B and 04 move for about 18 s
+  together, 05 for about 4 s (each page's `pace` in `js/main.js`).
+- Turning back opens the page on its final board. So does every page when the system asks for reduced motion.
+- The chapters: `G`, or rest the pointer on the top edge of the screen. Notes `N` and Sources `S` slide in from the right.
+- `P` or `Esc` leaves Presentation Mode for the site (its bar, the step dots, Pause, Replay); `P` or the bar's
+  **Present** button goes back.
+- A held or paused page says so in small type, bottom right.
+- Touching a control on a page (a plant, a scheme, Original / Trial, a tool name) holds the page where it is; the
+  interactions are there to use, never needed.
+- The mouse wheel, the end of an animation and a focused button never turn the page. A clicked button gives the keys back
+  at once.
+- Outside Presentation Mode, bottom right: the step dots, Pause / Resume, Final board, Replay. They and the cursor fade
+  after 2.4 s without movement.
+- The Demo page keeps the film's own play, pause and progress controls; the film never moves on by itself.
+
+## Keys
+
+| Key | Does |
+| --- | --- |
+| `→` `↓` `PageDown` | next page (presenter remotes send these) |
+| `←` `↑` `PageUp` | previous page, shown on its final board |
+| `Space` `K` | pause / resume the page; on the Demo page, play / pause the film |
+| `R` | replay the page from the start |
+| `E` | final board of the page, at once |
+| `Shift` + `→` / `←` | one step forward / back by hand (the page then holds) |
+| `1` to `7`, `Home`, `End` | a page, first, last |
+| `F` or `F5` | full screen (F5 never reloads) |
+| `B` or `.` | blank screen |
+| `N`, `S` | speaker notes, sources |
+| `G` | chapters (the site's page list, over the board) |
+| `P` | Presentation Mode on / off |
+| `Esc` | close the panel, end the blank screen, close the chapters; else leave Presentation Mode |
+
+A page can be opened directly: `?scene=llm` plays it. `?scene=llm&step=3` holds that step, for checking a drawing; never
+use it for a talk. `?present=0` opens the site instead of Presentation Mode.
+
+## Pages
+
+| Page | File | What moves, what can be touched |
+| --- | --- | --- |
+| 01 Professional Workflow | `js/workflow.js`, `js/site.js` | Bed B06 and its neighbours as three plans with the same site, size, scale and orientation: a bubble diagram, a preliminary planting plan, a CAD-style detailed planting plan. A two-way arrow joins the first two, a one-way arrow leads to the third; both stand on the centre of the stage names and a pulse runs along them as the work moves. The first two are revised against each other twice; then one step to the third. |
+| 02 Research Position | `js/position.js`, `js/site.js` | The research motive, played in time on bed B06: a planting proposal is made to test the spatial concept, the planting does not reach the intended character, the work returns to the concept, plant selection, composition and layout are reconsidered, and this happens again. One sentence under the plan says what the drawing is doing. No counts, no chart, no solution shown. |
+| 03 Method Transfer | `js/tools.js` | One matrix, always whole: Vectorworks Landmark, Land Kit, Pollinator Pathmaker. Above each column one main image and two details from the vendor's own pages (classroom version) or redrawn figures (public version). Short rows for nature, prerequisites and scope; the workflow as numbered steps; core capabilities; methods to transfer as names only. With a tool marked, the capabilities behind its methods light up inside the table. |
+| 03 Knowledge Transfer | `js/knowledge.js` | Existing knowledge, knowledge extracted, knowledge base, design application, read left to right: six sources as drawn artefacts, the kind of knowledge taken from each and its state for one plant, the plant's entry, and four design uses (plant selection, planting composition, ecological considerations, site-specific decisions), each answered from the sources that hold that kind of knowledge. Three plants can be chosen. All records are the real knowledge base's. |
+| 04 Large Language Model | `js/llm.js` | One request replayed on bed B06 (marked Replay): natural language routed to the Knowledge Base and the Web Tool, an illustrative trial with Original / Trial and Apply / Discard. Below, My Planting Notebook as a research direction: knowledge expansion (extract, organise, supplement) and user-editable knowledge (review, edit, add experience), each sign standing again on the board beside what it would act on. No invented note or knowledge. |
+| Demo | `js/demo.js` | 16:9 stage for the film. Name the file in `media/film.json`, or choose / drop a local file. |
+| 05 Workflow Integration | `js/conclusion.js`, `js/site.js` | The plant axonometric of bed B06. Human Review happens on the plants: a group is selected, four plants are moved, the move is checked against the recorded tree-crown zone, the group is confirmed. Below, the same bed as a CAD-style planting plan, and CAD block output marked Future direction. |
+
+## Page 03A: two versions of the figures
+
+- **Classroom**: real material from the vendors' own public pages, cropped and set on the white page. The files live in
+  `img/local/tools/`, which git ignores. On another computer run `img/local/fetch.ps1` once. Conditions of use and the
+  list of files are in `img/local/README.md`. This material is shown in the room and is not published.
+- **Public**: where those files are absent (any published preview) the page shows the three figures redrawn for R3.
+  `?figures=drawn` shows this version on a machine that has the files.
+
+## Structure
+
+```
+narrative/
+  index.html            the seven pages
+  css/system.css        tokens (the Tool's), type scale, bar, steps, notes panel
+  css/scenes.css        the figures of pages 04, Demo and 05 (and R1 rules no longer used)
+  css/r2.css            pages 03A, 03B (and R2 / R3 rules for 01, 02, 05 that are no longer used)
+  css/cd.css            this round: pages 01, 02, 03A and 05
+  js/deck.js            Presentation Mode: pages, steps, keys, notes, the whole state machine
+  js/clock.js           the presentation clock: every timed step waits on it, so Pause holds the whole page
+  js/draw.js            SVG helpers, axonometric, eased values
+  js/site.js            bed B06 and its neighbours in one frame, the planting states, plan symbols
+  js/main.js            the pages in order, their step counts and dwell times
+  js/notes.js           speaker notes (V5 text), hints, sources
+  js/<page>.js          one module per page
+  tool/forms.js         copy of the Tool's plant drawing (see tool/PROVENANCE.md)
+  img/local/            real vendor material for page 03A; only README.md and fetch.ps1 are in git
+  data/*.json           built by tools/build_data.py from the knowledge base and the Main Mall design
+  media/film.json       where the film is named
+  tools/                serve.py, build_data.py, build_crops.py, check.mjs, sync_tool.sh
+```
+
+To change the pace of a page, edit its `dwell` list in `js/main.js` (milliseconds per step). Page 02 is a timeline: its
+times are the `PASS`, `FIND` and `END` lists at the top of `js/position.js`. To change a text on a board, edit the page
+module. To change a colour or a size, edit the tokens at the top of `css/system.css`.
+
+## The film
+
+Put the file in `media/` and name it:
+
+```json
+{ "src": "media/main-mall.mp4", "poster": "media/main-mall.jpg", "title": "UBC Main Mall" }
+```
+
+Video files in `media/` are ignored by git on purpose (size, and the clearance of what the film shows is the designer's
+decision). A file chosen or dropped in the browser is played from memory in that tab only.
+
+## Rebuild the data and the cuts
+
+```bash
+python3 -I narrative/tools/build_data.py
+```
+
+```bash
+python3 -I narrative/tools/build_crops.py
+```
+
+Both read only. `build_data.py` reads `data/knowledge/` of this repository and the local Main Mall design folder
+(`../PI_Demo_Studio/Phase04_Live_Design/data`, or `--design <folder>`). `build_crops.py` needs Pillow and the local captures.
+
+## Check
+
+`tools/check.mjs` (Playwright) was written for R1 and has not been run since: there is no Node.js on the machine used for
+R2, R3 and this round, and its step counts no longer match. This round was checked by hand in a browser; what was and was
+not looked at is listed in `CONTENT_HANDOFF.md`.
+
+## Boundaries kept
+
+- Nothing outside `narrative/` is changed: no product source, data, algorithm, backend, budget, ledger or deployment file.
+  The Demo film project is not touched.
+- No live AI call, no key, no generated image. Page 04 is a replay written for the board and says so.
+- No measured saving, speed or ecological outcome is claimed anywhere.
+- No vendor image is in the repository or in a published preview.
+- What still needs the designer or a content pass is listed in `CONTENT_HANDOFF.md`.
+
+## Design system, skills and sources used
+
+- **The Tool's own design language** (read first, from this repository): tokens of `src/site/app.css` and
+  `src/site/studio.css`, Instrument Sans (`assets/fonts/instrument-sans/`, OFL, copied to `fonts/` with its licence), the
+  six plant forms of `src/mixui/forms.js`, the Tool's words. One meaning was added, not a palette: the Tool's warm tone
+  marks what the designer does.
+- **Project skill** `.claude/skills/planting-intelligence/SKILL.md` (linework language, knowledge scales, honest wording).
+- **The Tool's plant rendering**: `tool/forms.js` draws every plant on pages 01, 02, 04 and 05.
+- **frontend-design** skill: the review checklist for hierarchy, type and templated defaults.
+- **Anatomy** (MIT): not used in this round. Page 01 is plan only by the brief, and page 05 is the R2 axonometric, which
+  is drawn by `js/draw.js`. Its copy in `tool/anatomy/` and `js/bed.js` (R3) were removed.
+- **Impeccable** and a Motion Design skill: not installed on this machine (Impeccable needs Node.js and adds hooks; that
+  is the designer's decision). Motion is CSS transitions and one `requestAnimationFrame` timeline per figure, so every
+  animation can be edited as plain text.
+- Research sources are listed per page in the Sources panel (`js/notes.js`).

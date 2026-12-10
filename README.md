@@ -8,8 +8,9 @@ by an engine on real geometry and every choice traceable to its records. UBC MLA
 |---|---|
 | **Planting Intelligence** · the Tool: start your own design | <https://kaiyankay.github.io/planting-intelligence/> |
 | **Planting Intelligence · UBC Main Mall Example**: the finished design, open to explore and edit | <https://kaiyankay.github.io/planting-intelligence/example/> |
+| **Planting Intelligence · Presentation**: the talk that comes before the Demo, seven boards (source in `presentation/`) | <https://kaiyankay.github.io/planting-intelligence/presentation/> |
 
-Both addresses are the same application and the same code, and both open at the Intro. In the Example, the **Main Mall**
+The Tool and the Example are the same application and the same code, and both open at the Intro. In the Example, the **Main Mall**
 card opens the finished design at 05 Design Review; in the Tool it starts a new project.
 
 ## What is in the Tool

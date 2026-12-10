@@ -1,0 +1,5 @@
+# The film is placed here by the designer and is not committed by default (size; clearance of its content is theirs to decide).
+*.mp4
+*.mov
+*.webm
+*.m4v

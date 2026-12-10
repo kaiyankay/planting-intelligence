@@ -1,0 +1,155 @@
+/* Planting Intelligence · Narrative · presentation design correction (2026-12-10)
+   Loaded last. Two things: Presentation Mode (html.presenting, the default) gives the board the whole screen, and one
+   type scale written for a projected research board instead of a web page. Drawings, research structure and the page
+   animations are unchanged; only their lettering, spacing and the furniture around them. */
+
+/* ---------------------------------------------------------------------------------------------- one sheet, any window
+   Every board is composed once, on a 1440 × 900 sheet, and the whole sheet is scaled to the window (deck.js sets --fit):
+   a laptop window with its toolbar, full screen on the Mac, a 16:9 projector all show the same composition, never
+   reflowed and never cut. Where the window's proportion differs, white paper is left at the sides or above and below. */
+:root { --u: 14.4px; --fit: 1; --fit-top: 0px; }
+#deck { position: fixed; inset: auto; left: 50%; top: calc(var(--fit-top) + (100vh - var(--fit-top)) / 2); width: 1440px; height: 900px; transform: translate(-50%, -50%) scale(var(--fit)); transform-origin: 50% 50%; }
+#deck > .pageno, #deck > .paused-mark { position: absolute; }
+/* the furniture around the sheet (the site's bar, its controls) belongs to the window and keeps the window's unit */
+.bar, .present { --u: min(1vw, 1.6vh); }
+.scene { padding: calc(var(--u) * 3.1) var(--gx) calc(var(--u) * 2.6); }
+
+/* ---------------------------------------------------------------------------------------------- the type scale
+   One unit u = 14.4 px on the sheet. Seven roles, each a clear step from the next: the board title, a board or drawing
+   name, the closing statement, a head inside the board, the reading text, the label of a drawing or a fact, the source
+   line. */
+:root {
+  --t-title: calc(var(--u) * 2.45);
+  --t-name: calc(var(--u) * 1.8);
+  --t-state: calc(var(--u) * 2.05);
+  --t-head: calc(var(--u) * 1.42);
+  --t-label: max(14px, calc(var(--u) * 1.2));
+  --t-body: max(14px, calc(var(--u) * 1.14));
+  --t-small: max(13px, calc(var(--u) * .94));
+  /* the drawn pages (01, 02, 05) letter in their own viewBox units: one step up so they read from the back of a room */
+  --s-name: 27px; --s-note: 17px; --s-remark: 19.5px; --s-say: 33px;
+}
+
+/* ---------------------------------------------------------------------------------------------- Presentation Mode */
+:root { --gx: calc(var(--u) * 4.2); }
+html.presenting { --bar: 0px; }
+/* the site's bar leaves the board; it comes back over it as the chapters (G, or the pointer at the top edge) */
+.bar { transition: transform .38s var(--ease), opacity .25s var(--ease-io), border-color .3s; }
+html.presenting .bar { --bar: max(44px, calc(var(--u) * 3.5)); height: var(--bar); transform: translateY(-100%); opacity: 0; pointer-events: none; border-bottom-color: var(--line); background: rgba(255, 255, 255, .97); }
+html.presenting.chapters .bar { transform: none; opacity: 1; pointer-events: auto; }
+html.presenting .bar .go-present { display: none; }
+.bar .go-present { color: var(--green) !important; font-weight: 600; border: 1px solid var(--hair) !important; border-radius: 999px; padding: 3px 12px !important; }
+/* no dots, no Pause, no Replay on the board: the keys do all of it. A held or paused page says so, quietly. */
+html.presenting .present { display: none; }
+html.presenting .notes { top: 0; }
+.paused-mark { display: none; }
+html.presenting .paused-mark:not(:empty) { display: block; z-index: 25; right: var(--gx); bottom: calc(var(--u) * 1.1); font-size: var(--t-small); color: var(--warm-ink); letter-spacing: .01em; }
+/* the folio: the sheet number, top right where every board leaves the corner free */
+html.presenting .pageno { left: auto; bottom: auto; right: var(--gx); top: calc(var(--u) * 3.3); font-size: var(--t-small); color: var(--faint); }
+html:not(.presenting) .pageno { left: var(--gx); bottom: calc(var(--u) * 1.1); }
+/* outside Presentation Mode the controls stay at the window's foot; the sheet sits below the site's bar */
+.present { position: fixed; }
+
+/* ---------------------------------------------------------------------------------------------- 02 Research Position: a still board
+   One concept line over one planting. The concept's words, its hatch, its second pencil line and the ghost of the old
+   accent zone stood half-faded under the plants and read as noise; the numbered record below says what changed. */
+#position .rp-cword, #position .ck-hatch, #position .ck-ghost, #position .rp-cline .ck-line.thin { display: none; }
+/* the loop laid out: four rounds of the same bed, one under the other (position.js, the board) */
+#position .fig { display: flex; min-height: 0; }
+#position .fig > svg.rp:not(.rr-bed) { display: none; }
+#position .rr { flex: 1; min-height: 0; display: grid; grid-template-columns: calc(var(--u) * 21) 1fr; grid-template-rows: repeat(4, minmax(0, 1fr)) auto auto; column-gap: calc(var(--u) * 2); }
+#position .rr-row { display: contents; }
+#position .rr-txt { align-self: center; border-top: 1px solid var(--line); padding-top: calc(var(--u) * .55); }
+#position .rr-n { margin: 0; font-size: var(--t-label); font-weight: 600; color: var(--ink); display: flex; align-items: baseline; gap: .55em; }
+#position .rr-k { font-size: var(--t-small); color: var(--faint); font-variant-numeric: tabular-nums; }
+#position .rr-find { margin: .35em 0 0; font-size: var(--t-body); font-weight: 600; color: var(--warm-ink); }
+#position .rr-chg { margin: .2em 0 0; font-size: var(--t-body); color: var(--ink); line-height: 1.3; }
+#position .rr-bed { width: 100%; height: 100%; min-height: 0; padding: calc(var(--u) * .35) 0; box-sizing: border-box; }
+#position .rr-bed .rp-cline { opacity: .95 !important; }
+#position .rr-bed .rp-cfill { opacity: .5 !important; }
+#position .rr-bed .rr-kept { opacity: .3; filter: grayscale(1); }
+#position .rr-key { grid-column: 2; margin: calc(var(--u) * .2) 0 0; font-size: var(--t-small); color: var(--faint); display: flex; align-items: center; gap: .6em; }
+#position .rr-sw { width: 1.1em; height: .8em; border-radius: 2px; background: #a0b78e; }
+#position .rr-ln { width: 1.8em; height: 0; border-top: 1.6px solid #4f5a4a; margin-left: 1.4em; }
+#position .rr-say { grid-column: 1 / -1; margin: calc(var(--u) * .9) 0 0; font-size: var(--t-state); font-weight: 520; letter-spacing: -.024em; color: var(--ink); }
+
+/* ---------------------------------------------------------------------------------------------- 06 Demo: a still board
+   The beds stand drawn; the film is the motion of this page. */
+#demo .dm-beds path { transition: none !important; stroke-dashoffset: 0; fill-opacity: 1; }
+html.presenting body.idle { cursor: none; }
+
+/* the chapters, when they come back over the board, keep the site's own sizes */
+.bar nav button { font-size: max(13px, calc(var(--u) * .98)); } .bar .right { font-size: max(12px, calc(var(--u) * .84)); }
+.bar .right a { white-space: nowrap; }
+
+/* ---------------------------------------------------------------------------------------------- the board title
+   Larger and quieter in weight; the sub line beside it is a sentence of the research, so it reads as text, not a caption. */
+.scene > h1, .head h1 { font-size: var(--t-title); font-weight: 520; letter-spacing: -.028em; line-height: 1.1; text-wrap: balance; }
+.head { gap: calc(var(--u) * 2.2); }
+.head .sub { font-size: var(--t-label); color: var(--quiet); max-width: 52ch; line-height: 1.3; }
+
+/* the board arrives: the title is uncovered left to right as if ruled onto the sheet, the figure settles a beat later.
+   Played on every entry, forward or back; the page's own drawing sequence is the main motion. */
+@keyframes pi-rule { from { clip-path: inset(-.4em 100% -.4em -.1em); } to { clip-path: inset(-.4em -.1em -.4em -.1em); } }
+@keyframes pi-settle { from { opacity: 0; transform: translateY(calc(var(--u) * .5)); } to { opacity: 1; transform: none; } }
+.scene.arrive .head h1 { animation: pi-rule .9s cubic-bezier(.16, 1, .3, 1) .12s both; }
+.scene.arrive .head .sub { animation: pi-settle .8s var(--ease) .55s both; }
+.scene.arrive > .fig, .scene.arrive > .lm { animation: pi-settle .9s var(--ease) .22s both; }
+
+/* ---------------------------------------------------------------------------------------------- 01 · 02 · 05 the drawn pages
+   Their figure is one viewBox: it grows with the screen. Lettering inside it follows the --s- scale above. */
+.pp-tag { font-size: 15px; } .ck-word { font-size: 18px; } .ck-word.small { font-size: 16px; }
+.rp-cword .ck-word { font-size: 19.5px; } .rp-cword .ck-word.small { font-size: 17px; } .rp-numt { font-size: 14px; }
+.cn-zt { font-size: 14px; } .hd-q { font-size: 14.5px; }
+.wf-say, .rp-say { font-size: 20px; }
+
+/* ---------------------------------------------------------------------------------------------- 03A Method Transfer
+   A comparison board, not a spec sheet: the three tools, what each is, how it works, who decides, what it can do, and
+   what this research takes from it. The licence and prerequisites row is the one fact a room does not need; it stays in
+   the Sources panel's material and leaves the board. */
+#tools .tb-row.tb-env, #tools .tb-row.tb-nat { display: none; }
+.tb-what { margin: .35em 0 0; font-size: var(--t-small); line-height: 1.3; color: var(--quiet); max-width: 40ch; }
+#tools .tb-row.tb-head { align-items: start; padding-bottom: calc(var(--u) * .7); }
+#tools .tb-row { column-gap: calc(var(--u) * 2.2); grid-template-columns: calc(var(--u) * 7) repeat(3, minmax(0, 1fr)); padding: calc(var(--u) * .45) 0; }
+#tools .tb-real, #tools .tb-drawn { aspect-ratio: 1.95; }
+/* the images speak for their tool at rest; the warm frame marks only the tool being talked about, never all three */
+#tools[data-hl="all"] .tb-crop[data-m] { outline-width: 0; }
+#tools .tb-crop { border: 1px solid var(--line); }
+#tools .tb-fig figcaption { margin-top: .5em; }
+#tools .tb-name { font-size: var(--t-name); font-weight: 540; letter-spacing: -.024em; }
+.tb-l { font-size: var(--t-small); color: var(--quiet); }
+#tools .tb-c { font-size: max(14px, calc(var(--u) * 1.06)); line-height: 1.3; }
+#tools .tb-fact .tb-c { font-size: var(--t-small); line-height: 1.34; color: var(--quiet); }
+.tb-real-cap { font-size: max(12px, calc(var(--u) * .84)); }
+.tb-steps li { padding: .08em 0 .08em 1.45em; }
+.tb-take li { font-size: var(--t-label); }
+.tb-row.tb-last .tb-l { font-size: var(--t-small); }
+
+/* ---------------------------------------------------------------------------------------------- 03B Knowledge Transfer
+   The board is drawn at 1440 × 660 and scaled to the screen; its lettering is set here at the size it should read. */
+.kb-h { font-size: 21px; letter-spacing: -.016em; }
+#knowledge .kb-src strong { font-size: 18px; line-height: 1.15; } #knowledge .kb-src { max-width: 168px; }
+.kb-art { font-size: 13px; } .kb-art ul.fields li { font-size: 12.5px; } .kb-art q.about { font-size: 13.5px; } .kb-art cite { font-size: 11.5px; }
+.kb-note { font-size: 15px; line-height: 1.3; }
+#knowledge .kb-claim b { font-size: 15.5px; line-height: 1.16; max-height: 37px; } #knowledge .kb-claim span { font-size: 13px; top: 49px; }
+#knowledge .kb-q { font-size: 19px; height: 42px; }
+#knowledge .kb-answer { gap: 8px; } #knowledge .kb-ans span { font-size: 13.5px; } #knowledge .kb-ans em { font-size: 13.5px; } #knowledge .kb-ans b { font-size: 16px; line-height: 1.28; }
+.kb-name { font-size: 24px; }
+
+/* ---------------------------------------------------------------------------------------------- 04 Large Language Model
+   The question leads, the two columns answer it, the three ways close the board. The figure's own controls read as the
+   Tool's furniture: smaller than the content, never louder than it. */
+#llm .lm-ask > .lm-tag { display: none; }
+#llm .head .sub { max-width: none; }
+#llm .lm-q { font-size: var(--t-head); }
+#llm .lm-col header strong { font-size: var(--t-name); font-weight: 540; letter-spacing: -.024em; }
+#llm .lm-w strong { font-size: var(--t-label); }
+#llm .lm-w em, #llm .lm-w .src, #llm .lm-w .src span, #llm .lm-ctx p, #llm .lm-op ul li, #llm .lm-bar b, #llm .lm-bar .num { font-size: var(--t-small); }
+#llm .lm-op .what, #llm .lm-op b { font-size: var(--t-label); }
+.lm-note section h3 { font-size: var(--t-head); }
+.lm-note section p { font-size: max(14px, calc(var(--u) * 1.06)); line-height: 1.26; }
+.lm-nh strong { font-size: var(--t-label); }
+
+@media (prefers-reduced-motion: reduce) {
+  .scene.arrive .head h1, .scene.arrive .head .sub, .scene.arrive > .fig, .scene.arrive > .lm { animation: none; }
+}
