@@ -1,0 +1,259 @@
+{
+ "base": "https://kaiyankay.github.io/Generative-Planting-Dev/",
+ "checked": "2026-11-29 14:33:50",
+ "preview": {
+  "preview": "development preview, not a release",
+  "sourceBranch": "feature/phase-02-1-workspace",
+  "sourceCommit": "3e7d75f45db559c48542881317b0062f83754382",
+  "deployed": "2026-11-29T21:33:11Z"
+ },
+ "commitMatches": true,
+ "files": {
+  "index.html": [
+   200,
+   2524
+  ],
+  "src/site/app.js": [
+   200,
+   56684
+  ],
+  "src/design/ui.js": [
+   200,
+   67712
+  ],
+  "src/design/panels.js": [
+   200,
+   68661
+  ],
+  "src/design/workspace.js": [
+   200,
+   65849
+  ],
+  "src/design/cells.js": [
+   200,
+   17350
+  ],
+  "src/design/beds.js": [
+   200,
+   26120
+  ],
+  "src/design/overlay.js": [
+   200,
+   4183
+  ],
+  "src/design/geomops.js": [
+   200,
+   14945
+  ],
+  "src/design/importers.js": [
+   200,
+   15425
+  ],
+  "src/design/design.css": [
+   200,
+   23602
+  ],
+  "src/design/camera.js": [
+   200,
+   10044
+  ],
+  "src/design/state.js": [
+   200,
+   7185
+  ],
+  "src/design/fields.js": [
+   200,
+   6500
+  ],
+  "src/design/assistant.js": [
+   200,
+   17694
+  ],
+  "src/design/cluster.js": [
+   200,
+   5917
+  ],
+  "vendor/polygon-clipping/polygon-clipping.esm.js": [
+   200,
+   55058
+  ],
+  "data/main-mall/site.json": [
+   200,
+   388566
+  ],
+  "data/main-mall/v1.1/site.json": [
+   200,
+   391392
+  ],
+  "data/main-mall/terrain.bin": [
+   200,
+   710896
+  ],
+  "data/main-mall/sun.bin": [
+   200,
+   472320
+  ],
+  "tests/fixtures/design-context-site-data-1.0.json": [
+   200,
+   51817
+  ],
+  "tests/fixtures/assistant-tool-calls.json": [
+   200,
+   1783
+  ],
+  "docs/phase-02-1/demo/main-mall-demo-context.json": [
+   200,
+   3474435
+  ],
+  "docs/phase-02-1/HANDOFF.md": [
+   200,
+   16146
+  ],
+  "docs/phase-02-1/CLASSIFICATION_STUDY.md": [
+   200,
+   10548
+  ],
+  "docs/phase-02-1/study/fig-1-rules.png": [
+   200,
+   39602
+  ],
+  "docs/phase-02-1/AI_INTEGRATION_HANDOFF.md": [
+   200,
+   8925
+  ],
+  "docs/phase-02-1/qa/recordings/j4-reported-case.webp": [
+   200,
+   131608
+  ],
+  "docs/phase-02/templates/conditions-template.csv": [
+   200,
+   1557
+  ],
+  "docs/phase-02/PLANTABLE_AUDIT.md": [
+   200,
+   14693
+  ]
+ },
+ "tests/design-tests.html": {
+  "ok": 42,
+  "total": 42,
+  "failed": []
+ },
+ "tests/site-tests.html": {
+  "ok": 45,
+  "total": 45,
+  "failed": []
+ },
+ "tests/workspace21-tests.html": {
+  "ok": 23,
+  "total": 23,
+  "failed": []
+ },
+ "site": {
+  "view": "axo",
+  "sectionNav": false,
+  "bar": "PLANTABLE AREA | 6 lawns · 1871 m² | click a lawn · Shift adds · or use the whole site | All | Continue with the whole site"
+ },
+ "conditions": {
+  "view": "plan",
+  "scheme": "habitat",
+  "classes": [
+   [
+    "01",
+    "Sun < 3 h · Open sky",
+    117.3766
+   ],
+   [
+    "02",
+    "Sun 3 – < 6 h · Open sky",
+    894.9649
+   ],
+   [
+    "03",
+    "Sun ≥ 6 h · Open sky",
+    633.4509
+   ],
+   [
+    "04",
+    "Sun < 3 h · Under crown",
+    42.8066
+   ],
+   [
+    "05",
+    "Sun 3 – < 6 h · Under crown",
+    168.3755
+   ],
+   [
+    "06",
+    "Sun ≥ 6 h · Under crown",
+    13.8835
+   ]
+  ],
+  "fitInsideFreeRect": true,
+  "coveredBy": [],
+  "dataVersion": "1.1.0",
+  "cells": 2054
+ },
+ "draw": {
+  "beds": [
+   [
+    "bed.001",
+    "Bed A",
+    27.8133,
+    [
+     "cp.mm.03a"
+    ]
+   ]
+  ],
+  "mode": "bed",
+  "message": {
+   "text": "Bed A · 28 m² drawn",
+   "kind": "info",
+   "action": "Undo"
+  }
+ },
+ "overlay": {
+  "closed": true,
+  "areaM2": 27.8133,
+  "byClass": [
+   [
+    "02",
+    27.8133
+   ]
+  ]
+ },
+ "describe": {
+  "status": "AI not connected · API pending",
+  "sendDisabled": true,
+  "state": "notConfigured",
+  "llm": "API pending"
+ },
+ "demo": {
+  "beds": [
+   [
+    "Sample bands · Lawn 03",
+    68.9606
+   ],
+   [
+    "Sample island",
+    75.3441
+   ],
+   [
+    "Sample across the path",
+    69.5769
+   ]
+  ],
+  "closes": [
+   true,
+   true,
+   true
+  ],
+  "scenario": "vancouver-demo",
+  "fields": [
+   "Winter waterlogging"
+  ],
+  "scheme": "habitat"
+ },
+ "consoleErrors": [],
+ "ok": true
+}

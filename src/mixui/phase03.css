@@ -1,0 +1,209 @@
+/* Phase 03 corrective · what the three starting points, the planting drawing, Explore, Customize and My Palette add.
+   Everything is scoped to the Mix UI (.mx, #mixboard): stages 01, 02, 04 and 05 read none of it. Tokens are the product's. */
+
+/* ---- the planting drawing of a sample (src/community/drawing.js) --------------------------------------------------- */
+.mx .cfig svg.pdraw { max-height: none; overflow: visible; }
+.mx .cfig svg.pdraw text { pointer-events: none; }
+.mx .cfig svg.pdraw .cg, .mx .cfig svg.pdraw .pi { cursor: pointer; transition: opacity .15s; }
+.mx .cfig svg.pdraw .ring { display: none; fill: none; stroke: #D4573B; stroke-width: 1; stroke-dasharray: 3 2; }
+.mx .cfig svg.pdraw.dim .cg, .mx .cfig svg.pdraw.dim .pi, .mx .cfig svg.pdraw.dim .cl { opacity: .15; }
+.mx .cfig svg.pdraw.dim .on { opacity: 1; }
+.mx .cfig svg.pdraw.individual.dim .pi.on .ring { display: inline; }
+.mx .cfig svg.pdraw .cg:hover .drift { filter: brightness(.965); }
+.mx .cfig svg.pdraw.dim .mixg { opacity: .5; }
+.mx .cfig svg.pdraw.community.dim .cg.grp.on .tex { opacity: .9; }
+/* the Discover card: the Community Plan of the candidate's sample (the one Explore shows large) over its Form */
+.mx .card .cardart { display: grid; gap: 10px; }
+.mx .card .cardart .cfig.cardplan { height: clamp(150px, 14vw, 204px); display: grid; place-items: center; min-height: 0; overflow: hidden; }
+.mx .card .cardart .cfig.cardplan svg.pdraw { width: 100%; height: 100%; max-height: none; display: block; }
+.mx .card .cardart .cfig.cardplan svg.plan { height: 100%; max-height: 120px; }
+.mx .card .cardart .cfig.cardplan .cfig-msg { margin: 0; align-self: stretch; justify-self: stretch; display: grid; place-items: center; }
+.mx .card .cardart .cfig.cardplan .tag.over { position: absolute; }
+.mx .cfig.sketch { position: relative; }
+.mx .cfig.sketch svg.plan { width: 100%; height: auto; }
+.mx .cfig.sketch svg.dim [data-member] { opacity: .35; } .mx .cfig.sketch svg.dim [data-member].on { opacity: 1; }
+.mx .tag.prov { background: #f6f1e7; color: #7a5a2e; margin-right: 7px; }
+.mx .tag.prov.over { position: absolute; left: 8px; top: 8px; margin: 0; }
+.mx .cfig .cfig-cap { line-height: 1.5; margin-top: 7px; }
+.mx .cfig .cfig-legend { gap: 5px 14px; margin-top: 8px; }
+.mx .cfig .cfig-legend .cleg { border: 0; background: none; padding: 0; border-radius: 0; font-size: 11.5px; color: var(--ink); gap: 5px; }
+.mx .cfig .cfig-legend .cleg:hover { background: none; text-decoration: underline; text-underline-offset: 3px; }
+.cfig .cfig-legend svg { width: 18px; height: 18px; max-height: none; display: inline-block; flex: none; }
+
+/* ---- 01 Intention: the landing, three equal ways in ------------------------------------------------------------------ */
+.mx .intention.landing { width: min(980px, 93%); padding: 34px 36px 34px; text-align: center; }
+.mx .intention.landing > .cap { margin-bottom: 10px; }
+.mx .intention.landing h1 { font-size: 27px; margin-bottom: 26px; }
+.mx .entries3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; text-align: left; }
+.mx button.entry3 { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); margin: 0; gap: 6px; align-content: start; justify-items: start; border-radius: 10px; padding: 18px 20px 44px; white-space: normal; text-align: left; min-width: 0; background: #fff; }
+.mx button.entry3 .eart { display: block; width: 100%; height: 132px; margin-bottom: 12px; }
+.mx button.entry3 .eart svg { width: 100%; height: 100%; display: block; }
+.mx button.entry3 b { font-size: 16.5px; font-weight: 550; letter-spacing: -.2px; }
+.mx button.entry3 .eline { color: var(--mut); font-size: 13px; line-height: 1.45; }
+.mx button.entry3 .go { position: absolute; right: 18px; bottom: 14px; color: var(--mut); font-size: 15px; transition: transform .12s, color .12s; }
+.mx button.entry3:hover { border-color: #718e65; background: #fafbf8; }
+.mx button.entry3:hover .go { color: var(--ink); transform: translateX(3px); }
+.mx .intention.landing .note-line { margin: 16px 0 0; text-align: left; }
+@media (max-width: 760px) { .mx .entries3 { grid-template-columns: 1fr; } .mx button.entry3 .eart { height: 92px; } .mx .intention.landing { padding: 22px 18px; } }
+
+/* ---- 01 Intention: Method Library and Design Intention, pages of their own on one frame -------------------------------- */
+#mixboard[data-view="site"][data-sub="methods"], #mixboard[data-view="site"][data-sub="open"] { background: #fff; overflow: auto; pointer-events: auto; }
+.mx .fullpage.subpage { max-width: 1040px; padding: 20px 42px 64px; }
+.mx button.backlink { border: 0; background: none; padding: 4px 0; color: var(--mut); font-size: 13px; border-radius: 0; margin-bottom: 16px; }
+.mx button.backlink:hover { color: var(--ink); background: none; }
+.mx .subpage h1 { font-size: 27px; }
+.mx .subpage .lead { margin: 8px 0 22px; font-size: 14px; }
+.mx .subpage .note-line { margin: -6px 0 18px; }
+.mx .methods { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.mx .method { border: 1px solid var(--line); border-radius: 10px; background: #fff; display: flex; flex-direction: column; min-width: 0; overflow: hidden; transition: border-color .12s; }
+.mx .method .mbody { position: relative; display: grid; gap: 6px; align-content: start; justify-items: start; text-align: left; border: 0; border-radius: 0; padding: 18px 20px 14px; background: none; white-space: normal; flex: 1; min-width: 0; }
+.mx .method button.mbody:hover { background: #fafbf8; }
+.mx .method:has(button.mbody:hover) { border-color: #718e65; }
+.mx .method .ill { display: block; width: 100%; height: 124px; margin-bottom: 10px; }
+.mx .method .ill svg { width: 100%; height: 100%; display: block; }
+.mx .method b { font-size: 16.5px; font-weight: 550; letter-spacing: -.2px; color: var(--ink); }
+.mx .method .use { color: #4a5046; font-size: 13px; line-height: 1.45; }
+.mx .method .roles { color: var(--mut); font-size: 11.5px; line-height: 1.45; }
+.mx .method .go { position: absolute; right: 18px; top: 16px; color: var(--mut); opacity: 0; transition: opacity .12s; }
+.mx .method button.mbody:hover .go, .mx .method button.mbody:focus-visible .go { opacity: 1; }
+.mx .method footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 20px 10px; border-top: 1px solid #eef0ea; }
+.mx .method footer .grow { flex: 1; }
+.mx .mmhead { margin: 32px 0 14px; padding-top: 22px; border-top: 1px solid var(--hair); align-items: center; }
+.mx .mmhead h2 { font-size: 17px; font-weight: 550; letter-spacing: -.2px; text-transform: none; color: var(--ink); }
+.mx .mmhead h2 small { font-weight: 400; }
+.mx .methods.mine { grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); }
+.mx .method.mine .mbody { padding-top: 16px; }
+.mx .subpage .methodform { border: 1px solid var(--hair); border-radius: 10px; padding: 14px 16px; margin: 0 0 16px; background: #fcfcfa; gap: 8px; }
+.mx .subpage .quiet { font-size: 12.5px; color: var(--mut); }
+.mx .subpage .prompt { border: 1px solid var(--hair); border-radius: 12px; padding: 16px 18px 12px; background: #fff; }
+.mx .subpage .prompt:focus-within { border-color: #aeb5a9; }
+.mx .subpage .prompt textarea { display: block; border: 0; width: 100%; min-height: 150px; resize: vertical; padding: 2px; font-size: 15px; line-height: 1.5; }
+.mx .subpage .prompt textarea:focus-visible { outline: 0; }
+.mx .subpage .prompt .file { gap: 6px; border: 0; padding: 7px 2px; color: var(--mut); background: none; }
+.mx .subpage .prompt .file:hover { color: var(--ink); background: none; }
+.mx .subpage .status { margin: 10px 2px 30px; font-size: 12px; display: flex; gap: 8px; align-items: baseline; }
+.mx .subpage .status .dot { flex: none; width: 7px; height: 7px; border-radius: 50%; background: #b7bdb1; transform: translateY(-1px); }
+.mx .subpage .status .dot.on { background: #7d9b72; }
+.mx .scopecard { display: flex; gap: 20px; align-items: center; margin-top: 12px; }
+.mx .scopecard b { font-size: 15px; font-weight: 550; } .mx .scopecard .area { color: var(--mut); }
+.mx .scopecard p { margin-top: 4px; font-size: 12.5px; max-width: 52ch; }
+.mx .scopethumb { flex: none; border: 1px solid var(--line); border-radius: 8px; background: #fcfcfa; max-width: 40%; height: auto; }
+@media (max-width: 760px) { .mx .methods { grid-template-columns: 1fr; } .mx .fullpage.subpage { padding: 16px 18px 50px; } .mx .scopecard { flex-direction: column; align-items: flex-start; } }
+
+/* ---- 02 Discover · Strategy Detail: the outcome beside the six-column derivation ---------------------------------------- */
+.mx .dialog.detaildlg { width: min(1420px, 96vw); height: min(840px, calc(100vh - 40px)); }
+.mx .detail2 { grid-template-columns: minmax(340px, clamp(430px, 33vw, 472px)) minmax(0, 1fr); }
+.mx .detail2 .planhead { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+.mx .detail2 .planhead small { margin: 0; }
+.mx .detail2 .pair.planpair { gap: 14px; }
+.mx .detail2 .pair.planpair .cfig svg.pdraw { height: auto; max-height: 330px; }
+.mx .detail2 .pair.planpair .formfig svg { height: 124px; width: 100%; display: block; }
+.mx .detail2 .pair.planpair .formfig small { margin: 0 0 4px; }
+/* the six columns: the plants get the room their names need, names break between words */
+.mx .detail2 .kg-graph { grid-template-columns: 0.95fr 0.9fr 1fr 1.75fr 1.15fr 0.95fr; column-gap: 26px; }
+.mx .detail2 .kg .tr-node.plant b, .mx .custom .kg .tr-node.plant b { overflow-wrap: break-word; hyphens: auto; }
+.mx .methods .method footer button, .mx .methods .method footer .link { white-space: nowrap; }
+/* a narrow window: ONE scroll for the whole detail, every part at its own height, the graph scrolls sideways inside itself.
+   (The overlap came from a grid of fixed height squeezing rows whose content could not shrink.) */
+@media (max-width: 1180px) {
+  .mx .dialog.detaildlg { height: calc(100vh - 28px); }
+  .mx .detail2 { display: block; overflow: auto; }
+  .mx .detail2 > * { overflow: visible; min-height: auto; }
+  .mx .detail2 .outcome { border-right: 0; border-bottom: 1px solid var(--hair); grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); column-gap: 26px; }
+  .mx .detail2 .outcome > .cap, .mx .detail2 .outcome > .planpair { grid-column: 1 / -1; }
+  .mx .detail2 .pair.planpair { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); column-gap: 26px; align-items: start; }
+  .mx .detail2 .pair.planpair { align-items: stretch; }
+  .mx .detail2 .pair.planpair .formfig { display: flex; flex-direction: column; }
+  .mx .detail2 .pair.planpair .formfig svg { flex: 1; height: auto; min-height: 150px; max-height: 250px; }
+  .mx .behind { display: block; overflow: visible; }
+  .mx .behind > * + * { margin-top: 10px; }
+  .mx .kg { display: block; min-height: auto; }
+  .mx .kg > * + * { margin-top: 10px; }
+  .mx .kg-graph { min-width: 0; max-height: none; overflow-x: auto; overflow-y: hidden; grid-template-columns: 124px 118px 128px 196px 148px 124px; column-gap: 22px; justify-content: start; }
+  .mx .kg .kg-detail { max-height: none; }
+}
+@media (max-width: 760px) { .mx .detail2 .outcome, .mx .detail2 .pair.planpair { grid-template-columns: 1fr; } }
+
+/* ---- 03 Customize: the Individual Plan with Form; the table and the calendar below, never pushed out ------------------- */
+.mx .custom .mixgrid > .study { display: block; overflow: auto; overscroll-behavior: contain; padding: 14px 18px 18px; }
+.mx .custom .cphead { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 10px; }
+.mx .custom .cphead > .cap { flex: none; }
+.mx .custom .cphead .arrwrap { flex: 1 1 320px; min-width: 0; }
+.mx .custom .cphead .arrbar { margin: 0; }
+/* recipe review (overnight P0·1): what the brush still needs, one quiet list under the arrangement */
+.mx .recipereview { margin: 8px 0 0; border-top: 1px solid var(--line, #e0e4dc); padding-top: 6px; font-size: 12px; }
+.mx .recipereview > summary { cursor: pointer; color: #8a5a3a; list-style: none; }
+.mx .recipereview > summary::-webkit-details-marker { display: none; }
+.mx .recipereview > summary::before { content: '▸ '; color: var(--muted); } .mx .recipereview[open] > summary::before { content: '▾ '; }
+.mx .recipereview ul { list-style: none; margin: 6px 0; padding: 0; display: grid; gap: 4px; max-height: 190px; overflow: auto; }
+.mx .recipereview li { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; line-height: 1.4; }
+.mx .recipereview li b { font-weight: 500; min-width: 0; }
+.mx .recipereview li > span { color: var(--muted); }
+.mx .recipereview li.rv-choose > span:first-of-type, .mx .recipereview li.rv-missing > span, .mx .recipereview li.rv-stale > span { color: #8a5a3a; }
+.mx .recipereview .rvchoose { display: inline-flex; flex-wrap: wrap; gap: 2px 10px; }
+.mx .recipereview .rvacts { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 6px; }
+.mx .savedstate { font-size: 12px; color: var(--muted); white-space: nowrap; }
+.mx .savedstate[data-brush="ready"] { color: #47603f; }
+.mx .savedstate::before { content: ''; display: inline-block; width: 6px; height: 6px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; background: #c9a27c; }
+.mx .savedstate[data-brush="ready"]::before { background: #7d9b72; }
+.mx .custom .study .large.recipe { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: start; gap: 20px; margin-bottom: 12px; }
+.mx .custom .study .large.recipe .cap { margin-bottom: 6px; }
+.mx .custom .study .large.recipe .cfig svg { height: auto; max-height: none; }
+.mx .custom .study .large.recipe .cfig svg.pdraw, .mx .custom .study .large.recipe .cfig svg.plan { max-height: clamp(180px, 34vh, 340px); }
+.mx .custom .study .large.recipe > div:last-child .svgw svg { height: clamp(150px, 26vh, 250px); }
+.mx .custom .lower { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 24px; margin-top: 16px; min-height: auto; }
+.mx .custom .lower > * { overflow: visible; min-height: auto; }
+.mx .custom .lower .sticky { position: static; padding-bottom: 6px; }
+.mx .custom .lower thead th { position: static; }
+.mx .custom .lower .side h3 { padding-top: 9px; }
+@media (max-width: 1260px) { .mx .custom .lower { grid-template-columns: 1fr; gap: 18px; } }
+@media (max-width: 800px) { .mx .custom .study .large.recipe { grid-template-columns: 1fr; } }
+
+/* ---- 04 My Palette: brushes on one card, Ready apart from Drafts -------------------------------------------------------- */
+.mx .fullpage.palette-page { max-width: 1340px; }
+.mx .palacts { gap: 6px 16px; align-items: center; justify-content: flex-end; }
+.mx .palgroup { margin: 0 0 34px; }
+.mx .palhead { display: flex; align-items: baseline; gap: 12px; border-bottom: 1px solid var(--hair); padding-bottom: 9px; margin-bottom: 16px; }
+.mx .palhead h2 { font-size: 15px; font-weight: 550; letter-spacing: -.1px; text-transform: none; color: var(--ink); }
+.mx .palhead small { font-size: 12px; }
+.mx .brushes { display: grid; grid-template-columns: repeat(auto-fill, minmax(272px, 1fr)); gap: 18px; align-items: stretch; }
+.mx .brushcard .preview { position: relative; aspect-ratio: 16 / 9; padding: 14px; border-bottom: 1px solid var(--line); cursor: pointer; background: #fff; overflow: hidden; }
+.mx .brushcard .preview .cfig { position: absolute; inset: 14px; display: grid; place-items: center; }
+.mx .brushcard .preview .cfig svg { width: 100%; height: 100%; max-height: none; margin: 0; }
+.mx .brushcard .preview .cfig-msg { border: 0; background: none; padding: 0; }
+.mx .brushcard.draft .preview { background: #fcfcfa; }
+.mx .brushcard .preview .tag.prov.over { left: -6px; top: -6px; }
+.mx .brushcard .body { padding: 14px 16px 12px; gap: 8px; }
+.mx .brushcard h2 { font-size: 17px; line-height: 1.25; }
+.mx .brushcard h2 .title { white-space: normal; text-align: left; }
+.mx .brushcard .bmethod { color: var(--mut); font-size: 12px; }
+.mx .brushcard .stateline { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 12.5px; }
+.mx .brushcard .stateline b { font-weight: 550; }
+.mx .brushcard button.use { width: 100%; border-radius: 8px; padding: 9px 12px; margin-top: auto; }
+.mx .brushcard .minor { gap: 16px; align-items: center; }
+.mx .brushcard .minor .grow { flex: 1; }
+
+/* the key of the Community Plan: what a colour on the drawing is, and is not */
+.mx .cfig .cfig-key { margin: 6px 0 0; font-size: 10.5px; line-height: 1.35; color: #8a9184; }
+/* GATE B · F05: Open exploration uses the composer of Start: words, attachments, + Reference, one send arrow, the hint under it */
+.mx .subpage .prompt.composer { border: 1px solid var(--st-line, #e0e4dc); border-radius: 10px; padding: 14px; display: grid; gap: 8px; }
+.mx .subpage .prompt.composer:focus-within { border-color: #5F7354; box-shadow: 0 0 0 2px rgba(95,115,84,.18); }
+.mx .subpage .prompt.composer textarea { min-height: 96px; font-size: 14px; padding: 5px; }
+.mx .subpage .prompt.composer .row { display: flex; align-items: center; gap: 4px; }
+.mx .subpage .prompt.composer .sp { flex: 1; }
+.mx .subpage .prompt.composer .btn.file { position: relative; display: inline-block; cursor: pointer; border: 0; background: none; color: var(--st-quiet, #677062); font-size: 13px; padding: 5px 6px; border-radius: 5px; }
+.mx .subpage .prompt.composer .btn.file:hover { color: var(--st-green, #354a32); background: #f3f5ef; }
+.mx .subpage .prompt.composer .btn.file input { position: absolute; inset: 0; opacity: 0; width: 100%; cursor: pointer; }
+.mx .subpage .prompt.composer .btn.file:focus-within { outline: 2px solid var(--accent, #5F7354); outline-offset: 2px; }
+.mx .subpage .prompt.composer .btn.send { width: 32px; height: 32px; padding: 0; border-radius: 5px; background: var(--st-green, #354a32); border: 1px solid var(--st-green, #354a32); color: #fff; font-size: 14px; cursor: pointer; }
+.mx .subpage .prompt.composer .btn.send:hover { background: #40563b; }
+.mx .subpage .prompt.composer .btn.send:disabled { opacity: .5; cursor: default; }
+.mx .subpage .msg { margin: 8px 2px 0; font-size: 12.5px; color: var(--mut); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.mx .subpage .msg.warn { color: #8a5a2b; }
+.mx .subpage .msg .dot { width: 6px; height: 6px; border-radius: 50%; background: #b9bdb4; display: inline-block; }
+.mx .subpage .scopecard { margin-top: 20px; }
+/* GATE B · F05: the real crowns of the scope beside an Under Trees community */
+.mx .crownsite { display: flex; gap: 14px; align-items: center; margin: 10px 0 4px; padding: 10px 0; border-top: 1px solid var(--hair, #e3e6df); }
+.mx .crownsite svg { flex: none; max-width: 200px; height: auto; }
+.mx .crownsite p { font-size: 12px; color: var(--mut); line-height: 1.45; margin: 0; }
+.mx .crownsite p b { color: var(--ink, #2f3a2b); font-weight: 550; }

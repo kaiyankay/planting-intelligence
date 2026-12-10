@@ -1,0 +1,266 @@
+{
+ "ok": true,
+ "value": {
+  "revision": "kb-7a960ebedad7+usda-f23daa8e47",
+  "established": 239,
+  "plants": 287,
+  "withOperationalSpread": 8,
+  "spreadSourcesApart": 2,
+  "methods": {
+   "struct:matrix-based": {
+    "matrix": {
+     "yes": 15,
+     "yesRegional": 0,
+     "unknown": 15,
+     "no": 209,
+     "regionalIds": []
+    },
+    "emergent": {
+     "yes": 18,
+     "yesRegional": 2,
+     "unknown": 108,
+     "no": 113,
+     "regionalIds": [
+      "achillea-millefolium",
+      "gaillardia-aristata"
+     ]
+    },
+    "groundcover": {
+     "yes": 4,
+     "yesRegional": 1,
+     "unknown": 175,
+     "no": 60,
+     "regionalIds": [
+      "arctostaphylos-uva-ursi"
+     ]
+    },
+    "filler": {
+     "yes": 7,
+     "yesRegional": 0,
+     "unknown": 123,
+     "no": 109,
+     "regionalIds": []
+    }
+   },
+   "struct:true-meadow": {
+    "cool-season": {
+     "yes": 19,
+     "yesRegional": 2,
+     "unknown": 123,
+     "no": 97,
+     "regionalIds": [
+      "achillea-millefolium",
+      "gaillardia-aristata"
+     ]
+    },
+    "warm-season": {
+     "yes": 7,
+     "yesRegional": 0,
+     "unknown": 123,
+     "no": 109,
+     "regionalIds": []
+    },
+    "n-fixer": {
+     "yes": 2,
+     "yesRegional": 0,
+     "unknown": 172,
+     "no": 65,
+     "regionalIds": []
+    },
+    "filler": {
+     "yes": 7,
+     "yesRegional": 0,
+     "unknown": 123,
+     "no": 109,
+     "regionalIds": []
+    }
+   },
+   "struct:maximal-color": {
+    "base-block": {
+     "yes": 18,
+     "yesRegional": 3,
+     "unknown": 123,
+     "no": 98,
+     "regionalIds": [
+      "achillea-millefolium",
+      "arctostaphylos-uva-ursi",
+      "gaillardia-aristata"
+     ]
+    },
+    "emergent": {
+     "yes": 164,
+     "yesRegional": 2,
+     "unknown": 0,
+     "no": 75,
+     "regionalIds": [
+      "achillea-millefolium",
+      "gaillardia-aristata"
+     ]
+    },
+    "ephemeral": {
+     "yes": 30,
+     "yesRegional": 0,
+     "unknown": 0,
+     "no": 209,
+     "regionalIds": []
+    },
+    "filler": {
+     "yes": 7,
+     "yesRegional": 0,
+     "unknown": 123,
+     "no": 109,
+     "regionalIds": []
+    }
+   },
+   "struct:under-trees": {
+    "clumping": {
+     "yes": 1,
+     "yesRegional": 1,
+     "unknown": 148,
+     "no": 90,
+     "regionalIds": [
+      "polystichum-munitum"
+     ]
+    },
+    "clonal": {
+     "yes": 3,
+     "yesRegional": 3,
+     "unknown": 186,
+     "no": 50,
+     "regionalIds": [
+      "achillea-millefolium",
+      "arctostaphylos-uva-ursi",
+      "gaultheria-shallon"
+     ]
+    },
+    "winter": {
+     "yes": 3,
+     "yesRegional": 3,
+     "unknown": 170,
+     "no": 66,
+     "regionalIds": [
+      "arctostaphylos-uva-ursi",
+      "gaultheria-shallon",
+      "polystichum-munitum"
+     ]
+    },
+    "color": {
+     "yes": 3,
+     "yesRegional": 3,
+     "unknown": 176,
+     "no": 60,
+     "regionalIds": [
+      "achillea-millefolium",
+      "arctostaphylos-uva-ursi",
+      "gaultheria-shallon"
+     ]
+    },
+    "ephemeral": {
+     "yes": 0,
+     "yesRegional": 0,
+     "unknown": 30,
+     "no": 209,
+     "regionalIds": []
+    }
+   }
+  },
+  "recipes": [
+   {
+    "id": "system:mix.A-block",
+    "members": 53,
+    "plants": 52,
+    "plantsWithRadius": 0,
+    "membersWithRadius": 0,
+    "membersSizesApart": 0,
+    "membersNeedProposal": 53,
+    "height": 3,
+    "light": 0,
+    "water": 0
+   },
+   {
+    "id": "system:mix.B-matrix",
+    "members": 42,
+    "plants": 42,
+    "plantsWithRadius": 0,
+    "membersWithRadius": 0,
+    "membersSizesApart": 0,
+    "membersNeedProposal": 42,
+    "height": 3,
+    "light": 0,
+    "water": 0
+   },
+   {
+    "id": "system:mix.BIRD",
+    "members": 9,
+    "plants": 9,
+    "plantsWithRadius": 1,
+    "membersWithRadius": 1,
+    "membersSizesApart": 0,
+    "membersNeedProposal": 8,
+    "height": 4,
+    "light": 1,
+    "water": 1
+   },
+   {
+    "id": "system:mix.C-grouping",
+    "members": 34,
+    "plants": 34,
+    "plantsWithRadius": 0,
+    "membersWithRadius": 0,
+    "membersSizesApart": 0,
+    "membersNeedProposal": 34,
+    "height": 2,
+    "light": 0,
+    "water": 0
+   },
+   {
+    "id": "system:mix.ME",
+    "members": 75,
+    "plants": 75,
+    "plantsWithRadius": 1,
+    "membersWithRadius": 1,
+    "membersSizesApart": 0,
+    "membersNeedProposal": 74,
+    "height": 38,
+    "light": 1,
+    "water": 1
+   },
+   {
+    "id": "system:mix.MW",
+    "members": 56,
+    "plants": 56,
+    "plantsWithRadius": 0,
+    "membersWithRadius": 0,
+    "membersSizesApart": 0,
+    "membersNeedProposal": 56,
+    "height": 32,
+    "light": 0,
+    "water": 0
+   },
+   {
+    "id": "system:mix.RG",
+    "members": 29,
+    "plants": 29,
+    "plantsWithRadius": 0,
+    "membersWithRadius": 0,
+    "membersSizesApart": 0,
+    "membersNeedProposal": 29,
+    "height": 12,
+    "light": 0,
+    "water": 0
+   },
+   {
+    "id": "system:mix.T-triangles",
+    "members": 0,
+    "plants": 0,
+    "plantsWithRadius": 0,
+    "membersWithRadius": 0,
+    "membersSizesApart": 0,
+    "membersNeedProposal": 0,
+    "height": 0,
+    "light": 0,
+    "water": 0
+   }
+  ]
+ }
+}

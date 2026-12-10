@@ -1,0 +1,558 @@
+{
+ "ok": 36,
+ "total": 36,
+ "dataVersion": "1.0.0",
+ "results": [
+  {
+   "gate": "B",
+   "name": "kernel: boolean operations give hand-computed areas, holes and separate parts",
+   "ok": true,
+   "detail": "",
+   "ms": 7
+  },
+  {
+   "gate": "B",
+   "name": "kernel: validation names what is wrong (not closed, too few corners, crossing outline, no area, hole outside, non-numeric)",
+   "ok": true,
+   "detail": "",
+   "ms": 1
+  },
+  {
+   "gate": "B",
+   "name": "kernel: stroke and offset buffers against their analytic areas; freehand trace becomes an editable ring",
+   "ok": true,
+   "detail": "",
+   "ms": 15
+  },
+  {
+   "gate": "A",
+   "name": "fixture grid: same lattice as the sun analysis, stable ids, edge cells keep their clipped polygon and area",
+   "ok": true,
+   "detail": "",
+   "ms": 0
+  },
+  {
+   "gate": "A",
+   "name": "fixture: cells read the site model at their sample point (same numbers as querySiteAt), unknown soil stays null",
+   "ok": true,
+   "detail": "",
+   "ms": 35
+  },
+  {
+   "gate": "A",
+   "name": "rule: a value equal to a limit belongs to the upper group; missing values form their own group; the class key is canonical",
+   "ok": true,
+   "detail": "",
+   "ms": 3
+  },
+  {
+   "gate": "A",
+   "name": "fixture classes: default rule gives two sun classes with exact areas; numbers do not depend on the working extent",
+   "ok": true,
+   "detail": "",
+   "ms": 3
+  },
+  {
+   "gate": "A",
+   "name": "rule, date and canopy changes reclassify at once, give a new rule version, and returning restores the numbers",
+   "ok": true,
+   "detail": "",
+   "ms": 67
+  },
+  {
+   "gate": "A",
+   "name": "demo scenario: off by default, switched on by hand, uniform (adds no spatial difference), and leaves the site document untouched",
+   "ok": true,
+   "detail": "",
+   "ms": 52
+  },
+  {
+   "gate": "A",
+   "name": "manual condition: preview shows range, old and new values and coverage; only the stated field changes; removing returns to before",
+   "ok": true,
+   "detail": "",
+   "ms": 32
+  },
+  {
+   "gate": "A",
+   "name": "overlapping records: a different value is a conflict that must be confirmed; the newer record then wins and the older is kept",
+   "ok": true,
+   "detail": "",
+   "ms": 52
+  },
+  {
+   "gate": "A",
+   "name": "input validation: out-of-range, wrong unit, unknown fields, future dates and unmethodical \"measurements\" are refused with a reason",
+   "ok": true,
+   "detail": "",
+   "ms": 164
+  },
+  {
+   "gate": "A",
+   "name": "CSV: a valid file gives area records and point samples; bad files are rejected line by line",
+   "ok": true,
+   "detail": "",
+   "ms": 41
+  },
+  {
+   "gate": "A",
+   "name": "GeoJSON: polygons with a stated coordinate system are read; no CRS, unknown properties, lines and far-away coordinates are refused",
+   "ok": true,
+   "detail": "",
+   "ms": 22
+  },
+  {
+   "gate": "A",
+   "name": "longitude / latitude to UTM 10N agrees with PROJ (pyproj 3, EPSG:4326 -> EPSG:26910) to a millimetre",
+   "ok": true,
+   "detail": "",
+   "ms": 0
+  },
+  {
+   "gate": "A",
+   "name": "persistence: a design saved in the browser comes back after a reload; a design made for another geometry is not loaded",
+   "ok": true,
+   "detail": "",
+   "ms": 127
+  },
+  {
+   "gate": "B",
+   "name": "createBed: a rectangle inside a lawn piece keeps its area; identity, revision and history are recorded",
+   "ok": true,
+   "detail": "",
+   "ms": 29
+  },
+  {
+   "gate": "B",
+   "name": "a bed drawn across the path is one bed in two parts; the path is not filled and the cut-off part is reported",
+   "ok": true,
+   "detail": "",
+   "ms": 33
+  },
+  {
+   "gate": "B",
+   "name": "whole piece, part of a piece, several beds in one piece, a hole, and an empty design all work",
+   "ok": true,
+   "detail": "",
+   "ms": 56
+  },
+  {
+   "gate": "B",
+   "name": "overlap between beds is never silent: rejected by default, then trim-new, trim-existing or merge by explicit choice",
+   "ok": true,
+   "detail": "",
+   "ms": 48
+  },
+  {
+   "gate": "B",
+   "name": "edit, add, subtract, erase, offset, split, clip, merge and simplify change real geometry; rename and delete are undoable",
+   "ok": true,
+   "detail": "",
+   "ms": 25
+  },
+  {
+   "gate": "B",
+   "name": "undo and redo walk the whole history and return exactly the earlier beds",
+   "ok": true,
+   "detail": "",
+   "ms": 19
+  },
+  {
+   "gate": "B",
+   "name": "edge band demo: bands along both long edges of a piece, the middle stays lawn; a wave keeps the area and makes the edge flow",
+   "ok": true,
+   "detail": "",
+   "ms": 40
+  },
+  {
+   "gate": "B",
+   "name": "tool contract: named tools with JSON arguments return a proposal and write nothing; unknown tools and arguments are refused",
+   "ok": true,
+   "detail": "",
+   "ms": 18
+  },
+  {
+   "gate": "C",
+   "name": "partial cells count with their real area: a 1.75 x 2 m bed over six cells is 0.5 + 1 + 0.25 per row = 3.5 m2",
+   "ok": true,
+   "detail": "",
+   "ms": 16
+  },
+  {
+   "gate": "C",
+   "name": "one bed over two classes stays one bed; class areas follow the class boundary inside it",
+   "ok": true,
+   "detail": "",
+   "ms": 11
+  },
+  {
+   "gate": "C",
+   "name": "holes, separate parts and the slanted lawn edge: fragments still add up to the bed, nothing lies on the path",
+   "ok": true,
+   "detail": "",
+   "ms": 46
+  },
+  {
+   "gate": "C",
+   "name": "unknown conditions stay in the overlay as unknown area; changing conditions updates classes without touching the bed",
+   "ok": true,
+   "detail": "",
+   "ms": 25
+  },
+  {
+   "gate": "C",
+   "name": "editing one bed recomputes only that bed; other beds keep their overlay",
+   "ok": true,
+   "detail": "",
+   "ms": 39
+  },
+  {
+   "gate": "C",
+   "name": "design context: one JSON document, re-imported gives the same design; wrong schema, site, geometry or overlapping beds are refused whole",
+   "ok": true,
+   "detail": "",
+   "ms": 192
+  },
+  {
+   "gate": "A",
+   "name": "Main Mall grid (site data 1.0.0): 2010 cells on the stored 1 m lattice; each lawn piece is covered exactly; full cells are whole squares",
+   "ok": true,
+   "detail": "",
+   "ms": 80
+  },
+  {
+   "gate": "A",
+   "name": "Main Mall cells agree with the Phase 01 queries: querySiteAt at the sample point, and field() where the sample is the cell centre",
+   "ok": true,
+   "detail": "",
+   "ms": 1294
+  },
+  {
+   "gate": "A",
+   "name": "Main Mall classes in one piece, one section and all pieces: areas close on the extent, numbers are the same in every extent",
+   "ok": true,
+   "detail": "",
+   "ms": 37
+  },
+  {
+   "gate": "A",
+   "name": "Main Mall demo scenario and a wet patch: only the scenario changes; the site model document, fields and base query stay as they were",
+   "ok": true,
+   "detail": "",
+   "ms": 978
+  },
+  {
+   "gate": "C",
+   "name": "Main Mall: beds over several classes and pieces close on their area; changing conditions or a bed updates what it should",
+   "ok": true,
+   "detail": "",
+   "ms": 1908
+  },
+  {
+   "gate": "C",
+   "name": "Main Mall performance: grid, first classification, an overlay and a context export stay interactive",
+   "ok": true,
+   "detail": "",
+   "ms": 1128
+  }
+ ],
+ "record": {
+  "grid": {
+   "cells": 2010,
+   "fullCells": 1472,
+   "edgeCells": 538,
+   "sampledAtCentre": 1870,
+   "boundarySlivers": [],
+   "areaM2": 1827.099994,
+   "version": "grid.7797b1c8",
+   "perPiece": {
+    "cp.mm.01": 253,
+    "cp.mm.02": 126,
+    "cp.mm.03a": 344,
+    "cp.mm.03b": 241,
+    "cp.mm.04": 568,
+    "cp.mm.05": 159,
+    "cp.mm.06": 319
+   }
+  },
+  "cellExample": {
+   "cellId": "c.148.80",
+   "col": 148,
+   "row": 80,
+   "samplePoint": [
+    12.497277,
+    -13.622134
+   ],
+   "areaM2": 1,
+   "elevation": 90.722,
+   "slope": 2.65,
+   "sun": 3.5,
+   "distPath": 5.379,
+   "soilPH": null,
+   "classId": "01",
+   "classKey": "sunExposure:b0@rule.baa813e1"
+  },
+  "classes": {
+   "cp.mm.04": [
+    {
+     "classId": "01",
+     "label": "Sun < 6 h",
+     "areaM2": 520.8185,
+     "share": 0.9789,
+     "cells": 550
+    },
+    {
+     "classId": "02",
+     "label": "Sun \u2265 6 h",
+     "areaM2": 11.249,
+     "share": 0.0211,
+     "cells": 18
+    }
+   ],
+   "section.4": [
+    {
+     "classId": "01",
+     "label": "Sun < 6 h",
+     "areaM2": 741.1829,
+     "share": 0.8397,
+     "cells": 803
+    },
+    {
+     "classId": "02",
+     "label": "Sun \u2265 6 h",
+     "areaM2": 141.472,
+     "share": 0.1603,
+     "cells": 165
+    }
+   ],
+   "all": [
+    {
+     "classId": "01",
+     "label": "Sun < 6 h",
+     "areaM2": 1196.6675,
+     "share": 0.655,
+     "cells": 1312
+    },
+    {
+     "classId": "02",
+     "label": "Sun \u2265 6 h",
+     "areaM2": 630.4325,
+     "share": 0.345,
+     "cells": 698
+    }
+   ]
+  },
+  "demo": {
+   "patchCentre": [
+    18.565196,
+    -22.851455
+   ],
+   "patch": {
+    "areaM2": 35.2387,
+    "cells": 38,
+    "cellAreaM2": 34.441
+   },
+   "section4": [
+    {
+     "classId": "01",
+     "label": "Sun < 6 h \u00b7 Moist",
+     "areaM2": 709.1621
+    },
+    {
+     "classId": "02",
+     "label": "Sun \u2265 6 h \u00b7 Moist",
+     "areaM2": 139.0517
+    },
+    {
+     "classId": "03",
+     "label": "Sun < 6 h \u00b7 Wet",
+     "areaM2": 32.0208
+    },
+    {
+     "classId": "04",
+     "label": "Sun \u2265 6 h \u00b7 Wet",
+     "areaM2": 2.4203
+    }
+   ]
+  },
+  "realBeds": [
+   {
+    "bedId": "bed.001",
+    "name": "Bed A",
+    "areaM2": 169.2486,
+    "pieces": [
+     "cp.mm.04"
+    ],
+    "parts": 2,
+    "fragments": 230,
+    "closureDifferenceM2": -1e-06,
+    "byClass": [
+     [
+      "01",
+      "Sun < 6 h \u00b7 Moist",
+      165.1517,
+      3
+     ],
+     [
+      "02",
+      "Sun \u2265 6 h \u00b7 Moist",
+      4.0969,
+      3
+     ]
+    ]
+   },
+   {
+    "bedId": "bed.002",
+    "name": "Bed B",
+    "areaM2": 31.5532,
+    "pieces": [
+     "cp.mm.04"
+    ],
+    "parts": 1,
+    "fragments": 45,
+    "closureDifferenceM2": 0,
+    "byClass": [
+     [
+      "01",
+      "Sun < 6 h \u00b7 Moist",
+      31.5532,
+      1
+     ]
+    ]
+   },
+   {
+    "bedId": "bed.003",
+    "name": "Bed C",
+    "areaM2": 38.6273,
+    "pieces": [
+     "cp.mm.04",
+     "cp.mm.05"
+    ],
+    "parts": 2,
+    "fragments": 57,
+    "closureDifferenceM2": -1e-06,
+    "byClass": [
+     [
+      "01",
+      "Sun < 6 h \u00b7 Moist",
+      25.1608,
+      2
+     ],
+     [
+      "02",
+      "Sun \u2265 6 h \u00b7 Moist",
+      13.4665,
+      1
+     ]
+    ]
+   }
+  ],
+  "frameworkOnPavingM2": 0.01728,
+  "context": {
+   "bytes": 2926133,
+   "cells": 2010,
+   "beds": 3,
+   "fragments": 315,
+   "summary": {
+    "bedCount": 3,
+    "bedsAreaM2": 225.4302,
+    "frameworkAreaM2": 1827.099,
+    "undesignedAreaM2": 1601.6688,
+    "undesignedNote": "area of the framework without a bed stays existing lawn; nothing is planted there",
+    "byClass": [
+     {
+      "classId": "01",
+      "label": "Sun < 6 h \u00b7 Moist",
+      "color": "#E6D7AC",
+      "areaM2": 196.9211,
+      "share": 0.8735
+     },
+     {
+      "classId": "02",
+      "label": "Sun \u2265 6 h \u00b7 Moist",
+      "color": "#BFCBAF",
+      "areaM2": 17.5635,
+      "share": 0.0779
+     },
+     {
+      "classId": "03",
+      "label": "Sun < 6 h \u00b7 Wet",
+      "color": "#BFD0D8",
+      "areaM2": 10.9457,
+      "share": 0.0486
+     }
+    ],
+    "perBed": [
+     {
+      "bedId": "bed.001",
+      "name": "Bed A",
+      "areaM2": 169.2486,
+      "byClassM2": {
+       "01": 165.1517,
+       "02": 4.0969
+      }
+     },
+     {
+      "bedId": "bed.002",
+      "name": "Bed B",
+      "areaM2": 17.5543,
+      "byClassM2": {
+       "01": 6.6087,
+       "03": 10.9457
+      }
+     },
+     {
+      "bedId": "bed.003",
+      "name": "Bed C",
+      "areaM2": 38.6273,
+      "byClassM2": {
+       "02": 13.4665,
+       "01": 25.1608
+      }
+     }
+    ]
+   }
+  },
+  "performanceMs": {
+   "grid": 144,
+   "firstClassification": 743,
+   "reclassifyOnDateChange": 151,
+   "overlayOf532m2Bed": 41,
+   "contextExport": 48
+  }
+ },
+ "soilInputs": [
+  "soil_moisture",
+  "soil_ph",
+  "texture",
+  "drainage",
+  "soil_depth_m",
+  "compaction",
+  "organic_matter_pct"
+ ],
+ "proposalShape": [
+  "proposalId",
+  "op",
+  "bedId",
+  "ok",
+  "errors",
+  "warnings",
+  "areaM2",
+  "geometry",
+  "vertices",
+  "cutOffByFramework",
+  "frameworkIds",
+  "conflicts",
+  "results",
+  "needsDecision"
+ ],
+ "wallSeconds": 7.6,
+ "consoleErrors": [],
+ "byGate": {
+  "A": "17/17",
+  "B": "11/11",
+  "C": "8/8"
+ },
+ "runner": "headless Chrome over CDP",
+ "ran": "2026-11-29 12:50:30"
+}

@@ -1,0 +1,23 @@
+{
+  "format": "planting-intelligence/value-typing",
+  "version": "1.0.0",
+  "made": "2026-11-30",
+  "note": "Typed readings of free-text values of the migrated base, by claim id. The source value is not changed: the reading is added beside it (claim.typed). Each entry was made by reading the claim's own statement; nothing is added from memory. A value that is not listed here stays untyped and is shown as description only.",
+  "winterInterestKinds": {
+    "flowering_record": "a record of flowering in winter: belongs to flowering, not to structure",
+    "stem_or_bark_colour": "coloured stems or bark that show in winter",
+    "persistent_inflorescence": "flower or seed heads that stay standing into winter",
+    "unspecified": "the source marks winter interest without saying what it is"
+  },
+  "claims": {
+    "achillea-millefolium:seasonal_interest:eflora01": { "winterInterest": { "kind": "flowering_record" } },
+    "arctostaphylos-uva-ursi:seasonal_interest:mobot01": { "winterInterest": { "kind": "unspecified" } },
+    "arctostaphylos-uva-ursi:seasonal_interest:osu02": { "winterInterest": { "kind": "unspecified" } },
+    "cornus-sericea:seasonal_interest:eflora01": { "winterInterest": { "kind": "stem_or_bark_colour" } },
+    "cornus-sericea:seasonal_interest:gpp01": { "winterInterest": { "kind": "stem_or_bark_colour" } },
+    "cornus-sericea:seasonal_interest:mobot01": { "winterInterest": { "kind": "stem_or_bark_colour" } },
+    "cornus-sericea:seasonal_interest:osu01": { "winterInterest": { "kind": "stem_or_bark_colour" } },
+    "cornus-sericea:seasonal_interest:rhs01": { "winterInterest": { "kind": "stem_or_bark_colour" } },
+    "cornus-sericea:seasonal_interest:sv02": { "winterInterest": { "kind": "stem_or_bark_colour" } }
+  }
+}

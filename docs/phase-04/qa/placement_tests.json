@@ -1,0 +1,1408 @@
+{
+ "ok": 47,
+ "total": 47,
+ "results": [
+  {
+   "gate": "C",
+   "name": "the engine reads the Spatial Design output and the Mix Palette (contract 0.3.0) as they are: three real beds in five parts, three saved mixes, nothing invented",
+   "ok": true,
+   "detail": "",
+   "evidence": {
+    "beds": [
+     {
+      "id": "bed.001",
+      "name": "Sample bands · Lawn 03",
+      "areaM2": 68.9606,
+      "parts": 2
+     },
+     {
+      "id": "bed.002",
+      "name": "Sample island",
+      "areaM2": 75.3441,
+      "parts": 1
+     },
+     {
+      "id": "bed.003",
+      "name": "Sample across the path",
+      "areaM2": 69.5769,
+      "parts": 2
+     }
+    ],
+    "fragments": 302,
+    "completedHow": {
+     "area": {
+      "chosen": [
+       {
+        "plant": "Arctostaphylos uva-ursi",
+        "radiusM": 0.685,
+        "claimIds": [
+         "arctostaphylos-uva-ursi:mature_spread:mobot01"
+        ],
+        "tier": "elsewhere",
+        "recordedValues": 2
+       }
+      ],
+      "provisional": [
+       "P-S1"
+      ],
+      "confirmed": true
+     },
+     "points": {
+      "chosen": [],
+      "provisional": [
+       "P-S1",
+       "P-G1"
+      ],
+      "confirmed": true
+     },
+     "row": {
+      "chosen": [],
+      "provisional": [
+       "P-S1"
+      ],
+      "confirmed": true
+     }
+    },
+    "knowledge": "kb-7a960ebedad7"
+   },
+   "ms": 2
+  },
+  {
+   "gate": "C",
+   "name": "what Composition offers follows the saved palette, not the list of solvers: a palette of area fills activates area filling only",
+   "ok": true,
+   "detail": "",
+   "evidence": {
+    "all": {
+     "area_fill": [
+      "mix.001"
+     ],
+     "points": [
+      "mix.002"
+     ],
+     "row": [
+      "mix.003"
+     ]
+    }
+   },
+   "ms": 7
+  },
+  {
+   "gate": "C",
+   "name": "an assignment joins one mix revision to real geometry and the fingerprints it was made against; the palette file and the mix are not changed by it; one mix can be applied to several beds",
+   "ok": true,
+   "detail": "",
+   "evidence": {
+    "assignment": {
+     "id": "asg.001",
+     "key": "6a895138",
+     "fingerprint": {
+      "spatial": {
+       "siteData": "1.1.0",
+       "rule": "rule.ad3cbd47",
+       "scenario": "vancouver-demo#2",
+       "fields": "fld.winter_waterlogging:2",
+       "beds": {
+        "bed.003": 1
+       }
+      },
+      "knowledge": "kb-7a960ebedad7",
+      "mix": {
+       "id": "mix.001",
+       "revision": 4
+      }
+     }
+    },
+    "plantsOnTwoBeds": [
+     85,
+     80
+    ]
+   },
+   "ms": 821
+  },
+  {
+   "gate": "C",
+   "name": "no bed is made here: a target that is not in the design is refused, a region is cut to its bed, and nothing is planted outside one",
+   "ok": true,
+   "detail": "",
+   "evidence": {
+    "drawnM2": 172.6829,
+    "heldM2": 35.9784,
+    "bedM2": 75.3441
+   },
+   "ms": 4
+  },
+  {
+   "gate": "C",
+   "name": "two fills never hold the same ground: an overlap is refused until the caller says replace or keep, either is one step that undo takes back, and no area is counted twice",
+   "ok": true,
+   "detail": "",
+   "evidence": {
+    "ledger": {
+     "assignments": [
+      {
+       "id": "asg.001",
+       "mixId": "mix.001",
+       "pattern": "area_fill",
+       "areaM2": 75.3441
+      },
+      {
+       "id": "asg.002",
+       "mixId": "mix.001",
+       "pattern": "area_fill",
+       "areaM2": 17.9688
+      },
+      {
+       "id": "asg.003",
+       "mixId": "mix.002",
+       "pattern": "points",
+       "areaM2": 50.9917
+      }
+     ],
+     "totalM2": 144.3046,
+     "sharedM2": 0,
+     "rows": []
+    }
+   },
+   "ms": 164
+  },
+  {
+   "gate": "C",
+   "name": "a row needs a line inside ONE connected part: across the path, through the lawn or out of the bed is refused with the reason; a row lies on the ground of a fill without taking it",
+   "ok": true,
+   "detail": "",
+   "evidence": {
+    "acrossThePath": "the line runs from one part of the bed to another: a line stays inside one connected part",
+    "line": {
+     "bedId": "bed.002",
+     "part": 0,
+     "coordinates": [
+      [
+       14.3997,
+       -14.4298
+      ],
+      [
+       6.9984,
+       -3.7593
+      ]
+     ],
+     "lengthM": 12.9861
+    }
+   },
+   "ms": 3
+  },
+  {
+   "gate": "C",
+   "name": "what the reader blocks is not placed: no spacing, no radius or no order gives no plant and the reader's own list; provisional numbers are placed only as an explicit trial, marked as one",
+   "ok": true,
+   "detail": "",
+   "evidence": {
+    "provisional": [
+     "the mix has numbers that were proposed and not confirmed: m1.spacing (provisional), m1.proportion (designer_choice, by the model), m2.spacing (provisional), m2.proportion (designer_choice, by the model)",
+     "confirm them in the mix, or apply it as an explicit trial (options.trial)"
+    ],
+    "notReady": [
+     "m1 (Arctostaphylos uva-ursi): a ground share was chosen; its count cannot be derived without a radius",
+     "m1 (Arctostaphylos uva-ursi): no operational radius (the sources are apart: choose one of the recorded values)",
+     "m1 (Arctostaphylos uva-ursi): no spacing selected",
+     "m2 (Achillea millefolium): no spacing selected"
+    ],
+    "noOrder": [
+     "a point pattern with several plants needs their order over the points (placementRules.memberOrder)"
+    ],
+    "trialPlants": 78
+   },
+   "ms": 2096
+  },
+  {
+   "gate": "C",
+   "name": "what the contract leaves to the placement step is chosen in the open and recorded with its source; a drawing size is never an input",
+   "ok": true,
+   "detail": "",
+   "evidence": {
+    "rules": {
+     "packingRatio": {
+      "value": 1,
+      "source": "placement step",
+      "why": "unset in the mix: the spacing as written"
+     },
+     "bufferM": {
+      "value": 0,
+      "source": "placement step",
+      "why": "unset in the mix: no extra distance from the outline"
+     },
+     "edgeRule": {
+      "value": "radius_inside",
+      "source": "placement step",
+      "why": "the whole plant stays inside the target"
+     },
+     "unknownPolicy": {
+      "value": "place_and_flag",
+      "source": "placement step",
+      "why": "unknown is placed and marked; it is never counted as verified"
+     },
+     "onExhausted": {
+      "value": "stop",
+      "source": "placement step",
+      "why": "the mix is not changed to fill more"
+     },
+     "candidateStepM": {
+      "value": null,
+      "source": "placement step",
+      "why": "a sixth of the smallest centre distance, between 0.05 and 0.25 m"
+     }
+    }
+   },
+   "ms": 1220
+  },
+  {
+   "gate": "A",
+   "name": "Main Mall, Low dry carpet on the whole of Sample across the path: every plant inside one of its two parts, none on the path between them, edge, spacing and shares hold (checked three ways)",
+   "ok": true,
+   "detail": "",
+   "evidence": {
+    "plants": 85,
+    "perPart": [
+     44,
+     41
+    ],
+    "counts": [
+     {
+      "name": "Arctostaphylos uva-ursi",
+      "radiusM": 0.685,
+      "asked": 0.2733,
+      "placed": 23,
+      "share": 0.2706,
+      "cover": 0.6971,
+      "coverAsked": 0.7
+     },
+     {
+      "name": "Achillea millefolium",
+      "radiusM": 0.275,
+      "asked": 0.7267,
+      "placed": 62,
+      "share": 0.7294,
+      "cover": 0.3029,
+      "coverAsked": 0.3
+     }
+    ],
+    "minSlackM": 0.0005,
+    "stopped": "Arctostaphylos uva-ursi is due next and has no position left",
+    "area": {
+     "openCentresM2": 0.1092,
+     "openCentresByMember": [
+      {
+       "memberId": "m1",
+       "m2": 0
+      },
+      {
+       "memberId": "m2",
+       "m2": 0.1092
+      }
+     ],
+     "noPlantFitsM2": 0,
+     "fitUnknownM2": 56.8448,
+     "note": "areas of possible CENTRES, counted on the candidate lattice: where one more plant could still stand (left open so the mix stays as asked), where every plant of the mix is known not to fit, and where a fit is unknown"
+    },
+    "fit": {
+     "supported": 0,
+     "unknown": 85,
+     "notSupportedPlaced": 0,
+     "note": "85 plant(s) stand where their fit is unknown (a site value or a plant record is missing). Unknown is not verified."
+    },
+    "ms": 588
+   },
+   "ms": 630
+  },
+  {
+   "gate": "A",
+   "name": "the same input and seed give the same plants, ids and order; another seed gives another valid layout",
+   "ok": true,
+   "detail": "",
+   "evidence": {
+    "hash7": "b0a744a5",
+    "hash8": "ffd5e6d1",
+    "plants": [
+     82,
+     85
+    ]
+   },
+   "ms": 1315
+  },
+  {
+   "gate": "A",
+   "name": "targets: a zone and a class group are filled inside their real outline only; a clipped region inside the bed only",
+   "ok": true,
+   "detail": "",
+   "evidence": {
+    "zone": {
+     "label": "Sun 3 – < 6 h · Open sky · Moist · pH 6 – < 7 · Winter waterlogging unknown",
+     "areaM2": 43.2432,
+     "plants": 60
+    },
+    "classGroupBeds": [
+     "bed.001",
+     "bed.002",
+     "bed.003"
+    ],
+    "region": {
+     "areaM2": 20.8201,
+     "plants": 27
+    }
+   },
+   "ms": 1055
+  },
+  {
+   "gate": "A",
+   "name": "the real environment decides where a plant may stand: on Sample island the carpet's kinnikinnick is known not to fit most of the bed, so it is placed on none of that ground and the fill says why it ended",
+   "ok": true,
+   "detail": "",
+   "evidence": {
+    "plants": 20,
+    "knownNotToFitM2": {
+     "kinnikinnick": 64.3432,
+     "yarrow": 33.5889
+    },
+    "unresolved": {
+     "openCentresM2": 21.696,
+     "openCentresByMember": [
+      {
+       "memberId": "m1",
+       "m2": 0
+      },
+      {
+       "memberId": "m2",
+       "m2": 21.696
+      }
+     ],
+     "noPlantFitsM2": 22.9816,
+     "fitUnknownM2": 35.9555,
+     "note": "areas of possible CENTRES, counted on the candidate lattice: where one more plant could still stand (left open so the mix stays as asked), where every plant of the mix is known not to fit, and where a fit is unknown"
+    },
+    "stopped": "Arctostaphylos uva-ursi is due next and has no position left",
+    "note": "soil values of the demo scenario are assumptions"
+   },
+   "ms": 201
+  },
+  {
+   "gate": "A",
+   "name": "SYNTHETIC conditions: a plant known not to fit half the area is kept off it; \"stop\" keeps the mix and leaves ground open, \"continue\" fills on and reports how far the shares moved; unknown is placed and marked, or skipped when the assignment says so",
+   "ok": true,
+   "detail": "",
+   "evidence": {
+    "stop": {
+     "a": 27,
+     "b": 27,
+     "openM2": 18.2222
+    },
+    "continue": {
+     "a": 27,
+     "b": 59,
+     "deviationB": 0.186
+    },
+    "unknownPlaced": 44
+   },
+   "ms": 122
+  },
+  {
+   "gate": "A",
+   "name": "SYNTHETIC outlines: an L with a hole and a bed narrower than its plant. No plant in the hole or the notch; the whole plant inside under radius_inside; a bed too narrow holds none, and says so",
+   "ok": true,
+   "detail": "",
+   "evidence": {
+    "L": 92,
+    "strip": [
+     0,
+     13
+    ],
+    "maxOverhangM": 0.4939
+   },
+   "ms": 240
+  },
+  {
+   "gate": "A",
+   "name": "SYNTHETIC sizes: very different radii, a negative and a positive gap, a packing ratio. Every pair keeps rA + rB + the larger gap, widened by 1/√ratio; small plants do not take the ground the large ones need",
+   "ok": true,
+   "detail": "",
+   "evidence": {
+    "mixed": [
+     [
+      "big",
+      14,
+      0.1386
+     ],
+     [
+      "mid",
+      29,
+      0.2871
+     ],
+     [
+      "small",
+      58,
+      0.5743
+     ]
+    ],
+    "tight": 100,
+    "loose": 52,
+    "hexEstimate": 121,
+    "minSlackM": 0
+   },
+   "ms": 4659
+  },
+  {
+   "gate": "A",
+   "name": "SYNTHETIC cluster radius: a plant with one stands in groups, each plant within that radius of the first of its group; without one the same plant spreads through the stand",
+   "ok": true,
+   "detail": "",
+   "evidence": {
+    "groups": [
+     4,
+     4,
+     5,
+     5,
+     8,
+     4,
+     5,
+     7,
+     2,
+     2,
+     2,
+     1,
+     1,
+     1
+    ],
+    "nearestSameKindM": [
+     0.7118,
+     1.0074
+    ]
+   },
+   "ms": 374
+  },
+  {
+   "gate": "A",
+   "name": "obstacles and neighbours: SYNTHETIC trunk and kept element are kept clear; on Main Mall the surveyed trunks are read from the site model; a fill keeps its distance from a row solved before it and from the fill next to it",
+   "ok": true,
+   "detail": "",
+   "evidence": {
+    "trunksNearBeds": 14,
+    "keptElements": 1,
+    "rowThenFill": [
+     5,
+     43
+    ],
+    "tightestRowToFillM": 0.0003,
+    "sideBySide": [
+     41,
+     42
+    ]
+   },
+   "ms": 677
+  },
+  {
+   "gate": "A",
+   "name": "local regeneration: solving one part of a fill again keeps every plant outside that part exactly where it was, with its id",
+   "ok": true,
+   "detail": "",
+   "evidence": {
+    "withinM2": 34.9679,
+    "kept": 44,
+    "removed": 41,
+    "added": 38
+   },
+   "ms": 688
+  },
+  {
+   "gate": "P",
+   "name": "Main Mall, Flowering rhythm on the whole of Sample bands: real grid points inside the two parts, one plant per point at most, a point where its plant is known not to fit stays empty and nothing is put in its place",
+   "ok": true,
+   "detail": "",
+   "evidence": {
+    "grid": {
+     "layout": "square",
+     "spacingM": 0.556,
+     "angleDeg": -61.8711,
+     "origin": null,
+     "originRule": "the centre of the target's bounding box",
+     "basis": "user_selected"
+    },
+    "candidates": 210,
+    "filled": 95,
+    "emptyByReason": {
+     "environment": 66,
+     "edge": 49
+    },
+    "counts": [
+     [
+      "Achillea millefolium",
+      81,
+      0.8526
+     ],
+     [
+      "Gaillardia aristata",
+      14,
+      0.1474
+     ]
+    ],
+    "deviation": [
+     0.3526,
+     -0.3526
+    ],
+    "note": "the shares moved because one plant of the mix is known not to fit the part-shade ground of this bed; the engine reports it and does not fill those points with the other plant"
+   },
+   "ms": 68
+  },
+  {
+   "gate": "P",
+   "name": "alignment belongs to the application: turning the grid changes the points, not the mix; a triangular grid has its rows offset; the count of candidates is the count of lattice nodes inside the outline",
+   "ok": true,
+   "detail": "",
+   "evidence": {
+    "at0": 225,
+    "at45": 222,
+    "spacingM": 0.556
+   },
+   "ms": 35
+  },
+  {
+   "gate": "P",
+   "name": "supplied points: those outside the bed or in another bed are rejected and listed, the rest are used in the order given; a mix without a grid and an assignment without points is not placed",
+   "ok": true,
+   "detail": "",
+   "evidence": {
+    "given": 8,
+    "rejected": [
+     {
+      "x": 0.2048,
+      "y": -21.2116,
+      "reason": "outside",
+      "note": "outside the target"
+     },
+     {
+      "x": 18.4268,
+      "y": -21.6163,
+      "reason": "outside",
+      "note": "outside the target"
+     }
+    ],
+    "noGrid": "this mix sets no grid (placementRules.pointPattern) and the assignment supplies no points: there is nothing to place on"
+   },
+   "ms": 81
+  },
+  {
+   "gate": "P",
+   "name": "SYNTHETIC order and shares: an explicit unit is kept exactly; shares come out as asked over the candidate points; a point whose plant cannot stand there stays empty unless the assignment says substitute; plants wider than the grid are reported as overlapping",
+   "ok": true,
+   "detail": "",
+   "evidence": {
+    "proportional": [
+     45,
+     15
+    ],
+    "explicit": "aabaabaab",
+    "leaveEmpty": 9,
+    "substituted": 9,
+    "overlappingPairs": 105
+   },
+   "ms": 7
+  },
+  {
+   "gate": "R",
+   "name": "Main Mall, Dogwood row on a centreline inside Sample island: positions by arc length from the start of the line at the contract's centre distance, the length left over is reported, every plant on the line and in the bed",
+   "ok": true,
+   "detail": "",
+   "evidence": {
+    "lengthM": 12.9861,
+    "pitchM": 2.75,
+    "radiusM": 1.375,
+    "plants": 5,
+    "remainderM": 1.9861,
+    "fit": {
+     "supported": 2,
+     "unknown": 3,
+     "notSupportedPlaced": 0,
+     "note": "3 plant(s) stand where their fit is unknown (a site value or a plant record is missing). Unknown is not verified."
+    },
+    "overhang": {
+     "rule": "centre_inside",
+     "policy": "the edge rule is measured against the physical outline of the bed; the centre of a plant stays inside its assignment, its crown may reach over an internal line",
+     "overhanging": 1,
+     "maxOverhangM": 0.0404,
+     "overPath": 0,
+     "maxOverPathM": 0,
+     "overInternal": 0,
+     "maxOverInternalM": 0
+    },
+    "justifyStretch": 1.1806
+   },
+   "ms": 4
+  },
+  {
+   "gate": "R",
+   "name": "SYNTHETIC lines: around a bend the positions follow the arc; several plants keep an explicit order or their shares; a position whose plant cannot stand there is left empty and the order goes on",
+   "ok": true,
+   "detail": "",
+   "evidence": {
+    "bend": 17,
+    "explicit": "abbabbabbabba",
+    "proportional": [
+     8,
+     4
+    ],
+    "gapAtTrunk": {
+     "index": 4,
+     "arcM": 4,
+     "x": 5,
+     "y": 6,
+     "memberId": "a",
+     "name": "SYNTHETIC a",
+     "reason": "obstacle",
+     "detail": {
+      "id": "trunk",
+      "distanceM": 0,
+      "neededM": 0.7
+     },
+     "note": "on or against an existing tree trunk"
+    },
+    "hairpinGaps": 3
+   },
+   "ms": 10
+  },
+  {
+   "gate": "M",
+   "name": "three methods on the three real beds in one composition: 12 of 12 independent checks pass, no ground and no plant counted twice, the palette untouched, and solving again gives the same result",
+   "ok": true,
+   "detail": "",
+   "evidence": {
+    "plants": 185,
+    "byAssignment": [
+     {
+      "id": "asg.003",
+      "mix": "Dogwood row",
+      "pattern": "row",
+      "ok": true,
+      "plants": 5,
+      "trial": false
+     },
+     {
+      "id": "asg.002",
+      "mix": "Flowering rhythm",
+      "pattern": "points",
+      "ok": true,
+      "plants": 95,
+      "trial": false
+     },
+     {
+      "id": "asg.001",
+      "mix": "Low dry carpet",
+      "pattern": "area_fill",
+      "ok": true,
+      "plants": 85,
+      "trial": false
+     }
+    ],
+    "checks": [
+     {
+      "id": "V01",
+      "title": "identity",
+      "checked": 185,
+      "ok": true,
+      "note": null
+     },
+     {
+      "id": "V02",
+      "title": "inside the geometry of its assignment",
+      "checked": 185,
+      "ok": true,
+      "note": null
+     },
+     {
+      "id": "V03",
+      "title": "edge rule and buffer, against the physical outline of the bed",
+      "checked": 180,
+      "ok": true,
+      "note": "the centre of a plant lies inside its assignment (V02); its crown may reach over an internal line. A row is set on its line (centre inside); how far its plants reach over the edge is in each result"
+     },
+     {
+      "id": "V04",
+      "title": "spacing inside one assignment (area fill, row)",
+      "checked": 3580,
+      "ok": true,
+      "note": "the plants of a point pattern are not compared with each other: the points set those distances"
+     },
+     {
+      "id": "V05",
+      "title": "spacing between assignments",
+      "checked": 2607,
+      "ok": true,
+      "note": null
+     },
+     {
+      "id": "V06",
+      "title": "existing trunks and kept elements, kept clear by the whole plant",
+      "checked": 2775,
+      "ok": true,
+      "note": null
+     },
+     {
+      "id": "V07",
+      "title": "environment of the fragment each plant stands in",
+      "checked": 185,
+      "ok": true,
+      "note": "2 plant(s) stand within 1 mm of the line between two cells: each is compared with the cell it names"
+     },
+     {
+      "id": "V08",
+      "title": "sizes are the mix's",
+      "checked": 185,
+      "ok": true,
+      "note": null
+     },
+     {
+      "id": "V09",
+      "title": "counts and shares",
+      "checked": 3,
+      "ok": true,
+      "note": null
+     },
+     {
+      "id": "V10",
+      "title": "no ground and no plant counted twice",
+      "checked": 187,
+      "ok": true,
+      "note": null
+     },
+     {
+      "id": "V11",
+      "title": "made for the current design, knowledge and mix",
+      "checked": 3,
+      "ok": true,
+      "note": null
+     },
+     {
+      "id": "V12",
+      "title": "coordinates",
+      "checked": 185,
+      "ok": true,
+      "note": null
+     }
+    ],
+    "hashes": {
+     "asg.003": "bfa72f81",
+     "asg.002": "1501679b",
+     "asg.001": "1be0bd0e"
+    },
+    "ms": [
+     0,
+     19,
+     519
+    ]
+   },
+   "ms": 1010
+  },
+  {
+   "gate": "M",
+   "name": "the verifier is not a formality: a plant moved outside, two plants pushed together, a wrong count and a plant put where it is known not to fit are each caught",
+   "ok": true,
+   "detail": "",
+   "evidence": {
+    "caught": [
+     "V02 outside",
+     "V04 too close",
+     "V09 count",
+     "V08 size",
+     "V02 off the line",
+     "V07 known not to fit",
+     "V01 id twice"
+    ]
+   },
+   "ms": 683
+  },
+  {
+   "gate": "S",
+   "name": "when a bed, the conditions or the mix moves on, the assignments made against them are stale and are not solved until that is dealt with; a change elsewhere touches nothing; nothing is re-aimed",
+   "ok": true,
+   "detail": "",
+   "evidence": {
+    "afterBedEdit": [
+     {
+      "id": "asg.001",
+      "stale": false,
+      "reasons": []
+     },
+     {
+      "id": "asg.002",
+      "stale": false,
+      "reasons": []
+     },
+     {
+      "id": "asg.003",
+      "stale": true,
+      "reasons": [
+       "bed bed.002 changed (revision 2 -> 3): its outline or its fragments are not what this was placed on"
+      ]
+     }
+    ],
+    "afterMixEdit": [
+     [
+      "mix mix.001 changed (revision 4 -> 5)"
+     ],
+     [
+      "bed bed.002 changed (revision 2 -> 3): its outline or its fragments are not what this was placed on"
+     ]
+    ],
+    "afterScenario": [
+     2,
+     1,
+     2
+    ],
+    "observedScenario": {
+     "plants": 64,
+     "fit": {
+      "supported": 0,
+      "unknown": 64,
+      "notSupportedPlaced": 0,
+      "note": "64 plant(s) stand where their fit is unknown (a site value or a plant record is missing). Unknown is not verified."
+     }
+    }
+   },
+   "ms": 4733
+  },
+  {
+   "gate": "B",
+   "name": "SYNTHETIC internal line: with the bed as the physical outline, plants stand right up to the line of the region and their crowns reach over it; every centre is inside the region and every whole plant inside the bed. With the region as the outline itself, none comes nearer than its radius",
+   "ok": true,
+   "detail": "",
+   "evidence": {
+    "withBedAsOutline": 22,
+    "regionAlone": 20,
+    "crownsOverTheLine": 2,
+    "furthestOverM": 0.256
+   },
+   "ms": 14
+  },
+  {
+   "gate": "B",
+   "name": "SYNTHETIC physical limits inside a region: a hole of the bed and a kept element that straddle the internal line are kept clear by the whole plant; a row keeps its whole plants off a trunk and a kept element (centre_inside is about the outline only)",
+   "ok": true,
+   "detail": "",
+   "evidence": {
+    "fill": 28,
+    "rowPositions": 10,
+    "rowGap": {
+     "index": 3,
+     "arcM": 3.6,
+     "x": 3.8,
+     "y": 2,
+     "memberId": "s",
+     "name": "SYNTHETIC s",
+     "reason": "obstacle",
+     "detail": {
+      "id": "trunk2",
+      "distanceM": 0.5,
+      "neededM": 0.75
+     },
+     "note": "on or against an existing tree trunk"
+    }
+   },
+   "ms": 9
+  },
+  {
+   "gate": "B",
+   "name": "SYNTHETIC row overhang: a crown that reaches over the edge of the bed is reported, and told apart when what lies beyond the edge is paving",
+   "ok": true,
+   "detail": "",
+   "evidence": {
+    "plants": 4,
+    "overAnEdge": 4,
+    "overPaving": [
+     [
+      "syn.asg:p0001",
+      1.2
+     ],
+     [
+      "syn.asg:p0002",
+      0.5124
+     ]
+    ]
+   },
+   "ms": 0
+  },
+  {
+   "gate": "B",
+   "name": "Main Mall, two fills that meet inside one bed: the second keeps the contract distance from every plant of the first across the line between them, no ground is held twice, and the independent check passes with the edge rule measured on the real bed outline",
+   "ok": true,
+   "detail": "",
+   "evidence": {
+    "first": 20,
+    "second": 30,
+    "closestPairSlackM": 0,
+    "crownsOverTheLine": 16,
+    "checks": [
+     [
+      "V01",
+      true
+     ],
+     [
+      "V02",
+      true
+     ],
+     [
+      "V03",
+      true
+     ],
+     [
+      "V04",
+      true
+     ],
+     [
+      "V05",
+      true
+     ],
+     [
+      "V06",
+      true
+     ],
+     [
+      "V07",
+      true
+     ],
+     [
+      "V08",
+      true
+     ],
+     [
+      "V09",
+      true
+     ],
+     [
+      "V10",
+      true
+     ],
+     [
+      "V11",
+      true
+     ],
+     [
+      "V12",
+      true
+     ]
+    ]
+   },
+   "ms": 273
+  },
+  {
+   "gate": "B",
+   "name": "SYNTHETIC pattern overlap: points closer than the plants are wide are filled as the pattern asks, and the result says how many pairs overlap and by how much",
+   "ok": true,
+   "detail": "",
+   "evidence": {
+    "warning": "5 pair(s) of plants of the pattern overlap (by up to 0.3 m): the points are closer than the plants are wide"
+   },
+   "ms": 0
+  },
+  {
+   "gate": "E",
+   "name": "the three reviewed cases through the project: 85, 95 and 5 plants as reviewed, the same plants as the engine alone gives, the independent check and the bookkeeping pass",
+   "ok": true,
+   "detail": "",
+   "evidence": {
+    "plants": 185,
+    "row": {
+     "lengthM": 12.9861,
+     "remainderM": 1.9861,
+     "overhanging": 1,
+     "overPath": 0
+    }
+   },
+   "ms": 777
+  },
+  {
+   "gate": "E",
+   "name": "refining an area fill in one place: a preview changes nothing; plants outside the region and locked plants inside it stay exactly where they are; applying is one step and undo restores assignments, plants and locks together",
+   "ok": true,
+   "detail": "",
+   "evidence": {
+    "region": {
+     "plantsBefore": 41,
+     "locked": 3,
+     "removed": 38,
+     "added": 35
+    },
+    "refined": {
+     "withinM2": 34.9679,
+     "whole": false,
+     "kept": 47,
+     "removed": 38,
+     "added": 35,
+     "seed": 99
+    }
+   },
+   "ms": 580
+  },
+  {
+   "gate": "E",
+   "name": "SYNTHETIC kept plants are tested again: one that now stands on a plant of another assignment, and one that stands on another kept plant, are refused by name with the reason; nothing is kept in silence and nothing is dropped in silence",
+   "ok": true,
+   "detail": "",
+   "evidence": {
+    "refused": [
+     [
+      "syn.asg:p0001",
+      "neighbour"
+     ],
+     [
+      "syn.asg:p0003",
+      "own"
+     ],
+     [
+      "syn.asg:p0004",
+      "edge"
+     ]
+    ],
+    "placed": 33
+   },
+   "ms": 11
+  },
+  {
+   "gate": "E",
+   "name": "moving one plant of an area fill: a position that passes is taken, the plant keeps its identity and is kept there; a position outside the bed, against the edge or on another plant is refused with the reason and nothing changes; a plant of a pattern or a row cannot be moved",
+   "ok": true,
+   "detail": "",
+   "evidence": {
+    "moved": {
+     "id": "asg.001:p0001",
+     "from": [
+      23.3175,
+      -25.0242
+     ],
+     "to": [
+      23.2575,
+      -25.0242
+     ]
+    },
+    "refused": [
+     "outside",
+     "neighbour",
+     "outside"
+    ]
+   },
+   "ms": 477
+  },
+  {
+   "gate": "E",
+   "name": "a row laid over a fill that is already placed: the plants of the fill that stand in its way go, every other plant of the fill stays at its coordinates, the gaps are filled; a locked plant on the line stays and the row leaves that position empty",
+   "ok": true,
+   "detail": "",
+   "evidence": {
+    "fillBefore": 94,
+    "wentForTheRow": 41,
+    "fillAfter": 61,
+    "row": {
+     "placed": 4,
+     "gaps": [
+      "neighbour"
+     ]
+    }
+   },
+   "ms": 406
+  },
+  {
+   "gate": "E",
+   "name": "applying over ground that is taken: refused until the designer says replace or keep; either is one step, and undo restores the assignment that was there with every plant it had",
+   "ok": true,
+   "detail": "",
+   "evidence": {
+    "zone": "Sun 3 – < 6 h · Open sky · Moist · pH 6 – < 7 · Winter waterlogging unknown",
+    "patternOnZone": 57,
+    "fillLeft": 27
+   },
+   "ms": 485
+  },
+  {
+   "gate": "T",
+   "name": "a concept mix can be assigned and places nothing, with the reader's own list of what is missing; a mix with proposed numbers is placed only as an explicit trial, marked as one and counted in no total; confirming numbers is not a statement about the site",
+   "ok": true,
+   "detail": "",
+   "evidence": {
+    "blockers": [
+     "m1 (Sporobolus heterolepis): a ground share was chosen; its count cannot be derived without a radius",
+     "m1 (Sporobolus heterolepis): no operational radius",
+     "m1 (Sporobolus heterolepis): no spacing selected",
+     "m2 (Echinacea purpurea): a ground share was chosen; its count cannot be derived without a radius",
+     "m2 (Echinacea purpurea): no operational radius",
+     "m2 (Echinacea purpurea): no spacing selected",
+     "m3 (Achillea millefolium): no spacing selected",
+     "m4 (Liatris spicata): a ground share was chosen; its count cannot be derived without a radius",
+     "m4 (Liatris spicata): no operational radius",
+     "m4 (Liatris spicata): no spacing selected",
+     "m5 (Allium christophii): a ground share was chosen; its count cannot be derived without a radius",
+     "m5 (Allium christophii): no operational radius",
+     "m5 (Allium christophii): no spacing selected"
+    ],
+    "provisional": [
+     "m1.spacing (provisional)",
+     "m1.proportion (designer_choice, by the model)",
+     "m2.spacing (provisional)",
+     "m2.proportion (designer_choice, by the model)"
+    ],
+    "trialPlants": 85
+   },
+   "ms": 1489
+  },
+  {
+   "gate": "T",
+   "name": "an area fill that stops says which plant ran out and why; continuing is an explicit choice of the assignment: the plants that stand stay, the others go on, and the result says how far the shares moved",
+   "ok": true,
+   "detail": "",
+   "evidence": {
+    "stopped": {
+     "reason": "Arctostaphylos uva-ursi is due next and has no position left",
+     "memberId": "m1",
+     "name": "Arctostaphylos uva-ursi",
+     "policy": "stop",
+     "why": {
+      "edge": 2961,
+      "obstacle": 0,
+      "fixed_element": 0,
+      "environment": 5575,
+      "unknown_environment": 0,
+      "neighbour": 0
+     },
+     "note": "the fill ends here: placing more of the other plants would change the mix"
+    },
+    "before": [
+     [
+      "Arctostaphylos uva-ursi",
+      5,
+      -0.0233
+     ],
+     [
+      "Achillea millefolium",
+      15,
+      0.0233
+     ]
+    ],
+    "after": [
+     [
+      "Arctostaphylos uva-ursi",
+      5,
+      -0.2201
+     ],
+     [
+      "Achillea millefolium",
+      89,
+      0.2201
+     ]
+    ]
+   },
+   "ms": 276
+  },
+  {
+   "gate": "T",
+   "name": "a trial is apart from the design: a trial row laid through a committed fill moves no plant and no count of it, and says how many plants committing it would take; cancelling leaves the design as it was and undo restores the file exactly; only confirming the numbers and re-checking commits it, and then exactly those plants make room",
+   "ok": true,
+   "detail": "",
+   "evidence": {
+    "fill": 85,
+    "trialRow": 3,
+    "wouldDisplace": 28,
+    "afterCommit": {
+     "fill": 57,
+     "row": 3,
+     "madeRoom": 28
+    }
+   },
+   "ms": 2210
+  },
+  {
+   "gate": "T",
+   "name": "a trial does not come back by itself, and it yields to the committed design: once its numbers are confirmed the assignment is an ordinary one; a committed row applied later is placed as if the trial fill were not there, and the trial is set out again around it",
+   "ok": true,
+   "detail": "",
+   "evidence": {
+    "trialFill": 85,
+    "afterTheRow": 57,
+    "row": 3
+   },
+   "ms": 2133
+  },
+  {
+   "gate": "T",
+   "name": "how an area fill ended is reported from its result, and changes nothing: the ground being full is a normal end; conditions that keep the due plant out while ground stays open are an early end; a fill that leaves a tenth of its ground open or closed is clearly underfilled; shares away from the mix are named",
+   "ok": true,
+   "detail": "",
+   "evidence": {
+    "capacity": {
+     "plants": 85,
+     "ground": {
+      "targetM2": 69.5769,
+      "examinedM2": 69.5498,
+      "crownsM2": 48.6348,
+      "coverShare": 0.699,
+      "openM2": 0.1092,
+      "openShare": 0.0016,
+      "noPlantFitsM2": 0,
+      "noPlantFitsShare": 0,
+      "dueClosedByConditionsM2": 0,
+      "dueClosedByConditionsShare": 0
+     }
+    },
+    "early": {
+     "plants": 20,
+     "ground": {
+      "targetM2": 75.3441,
+      "examinedM2": 75.3561,
+      "crownsM2": 10.9343,
+      "coverShare": 0.1451,
+      "openM2": 21.133,
+      "openShare": 0.2804,
+      "noPlantFitsM2": 22.9228,
+      "noPlantFitsShare": 0.3042,
+      "dueClosedByConditionsM2": 46.8796,
+      "dueClosedByConditionsShare": 0.6221
+     },
+     "lines": [
+      "Ended early because of the conditions: Arctostaphylos uva-ursi was due next and is known not to fit 62 % of this ground, while 21.1 m² could still take another plant of the mix. The fill stopped there to keep the mix.",
+      "Clearly underfilled: 21.1 m² (28 %) could still take a plant; on 22.9 m² (30 %) no plant of this mix is known to fit. The crowns placed cover 15 % of the ground."
+     ]
+    },
+    "continued": {
+     "plants": 94,
+     "maxDeviation": 0.4415,
+     "lines": [
+      "Ended when every plant of the mix had run out of positions (it went on past the first plant that ran out).",
+      "Clearly underfilled: on 22.9 m² (30 %) no plant of this mix is known to fit. The crowns placed cover 38 % of the ground.",
+      "Proportions off the mix: Arctostaphylos uva-ursi is 26 % of the crown area where the mix asks for 70 %."
+     ]
+    },
+    "thresholds": {
+     "earlyOpenShare": 0.02,
+     "underfillShare": 0.1,
+     "shareDeviation": 0.05,
+     "note": "early end: the due plant is known not to fit part of the ground AND at least earlyOpenShare of the ground could still take another plant of the mix. Underfilled: at least underfillShare of the ground could still take a plant, or is closed to every plant of the mix by the conditions. Proportions off: a share differs from the mix by more than shareDeviation (and, for count shares, by at least one whole plant)."
+    }
+   },
+   "ms": 661
+  },
+  {
+   "gate": "F",
+   "name": "the Composition file: written, read as text and opened in a new project it gives every plant at the same coordinates with the same locks and the same schedule, and not one plant is placed again; a file with a plant twice is refused",
+   "ok": true,
+   "detail": "",
+   "evidence": {
+    "bytes": 125411,
+    "plants": 185
+   },
+   "ms": 909
+  },
+  {
+   "gate": "F",
+   "name": "a design that moved on: the assignment on the edited bed is stale, its last plants stay on the plan and leave every total, nothing is placed again until the designer re-checks it, and then it is placed on the bed as it is now",
+   "ok": true,
+   "detail": "",
+   "evidence": {
+    "stale": [
+     "bed bed.003 changed (revision 1 -> 2): its outline or its fragments are not what this was placed on"
+    ],
+    "placedAgain": 67
+   },
+   "ms": 2165
+  },
+  {
+   "gate": "F",
+   "name": "the schedule is counted from the plants: a plant used by two mixes is one line with both mixes, the area is the ground the fills hold, the row has a length apart from it, and the CSV carries the same numbers",
+   "ok": true,
+   "detail": "",
+   "evidence": {
+    "bySpecies": [
+     [
+      "achillea-millefolium",
+      143,
+      143,
+      [
+       "Low dry carpet",
+       "Flowering rhythm"
+      ]
+     ],
+     [
+      "arctostaphylos-uva-ursi",
+      23,
+      23,
+      [
+       "Low dry carpet"
+      ]
+     ],
+     [
+      "gaillardia-aristata",
+      14,
+      14,
+      [
+       "Flowering rhythm"
+      ]
+     ],
+     [
+      "cornus-sericea",
+      5,
+      3,
+      [
+       "Dogwood row"
+      ]
+     ]
+    ],
+    "areaM2": 138.5375,
+    "rowLengthM": 12.9861
+   },
+   "ms": 430
+  },
+  {
+   "gate": "N",
+   "name": "every request of this page is a GET of this server's own static files; no model, no API path, no private knowledge layer",
+   "ok": true,
+   "detail": "",
+   "evidence": {
+    "requests": 28,
+    "distinct": [
+     "/data/knowledge/",
+     "/data/main-mall/",
+     "/data/main-mall/v1.1/",
+     "/docs/phase-02-1/demo/",
+     "/src/mixui/"
+    ],
+    "modelRequests": 0
+   },
+   "ms": 27
+  }
+ ],
+ "engine": {
+  "name": "placement-engine",
+  "version": "1.0.0",
+  "phase": "04",
+  "resultSchema": "planting-intelligence/placement-result",
+  "resultVersion": "1.0.0",
+  "note": "Area fill, point pattern and row on real geometry, with the boundary policy of solvers.js (physical outline apart from internal lines). Used by the Composition workspace through src/place/project.js. No model is called and nothing is sent anywhere."
+ },
+ "site": {
+  "id": "ubc-main-mall-s3-5",
+  "dataVersion": "1.1.0"
+ },
+ "knowledge": "kb-7a960ebedad7",
+ "contract": "0.3.0",
+ "wallSeconds": 37.0,
+ "consoleErrors": [],
+ "byGate": {
+  "C · contract and assignments": "8/8",
+  "A · area fill": "10/10",
+  "P · point pattern": "4/4",
+  "R · row": "2/2",
+  "M · the Main Mall composition": "2/2",
+  "S · stale inputs": "1/1",
+  "B · boundary policy": "5/5",
+  "E · edits of a placed design": "6/6",
+  "T · trial, blocked and exhausted": "5/5",
+  "F · the Composition file and the schedule": "3/3",
+  "N · no network, no model": "1/1"
+ },
+ "ran": "2026-12-01 12:18:46",
+ "runner": "headless Chrome over CDP, 127.0.0.1 only",
+ "label": "Real Main Mall site model and demo beds, public knowledge seed alone, hand-written example mixes (not AI). Tests marked SYNTHETIC use made-up outlines, sizes or conditions and say so. No model was called; no ecological performance was validated."
+}

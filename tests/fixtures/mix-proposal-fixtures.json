@@ -1,0 +1,60 @@
+{
+ "format": "planting-intelligence/mix-proposal-fixtures",
+ "label": "TEST FIXTURES · complete mix proposals written offline for testing · NOT a live model response and NOT a planting recommendation",
+ "note": "Each entry is one submission in the shape of the tool `submitMixProposal` (src/mix/proposal.js), for one of the Main Mall review scenarios S1–S5. They were written during development, with the development agent, by reading the engine's own retrieval for that scenario; no model was called through the product and none of this was produced by the future live path. They exist to exercise the interface: roles a mix defines itself, proportions that are not a fixed ratio, structures that are not the course deck's four, several independent mixes in one submission, a row. Plant ids and claim ids are real ids of the knowledge base (the regional ones need the private regional layer). The design choices inside (who plays which role, the shares, the spacing) are test input and carry no horticultural authority. PUBLIC COPY: the submissions that name plants or records of the local knowledge layers (P-S1, P-S2, P-S3, P-S4) and the enrichment examples are left out; the complete file is in the private working copy.",
+ "fixtures": [
+  {
+   "id": "P-S5",
+   "scenario": "S5",
+   "intentFixture": "F3-tree-line",
+   "what": "a row of one species: no layers, a line as spatial input",
+   "submission": {
+    "proposals": [
+     {
+      "name": "Katsura row",
+      "rationale": "One species repeated along the path, for a calm line and the autumn leaf.",
+      "roles": [
+       {
+        "id": "row",
+        "name": "Row tree",
+        "required": true,
+        "knowledgeRefs": [
+         "struct:single-species-row#row"
+        ]
+       }
+      ],
+      "members": [
+       {
+        "ref": "T",
+        "plantId": "cercidiphyllum-japonicum",
+        "role": "row",
+        "proportion": {
+         "share": 1,
+         "of": "count"
+        }
+       }
+      ],
+      "placement": {
+       "pattern": "row",
+       "members": [
+        {
+         "ref": "T",
+         "spacing": {
+          "kind": "center_to_center_m",
+          "valueM": 8
+         },
+         "radiusM": 4,
+         "knowledgeRefs": [
+          "cercidiphyllum-japonicum:mature_spread:rhs01"
+         ],
+         "note": "the recorded spreads are apart (8 m to 18 m); 8 m is taken for a row"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "enrichment": []
+}

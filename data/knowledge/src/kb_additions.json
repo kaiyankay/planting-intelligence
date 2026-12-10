@@ -1,0 +1,26 @@
+{
+ "format": "planting-intelligence/kb-additions",
+ "version": "1.0.0",
+ "note": "Plants this project adds to the knowledge base in the Knowledge Base Expansion round (2026-12-06), by name only. The SELECTION is this project's: common Metro Vancouver / coastal Pacific Northwest landscape plants (street and park trees, native shrubs, groundcovers, ferns and grasses used in native and mixed plantings, and garden perennials widely planted in the region) that the 287-plant base lacked. Nothing is recorded about a plant by being listed here: identity, growth form and every attribute come from the sources tools/kb/ reads, and the selection basis written into the layer is computed from data (City of Vancouver inventory, VASCAN BC status, GBIF Metro Vancouver records) where any exists. Invasive plants are listed on purpose: the knowledge base must be able to say that a plant is invasive here.",
+ "plants": [
+  "Acer macrophyllum", "Acer rubrum", "Acer platanoides", "Acer campestre", "Carpinus betulus", "Fagus sylvatica", "Quercus rubra", "Quercus palustris",
+  "Liquidambar styraciflua", "Liriodendron tulipifera", "Cercis canadensis", "Cornus kousa", "Prunus serrulata", "Prunus cerasifera", "Styrax japonicus",
+  "Zelkova serrata", "Tilia cordata", "Thuja plicata", "Tsuga heterophylla", "Alnus rubra", "Betula papyrifera", "Picea sitchensis", "Pinus contorta",
+  "Amelanchier alnifolia", "Frangula purshiana", "Sorbus aucuparia", "Cornus florida", "Magnolia stellata", "Davidia involucrata",
+  "Berberis aquifolium", "Berberis nervosa", "Symphoricarpos albus", "Holodiscus discolor", "Philadelphus lewisii", "Physocarpus capitatus",
+  "Oemleria cerasiformis", "Spiraea douglasii", "Lonicera involucrata", "Sambucus racemosa", "Rubus parviflorus", "Ceanothus velutinus",
+  "Vaccinium parvifolium", "Sarcococca hookeriana", "Skimmia japonica", "Pieris japonica", "Viburnum davidii", "Hydrangea macrophylla",
+  "Hydrangea quercifolia", "Choisya ternata", "Lonicera pileata", "Nandina domestica", "Rosa rugosa", "Salvia rosmarinus", "Taxus baccata",
+  "Buxus sempervirens", "Ilex crenata", "Prunus laurocerasus", "Rhododendron macrophyllum", "Cytisus scoparius", "Rubus armeniacus",
+  "Heuchera micrantha", "Tellima grandiflora", "Tiarella trifoliata", "Asarum caudatum", "Aquilegia formosa", "Dicentra formosa", "Lupinus polyphyllus",
+  "Camassia quamash", "Allium cernuum", "Sisyrinchium idahoense", "Fragaria chiloensis", "Fragaria virginiana", "Oxalis oregana", "Maianthemum dilatatum",
+  "Vancouveria hexandra", "Achlys triphylla", "Solidago canadensis", "Erigeron glaucus", "Penstemon serrulatus", "Iris tenax", "Iris douglasiana",
+  "Geranium sanguineum", "Geranium macrorrhizum", "Alchemilla mollis", "Nepeta × faassenii", "Salvia nemorosa", "Rudbeckia fulgida", "Brunnera macrophylla",
+  "Helleborus orientalis", "Euphorbia amygdaloides", "Astrantia major", "Bistorta officinalis", "Hylotelephium spectabile", "Erica carnea", "Calluna vulgaris",
+  "Liriope muscari", "Ajuga reptans", "Vinca minor", "Cornus canadensis", "Linnaea borealis", "Prunella vulgaris", "Hosta sieboldiana",
+  "Athyrium filix-femina", "Adiantum aleuticum", "Dryopteris filix-mas", "Polypodium glycyrrhiza", "Matteuccia struthiopteris", "Dryopteris expansa",
+  "Festuca idahoensis", "Festuca roemeri", "Deschampsia cespitosa", "Elymus glaucus", "Carex obnupta", "Carex testacea", "Carex pansa", "Juncus patens",
+  "Hakonechloa macra", "Sesleria autumnalis", "Panicum virgatum", "Nassella tenuissima", "Molinia caerulea", "Festuca glauca", "Carex oshimensis",
+  "Pennisetum alopecuroides", "Calamagrostis brachytricha", "Luzula sylvatica"
+ ]
+}

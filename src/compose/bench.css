@@ -1,0 +1,136 @@
+/* Phase 04–05 · DESIGN IN CONTEXT · the workbench around one continuous canvas (src/compose/bench.js).
+   Everything floats over the site: a strip of tools at the left, the drawing controls at the top, one dock at the bottom,
+   the Inspector at the right only while something is selected. Paper, hairlines, the fonts of the product. */
+#app[data-bench="1"] #cmpwork { --wb-side: 14px; --wb-top: 12px; --wb-right: 284px; --dock-h: 124px; }
+#app[data-bench="1"] #cmpleft .palbox { display: none; }
+
+/* LEFT · tools */
+#app[data-bench="1"] #cmpbar { left: var(--wb-side); top: var(--wb-top); transform: none; flex-direction: column; gap: 2px; padding: 4px; border-radius: 12px; max-width: none; overflow: visible; background: rgba(255,255,255,.97); }
+#app[data-bench="1"] #cmpbar button { width: 34px; height: 34px; padding: 0; justify-content: center; border-radius: 9px; color: #55624f; }
+#app[data-bench="1"] #cmpbar button.dim { color: #b3bbae; }
+#app[data-bench="1"] #cmpbar button[aria-pressed="true"] { background: var(--dark); color: #fff; }
+#app[data-bench="1"] #cmpbar .tooldivider { width: auto; height: 1px; align-self: stretch; margin: 3px 5px; }
+#app[data-bench="1"] #cmpleft { left: calc(var(--wb-side) + 52px); top: var(--wb-top); width: 216px; max-height: calc(100% - var(--dock-h) - 2 * var(--wb-top) - 20px); gap: 8px; pointer-events: none; }
+#app[data-bench="1"] #cmpleft > * { pointer-events: auto; }
+#cmpopts { background: rgba(255,255,255,.97); border: 1px solid var(--hair, #DADCD6); border-radius: 12px; padding: 9px 10px 10px; display: flex; flex-direction: column; gap: 8px; font-size: 12px; color: #33402f; box-shadow: 0 2px 10px #273c2410; }
+#cmpopts[hidden] { display: none; }
+#cmpopts .op-head { display: flex; align-items: center; gap: 8px; min-width: 0; }
+#cmpopts .op-head > div { min-width: 0; flex: 1; display: flex; flex-direction: column; }
+#cmpopts .op-head strong { font-size: 12.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#cmpopts .op-head small { font-size: 10.5px; color: #6e7b6a; letter-spacing: .02em; }
+#cmpopts .op-sw { flex: none; width: 34px; height: 34px; border-radius: 8px; overflow: hidden; border: 1px solid #e3e8df; background: #fbfcf9; }
+#cmpopts .op-sw svg { width: 100%; height: 100%; display: block; }
+#cmpopts .op-x { all: unset; cursor: pointer; width: 20px; height: 20px; text-align: center; line-height: 20px; border-radius: 6px; color: #7a8676; font-size: 15px; } #cmpopts .op-x:hover { background: #f1f4ee; color: #26362d; }
+#cmpopts .op-row { display: grid; grid-template-columns: 58px 1fr auto; align-items: center; gap: 6px; font-size: 11px; color: #6e7b6a; }
+#cmpopts .op-row select { font: inherit; font-size: 11.5px; color: #26362d; border: 1px solid #d9e0d5; border-radius: 7px; padding: 4px 6px; background: #fff; min-width: 0; grid-column: 2 / 4; }
+#cmpopts .op-row input[type=range] { width: 100%; min-width: 0; accent-color: #496c40; }
+#cmpopts .op-row output { font-variant-numeric: tabular-nums; color: #26362d; font-size: 11px; }
+#cmpopts .op-check { display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: #4a5646; } #cmpopts .op-check input { accent-color: #496c40; }
+#cmpopts .op-hint { margin: 0; font-size: 11px; line-height: 1.45; color: #6e7b6a; }
+#cmpopts .op-acts { display: flex; gap: 6px; } #cmpopts .op-acts button { font: inherit; font-size: 11.5px; padding: 5px 10px; border-radius: 8px; border: 1px solid #d9e0d5; background: #fff; cursor: pointer; } #cmpopts .op-acts button.go { background: #496c40; border-color: #496c40; color: #fff; } #cmpopts .op-acts button:disabled { opacity: .45; cursor: default; }
+#cmpopts .op-link { all: unset; cursor: pointer; font-size: 11px; color: #496c40; text-decoration: underline; text-underline-offset: 2px; align-self: flex-start; }
+#app[data-bench="1"] #cmptree { max-height: none; flex: 0 1 auto; border-radius: 12px; box-shadow: 0 2px 10px #273c2410; }
+#app[data-bench="1"] #cmptree[hidden] { display: none; }
+
+/* TOP · the drawing */
+#app[data-bench="1"] #cmptools { left: 50%; right: auto; top: var(--wb-top); transform: translateX(-50%); display: flex; flex-direction: row; align-items: center; gap: 2px; padding: 3px; width: auto; max-width: calc(100% - 2 * (var(--wb-side) + 290px)); background: rgba(255,255,255,.97); border: 1px solid var(--hair, #DADCD6); border-radius: 999px; box-shadow: 0 2px 10px #273c2412; z-index: 6; }
+#app[data-bench="1"][data-cmptool="place"] #cmptools, #app[data-bench="1"] #cmpwork[data-insp="0"] #cmptools { max-width: calc(100% - 2 * (var(--wb-side) + 60px)); }
+#app[data-bench="1"] #cmptools .vb-g { display: flex; align-items: center; gap: 1px; }
+#app[data-bench="1"] #cmptools .vb-l { font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase; color: #8a9486; padding: 0 5px 0 9px; }
+#app[data-bench="1"] #cmptools button { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; color: #55624f; padding: 6px 10px; border-radius: 999px; white-space: nowrap; width: auto; }
+#app[data-bench="1"] #cmptools button:hover:not(:disabled) { background: #f1f4ee; color: #26362d; }
+#app[data-bench="1"] #cmptools button.on { background: var(--dark, #344b36); color: #fff; }
+#app[data-bench="1"] #cmptools button:disabled { opacity: .4; cursor: default; }
+#app[data-bench="1"] #cmptools button:focus-visible, #app[data-bench="1"] #cmpbar button:focus-visible, #cmpdock button:focus-visible, #cmpdock [role=button]:focus-visible { outline: 2px solid #789b68; outline-offset: 1px; }
+#app[data-bench="1"] #cmptools button svg { width: 15px; height: 15px; }
+#app[data-bench="1"] #cmptools .vb-sep { width: 1px; align-self: stretch; margin: 4px 4px; background: #e1e5dd; }
+#app[data-bench="1"] #cmptools .vb-more { position: absolute; right: 0; top: calc(100% + 6px); min-width: 196px; padding: 8px; display: flex; flex-direction: column; gap: 2px; background: #fff; border: 1px solid #dadcd6; border-radius: 12px; box-shadow: 0 8px 24px #273c2420; }
+#app[data-bench="1"] #cmptools .vb-sec { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 2px 4px 8px; font-size: 11px; color: #6e7b6a; border-bottom: 1px solid #edf0ea; margin-bottom: 4px; }
+#app[data-bench="1"] #cmptools .vb-sec .seg { display: inline-flex; border: 1px solid #d9e0d5; border-radius: 999px; padding: 1px; } #app[data-bench="1"] #cmptools .vb-sec .seg button { padding: 3px 10px; }
+#app[data-bench="1"] #cmptools .vb-check { border-radius: 8px; width: 100%; padding: 6px 8px; } #app[data-bench="1"] #cmptools .vb-check i { width: 14px; font-style: normal; color: #496c40; }
+#app[data-bench="1"] #cmptools .vb-note { font-size: 10.5px; color: #8a7a4a; padding: 6px 8px 2px; }
+#app[data-bench="1"] #cmptrial { top: calc(var(--wb-top) + 46px); z-index: 6; max-width: calc(100% - 2 * (var(--wb-side) + 60px)); }
+/* GATE B · with the Inspector open the trial bar keeps to the plan beside it (between the tool rail and the Inspector) */
+#app[data-bench="1"] #cmpwork[data-insp="1"] #cmptrial { left: calc((100% - var(--wb-right) - var(--wb-side) + 66px) / 2); max-width: calc(100% - var(--wb-right) - var(--wb-side) - 66px - 20px); }
+#app[data-bench="1"] #cmpwork[data-insp="1"]:has(#cmpopts:not([hidden])) #cmptrial { left: calc((100% - var(--wb-right) - var(--wb-side) + 270px) / 2); max-width: calc(100% - var(--wb-right) - var(--wb-side) - 270px - 20px); }
+
+/* RIGHT · the Inspector, while something is selected */
+#app[data-bench="1"] #cmpright { top: var(--wb-top); right: var(--wb-side); width: var(--wb-right); max-height: calc(100% - var(--dock-h) - 2 * var(--wb-top) - 16px); border-radius: 12px; box-shadow: 0 2px 12px #273c2414; }
+#app[data-bench="1"] #cmpright[hidden] { display: none; }
+#app[data-bench="1"] #cmpright .inspector { position: relative; overflow: auto; }
+#app[data-bench="1"] #cmpright .insp-x { all: unset; position: absolute; right: 8px; top: 8px; width: 22px; height: 22px; text-align: center; line-height: 22px; border-radius: 6px; cursor: pointer; color: #7a8676; font-size: 16px; z-index: 2; } #app[data-bench="1"] #cmpright .insp-x:hover { background: #f1f4ee; color: #26362d; }
+
+/* BOTTOM · the dock */
+#cmpdock { position: absolute; left: var(--wb-side); right: var(--wb-side); bottom: 12px; z-index: 5; pointer-events: auto; background: rgba(255,255,255,.975); border: 1px solid var(--hair, #DADCD6); border-radius: 14px; box-shadow: 0 4px 18px #273c2414; display: flex; flex-direction: column; min-width: 0; font-size: 12px; color: #26362d; }
+#cmpdock .dk-head { display: flex; align-items: center; gap: 14px; padding: 6px 10px 5px 8px; border-bottom: 1px solid #edf0ea; min-width: 0; }
+#cmpdock .dk-tabs { display: inline-flex; gap: 2px; flex: none; }
+#cmpdock .dk-tabs button { all: unset; cursor: pointer; font-size: 12px; font-weight: 600; letter-spacing: .01em; color: #7a8676; padding: 5px 11px; border-radius: 999px; }
+#cmpdock .dk-tabs button.on { color: #26362d; background: #eef2ea; }
+#cmpdock .dk-time { display: flex; align-items: center; gap: 8px; margin-left: auto; min-width: 0; }
+#cmpdock .dk-play { all: unset; cursor: pointer; width: 24px; height: 24px; border-radius: 50%; text-align: center; line-height: 24px; font-size: 9px; color: #fff; background: #496c40; flex: none; }
+#cmpdock .dk-months { position: relative; width: 252px; flex: none; height: 26px; }
+#cmpdock .dk-months input[type=range] { position: absolute; left: 6px; right: 6px; width: calc(100% - 12px); top: -2px; margin: 0; height: 12px; accent-color: #496c40; opacity: .9; }
+#cmpdock .dk-ml { position: absolute; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(12, 1fr); }
+#cmpdock .dk-ml button { all: unset; cursor: pointer; text-align: center; font-size: 9.5px; letter-spacing: .04em; color: #98a294; line-height: 13px; border-radius: 4px; }
+#cmpdock .dk-ml button.on { color: #26362d; font-weight: 700; }
+#cmpdock .dk-flower { font-size: 10.5px; color: #7a8676; white-space: nowrap; min-width: 104px; }
+#cmpdock .dk-stats { display: flex; align-items: baseline; gap: 12px; font-size: 11px; color: #6e7b6a; white-space: nowrap; flex: none; padding-left: 12px; border-left: 1px solid #edf0ea; }
+#cmpdock .dk-check { font: inherit; font-size: 10.5px; padding: 3px 8px; border-radius: 999px; border: 1px solid #dfe3da; background: #fff; color: #6e7b6a; cursor: pointer; align-self: center; } #cmpdock .dk-check:hover, #cmpdock .dk-check[aria-pressed="true"] { border-color: #b9c2b1; color: #26362d; background: #f4f6f1; }
+#cmpdock .dk-stats b { font-size: 13px; font-weight: 600; color: #26362d; font-variant-numeric: tabular-nums; } #cmpdock .dk-stats .tr b { color: #8a6a1e; }
+#cmpdock .dk-ask { all: unset; cursor: pointer; font-size: 11px; color: #55624f; padding: 4px 10px; border: 1px solid #d9e0d5; border-radius: 999px; white-space: nowrap; flex: none; } #cmpdock .dk-ask.on, #cmpdock .dk-ask:hover { background: #f1f4ee; color: #26362d; }
+#cmpdock .dk-body { min-width: 0; }
+#cmpdock .dk-row { display: flex; align-items: stretch; gap: 8px; padding: 8px 10px 9px; overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; scrollbar-color: #d5dbd0 transparent; min-height: 66px; }
+#cmpdock .dk-card { flex: none; width: 188px; display: flex; align-items: center; gap: 9px; padding: 6px 8px 6px 6px; border: 1px solid #e3e8df; border-radius: 11px; background: #fff; cursor: pointer; position: relative; transition: border-color .12s, box-shadow .12s; }
+#cmpdock .dk-card:hover { border-color: #b9c6b2; box-shadow: 0 2px 8px #273c2410; }
+#cmpdock .dk-card.on { border-color: #344b36; box-shadow: inset 0 0 0 1px #344b36; background: #f7f9f4; }
+#cmpdock .dk-card.draft { background: #fafaf7; border-style: dashed; } #cmpdock .dk-card.draft .swatch, #cmpdock .dk-card.draft strong { opacity: .55; }
+#cmpdock .dk-card .swatch { flex: none; width: 50px; height: 50px; border-radius: 8px; border: 1px solid #e9ede5; background: #fbfcf9; }
+#cmpdock .dk-m { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 2px; }
+#cmpdock .dk-m strong { font-size: 12px; font-weight: 600; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+#cmpdock .dk-m small { font-size: 10.5px; color: #6e7b6a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#cmpdock .dk-k { letter-spacing: .06em; text-transform: uppercase; font-size: 9.5px; color: #496c40; font-weight: 600; }
+#cmpdock .rw { color: #9a6a2a; }
+#cmpdock .dk-i { all: unset; cursor: pointer; position: absolute; right: 5px; top: 4px; width: 16px; height: 16px; border-radius: 50%; text-align: center; line-height: 16px; font-size: 10px; font-style: italic; font-family: var(--font-ui); font-style: italic; color: #98a294; } #cmpdock .dk-i:hover { background: #eef2ea; color: #26362d; }
+#cmpdock .dk-div { flex: none; width: 1px; background: #e6eae2; margin: 4px 2px; }
+#cmpdock .dk-new { all: unset; cursor: pointer; flex: none; align-self: center; font-size: 11.5px; color: #496c40; padding: 8px 12px; border: 1px dashed #c4cfbe; border-radius: 11px; white-space: nowrap; } #cmpdock .dk-new:hover { background: #f4f7f0; }
+#cmpdock .dk-empty { display: flex; align-items: center; gap: 14px; padding: 16px 14px; color: #6e7b6a; font-size: 12px; } #cmpdock .dk-empty button { font: inherit; font-size: 12px; padding: 6px 12px; border-radius: 8px; border: 0; background: #496c40; color: #fff; cursor: pointer; }
+#cmpdock .dk-lead { flex: none; width: 176px; display: flex; flex-direction: column; justify-content: center; gap: 2px; padding: 0 10px 0 4px; border-right: 1px solid #edf0ea; }
+#cmpdock .dk-lead strong { font-size: 12.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#cmpdock .dk-lead small { font-size: 10.5px; color: #6e7b6a; line-height: 1.35; } #cmpdock .dk-lead small b { color: #26362d; font-weight: 600; }
+#cmpdock .dk-lead .dk-scope { color: #496c40; }
+#cmpdock .dk-plant { flex: none; width: 168px; display: flex; align-items: flex-start; gap: 7px; padding: 6px 6px 5px 8px; border: 1px solid #e9ede5; border-radius: 11px; background: #fff; position: relative; }
+#cmpdock .dk-plant.ro { width: auto; min-width: 116px; max-width: 170px; align-items: center; }
+#cmpdock .dk-plant .dot { flex: none; width: 11px; height: 11px; border-radius: 50%; margin-top: 2px; box-shadow: inset 0 0 0 1px #00000018; }
+#cmpdock .dk-plant strong { -webkit-line-clamp: 1; padding-right: 30px; } #cmpdock .dk-plant.ro strong { padding-right: 0; }
+#cmpdock .dk-plant small b { color: #26362d; font-weight: 600; font-variant-numeric: tabular-nums; } #cmpdock .dk-plant em { font-style: normal; font-size: 10px; } #cmpdock .dk-plant em.up { color: #3f7a45; } #cmpdock .dk-plant em.dn { color: #a5523c; }
+#cmpdock .dk-fl { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #c98aa6; margin-left: 5px; vertical-align: 1px; }
+#cmpdock .dk-share { display: grid; grid-template-columns: 1fr 34px; align-items: center; gap: 4px; margin-top: 1px; } #cmpdock .dk-share input { width: 100%; min-width: 0; height: 12px; margin: 0; accent-color: #496c40; } #cmpdock .dk-share output { font-size: 10.5px; text-align: right; font-variant-numeric: tabular-nums; color: #26362d; }
+#cmpdock .dk-pa { position: absolute; right: 4px; top: 3px; display: flex; gap: 1px; opacity: 0; transition: opacity .12s; } #cmpdock .dk-plant:hover .dk-pa, #cmpdock .dk-plant:focus-within .dk-pa { opacity: 1; }
+#cmpdock .dk-pa button { all: unset; cursor: pointer; width: 17px; height: 17px; text-align: center; line-height: 17px; border-radius: 5px; font-size: 11px; color: #6e7b6a; background: #f4f6f1; } #cmpdock .dk-pa button:hover { background: #e4eadf; color: #26362d; } #cmpdock .dk-pa button:disabled { opacity: .35; cursor: default; }
+#cmpdock .dk-acts { flex: none; display: flex; align-items: center; gap: 6px; padding-left: 8px; margin-left: auto; border-left: 1px solid #edf0ea; position: sticky; right: 0; background: linear-gradient(90deg, #ffffff00, #fff 14px); }
+#cmpdock .dk-acts button { font: inherit; font-size: 11.5px; padding: 5px 10px; border-radius: 8px; border: 1px solid #d9e0d5; background: #fff; color: #33402f; cursor: pointer; white-space: nowrap; } #cmpdock .dk-acts button:hover:not(:disabled) { background: #f4f7f0; } #cmpdock .dk-acts button.primary { background: #496c40; border-color: #496c40; color: #fff; } #cmpdock .dk-acts button:disabled { opacity: .4; cursor: default; }
+#cmpdock .dk-edit { display: flex; gap: 6px; } #cmpdock .dk-edit[hidden] { display: none; }
+#cmpdock .dk-field { display: flex; align-items: center; gap: 5px; font-size: 11px; color: #6e7b6a; } #cmpdock .dk-field select, #cmpdock .dk-field input { font: inherit; font-size: 11.5px; color: #26362d; border: 1px solid #d9e0d5; border-radius: 7px; padding: 4px 6px; background: #fff; width: 62px; } #cmpdock .dk-field i { font-style: normal; }
+
+/* the line of help and the sums stand over the dock; the command bar opens only when asked for */
+#app[data-bench="1"] #cmpnote { bottom: calc(var(--dock-h) + 22px); width: min(620px, calc(100% - 2 * (var(--wb-side) + 60px))); }
+#app[data-bench="1"] #cmpwork[data-insp="1"] #cmpnote { left: calc((100% - var(--wb-right) - var(--wb-side) + 66px) / 2); width: min(620px, calc(100% - var(--wb-right) - var(--wb-side) - 66px - 20px)); }   /* GATE B · beside the Inspector, not under it */
+#app[data-bench="1"] #cmpnote .cmdbar[hidden] { display: none; }
+#app[data-bench="1"] .cx.toast { bottom: calc(var(--dock-h) + 64px); }
+#app[data-bench="1"] #cmpnote .view-note:empty { display: none; }
+
+@media (max-width: 1280px) { #cmpdock .dk-flower { display: none; } #cmpdock .dk-months { width: 216px; } #app[data-bench="1"] #cmpwork { --wb-right: 268px; } }
+@media (max-width: 1100px) { #app[data-bench="1"] #cmptools .vb-l { display: none; } #app[data-bench="1"] #cmptools button span { display: none; } #cmpdock .dk-stats span:nth-child(2) { display: none; } #cmpdock .dk-months { width: 180px; } #cmpdock .dk-head { gap: 9px; } #app[data-bench="1"] #cmpleft { width: 196px; } #app[data-bench="1"] #cmptools { max-width: calc(100% - 2 * (var(--wb-side) + 250px)); } }
+@media (max-width: 900px) { #app[data-bench="1"] #cmptools { display: flex; } #cmpdock .dk-ask { display: none; } }
+
+/* THE COMPOSITION EXAMPLE · its own project space */
+#examplebuild { position: fixed; left: 50%; top: 150px; transform: translateX(-50%); z-index: 60; width: min(400px, calc(100vw - 40px)); padding: 14px 18px 13px; display: flex; flex-direction: column; gap: 8px; background: rgba(255,255,255,.985); border: 1px solid #dadcd6; border-radius: 14px; box-shadow: 0 16px 48px #1f2e1c26; font-size: 12.5px; color: #26362d; }
+#examplebuild[hidden] { display: none; }
+#examplebuild strong { font-size: 14px; font-weight: 600; } #examplebuild span { color: #55624f; min-height: 1.3em; } #examplebuild small { color: #7a8676; line-height: 1.45; font-size: 11px; }
+#examplebuild .bar { display: block; height: 3px; border-radius: 2px; background: #e8ece4; overflow: hidden; } #examplebuild .bar b { display: block; height: 100%; background: #496c40; transition: width .25s; }
+#examplebuild button { align-self: flex-start; font: inherit; font-size: 12px; padding: 6px 12px; border-radius: 8px; border: 0; background: #496c40; color: #fff; cursor: pointer; }
+.pitop .spaceback { font-size: 11.5px; color: #496c40; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; margin-right: 4px; }
+.pitop[data-space] .brand small { color: #496c40; }
+#intro a.way.example { text-decoration: none; border-style: dashed; background: #fbfcf9; } #intro a.way.example:hover { border-color: #9fb394; }
+/* GATE B · the one Apply / Discard of a trial stays in reach while its Inspector panel is scrolled (short windows) */
+#app[data-bench="1"] #cmpinsp .section.refine > .inline:has(> [data-act="refineApply"], > [data-act="heldApply"]) { position: sticky; bottom: -12px; z-index: 1; margin-bottom: -12px; padding: 8px 0 12px; background: #fff; box-shadow: 0 -8px 10px -8px #273c2426; }

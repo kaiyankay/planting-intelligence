@@ -1,0 +1,180 @@
+{
+ "knowledgeRevision": "kb-7a960ebedad7",
+ "inputs": {
+  "oldBase": {
+   "repo": "kaiyankay/Generative-Planting",
+   "file": "knowledge/data/seed.json",
+   "copy": "public",
+   "baseVersion": "base-965bbf84fc2f",
+   "sha256": "b7244f2a2eb42082eb2c2008f566ff5d36021dde0b171a18b4b542a4ba2d4c77",
+   "plantingDbSha": "d5771049d06c5d0e8b68614613655cd15cd6ea43"
+  },
+  "compositionStructures": "4b682390e91030bbdfb52735421ba9f08a09756ca0ac6dfb13890b4dd8391a03",
+  "valueTyping": "86219ec8d183f37950bd1774aa6d06f04d5ce40ab70d8d409c8a27b740e27110",
+  "surveyCandidates": "f1a434ca65d09df97a8f24c4a9733ec1b87644e2cecbec051597cca4d88aaf54"
+ },
+ "before": {
+  "oldBase": {
+   "entities": 763,
+   "entitiesByType": {
+    "concept": 440,
+    "cultivar": 103,
+    "dataset": 2,
+    "plant": 182,
+    "planting_system": 8,
+    "role": 26,
+    "topic": 2
+   },
+   "records": 1083,
+   "recordsActive": 1050,
+   "relations": 752,
+   "sources": 55,
+   "datasets": 1,
+   "aiChecks": 534
+  },
+  "supplement": "not in the seed since R1: a private layer, see make_supplement.py",
+  "structures": 5,
+  "surveyCandidateNames": 54
+ },
+ "after": {
+  "plants": 287,
+  "plantsByProfile": {
+   "candidate": 34,
+   "cultivar_label": 8,
+   "profiled": 10,
+   "recipe_only": 235
+  },
+  "plantsByForm": {
+   "None": 45,
+   "bulb": 30,
+   "fern": 2,
+   "forb": 127,
+   "grass": 39,
+   "sedge": 3,
+   "shrub": 32,
+   "tree": 9
+  },
+  "claims": 772,
+  "claimsActive": 761,
+  "claimsByLayer": {
+   "Phase 02A": 45,
+   "planting-db claim": 615,
+   "planting-db relation": 19,
+   "survey candidate": 39,
+   "survey candidate 2026-11-30": 54
+  },
+  "claimsByField": {
+   "behaviour_with_others": 23,
+   "ecological_value": 41,
+   "exposure": 50,
+   "form": 8,
+   "growth_rate": 10,
+   "habit": 19,
+   "hardiness_zone": 32,
+   "has_observation": 38,
+   "has_water_guidance": 2,
+   "has_water_rule": 5,
+   "in_vancouver_street_tree_list": 3,
+   "invasive_status": 10,
+   "landscape_use": 29,
+   "local_mature_size": 25,
+   "long_term_performance": 12,
+   "maintenance_level": 15,
+   "mature_height": 54,
+   "mature_spread": 23,
+   "names_companions_outside_db": 19,
+   "pest_susceptibility": 17,
+   "practitioner_note": 6,
+   "resistances": 28,
+   "seasonal_interest": 65,
+   "selection_reason": 33,
+   "soil_type": 35,
+   "survey_mention": 54,
+   "texture": 8,
+   "time_to_intended_size": 21,
+   "toxicity": 9,
+   "vancouver_context": 41,
+   "water_drainage": 37
+  },
+  "claimsByPlace": {
+   "None": 112,
+   "place:bc": 54,
+   "place:city_of_vancouver": 37,
+   "place:global": 11,
+   "place:illinois": 38,
+   "place:north_america": 91,
+   "place:pnw": 59,
+   "place:st_louis": 96,
+   "place:uk": 137,
+   "place:vancouver": 67,
+   "place:willamette_valley": 70
+  },
+  "relations": 41,
+  "relationsByType": {
+   "co_listed": 15,
+   "companion": 1,
+   "companion (retired)": 22,
+   "competes": 1,
+   "layered_under": 2
+  },
+  "recipes": 8,
+  "recipeMembers": 298,
+  "recipeRoles": 26,
+  "structures": 5,
+  "sources": 58,
+  "places": 13,
+  "newSurveyCandidates": [
+   "cand:acer-circinatum",
+   "cand:aster-subspicata",
+   "cand:fuchsia-magellanica"
+  ],
+  "mergedDuplicates": [
+   {
+    "kept": "taxon:stewartia-pseudocamellia",
+    "dropped": "stewartia-pseudocamellia",
+    "name": "Stewartia pseudocamellia",
+    "droppedLayer": "survey candidate"
+   }
+  ],
+  "typedValues": 9
+ },
+ "mapping": {
+  "records -> claims": 718,
+  "records -> relations": 41,
+  "records -> recipe members (fills_role)": 298,
+  "records -> recipe roles (has_role)": 26
+ },
+ "notMigrated": {
+  "entities": {
+   "concept": 440,
+   "dataset": 2,
+   "planting_system": 8,
+   "role": 26,
+   "topic": 2,
+   "why": "ontology concepts, datasets, topics and roles are not plant entities; concept labels stay on each claim value (value_label), recipe roles are inside each recipe"
+  },
+  "relationsOfTheOldBase": {
+   "classified_as (documented)": 10,
+   "corresponds_to (derived)": 7,
+   "cultivar_of (derived)": 14,
+   "cultivar_of (documented)": 8,
+   "has_origin (documented)": 10,
+   "in_family (documented)": 9,
+   "in_genus (documented)": 10,
+   "in_height_band (derived)": 105,
+   "is_growth_form (derived)": 10,
+   "maps_to (derived)": 20,
+   "narrower_than (documented)": 95,
+   "occupies_layer (derived)": 15,
+   "part_of (documented)": 338,
+   "requires_trait (documented)": 19,
+   "suited_for (candidate)": 42,
+   "suited_for (derived)": 33,
+   "typically_formed_by (documented)": 7,
+   "why": "ontology hierarchy and the rule-derived links (KG-R1/R2/R4/R5 height bands, suited_for, occupies_layer) are not copied: this engine derives relations from the claims on demand, with their supporting ids; growth form, origin and cultivar_of are read into the plant entity"
+  },
+  "aiChecks": "an earlier model's reading of each source; not verification and not used by the engine",
+  "datasets": "Robertson 1929 rows are restricted and absent from the public copy; the 38 per-plant leads are kept as claims (has_observation)",
+  "personalLayer": "the old workspace keeps personal records in each browser (IndexedDB); none exists in any repository, so none was migrated. A workspace file exported from the old page can be read by src/mix/store.js importLegacyWorkspace()."
+ }
+}

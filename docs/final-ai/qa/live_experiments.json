@@ -1,0 +1,1511 @@
+{
+ "format": "planting-intelligence/live-experiments",
+ "ran": "2026-12-01",
+ "model": "claude-sonnet-5-5 (the model string of every one of the 47 replies)",
+ "apiVersion": "2026-10-21",
+ "label": "REAL MODEL OUTPUT. Every closing text and tool call below came from Claude through the local server; nothing was written by hand or replayed. Inputs were typed with real key events into the page; clicks are real mouse events (headless Chrome). Knowledge used: the tracked public seed only; site data: the public Main Mall model; the experience and preference of Experiment 04 are synthetic test input. Reviewed before publication; the raw trace stays local.",
+ "totals": {
+  "requests": 47,
+  "failedProviderRequests": 0,
+  "inputTokens": 128,
+  "outputTokens": 18241,
+  "cacheReadTokens": 562728,
+  "cacheWriteTokens": 361896,
+  "estimatedCostUsd": 1.1437,
+  "budget": "50 requests / US$ 5.00, cumulative, never reset",
+  "prices": "US$ per million tokens: input 2.00, output 10.00, cache read 0.10, cache write 2.50"
+ },
+ "promptVersions": {
+  "1.0.0": "smoke test and the first run of Experiment 01",
+  "1.0.1": "after the first live turn: knowledge a mix lacks is handed in with the proposal; the closing text is a short plain note",
+  "1.0.2": "a preview is prepared, not asked about (everything from the third run of Experiment 01 on)"
+ },
+ "turns": [
+  {
+   "n": 1,
+   "what": "Task F smoke test",
+   "input": "Smoke test. Without calling any tool, answer in one short sentence: how many square metres is the scope I am asking about?",
+   "requests": 1,
+   "result": "HTTP 200, model claude-sonnet-5-5, usage read, ledger 1 of 50. Answer: 103.4 m² across 4 beds (correct)."
+  },
+  {
+   "n": 2,
+   "what": "Experiment 01, first run (prompt 1.0.0)",
+   "input": "I want a naturalistic planting with grasses, seasonal flowers and low maintenance.",
+   "requests": 4,
+   "toolCalls": [
+    [
+     1,
+     "submitInterpretation"
+    ],
+    [
+     1,
+     "retrieveForIntent"
+    ],
+    [
+     1,
+     "readCompositionKnowledge"
+    ],
+    [
+     2,
+     "readPlant x3"
+    ],
+    [
+     3,
+     "submitMixProposal"
+    ]
+   ],
+   "result": "One draft, \"Naturalistic grass and yarrow drift\": Carex muskingumensis Little Midge 40 %, Andropogon gerardii 20 %, Achillea millefolium 40 % of the ground; radii and spacings chosen by the model. Engine: provisional; fits only part of the scope. Found: the closing text was long Markdown and flooded the note under the bar; the model offered statements instead of handing them in. Both fixed (prompt 1.0.1, plain note)."
+  },
+  {
+   "n": 3,
+   "what": "the smoke test sent a second time by a fault of the test driver (a restart re-ran answered commands)",
+   "requests": 1,
+   "result": "counted; driver fixed"
+  },
+  {
+   "n": 4,
+   "what": "Experiment 01, second run (prompt 1.0.1), sent by the same driver fault",
+   "requests": 3,
+   "toolCalls": [
+    [
+     1,
+     "submitInterpretation"
+    ],
+    [
+     1,
+     "retrieveForIntent"
+    ],
+    [
+     1,
+     "readCompositionKnowledge"
+    ],
+    [
+     2,
+     "submitMixProposal"
+    ],
+    [
+     2,
+     "previewKnowledge x2"
+    ]
+   ],
+   "result": "Same three plants (50 / 20 / 30 %), eight pending statements handed in with the proposal, a plain closing note of about 80 words. This run was taken through To confirm, My Palette and Composition: 163 plants on four beds; two beds were underfilled because Andropogon (full sun by the accepted statement) does not fit their light, and the page said so. Reload: same plants, same places."
+  },
+  {
+   "n": 5,
+   "what": "follow-up: the designer asks for the statements again",
+   "input": "Please hand me your size and light statements for the two grasses again, so that I can confirm them.",
+   "requests": 3,
+   "stop": "end",
+   "error": null,
+   "toolCalls": [
+    [
+     1,
+     "readMix",
+     true
+    ],
+    [
+     2,
+     "previewKnowledge",
+     true
+    ],
+    [
+     2,
+     "previewKnowledge",
+     true
+    ]
+   ],
+   "usage": {
+    "input": 8,
+    "output": 1184,
+    "cacheRead": 28942,
+    "cacheWrite": 20272
+   },
+   "seconds": 10.6,
+   "closingText": "Both grasses now have their size and light statements ready for you to confirm. They are my own unsourced statements, and nothing is computed from them until you accept them. Carex 'Little Midge' is about 0.2–0.3 m tall, spreads 0.3–0.5 m, and takes part shade to sun in moist to average soil. Andropogon gerardii is about 1.2–2.0 m tall, spreads 0.6–0.9 m, and needs full sun in average to dry soil. If you accept them, the engine reads both grasses as fitting only part of the scope, since Andropogon needs full sun and some beds get little. Soil is still unknown everywhere."
+  },
+  {
+   "n": 6,
+   "what": "Experiment 02, first ask (prompt 1.0.1): the model read the real crown cover and asked before preparing an edit",
+   "input": "I like this mix, but I want to use it under the existing trees.",
+   "requests": 2,
+   "stop": "end",
+   "error": null,
+   "toolCalls": [
+    [
+     1,
+     "readMixContext",
+     true
+    ]
+   ],
+   "usage": {
+    "input": 6,
+    "output": 245,
+    "cacheRead": 15342,
+    "cacheWrite": 15990
+   },
+   "seconds": 6.1,
+   "closingText": "Part of the scope lies under tree crowns: about 20.2 m² of the 103.4 m². Soil there is unknown, and root zones are not verified.\n\nThe mix as it stands is a poor match for that part. Andropogon gerardii needs full sun, and yarrow is known not to fit the low-light areas. Only the sedge matrix is a reasonable candidate under crowns, as it tolerates part shade. I can prepare an edit for the crown area. It would keep the sedge, replace or reduce the sun-lovers, and use shade-tolerant grasses and flowers. Do you want that, or do you want to keep the mix unchanged and take the mismatch?",
+   "found": "Asking costs a turn for something that is only a preview. Prompt 1.0.2: prepare the preview, let the review be the question."
+  },
+  {
+   "n": 7,
+   "what": "Experiment 01 third run + Experiment 03 (a plant the base does not hold, in a FIRST proposal), prompt 1.0.2",
+   "input": "I want a naturalistic planting with grasses, seasonal flowers and low maintenance. You may suggest plants that are not in the knowledge base yet where they fit better.",
+   "requests": 4,
+   "stop": "end",
+   "error": null,
+   "toolCalls": [
+    [
+     1,
+     "submitInterpretation",
+     true
+    ],
+    [
+     1,
+     "retrieveForIntent",
+     true
+    ],
+    [
+     2,
+     "resolvePlant",
+     true
+    ],
+    [
+     2,
+     "resolvePlant",
+     true
+    ],
+    [
+     3,
+     "submitMixProposal",
+     true
+    ],
+    [
+     3,
+     "previewKnowledge",
+     true
+    ],
+    [
+     3,
+     "previewKnowledge",
+     true
+    ],
+    [
+     3,
+     "previewKnowledge",
+     true
+    ]
+   ],
+   "usage": {
+    "input": 10,
+    "output": 2667,
+    "cacheRead": 59412,
+    "cacheWrite": 30748
+   },
+   "seconds": 20.5,
+   "closingText": "I've drafted one meadow-style mix: Deschampsia 'Goldtau' as the grass matrix, a Carex sedge for the shadier parts, and yarrow plus Camassia quamash for flowers. The draft is held until you confirm adding Camassia, which the knowledge base doesn't have. The engine reports it as fitting only part of the scope, because yarrow is known not to fit on part of it. Soil is unknown, and the grasses and Camassia have no regional record. The radii and spacings are my choices for you to confirm, and so are my statements on light, water and size.",
+   "held": {
+    "id": "held.1",
+    "newPlants": [
+     {
+      "name": "Camassia quamash",
+      "plantId": "my:camassia-quamash"
+     }
+    ],
+    "mixes": [
+     "Naturalistic grass and flower meadow"
+    ]
+   },
+   "toConfirm": "TO CONFIRM\n\nPrepared by the model · checked by the engine · nothing is applied until you say so\n\nA proposal with a new plant\n\nNew to the knowledge base. Confirming adds each as a provisional name in your own layer; the shared base is not changed.\n\nCamassia quamash\nprovisional name · identity not reviewed\nWhat the mix would need to know about them\nCamassia quamash · light Full sun to part shade\nmodel statement · no source · not verified\nCamassia quamash · soil moisture Moist in spring, drier in summer\nmodel statement · no source · not verified\nCamassia quamash · height About 0.3-0.6 m\nmodel statement · no source · not verified\nCamassia quamash · spread About 0.1-0.2 m\nmodel statement · no source · not verified\n\nA tick accepts a statement to work with. It stays unverified. Unticked statements are kept as pending and nothing is computed from them.\n\nThe mixes, as they would be\nNaturalistic grass and flower meadow \nSizes provisional\nKnown not to fit on part of the scope\nConfirm and show the mixes\nDiscard\nStatements about plants\nDeschampsia cespitosa 'Goldtau' · light Full sun to part shade\nmodel statement · no source · not verified\nDeschampsia cespitosa 'Goldtau' · soil moisture Average to moist\nmodel statement · no source · not verified\nDeschampsia cespitosa 'Goldtau' · height About [figure withheld] in flower\nmodel statement · no source · not verified\nDeschampsia cespitosa 'Goldtau' · spr"
+  },
+  {
+   "n": "7a",
+   "what": "the designer confirms (no request): statements accepted, Camassia quamash added as a provisional name, the mix built and validated; parameters confirmed; My Palette; Composition",
+   "mix": {
+    "rationale": "A grass matrix of tufted hair grass with a sedge for the shadier parts, threaded with yarrow and camas for seasonal flowers. Few species, cut back once a year, to keep upkeep low.",
+    "roles": [
+     {
+      "id": "matrix",
+      "name": "Grass matrix",
+      "required": true,
+      "knowledgeRefs": []
+     },
+     {
+      "id": "flower",
+      "name": "Seasonal flowers",
+      "required": true,
+      "knowledgeRefs": []
+     },
+     {
+      "id": "shade",
+      "name": "Shade-edge sedge",
+      "required": false,
+      "knowledgeRefs": []
+     }
+    ],
+    "members": [
+     {
+      "name": "Deschampsia cespitosa 'Goldtau'",
+      "role": "Grass matrix",
+      "share": 0.4,
+      "of": "cover",
+      "basis": "dominant matrix",
+      "radiusM": 0.3,
+      "heightM": 0.7,
+      "spacing": {
+       "kind": "center_to_center_m",
+       "valueM": 0.6
+      },
+      "basisKinds": {
+       "heightM": "claim_derived",
+       "radiusM": "model_proposed",
+       "spacing": "model_proposed",
+       "clusterRadiusM": "unknown",
+       "weight": "size_derived"
+      }
+     },
+     {
+      "name": "Achillea millefolium",
+      "role": "Seasonal flowers",
+      "share": 0.25,
+      "of": "cover",
+      "basis": "long-flowering forb, June to November on record",
+      "radiusM": 0.3,
+      "heightM": 0.9,
+      "spacing": {
+       "kind": "center_to_center_m",
+       "valueM": 0.6
+      },
+      "basisKinds": {
+       "heightM": "claim_derived",
+       "radiusM": "model_proposed",
+       "spacing": "model_proposed",
+       "clusterRadiusM": "unknown",
+       "weight": "size_derived"
+      }
+     },
+     {
+      "name": "Camassia quamash",
+      "role": "Seasonal flowers",
+      "share": 0.15,
+      "of": "cover",
+      "basis": "spring flowering layer",
+      "radiusM": 0.1,
+      "heightM": 0.45,
+      "spacing": {
+       "kind": "center_to_center_m",
+       "valueM": 0.25
+      },
+      "basisKinds": {
+       "heightM": "claim_derived",
+       "radiusM": "model_proposed",
+       "spacing": "model_proposed",
+       "clusterRadiusM": "unknown",
+       "weight": "size_derived"
+      }
+     },
+     {
+      "name": "Carex muskingumensis 'Little Midge'",
+      "role": "Shade-edge sedge",
+      "share": 0.2,
+      "of": "cover",
+      "basis": "low sedge for the 3-6 h and tree-crown areas",
+      "radiusM": 0.2,
+      "heightM": 0.25,
+      "spacing": {
+       "kind": "center_to_center_m",
+       "valueM": 0.4
+      },
+      "basisKinds": {
+       "heightM": "claim_derived",
+       "radiusM": "model_proposed",
+       "spacing": "model_proposed",
+       "clusterRadiusM": "unknown",
+       "weight": "size_derived"
+      }
+     }
+    ],
+    "relationships": [],
+    "placement": {
+     "pattern": "area_fill",
+     "spatialInput": "area",
+     "packingRatio": null,
+     "seed": null,
+     "bufferM": null,
+     "layerSequence": [
+      "Seasonal flowers",
+      "Grass matrix",
+      "Shade-edge sedge"
+     ],
+     "geometryRef": null
+    },
+    "needs": [
+     {
+      "plant": "taxon:deschampsia-cespitosa-goldtau",
+      "what": "light, water, size"
+     },
+     {
+      "plant": "taxon:carex-muskingumensis-little-midge",
+      "what": "light, water, size"
+     }
+    ],
+    "suitability": [
+     "partial_mismatch",
+     "Fits only part of the scope"
+    ],
+    "assumed": 12,
+    "blockers": []
+   },
+   "knowledge": {
+    "events": 2,
+    "myPlants": [
+     [
+      "Camassia quamash",
+      "provisional"
+     ]
+    ],
+    "pending": 0,
+    "accepted": 12,
+    "observations": 0,
+    "preferences": 0
+   },
+   "cardSays": {
+    "rules": "provisional",
+    "rulesText": "Ready to place once you confirm\n12 proposed values to confirm",
+    "fit": "All planting beds\nKnown not to fit on part of the scope",
+    "label": "1 mix · Proposed by a language model · validated by the engine · side by side, not ranked"
+   },
+   "composition": {
+    "restoredAfterReload": {
+     "assignments": 4,
+     "plants": 532,
+     "stale": 0
+    },
+    "assignments": [
+     [
+      "Bed A",
+      "placed",
+      107
+     ],
+     [
+      "Bed B",
+      "placed",
+      152
+     ],
+     [
+      "Bed C",
+      "placed",
+      152
+     ],
+     [
+      "Bed D",
+      "placed",
+      121
+     ]
+    ],
+    "bySpecies": {
+     "Camassia quamash": 294,
+     "Carex muskingumensis 'Little Midge'": 98,
+     "Deschampsia cespitosa 'Goldtau'": 87,
+     "Achillea millefolium": 53
+    },
+    "independentCheck": {
+     "ok": true,
+     "checks": 12,
+     "failed": [],
+     "book": true
+    },
+    "plantsWithHeight": {
+     "withHeight": 532,
+     "without": 0
+    }
+   }
+  },
+  {
+   "n": 8,
+   "what": "Experiment 02 (prompt 1.0.2)",
+   "input": "I like this mix, but I want to use it under the existing trees.",
+   "scopeBefore": {
+    "target": {
+     "level": "mix",
+     "scope": {
+      "kind": "allBeds"
+     },
+     "scopeLabel": "All planting beds",
+     "mixId": "mix.001",
+     "mixRevision": 2,
+     "memberId": null
+    },
+    "scope": "All planting beds",
+    "underCrown": {
+     "under": 20.2315,
+     "open": 83.16
+    }
+   },
+   "requests": 4,
+   "stop": "end",
+   "error": null,
+   "toolCalls": [
+    [
+     1,
+     "readMixView",
+     true
+    ],
+    [
+     1,
+     "readMixContext",
+     true
+    ],
+    [
+     2,
+     "retrieveForIntent",
+     true
+    ],
+    [
+     3,
+     "submitMixProposal",
+     true
+    ]
+   ],
+   "usage": {
+    "input": 10,
+    "output": 2064,
+    "cacheRead": 63334,
+    "cacheWrite": 31985
+   },
+   "seconds": 19.6,
+   "closingText": "I drafted a second mix beside yours for the 20.2 m² of beds under tree crowns. About 19 m² of that gets 3–6 hours of sun. I dropped yarrow, which prefers more sun, and added sword fern. The engine reads the draft as fitting only part of the scope. The scope is still \"all beds\", so the draft can't be limited to the crown area yet. Soil is unknown, and tree root zones are not verified. Please confirm the radii and spacings, including my 0.6 m fern radius.",
+   "draft": {
+    "premise": [
+     {
+      "field": "underCrown",
+      "value": true,
+      "label": "Under tree crown"
+     }
+    ],
+    "premiseMet": [
+     "partly",
+     {
+      "supported": 20.2315,
+      "notSupported": 83.16,
+      "unknown": 0
+     }
+    ],
+    "rationale": "Same idea as your meadow, trimmed for the part of the beds under crowns: the sun-loving yarrow is left out, Deschampsia stays as matrix with the sedge, Camassia gives spring flowers, and the native sword fern adds evergreen structure in filtered shade.",
+    "roles": [
+     [
+      "Grass matrix",
+      true
+     ],
+     [
+      "Seasonal flowers",
+      true
+     ],
+     [
+      "Shade sedge and fern",
+      false
+     ]
+    ],
+    "members": [
+     [
+      "Deschampsia cespitosa 'Goldtau'",
+      "Grass matrix",
+      0.4,
+      "as in your mix: grass carries the planting",
+      0.3,
+      "model_proposed"
+     ],
+     [
+      "Camassia quamash",
+      "Seasonal flowers",
+      0.2,
+      "takes yarrow's flower role; bulb tolerates part shade by my statement",
+      0.1,
+      "model_proposed"
+     ],
+     [
+      "Carex muskingumensis 'Little Midge'",
+      "Shade sedge and fern",
+      0.2,
+      "kept from your mix",
+      0.2,
+      "model_proposed"
+     ],
+     [
+      "Polystichum munitum",
+      "Shade sedge and fern",
+      0.2,
+      "recorded for filtered shade, regional description",
+      0.6,
+      "model_proposed"
+     ]
+    ],
+    "suit": {
+     "knownNowhere": [],
+     "outsideHardiness": [],
+     "knownPartly": [
+      "m1",
+      "m2",
+      "m3"
+     ],
+     "siteUnknown": [
+      "m1",
+      "m2",
+      "m3",
+      "m4"
+     ],
+     "regionUnknown": [
+      "m1",
+      "m2",
+      "m3"
+     ],
+     "keptOnRequest": []
+    },
+    "fitLine": "Under tree crown\n20.2 m² of this scope is such a place · plants known not to fit on part of it"
+   },
+   "placedOnBedD": {
+    "assignments": [
+     [
+      "Bed A",
+      "Naturalistic grass and flower meadow",
+      "placed",
+      107
+     ],
+     [
+      "Bed B",
+      "Naturalistic grass and flower meadow",
+      "placed",
+      152
+     ],
+     [
+      "Bed C",
+      "Naturalistic grass and flower meadow",
+      "placed",
+      152
+     ],
+     [
+      "Bed D",
+      "Under-tree grass and flower meadow",
+      "placed",
+      127
+     ]
+    ],
+    "bedD": {
+     "Camassia quamash": 85,
+     "Carex muskingumensis 'Little Midge'": 21,
+     "Deschampsia cespitosa 'Goldtau'": 19,
+     "Polystichum munitum": 2
+    },
+    "independentCheck": {
+     "ok": true,
+     "checks": 12,
+     "failed": [],
+     "book": true
+    }
+   }
+  },
+  {
+   "n": 9,
+   "what": "Experiment 02, the other case: the same sentence on a scope with no tree crown",
+   "input": "I like this mix, but I want to use it under the existing trees.",
+   "scopeBefore": {
+    "target": "mix",
+    "mix": "mix.001",
+    "scope": "Bed B",
+    "underCrown": {
+     "under": 0,
+     "open": 27.2
+    }
+   },
+   "requests": 1,
+   "stop": "end",
+   "error": null,
+   "toolCalls": [],
+   "usage": {
+    "input": 4,
+    "output": 296,
+    "cacheRead": 0,
+    "cacheWrite": 15722
+   },
+   "seconds": 6.1,
+   "closingText": "Bed B, the current scope, has no area under a tree crown on record, so I can't design for under-tree conditions here. Its light is 3–6 hours on 15.55 m² and 6–9 hours on 11.65 m². Your palette already has the under-tree mix (mix.002), built for the earlier scope that did have crown area. Should I adapt this mix for Bed B's own light, or do you want to switch the scope back to the beds under the trees?"
+  },
+  {
+   "n": 10,
+   "what": "Experiment 03",
+   "input": "Can we include Hakonechloa macra in this mix?",
+   "before": {
+    "target": "mix",
+    "mix": "mix.002",
+    "scope": "Bed D",
+    "revision": 2,
+    "members": [
+     "Deschampsia cespitosa 'Goldtau'",
+     "Camassia quamash",
+     "Carex muskingumensis 'Little Midge'",
+     "Polystichum munitum"
+    ],
+    "inBase": false
+   },
+   "requests": 3,
+   "stop": "end",
+   "error": null,
+   "toolCalls": [
+    [
+     1,
+     "resolvePlant",
+     true
+    ],
+    [
+     1,
+     "readMixContext",
+     true
+    ],
+    [
+     2,
+     "previewMixEdit",
+     true
+    ],
+    [
+     2,
+     "previewKnowledge",
+     true
+    ]
+   ],
+   "usage": {
+    "input": 8,
+    "output": 866,
+    "cacheRead": 32545,
+    "cacheWrite": 20612
+   },
+   "seconds": 9.2,
+   "closingText": "Yes, Hakonechloa macra can go into the under-tree mix. I've prepared an edit that adds it as a shade grass at 15 % of the ground and lowers Deschampsia from 40 % to 25 %. The knowledge base doesn't hold Hakonechloa, so its light, water, size and height are my unverified statements, and its radius and spacing are still open. Please confirm the plant, the shares and those statements. Its regional fit and the soil are unknown.",
+   "toConfirm": "TO CONFIRM\n\nPrepared by the model · checked by the engine · nothing is applied until you say so\n\n2 changes to Under-tree grass and flower meadow\nHakonechloa macra\nnew to the knowledge base · added as a provisional name\nroles\nAdds my:hakonechloa-macra\nDeschampsia cespitosa 'Goldtau' · ground share: 40 % → 25 %\nHakonechloa macra · light Part shade to filtered shade; tolerates morning sun\nmodel statement · no source · not verified\nHakonechloa macra · soil moisture Moist, well-drained soil\nmodel statement · no source · not verified\nHakonechloa macra · spread About 0.45 to 0.9 m\nmodel statement · no source · not verified\nHakonechloa macra · height About 0.3 to 0.5 m\nmodel statement · no source · not verified\n\nA tick accepts a model statement to work with; it stays unverified. Unticked, it is kept as pending.\n\nAfter this: \nConcept\nKnown not to fit on part of the scope\n\nApply\nDiscard",
+   "afterDesignerApplied": {
+    "revision": 3,
+    "members": [
+     [
+      "Deschampsia cespitosa 'Goldtau'",
+      0.25,
+      0.3,
+      0.7,
+      0.6
+     ],
+     [
+      "Camassia quamash",
+      0.2,
+      0.1,
+      0.45,
+      0.25
+     ],
+     [
+      "Carex muskingumensis 'Little Midge'",
+      0.2,
+      0.2,
+      0.25,
+      0.4
+     ],
+     [
+      "Polystichum munitum",
+      0.2,
+      0.6,
+      1.135,
+      1.2
+     ],
+     [
+      "Hakonechloa macra",
+      0.15,
+      0.338,
+      0.4,
+      null
+     ]
+    ],
+    "hak": {
+     "radiusM": 0.338,
+     "basis": {
+      "heightM": "claim_derived",
+      "radiusM": "claim_derived",
+      "spacing": "unknown",
+      "clusterRadiusM": "unknown",
+      "weight": "size_derived"
+     },
+     "by": "model"
+    },
+    "rules": "concept",
+    "blockers": [
+     "m5 (Hakonechloa macra): spacing not selected"
+    ],
+    "site": "partial_mismatch",
+    "plant": "provisional",
+    "claims": [
+     [
+      "exposure",
+      "model_unsourced",
+      false
+     ],
+     [
+      "water_drainage",
+      "model_unsourced",
+      false
+     ],
+     [
+      "mature_spread",
+      "model_unsourced",
+      false
+     ],
+     [
+      "mature_height",
+      "model_unsourced",
+      false
+     ]
+    ]
+   },
+   "afterDesignerSettledSpacingAndConfirmed": {
+    "revision": 5,
+    "rules": "validated_input",
+    "site": "partial_mismatch",
+    "reader": "validated_input",
+    "members": [
+     [
+      "Deschampsia cespitosa 'Goldtau'",
+      0.25,
+      0.3,
+      0.6
+     ],
+     [
+      "Camassia quamash",
+      0.2,
+      0.1,
+      0.25
+     ],
+     [
+      "Carex muskingumensis 'Little Midge'",
+      0.2,
+      0.2,
+      0.4
+     ],
+     [
+      "Polystichum munitum",
+      0.2,
+      0.6,
+      1.2
+     ],
+     [
+      "Hakonechloa macra",
+      0.15,
+      0.338,
+      0
+     ]
+    ]
+   },
+   "found": "A plant added by an edit could not get its spacing in the same change (it has no member id yet): the mix fell back to a concept until the designer proposed spacing by hand. Fixed: a member may be added with its spacing and radius. Two wording glitches of the review lines fixed."
+  },
+  {
+   "n": 11,
+   "what": "Experiment 04, the record (synthetic test experience)",
+   "input": "In my previous projects, Miscanthus tended to flop after heavy rain. I prefer to avoid plants with this habit. Remember this preference for future designs.",
+   "requests": 2,
+   "stop": "end",
+   "error": null,
+   "toolCalls": [
+    [
+     1,
+     "previewRememberPreference",
+     true
+    ],
+    [
+     1,
+     "previewObservation",
+     true
+    ]
+   ],
+   "usage": {
+    "input": 6,
+    "output": 364,
+    "cacheRead": 14374,
+    "cacheWrite": 15106
+   },
+   "seconds": 6.1,
+   "closingText": "I've prepared two records for you to confirm. The first is a personal preference to avoid plants that tend to flop after heavy rain. The second is your own observation that Miscanthus flopped in your previous projects. I recorded the observation against Miscanthus only, not as a fact about the species or other grasses. Neither is saved until you confirm.",
+   "toConfirm": "TO CONFIRM\n\nPrepared by the model · checked by the engine · nothing is applied until you say so\n\nYour observation\nMiscanthus\nnew to the knowledge base · added as a provisional name\nMiscanthus · observation In my previous projects, Miscanthus tended to flop after heavy rain.\nyour own observation · not a fact about the species\nApply this\nLeave this out\nA preference to remember\n\nRemember for later designs: “Avoid plants that tend to flop after heavy rain (experience: Miscanthus flopped in previous projects).”\nexclude · personal · yours to change or remove\n\nApply this\nLeave this out\nApply all\nDiscard all",
+   "recorded": {
+    "observations": [
+     {
+      "plant": "Miscanthus",
+      "rank": "genus_or_unresolved",
+      "statement": "In my previous projects, Miscanthus tended to flop after heavy rain.",
+      "kind": "observation",
+      "status": "user_reported",
+      "scope": "personal",
+      "by": "user",
+      "extraction": {
+       "method": "model_relayed",
+       "note": "the designer's words, handed in by the model; shown to the designer before it was kept"
+      }
+     }
+    ],
+    "preferences": [
+     {
+      "text": "Avoid plants that tend to flop after heavy rain (experience: Miscanthus flopped in previous projects).",
+      "kind": "exclude",
+      "scope": "personal",
+      "consent": true,
+      "statedBy": "user"
+     }
+    ],
+    "speciesFacts": 0
+   }
+  },
+  {
+   "n": 12,
+   "what": "Experiment 04, a new design task",
+   "input": "For this bed I would like a bold planting of tall ornamental grasses.",
+   "requests": 6,
+   "stop": "end",
+   "error": null,
+   "toolCalls": [
+    [
+     1,
+     "submitInterpretation",
+     true
+    ],
+    [
+     1,
+     "retrieveForIntent",
+     true
+    ],
+    [
+     2,
+     "searchKnowledge",
+     true
+    ],
+    [
+     2,
+     "resolvePlant",
+     true
+    ],
+    [
+     2,
+     "resolvePlant",
+     true
+    ],
+    [
+     2,
+     "resolvePlant",
+     true
+    ],
+    [
+     3,
+     "readPlant",
+     true
+    ],
+    [
+     3,
+     "readPlant",
+     true
+    ],
+    [
+     3,
+     "readPlant",
+     true
+    ],
+    [
+     4,
+     "submitMixProposal",
+     true
+    ],
+    [
+     4,
+     "previewKnowledge",
+     true
+    ],
+    [
+     4,
+     "previewKnowledge",
+     true
+    ],
+    [
+     5,
+     "previewKnowledge",
+     true
+    ]
+   ],
+   "usage": {
+    "input": 14,
+    "output": 2958,
+    "cacheRead": 105929,
+    "cacheWrite": 29561
+   },
+   "seconds": 23.1,
+   "closingText": "I've drafted \"Bold tall grass drifts\" for Bed C, using Calamagrostis, Panicum virgatum and Andropogon gerardii. I left out Miscanthus because of your flopping note. I picked upright grasses, but the knowledge base has no record of how they behave here. The base holds almost nothing on these three, so their light, water and size are my unverified statements. Panicum isn't in the base yet, so adding it needs your confirmation. The engine found no known mismatch, but the site and regional fit are unknown, and the radii and spacings are mine to confirm.",
+   "interpretation": [
+    [
+     "prefer",
+     "a bold planting of tall ornamental grasses",
+     "this_request"
+    ],
+    [
+     "exclude",
+     "Avoid plants that tend to flop after heavy rain",
+     "this_request"
+    ],
+    [
+     "open",
+     "Avoid plants that tend to flop after heavy rain (experience: Miscanthus flopped in previous projects).",
+     "remembered_preference"
+    ]
+   ],
+   "held": {
+    "id": "held.1",
+    "newPlants": [
+     {
+      "name": "Panicum virgatum",
+      "plantId": "my:panicum-virgatum"
+     }
+    ],
+    "mixes": [
+     "Bold tall grass drifts"
+    ]
+   }
+  },
+  {
+   "n": 13,
+   "what": "Experiment 05, Dogwood grove (a hand-authored example mix, a concept)",
+   "input": "Why can't this mix be placed yet? Please make it ready to place.",
+   "before": {
+    "rules": "concept",
+    "blockers": [
+     "m1 (Cornus nuttallii): spacing not selected",
+     "m2 (Vaccinium ovatum): spacing not selected",
+     "m3 (Polystichum munitum): spacing not selected"
+    ]
+   },
+   "requests": 3,
+   "stop": "end",
+   "error": null,
+   "toolCalls": [
+    [
+     1,
+     "readKnowledgeNeeds",
+     true
+    ],
+    [
+     1,
+     "previewProvisionalParameters",
+     true
+    ],
+    [
+     2,
+     "previewMixEdit",
+     true
+    ]
+   ],
+   "usage": {
+    "input": 8,
+    "output": 803,
+    "cacheRead": 35391,
+    "cacheWrite": 20796
+   },
+   "seconds": 9.5,
+   "closingText": "It couldn't be placed because none of the three members had a spacing, so the mix was still a concept. I've prepared one edit that sets edge gaps of 0.5, 0.3 and 0.2 m. It also sets working heights from the OSU records, 10.5 m for Cornus and 1.2 m for Vaccinium, because the sources disagree. Placement would then be provisional until you confirm the spacings, heights and proportions. The site comparison is unchanged: it fits only part of the scope, and soil is unknown.",
+   "toConfirm": "TO CONFIRM\n\nPrepared by the model · checked by the engine · nothing is applied until you say so\n\n8 changes to Dogwood grove\nCornus nuttallii · spacing: not set → 0 m between plants\nVaccinium ovatum · spacing: not set → 0 m between plants\nPolystichum munitum · spacing: not set → 0 m between plants\nCornus nuttallii · spacing: 0 m between plants → 0.5 m between plants\nVaccinium ovatum · spacing: 0 m between plants → 0.3 m between plants\nPolystichum munitum · spacing: 0 m between plants → 0.2 m between plants\nCornus nuttallii · height (m): not set → 10.5\nVaccinium ovatum · height (m): not set → 1.2\nCornus nuttallii: P-S1: plants of this member touch at the operational radius (centre distance 5.8 m); provisional, proposed by the engine from the radius; not a plant fact\nVaccinium ovatum: P-S1: plants of this member touch at the operational radius (centre distance 1.666 m); provisional, proposed by the engine from the radius; not a plant fact\nPolystichum munitum: P-S1: plants of this member touch at the operational radius (centre distance 1.25 m); provisional, proposed by the engine from the radius; not a plant fact\nCornus nuttallii: Followed the Willamette Valley (OSU) value; the five sources are apart.\nVaccinium ovatum: Followed the OSU value as a cultivated-size working height; sources range 0.5 to 3 m.\n\nAfter this: \nSizes provisional\nKnown not to fit on part of the scope\n\nApply\nDiscard",
+   "afterApply": {
+    "rules": "provisional",
+    "members": [
+     [
+      "Cornus nuttallii",
+      2.9,
+      10.5,
+      {
+       "kind": "edge_gap_m",
+       "valueM": 0.5
+      },
+      {
+       "heightM": "model_proposed",
+       "radiusM": "claim_derived",
+       "spacing": "model_proposed",
+       "clusterRadiusM": "unknown",
+       "weight": "size_derived"
+      }
+     ],
+     [
+      "Vaccinium ovatum",
+      0.833,
+      1.2,
+      {
+       "kind": "edge_gap_m",
+       "valueM": 0.3
+      },
+      {
+       "heightM": "model_proposed",
+       "radiusM": "claim_derived",
+       "spacing": "model_proposed",
+       "clusterRadiusM": "unknown",
+       "weight": "size_derived"
+      }
+     ],
+     [
+      "Polystichum munitum",
+      0.625,
+      1.135,
+      {
+       "kind": "edge_gap_m",
+       "valueM": 0.2
+      },
+      {
+       "heightM": "claim_derived",
+       "radiusM": "claim_derived",
+       "spacing": "model_proposed",
+       "clusterRadiusM": "unknown",
+       "weight": "size_derived"
+      }
+     ]
+    ]
+   },
+   "afterDesignerConfirmed": {
+    "revision": 3,
+    "rules": "validated_input",
+    "site": "partial_mismatch",
+    "reader": "validated_input"
+   },
+   "found": "An engine proposal and the model's own value for the same field were listed as two changes; now one change, the last."
+  },
+  {
+   "n": 14,
+   "what": "Experiment 05, Low dry carpet, first attempt: REFUSED after one request by the per-page-session cap of the server (20 requests, an older default)",
+   "input": "Make this mix ready to place and explain any size conflicts.",
+   "requests": 1,
+   "error": "SESSION_LIMIT",
+   "shown": "This session has used all 20 AI requests it is allowed. Nothing in your palette was changed.",
+   "result": "Fail-closed: nothing was changed, the page said why. The cap was then set to the cumulative budget (the ledger was not touched)."
+  },
+  {
+   "n": 15,
+   "what": "Experiment 05, Low dry carpet (kinnikinnick: two sources give spreads that are apart)",
+   "input": "Make this mix ready to place and explain any size conflicts.",
+   "before": {
+    "level": "mix",
+    "rules": "concept",
+    "blockers": [
+     "m1 (Arctostaphylos uva-ursi): a cover share was chosen; its count cannot be derived until the member has an operational radius",
+     "m1 (Arctostaphylos uva-ursi): operational radius unknown (the sources are apart; 2 recorded values to choose from)",
+     "m1 (Arctostaphylos uva-ursi): spacing not selected",
+     "m2 (Achillea millefolium): spacing not selected"
+    ],
+    "members": [
+     [
+      "Arctostaphylos uva-ursi",
+      null,
+      null,
+      [
+       [
+        "mobot",
+        "withheld",
+        "withheld"
+       ],
+       [
+        "rhs",
+        "withheld",
+        "withheld"
+       ]
+      ]
+     ],
+     [
+      "Achillea millefolium",
+      0.275,
+      null,
+      null
+     ]
+    ]
+   },
+   "requests": 3,
+   "stop": "end",
+   "error": null,
+   "toolCalls": [
+    [
+     1,
+     "readKnowledgeNeeds",
+     true
+    ],
+    [
+     2,
+     "previewMixEdit",
+     true
+    ]
+   ],
+   "usage": {
+    "input": 8,
+    "output": 823,
+    "cacheRead": 32787,
+    "cacheWrite": 18768
+   },
+   "seconds": 10.2,
+   "closingText": "I've prepared one edit that would make Low dry carpet placeable, but you need to confirm it. The only size conflict was Arctostaphylos spread. MoBot gives [figure withheld] and RHS gives [figure withheld]. I chose a [figure withheld] radius, near the RHS upper figure, because it spreads slowly. The edit also sets edge gaps of [figure withheld] for Arctostaphylos and [figure withheld] for Achillea. Placement would then be provisional until you confirm those values and the proportions. The site comparison is unchanged: it fits only part of the scope, and soil is unknown.",
+   "toConfirm": "TO CONFIRM\n\nPrepared by the model · checked by the engine · nothing is applied until you say so\n\n3 changes to Low dry carpet\nArctostaphylos uva-ursi · radius (m): not set → 0.5\nArctostaphylos uva-ursi · share of the count: not set → 0.891 (recomputed from the ground share for the new radius)\nArctostaphylos uva-ursi · spacing: not set → 0.1 m between plants\nAchillea millefolium · spacing: not set → 0.3 m between plants\nArctostaphylos uva-ursi: Sources apart: MoBot [figure withheld] spread (radius [figure withheld]), RHS [figure withheld] (radius [figure withheld]). I chose [figure withheld], a working value near the RHS upper bound, since the plant is slow to spread and fills in over years.\n\nAfter this: \nSizes provisional\nKnown not to fit on part of the scope\n\nApply\nDiscard",
+   "afterApply": {
+    "rules": "provisional",
+    "radius": 0.5,
+    "basis": "model_proposed",
+    "note": "Sources apart: MoBot [figure withheld] spread (radius [figure withheld]), RHS [figure withheld] (radius [figure withheld]). I chose [figure withheld], a working value near the RHS upper bound, since the plant is slow to spread and fills in over years.",
+    "optionsLeft": null,
+    "recordsStillThere": [
+     [
+      "mobot",
+      "withheld"
+     ],
+     [
+      "rhs",
+      "withheld"
+     ]
+    ]
+   },
+   "afterDesignerConfirmed": {
+    "rules": "validated_input",
+    "site": "partial_mismatch",
+    "reader": "validated_input",
+    "basis": "user_selected"
+   },
+   "note": "The model's wording \"near the RHS upper figure\" is loose: a [figure withheld] radius is a [figure withheld] spread, between the two sources. The review shows both recorded ranges and the chosen value, and the records are untouched."
+  },
+  {
+   "n": 16,
+   "what": "after the fixes: a plant added to a palette mix in plain words",
+   "input": "Please add Echinacea purpurea to this mix as a summer accent, about a tenth of the ground.",
+   "requests": 4,
+   "stop": "end",
+   "error": null,
+   "toolCalls": [
+    [
+     1,
+     "resolvePlant",
+     true
+    ],
+    [
+     1,
+     "readMix",
+     true
+    ],
+    [
+     2,
+     "readPlant",
+     true
+    ],
+    [
+     3,
+     "previewMixEdit",
+     true
+    ],
+    [
+     3,
+     "previewKnowledge",
+     true
+    ]
+   ],
+   "usage": {
+    "input": 10,
+    "output": 1069,
+    "cacheRead": 52782,
+    "cacheWrite": 22060
+   },
+   "seconds": 11.6,
+   "closingText": "I've prepared an edit that adds Echinacea purpurea at a tenth of the ground. To make room, Achillea drops from a quarter to 0.15 of the ground. Placement goes back to provisional until you confirm the new shares, plus a 0.25 m radius and 0.5 m spacing that I chose myself. The knowledge base has no size, light or regional record for Echinacea. I've offered four statements for you to accept: exposure, moisture, height and spread. The site comparison still reads \"fits only part of the scope\", and soil is unknown. Your note against plants that flop after rain doesn't rule it out.",
+   "toConfirm": "TO CONFIRM\n\nPrepared by the model · checked by the engine · nothing is applied until you say so\n\nStatements about plants\nEchinacea purpurea · light Echinacea purpurea grows best in full sun, tolerating light part shade.\nmodel statement · no source · not verified\nEchinacea purpurea · soil moisture Average moisture, well drained; tolerates dry spells once established.\nmodel statement · no source · not verified\nEchinacea purpurea · height About 0.6 to 1.2 m tall in flower.\nmodel statement · no source · not verified\nEchinacea purpurea · spread About 0.4 to 0.6 m wide.\nmodel statement · no source · not verified\n\nA tick accepts a model statement to work with; it stays unverified. Unticked, it is kept as pending.\n\nApply this\nLeave this out\n2 changes to Naturalistic grass and flower meadow\nAdds the role “flower” (optional)\nAdds Echinacea purpurea\nAchillea millefolium · ground share: 25 % → 15 %\nSummer accent; radius is my design parameter, nothing recorded\n\nAfter this: \nSizes provisional\nKnown not to fit on part of the scope\n · stays unknown: heightM\n\nApply this\nLeave this out\nApply all\nDiscard all",
+   "afterApply": {
+    "revision": 3,
+    "rules": "provisional",
+    "review": 0,
+    "note": {
+     "kind": "info",
+     "text": "Applied: statements about plants; 2 changes to Naturalistic grass and flower meadow. Undo takes it back, one step for each."
+    },
+    "ech": [
+     0.1,
+     0.25,
+     0.9,
+     {
+      "kind": "center_to_center_m",
+      "valueM": 0.5
+     },
+     {
+      "heightM": "claim_derived",
+      "radiusM": "model_proposed",
+      "spacing": "model_proposed",
+      "clusterRadiusM": "unknown",
+      "weight": "size_derived"
+     }
+    ],
+    "members": [
+     [
+      "Deschampsia cespitosa 'Goldtau'",
+      0.4
+     ],
+     [
+      "Achillea millefolium",
+      0.15
+     ],
+     [
+      "Camassia quamash",
+      0.15
+     ],
+     [
+      "Carex muskingumensis 'Little Midge'",
+      0.2
+     ],
+     [
+      "Echinacea purpurea",
+      0.1
+     ]
+    ]
+   },
+   "afterDesignerConfirmed": {
+    "revision": 4,
+    "rules": "validated_input",
+    "reader": "validated_input",
+    "site": "partial_mismatch"
+   }
+  },
+  {
+   "n": "16a",
+   "what": "Composition after the mixes changed (no request): 4 assignments marked to re-check, re-checked in one step; a real conflict reported; the designer reassigns one bed; final design",
+   "staleBefore": 4,
+   "afterRecheck": [
+    [
+     "Bed A",
+     "Naturalistic grass and flower meadow",
+     "placed",
+     7
+    ],
+    [
+     "Bed B",
+     "Naturalistic grass and flower meadow",
+     "placed",
+     154
+    ],
+    [
+     "Bed C",
+     "Naturalistic grass and flower meadow",
+     "placed",
+     155
+    ],
+    [
+     "Bed D",
+     "Under-tree grass and flower meadow",
+     "placed",
+     130
+    ]
+   ],
+   "bedAReported": "LOOKING AT Bed A 27.2 m² · 1 connected part Naturalistic grass and flower meadow Bed A · 7 plants placed Ended early because of the conditions: Echinacea purpurea was due next and is known not to fit 81 % of this ground, while 15.7 m² could still take another plant of the mix. The fill stopped there to keep the mix. Clearly underfilled: 15.7 m² (58 %) could still take a plant; on 6.6 m² (24 %) no plant of this mix is known to fit. The crowns placed cover 3 % of the ground. Proportions off the mix: Yarrow is 35 % of the crown area where the mix asks for 15 %. · 7 fit unknown Clear assignment Inspect in Planting As",
+   "bedALight": {
+    "sun": [
+     {
+      "from": 0,
+      "to": 3,
+      "areaM2": 9.1
+     },
+     {
+      "from": 3,
+      "to": 6,
+      "areaM2": 18.1
+     },
+     {
+      "from": 6,
+      "to": 9,
+      "areaM2": 0
+     },
+     {
+      "from": 9,
+      "to": 24,
+      "areaM2": 0
+     }
+    ],
+    "underCrown": {
+     "under": 0,
+     "open": 27.2001
+    }
+   },
+   "final": {
+    "assignments": [
+     [
+      "Bed B",
+      "Naturalistic grass and flower meadow",
+      "placed",
+      154
+     ],
+     [
+      "Bed C",
+      "Naturalistic grass and flower meadow",
+      "placed",
+      155
+     ],
+     [
+      "Bed D",
+      "Under-tree grass and flower meadow",
+      "placed",
+      130
+     ],
+     [
+      "Bed A",
+      "Under-tree grass and flower meadow",
+      "placed",
+      135
+     ]
+    ],
+    "byBed": {
+     "bed.002": {
+      "Camassia quamash": 83,
+      "Carex muskingumensis 'Little Midge'": 28,
+      "Deschampsia cespitosa 'Goldtau'": 25,
+      "Achillea millefolium": 9,
+      "Echinacea purpurea": 9
+     },
+     "bed.003": {
+      "Camassia quamash": 84,
+      "Carex muskingumensis 'Little Midge'": 28,
+      "Deschampsia cespitosa 'Goldtau'": 25,
+      "Achillea millefolium": 9,
+      "Echinacea purpurea": 9
+     },
+     "bed.004": {
+      "Camassia quamash": 88,
+      "Carex muskingumensis 'Little Midge'": 22,
+      "Deschampsia cespitosa 'Goldtau'": 12,
+      "Hakonechloa macra": 6,
+      "Polystichum munitum": 2
+     },
+     "bed.001": {
+      "Camassia quamash": 91,
+      "Carex muskingumensis 'Little Midge'": 23,
+      "Deschampsia cespitosa 'Goldtau'": 12,
+      "Hakonechloa macra": 6,
+      "Polystichum munitum": 3
+     }
+    },
+    "independentCheck": {
+     "ok": true,
+     "checks": 12,
+     "failed": [],
+     "book": true
+    },
+    "axo": {
+     "symbols": 574,
+     "volumes": 574,
+     "flat": 0,
+     "visible": true,
+     "pending": 0
+    },
+    "section": {
+     "view": "section",
+     "plants": 80,
+     "real": true
+    },
+    "schedule": {
+     "plants": "574",
+     "species": "7",
+     "rows": [
+      "Camassia quamash Camassia quamash Naturalistic grass and flower meadow · Under-tree grass and flower meadow 0.1 m 346 346",
+      "Carex muskingumensis 'Little Midge' Carex muskingumensis 'Little Midge' Naturalistic grass and flower meadow · Under-tree grass and flower meadow 0.2 m 101 101",
+      "Deschampsia cespitosa 'Goldtau' Deschampsia cespitosa 'Goldtau' Naturalistic grass and flower meadow · Under-tree grass and flower meadow [figure withheld] 74 74",
+      "Yarrow Achillea millefolium Naturalistic grass and flower meadow 0.3 m 18 18",
+      "Echinacea purpurea Echinacea purpurea Naturalistic grass and flower meadow 0.25 m 18 18",
+      "Hakonechloa macra Hakonechloa macra Under-tree grass and flower meadow 0.338 m 12 12",
+      "Western sword fern Polystichum munitum Under-tree grass and flower meadow 0.6 m 5 5"
+     ],
+     "assignments": 4
+    },
+    "file": {
+     "schema": "planting-intelligence/composition",
+     "version": "1.0.0",
+     "assignments": 4,
+     "plants": 574
+    }
+   },
+   "reload": {
+    "same": true,
+    "solvedAtUnchanged": true,
+    "sig": "9d2243e4",
+    "solved": [
+     "2026-12-01T22:27:57.898Z",
+     "2026-12-01T22:28:01.599Z",
+     "2026-12-01T22:28:05.526Z",
+     "2026-12-01T22:29:16.689Z"
+    ],
+    "restored": {
+     "assignments": 4,
+     "plants": 574,
+     "stale": 0
+    },
+    "stale": 0,
+    "mix": null,
+    "beds": 4,
+    "palette": 4,
+    "knowledge": {
+     "myPlants": [
+      "Camassia quamash",
+      "Hakonechloa macra",
+      "Miscanthus",
+      "Panicum virgatum"
+     ],
+     "accepted": 32,
+     "pending": 0,
+     "convo": 16
+    },
+    "picture": "docs/final-ai/qa-local/path-live/p_after_reload.png"
+   },
+   "stateAfterReload": {
+    "palette": [
+     [
+      "Naturalistic grass and flower meadow",
+      "validated_input"
+     ],
+     [
+      "Under-tree grass and flower meadow",
+      "validated_input"
+     ],
+     [
+      "Dogwood grove",
+      "validated_input"
+     ],
+     [
+      "Low dry carpet",
+      "validated_input"
+     ]
+    ],
+    "myPlants": [
+     "Camassia quamash",
+     "Hakonechloa macra",
+     "Miscanthus",
+     "Panicum virgatum"
+    ],
+    "accepted": 32,
+    "pending": 0,
+    "observations": 1,
+    "preferences": 1,
+    "convo": 16
+   },
+   "requestsOfThePage": {
+    "hosts": [
+     "127.0.0.1:8806"
+    ],
+    "turnPosts": 0,
+    "privateFiles": 0
+   }
+  },
+  {
+   "n": 17,
+   "what": "the one-click launcher started for real; one Stage 02 question through it (the Spatial Design loop, read-only)",
+   "input": "Which lawn is the largest, and how much of it lies under tree crowns?",
+   "requests": 2,
+   "toolCalls": [
+    [
+     1,
+     "readLawn"
+    ]
+   ],
+   "closingText": "Lawn 04 is the largest at 532.07 m². About 99.84 m² of it lies under tree crowns, which is the sum of classes 04, 05 and 06 (42.81, 52.55 and 4.48 m²). Lawn 03 is almost as large at 531.21 m².",
+   "seconds": 3.5,
+   "result": ".env and the usage ledger are not served (404); the page said AI ready; the ledger moved from 45 to 47."
+  }
+ ],
+ "withheld": "In this public record, figures (sizes in metres and the radii computed from them) that stand on the same line as the name of one of the sources whose derived values are not cleared for publication, or as the name of a plant that the unpublished regional layer also holds, are replaced by \"[figure withheld]\" (12 places). This follows the release rule of this repository (tools/phase03_2/public_release.py); it is not a statement about where a figure came from: the figures on those lines are the model's own words. The complete record stays on the owner's computer."
+}

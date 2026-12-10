@@ -1,0 +1,344 @@
+{
+ "taken": "2026-11-30 20:57:20",
+ "from": "https://kaiyankay.github.io/Generative-Planting-Dev/",
+ "seconds": 57.4,
+ "note": "Real page, real clicks. No model is involved. The starting points are examples written by hand, not AI and not recommendations.",
+ "consoleErrors": [],
+ "shots": [
+  {
+   "file": "01_Intention.png",
+   "shows": "Intention: the real site and its sample beds, the design scope, one question, the examples while AI is offline. This place opens on demand.",
+   "page": {
+    "step": "mix",
+    "view": "site",
+    "label": "AI not enabled",
+    "knowledge": "kb-7a960ebedad7",
+    "plants": 287,
+    "layersMissing": 2,
+    "beds": 3,
+    "proposals": 0,
+    "palette": 0,
+    "requests": {
+     "model": 0,
+     "network": 0
+    }
+   }
+  },
+  {
+   "file": "02_Discover.png",
+   "shows": "Discover: the mixes of one example side by side. Section study and plan swatch from each mix's own members and proportions; not ranked.",
+   "page": {
+    "step": "mix",
+    "view": "board",
+    "label": "AI not enabled",
+    "knowledge": "kb-7a960ebedad7",
+    "plants": 287,
+    "layersMissing": 2,
+    "beds": 3,
+    "proposals": 3,
+    "palette": 0,
+    "requests": {
+     "model": 0,
+     "network": 0
+    }
+   }
+  },
+  {
+   "file": "03_Customize.png",
+   "shows": "Customize, Composition: the mix opened and added to My Palette, one plant selected: its share as a slider, replacement, details, experience, gaps.",
+   "page": {
+    "step": "mix",
+    "view": "focus",
+    "label": "AI not enabled",
+    "knowledge": "kb-7a960ebedad7",
+    "plants": 287,
+    "layersMissing": 2,
+    "beds": 3,
+    "proposals": 3,
+    "palette": 1,
+    "requests": {
+     "model": 0,
+     "network": 0
+    }
+   }
+  },
+  {
+   "file": "03e_Season.png",
+   "shows": "Customize, Season: a month is filled only where a source gives flowering months; hatched means no monthly record.",
+   "page": {
+    "step": "mix",
+    "view": "focus",
+    "label": "AI not enabled",
+    "knowledge": "kb-7a960ebedad7",
+    "plants": 287,
+    "layersMissing": 2,
+    "beds": 3,
+    "proposals": 3,
+    "palette": 1,
+    "requests": {
+     "model": 0,
+     "network": 0
+    }
+   }
+  },
+  {
+   "file": "03b_Relationships.png",
+   "shows": "Customize, Relationships: recorded, derived and design-intent relations of this mix, told apart; none is ecological proof.",
+   "page": {
+    "step": "mix",
+    "view": "focus",
+    "label": "AI not enabled",
+    "knowledge": "kb-7a960ebedad7",
+    "plants": 287,
+    "layersMissing": 2,
+    "beds": 3,
+    "proposals": 3,
+    "palette": 1,
+    "requests": {
+     "model": 0,
+     "network": 0
+    }
+   }
+  },
+  {
+   "file": "03c_Site_Fit.png",
+   "shows": "Customize, Site fit: the real bed x cell fragments of the scope by what is known about the fit (fits, known not to fit, not known). A comparison, not a placement.",
+   "page": {
+    "step": "mix",
+    "view": "focus",
+    "label": "AI not enabled",
+    "knowledge": "kb-7a960ebedad7",
+    "plants": 287,
+    "layersMissing": 2,
+    "beds": 3,
+    "proposals": 2,
+    "palette": 2,
+    "requests": {
+     "model": 0,
+     "network": 0
+    }
+   }
+  },
+  {
+   "file": "03d_Knowledge.png",
+   "shows": "Customize, Knowledge: design role, the plant attributes the knowledge holds (unknown stays unknown), my experience; records and sources open on demand.",
+   "page": {
+    "step": "mix",
+    "view": "focus",
+    "label": "AI not enabled",
+    "knowledge": "kb-7a960ebedad7",
+    "plants": 287,
+    "layersMissing": 2,
+    "beds": 3,
+    "proposals": 2,
+    "palette": 2,
+    "requests": {
+     "model": 0,
+     "network": 0
+    }
+   }
+  },
+  {
+   "file": "05_Edit_Preview.png",
+   "shows": "An edit: the share of the selected plant moved with the slider; the change is previewed with Apply and Discard before anything is written.",
+   "page": {
+    "step": "mix",
+    "view": "focus",
+    "label": "AI not enabled",
+    "knowledge": "kb-7a960ebedad7",
+    "plants": 287,
+    "layersMissing": 2,
+    "beds": 3,
+    "proposals": 2,
+    "palette": 2,
+    "requests": {
+     "model": 0,
+     "network": 0
+    },
+    "pending": true
+   }
+  },
+  {
+   "file": "06_Edit_Applied.png",
+   "shows": "The edit applied: drawing, bar and plant cards follow the new proportion; Undo is offered in the step bar.",
+   "page": {
+    "step": "mix",
+    "view": "focus",
+    "label": "AI not enabled",
+    "knowledge": "kb-7a960ebedad7",
+    "plants": 287,
+    "layersMissing": 2,
+    "beds": 3,
+    "proposals": 2,
+    "palette": 2,
+    "requests": {
+     "model": 0,
+     "network": 0
+    },
+    "shares": [
+     0.55,
+     0.45
+    ]
+   }
+  },
+  {
+   "file": "04_My_Palette.png",
+   "shows": "My Palette: the saved mixes on a page of their own (three examples kept here), with what comes next named as planned. Nothing is placed in the beds.",
+   "page": {
+    "step": "mix",
+    "view": "palette",
+    "label": "AI not enabled",
+    "knowledge": "kb-7a960ebedad7",
+    "plants": 287,
+    "layersMissing": 2,
+    "beds": 3,
+    "proposals": 3,
+    "palette": 3,
+    "requests": {
+     "model": 0,
+     "network": 0
+    }
+   }
+  },
+  {
+   "file": "09_Discover_Pattern.png",
+   "shows": "Discover, the rhythm example: one mix, a point pattern because the sentence asks for an even rhythm. The card names the arrangement and gives no area fit.",
+   "page": {
+    "step": "mix",
+    "view": "board",
+    "label": "AI not enabled",
+    "knowledge": "kb-7a960ebedad7",
+    "plants": 287,
+    "layersMissing": 2,
+    "beds": 3,
+    "proposals": 1,
+    "palette": 3,
+    "requests": {
+     "model": 0,
+     "network": 0
+    },
+    "arrangements": [
+     "points"
+    ]
+   }
+  },
+  {
+   "file": "10_Customize_Pattern.png",
+   "shows": "Customize, Composition, Pattern fill: the arrangement selector, the section as an even beat and the swatch as a regular point pattern in the order of the mix.",
+   "page": {
+    "step": "mix",
+    "view": "focus",
+    "label": "AI not enabled",
+    "knowledge": "kb-7a960ebedad7",
+    "plants": 287,
+    "layersMissing": 2,
+    "beds": 3,
+    "proposals": 1,
+    "palette": 4,
+    "requests": {
+     "model": 0,
+     "network": 0
+    },
+    "rules": "provisional"
+   }
+  },
+  {
+   "file": "11_Customize_Linear.png",
+   "shows": "Customize, Composition, Linear planting (the line example): elevation along the line and a plan with the centreline. The line itself is drawn in Composition.",
+   "page": {
+    "step": "mix",
+    "view": "focus",
+    "label": "AI not enabled",
+    "knowledge": "kb-7a960ebedad7",
+    "plants": 287,
+    "layersMissing": 2,
+    "beds": 3,
+    "proposals": 1,
+    "palette": 5,
+    "requests": {
+     "model": 0,
+     "network": 0
+    },
+    "geometry": "at_assignment"
+   }
+  },
+  {
+   "file": "12_Arrangement_Preview.png",
+   "shows": "Changing the arrangement: previewed with Apply and Discard like every other change; plants and proportions are kept.",
+   "page": {
+    "step": "mix",
+    "view": "focus",
+    "label": "AI not enabled",
+    "knowledge": "kb-7a960ebedad7",
+    "plants": 287,
+    "layersMissing": 2,
+    "beds": 3,
+    "proposals": 1,
+    "palette": 5,
+    "requests": {
+     "model": 0,
+     "network": 0
+    },
+    "pending": true
+   }
+  },
+  {
+   "file": "13_My_Palette_Arrangements.png",
+   "shows": "My Palette with mixes of different arrangements, each drawn in its own kind; what Composition will offer follows the palette.",
+   "page": {
+    "step": "mix",
+    "view": "palette",
+    "label": "AI not enabled",
+    "knowledge": "kb-7a960ebedad7",
+    "plants": 287,
+    "layersMissing": 2,
+    "beds": 3,
+    "proposals": 1,
+    "palette": 5,
+    "requests": {
+     "model": 0,
+     "network": 0
+    },
+    "operations": "area_fill points row"
+   }
+  },
+  {
+   "file": "07_Discover_1024x768.png",
+   "shows": "Discover in a 1024 x 768 window.",
+   "page": {
+    "step": "mix",
+    "view": "board",
+    "label": "AI not enabled",
+    "knowledge": "kb-7a960ebedad7",
+    "plants": 287,
+    "layersMissing": 2,
+    "beds": 3,
+    "proposals": 3,
+    "palette": 0,
+    "requests": {
+     "model": 0,
+     "network": 0
+    }
+   }
+  },
+  {
+   "file": "08_Customize_1024x768.png",
+   "shows": "Customize in a 1024 x 768 window.",
+   "page": {
+    "step": "mix",
+    "view": "focus",
+    "label": "AI not enabled",
+    "knowledge": "kb-7a960ebedad7",
+    "plants": 287,
+    "layersMissing": 2,
+    "beds": 3,
+    "proposals": 3,
+    "palette": 0,
+    "requests": {
+     "model": 0,
+     "network": 0
+    }
+   }
+  }
+ ]
+}

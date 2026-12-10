@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Placement engine · solver review</title>
+<style>
+  :root { --ink: #28342c; --mut: #6c766b; --line: #dce1d8; --paper: #fff; --wash: #f5f7f2; --accent: #526b46; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f9faf7; color: var(--ink); font: 13px/1.45 'Helvetica Neue', Arial, sans-serif; }
+  header { display: flex; align-items: baseline; gap: 18px; padding: 14px 24px 12px; border-bottom: 1px solid var(--line); background: var(--paper); }
+  header h1 { font-size: 15px; letter-spacing: 1.6px; margin: 0; font-weight: 600; }
+  header .what { color: var(--mut); font-size: 12px; }
+  header .tag { margin-left: auto; font-size: 11px; letter-spacing: .6px; color: #8a5540; border: 1px dashed #d9c3b6; padding: 3px 8px; border-radius: 4px; }
+  main { display: grid; grid-template-columns: minmax(0, 1fr) 372px; gap: 16px; padding: 16px 24px 24px; height: calc(100vh - 51px); }
+  #map { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; position: relative; overflow: hidden; min-height: 0; }
+  #map svg { width: 100%; height: 100%; display: block; }
+  #cap { position: absolute; left: 12px; bottom: 10px; font-size: 11px; color: var(--mut); background: rgba(255,255,255,.88); padding: 4px 8px; border-radius: 4px; max-width: 80%; }
+  #legend { position: absolute; left: 12px; top: 10px; font-size: 11px; color: var(--mut); background: rgba(255,255,255,.9); padding: 7px 9px; border-radius: 4px; border: 1px solid var(--line); line-height: 1.7; }
+  #legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; border: 1px solid #52634f; }
+  aside { overflow: auto; min-height: 0; display: flex; flex-direction: column; gap: 10px; }
+  .card { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+  .card h2 { font-size: 15px; font-weight: 500; margin: 2px 0 1px; }
+  .eyebrow { font-size: 10px; letter-spacing: 1.4px; text-transform: uppercase; color: #6f8266; font-weight: 600; }
+  .minor { color: var(--mut); font-size: 12px; }
+  table { border-collapse: collapse; width: 100%; margin: 8px 0 4px; font-size: 12px; }
+  th { text-align: right; font-weight: 500; color: var(--mut); font-size: 10.5px; padding: 2px 0 2px 6px; border-bottom: 1px solid var(--line); }
+  th:first-child, td:first-child { text-align: left; padding-left: 0; }
+  td { text-align: right; padding: 3px 0 3px 6px; font-variant-numeric: tabular-nums; }
+  td i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; }
+  .note { font-size: 11.5px; color: var(--mut); margin: 4px 0 0; }
+  .warn { color: #8a5540; }
+  .checks { columns: 2; column-gap: 12px; font-size: 11.5px; margin: 6px 0 0; padding: 0; list-style: none; }
+  .checks li { break-inside: avoid; padding: 1px 0; } .checks .ok::before { content: '✓ '; color: #4f7a4a; } .checks .no::before { content: '✕ '; color: #a4472c; }
+  #err { padding: 30px; color: #8a5540; white-space: pre-wrap; }
+  @media (max-width: 1100px) { main { grid-template-columns: minmax(0, 1fr) 300px; padding: 12px; gap: 10px; } .checks { columns: 1; } }
+</style>
+</head>
+<body>
+<header><h1>PLACEMENT ENGINE</h1><span class="what">Solver review on the real Main Mall demo beds · area fill · point pattern · row</span><span class="tag">ENGINE PREVIEW · NOT THE COMPOSITION WORKSPACE</span></header>
+<main><div id="map"><div id="legend"></div><div id="cap"></div></div><aside id="side"></aside></main>
+<script type="module">
+// The smallest page that shows what the Phase 04 solvers actually computed: real outlines, real coordinates, plants at the
+// radius the mix gives them. It is a test harness with a picture, not a design for the Composition stage.
+//   ?focus=bed.001 | bed.002 | bed.003 | all     which part of the plan fills the frame (default: all three beds)
+//   ?seed=<n>                                      another seed for the same three assignments
+import { mainMallCase, threeMethods, PL } from './main-mall-case.js';
+import { sceneModel } from '../../src/mixui/forms.js';
+const Q = new URLSearchParams(location.search), esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])), pct = (v) => (v === null || v === undefined ? '–' : (v * 100).toFixed(1) + ' %'), m1 = (v) => (Math.round(v * 10) / 10).toFixed(1);
+try {
+  const C = await mainMallCase({ base: '../../' }), T = threeMethods(C, Q.has('seed') ? { seed: Number(Q.get('seed')) } : {}), E = T.E, solved = E.solveAll(), V = E.verify(), out = C.out, s = C.session;
+  // the plan is drawn in the mall-axis frame of the site (u along Main Mall, v to its left), as the workspace draws it
+  const ax = out.frame.mallAxis, uv = ([x, y]) => [(x - ax.origin[0]) * ax.dir[0] + (y - ax.origin[1]) * ax.dir[1], -(x - ax.origin[0]) * ax.dir[1] + (y - ax.origin[1]) * ax.dir[0]];
+  const path = (mp) => mp.map((p) => p.map((r) => 'M' + r.map((q) => uv(q).map((v) => v.toFixed(3)).join(',')).join('L') + 'Z').join('')).join(''), polys = (g) => (!g ? [] : g.type === 'Polygon' ? [g.coordinates] : g.type === 'MultiPolygon' ? g.coordinates : []);
+  const focus = Q.get('focus') || 'all', beds = out.beds.filter((b) => focus === 'all' || b.bedId === focus), pts = beds.flatMap((b) => polys(b.geometry).flatMap((p) => p[0].map(uv))), pad = focus === 'all' ? 6 : 2.2;
+  let x0 = Math.min(...pts.map((p) => p[0])) - pad, x1 = Math.max(...pts.map((p) => p[0])) + pad, y0 = Math.min(...pts.map((p) => p[1])) - pad, y1 = Math.max(...pts.map((p) => p[1])) + pad;
+  const box = document.querySelector('#map').getBoundingClientRect(), ar = box.width / box.height; if ((x1 - x0) / (y1 - y0) < ar) { const w = (y1 - y0) * ar, c = (x0 + x1) / 2; x0 = c - w / 2; x1 = c + w / 2; } else { const h = (x1 - x0) / ar, c = (y0 + y1) / 2; y0 = c - h / 2; y1 = c + h / 2; }
+  const px = (x1 - x0) / box.width, L = C.M.doc.layers; let g = `<rect x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}" fill="#f6f7f3"/>`;
+  for (const f of L.candidatePlantable || []) g += `<path d="${path(polys(f.geometry))}" fill="#e7ecdf" stroke="#b9c4b0" stroke-width="${px}"/>`;
+  for (const f of L.fixedElements || []) g += `<path d="${path(polys(f.geometry))}" fill="#e0e6e3" stroke="#adb8ac" stroke-width="${px}"/>`;
+  // colours identify the plants of a mix, the same way the mix is drawn in Phase 03
+  const colour = new Map(), names = new Map(), mixName = new Map();
+  for (const id of Object.values(C.ids)) { const Vw = s.views(id), sea = new Map(Vw.season.rows.map((r) => [r.id, r])), M = sceneModel(Vw.composition.members.map((x) => ({ id: x.id, name: x.commonName || x.name, plantId: x.plantId, growthForm: x.growthForm, heightM: x.heightM, share: x.countShare ?? x.weight, flowerColours: (sea.get(x.id) || {}).flowerColours }))); for (const p of M.ps) { colour.set(id + ':' + p.id, p.c); names.set(id + ':' + p.id, p.name); mixName.set(id + ':' + p.id, s.mix(id).name); } }
+  // beds, and what each assignment holds
+  for (const b of out.beds) g += `<path d="${path(polys(b.geometry))}" fill="#dfe8d6" fill-opacity=".55" stroke="#6d8763" stroke-width="${1.3 * px}"/>`;
+  for (const a of E.plan.list) { const r = solved.results[a.id];
+    if (a.region) g += `<path d="${path(a.region)}" fill="#c9d9bd" fill-opacity=".35" stroke="#3d643f" stroke-width="${1.8 * px}" data-assignment="${a.id}"/>`;
+    if (a.line) { const [p, q] = [a.line.coordinates[0], a.line.coordinates[a.line.coordinates.length - 1]].map(uv); g += `<path d="M${a.line.coordinates.map((c) => uv(c).join(',')).join('L')}" fill="none" stroke="#365c3b" stroke-width="${1.6 * px}" stroke-dasharray="${5 * px} ${3 * px}" data-assignment="${a.id}"/><circle cx="${p[0]}" cy="${p[1]}" r="${3 * px}" fill="#365c3b"/><circle cx="${q[0]}" cy="${q[1]}" r="${3 * px}" fill="#365c3b"/>`; }
+    if (r && r.ok && r.points) for (const u of r.points.unfilled) { const [x, y] = uv([u.x, u.y]), k = 2.4 * px; g += u.reason === 'environment' ? `<path d="M${x - k},${y - k}L${x + k},${y + k}M${x - k},${y + k}L${x + k},${y - k}" stroke="#a4472c" stroke-width="${0.9 * px}" data-unfilled="environment"/>` : `<circle cx="${x}" cy="${y}" r="${1.6 * px}" fill="none" stroke="#8e9a88" stroke-width="${0.8 * px}" data-unfilled="${u.reason}"/>`; }
+    if (r && r.ok && r.row) for (const u of r.row.gaps) { const [x, y] = uv([u.x, u.y]), k = 3 * px; g += `<path d="M${x - k},${y - k}L${x + k},${y + k}M${x - k},${y + k}L${x + k},${y - k}" stroke="#a4472c" stroke-width="${px}"/>`; } }
+  // existing trees: crown as surveyed (context), trunk at its surveyed radius (kept clear)
+  for (const o of E.obstacles().discs) { const [x, y] = uv([o.x, o.y]); g += (o.crownRadiusM ? `<circle cx="${x}" cy="${y}" r="${o.crownRadiusM}" fill="#dfe6d8" fill-opacity=".22" stroke="#b5c2ae" stroke-width="${0.8 * px}" stroke-dasharray="${3 * px} ${3 * px}"/>` : '') + `<circle cx="${x}" cy="${y}" r="${Math.max(o.radiusM, 1.5 * px)}" fill="#8c9887"/>`; }
+  for (const q of solved.plants) { const [x, y] = uv([q.x, q.y]), c = colour.get(q.memberKey) || '#9eb299'; g += `<circle cx="${x}" cy="${y}" r="${q.radiusM}" fill="${c}" fill-opacity="${q.fit === 'supported' ? 0.72 : 0.46}" stroke="#52634f" stroke-width="${0.7 * px}" data-plant="${q.id}" data-fit="${q.fit}"><title>${esc(q.name)} · r ${q.radiusM} m · ${q.fit === 'supported' ? 'conditions known to fit' : 'fit unknown'} · (${q.x}, ${q.y})</title></circle><circle cx="${x}" cy="${y}" r="${0.9 * px}" fill="#3f5340"/>`; }
+  for (const b of beds) { const q = polys(b.geometry).flatMap((p) => p[0].map(uv)), bx = Math.min(...q.map((p) => p[0])), by = Math.max(...q.map((p) => p[1])); g += `<text x="${bx}" y="${-by - 5 * px}" transform="scale(1,-1)" font-size="${11 * px}" fill="#53634e" paint-order="stroke" stroke="#f6f7f3" stroke-width="${3 * px}">${esc(b.name)}</text>`; }
+  // 5 m, in the bottom right corner
+  { const bx = x1 - 5 - 14 * px, by = y0 + 16 * px; g += `<g transform="scale(1,-1)"><path d="M${bx},${-by}h5M${bx},${-by - 3 * px}v${6 * px}M${bx + 5},${-by - 3 * px}v${6 * px}" stroke="#6f7d6b" stroke-width="${px}" fill="none"/><text x="${bx + 2.5}" y="${-by - 6 * px}" font-size="${10 * px}" text-anchor="middle" fill="#6f7d6b">5 m</text></g>`; }
+  document.querySelector('#map').insertAdjacentHTML('afterbegin', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x0} ${-y1} ${x1 - x0} ${y1 - y0}" role="img" aria-label="Placement result on the Main Mall demo beds"><g transform="scale(1,-1)">${g}</g></svg>`);
+  document.querySelector('#legend').innerHTML = [...colour.entries()].filter(([k]) => solved.plants.some((q) => q.memberKey === k)).map(([k, c]) => `<div><i style="background:${c}"></i>${esc(names.get(k))} <span style="opacity:.7">· ${esc(mixName.get(k))}</span></div>`).join('') + `<div style="margin-top:4px">Solid = conditions known to fit · pale = fit unknown</div><div><span style="color:#a4472c">×</span> point left empty: its plant is known not to fit there · ○ too close to the edge</div><div>Dashed circle = crown of an existing tree (context) · grey dot = its trunk</div>`;
+  document.querySelector('#cap').textContent = `UBC Main Mall · site data ${out.versions.site.dataVersion} · the three sample beds of the Phase 02 demo design (hypothetical, five parts) · soil values of the demo scenario are assumptions · circles are drawn at the radius the mix gives each plant, at the coordinates the solver returned`;
+  const side = document.querySelector('#side'), W = { area_fill: 'Area fill', points: 'Pattern fill', row: 'Linear planting' };
+  const cards = [`<div class="card"><div class="eyebrow">Whole composition</div><h2>${solved.summary.plants} plants · ${solved.summary.solved} of ${solved.summary.assignments} assignments solved</h2><div class="minor">Fills hold ${m1(solved.summary.ground.totalM2)} m² in all, ${solved.summary.ground.sharedM2} m² of it twice · rows ${solved.summary.ground.rows.map((r) => m1(r.lengthM) + ' m').join(', ')}</div>
+    <div class="minor" style="margin-top:6px">Independent check of the result against the real geometry: <b class="${V.ok ? '' : 'warn'}">${V.checks.filter((c) => c.ok).length} / ${V.checks.length} passed</b></div><ul class="checks">${V.checks.map((c) => `<li class="${c.ok ? 'ok' : 'no'}" title="${esc(c.note || '')}">${c.id} ${esc(c.title.split(' (')[0])}</li>`).join('')}</ul><p class="note">${esc(V.note)}</p></div>`];
+  for (const a of E.plan.list) { const r = solved.results[a.id]; if (!r.ok) { cards.push(`<div class="card"><div class="eyebrow">${W[a.pattern]} · ${a.id}</div><h2>${esc(a.mixName)}</h2><p class="note warn">Not placed (${r.blocked.code}): ${esc(r.blocked.reasons.join('; '))}</p></div>`); continue; }
+    const where = a.pattern === 'row' ? `a ${m1(r.row.lengthM)} m centreline in ${out.beds.find((b) => b.bedId === a.line.bedId).name}` : `${a.target.kind === 'bed' ? 'the whole of ' + out.beds.find((b) => b.bedId === a.target.bedId).name : a.target.kind} · ${m1(r.geometry.areaM2)} m²${a.region.length > 1 ? ' in ' + a.region.length + ' parts' : ''}`;
+    const rows = r.counts.byMember.map((b) => `<tr><td><i style="background:${colour.get(a.mixId + ':' + b.memberId)}"></i>${esc(names.get(a.mixId + ':' + b.memberId) || b.name)}</td><td>${b.radiusM} m</td><td>${pct(b.targetCountShare)}</td><td>${b.count}</td><td>${pct(b.achievedCountShare)}</td><td>${b.deviation === null ? '–' : (b.deviation > 0 ? '+' : '') + (b.deviation * 100).toFixed(1)}</td></tr>`).join('');
+    const said = [];
+    if (r.stopped) said.push(`Stopped: ${r.stopped.reason}. ${r.stopped.note || ''}`);
+    if (r.area) said.push(`Left open so the mix stays as asked: centres could still go on ${m1(r.area.unresolved.openCentresM2)} m². No plant of the mix fits on ${m1(r.area.unresolved.noPlantFitsM2)} m². Candidate step ${r.area.candidateStepM} m, seed ${r.seed}.`);
+    if (r.points) said.push(`${r.points.candidates} candidate points (${r.geometry.grid ? `${r.geometry.grid.layout} grid, ${r.geometry.grid.spacingM} m, turned ${r.geometry.grid.angleDeg}°` : 'supplied'}); ${r.points.filled} filled, ${r.points.unfilled.length} left empty (${Object.entries(r.points.unfilledByReason).map(([k, n]) => `${n} ${PL.REASONS[k] || k}`).join('; ')}). Nothing was put in their place.`);
+    if (r.row) said.push(`${r.row.positions} positions by arc length at ${[...new Set(r.row.pitchesM)].join(' / ')} m; ${r.row.placed} placed, ${r.row.gaps.length} left empty; ${r.row.remainderM} m of the line left after the last plant.`);
+    said.push(r.fit.note); if (r.edge.overhanging) said.push(`${r.edge.overhanging} plant(s) reach over the edge of the bed, by up to ${r.edge.maxOverhangM} m (edge rule: ${r.edge.rule.replace('_', ' ')}).`);
+    const rules = Object.entries(r.inputs.rules).filter(([, v]) => v.value !== null).map(([k, v]) => `${k} ${v.value} (${v.source})`).join(' · ');
+    cards.push(`<div class="card" data-result="${a.id}"><div class="eyebrow">${W[a.pattern]} · ${a.id}${r.trial ? ' · TRIAL' : ''}</div><h2>${esc(a.mixName)}</h2><div class="minor">${esc(where)} · ${r.plants.length} plants · ${r.ms} ms</div>
+      <table><thead><tr><th>Plant</th><th>radius</th><th>asked</th><th>placed</th><th>share</th><th>± pts</th></tr></thead><tbody>${rows}</tbody></table>${said.map((t) => `<p class="note">${esc(t)}</p>`).join('')}<p class="note" style="opacity:.8">Rules: ${esc(rules)}</p>${r.warnings.map((t) => `<p class="note warn">${esc(t)}</p>`).join('')}</div>`); }
+  cards.push(`<div class="card"><div class="eyebrow">What this is</div><p class="note" style="margin-top:6px">The mixes are the hand-written examples of Phase 03 (not AI, not a recommendation). Where the sources give two spreads for a plant, one recorded value was chosen; spacing, order and grid are the engine's provisional proposal, confirmed for this review. Shares are of the number of plants. Nothing here predicts how a plant will grow.</p></div>`);
+  side.innerHTML = cards.join('');
+  window.PLACE_PREVIEW = { ready: true, focus, ok: V.ok, summary: solved.summary, checks: V.checks.map((c) => ({ id: c.id, ok: c.ok, checked: c.checked, failures: c.failureCount })), hashes: Object.fromEntries(Object.values(solved.results).map((r) => [r.assignmentId, r.hash || null])), chosen: C.how };
+} catch (e) { document.querySelector('main').innerHTML = `<div id="err">The preview could not be built.\n${esc(e && e.stack || e)}</div>`; window.PLACE_PREVIEW = { ready: true, error: String(e && e.stack || e) }; }
+</script>
+</body>
+</html>

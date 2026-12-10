@@ -1,0 +1,836 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "urn:planting-intelligence:mix-palette:0.3.0",
+ "title": "Planting Intelligence · Mix Palette (Phase 03 -> Phase 04)",
+ "description": "Reusable mixes chosen by one user for one site: members, roles, relative counts, operational parameters, placement rules, and what is and is not known. No plant position, no bed assignment. Structural validation only; it is not ecological or placement validation.",
+ "type": "object",
+ "required": [
+  "schema",
+  "schemaVersion",
+  "siteRegion",
+  "spatialFingerprint",
+  "knowledgeRevision",
+  "intents",
+  "mixes",
+  "palette"
+ ],
+ "properties": {
+  "schema": {
+   "const": "planting-intelligence/mix-palette"
+  },
+  "schemaVersion": {
+   "enum": [
+    "0.1.0",
+    "0.2.0",
+    "0.3.0"
+   ]
+  },
+  "exportedAt": {
+   "type": "string"
+  },
+  "siteRegion": {
+   "type": "object",
+   "required": [
+    "siteId",
+    "regionId",
+    "label",
+    "sourceRefs"
+   ],
+   "properties": {
+    "siteId": {
+     "type": "string"
+    },
+    "regionId": {
+     "type": "string"
+    },
+    "label": {
+     "type": "string"
+    },
+    "sourceRefs": {
+     "type": "array",
+     "uniqueItems": true,
+     "items": {
+      "type": "string",
+      "minLength": 1
+     }
+    }
+   }
+  },
+  "spatialFingerprint": {
+   "type": "object",
+   "required": [
+    "siteData",
+    "rule",
+    "scenario",
+    "fields",
+    "beds"
+   ],
+   "description": "the fingerprint of the Phase 02 Spatial Design output, unchanged in structure and meaning"
+  },
+  "knowledgeRevision": {
+   "type": "string",
+   "minLength": 1
+  },
+  "intents": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "originalText",
+     "scope",
+     "requests"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "originalText": {
+      "type": "string"
+     },
+     "scope": {
+      "enum": [
+       "project",
+       "mix",
+       "personal"
+      ]
+     },
+     "requests": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "text",
+        "kind"
+       ],
+       "properties": {
+        "text": {
+         "type": "string"
+        },
+        "kind": {
+         "enum": [
+          "prefer",
+          "require",
+          "exclude",
+          "open"
+         ]
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "mixes": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "revision",
+     "name",
+     "method",
+     "intentRefs",
+     "scope",
+     "weightBasis",
+     "members",
+     "recipeRefs",
+     "relationships",
+     "placementRules",
+     "validation"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "minLength": 1
+     },
+     "revision": {
+      "type": "integer",
+      "minimum": 1
+     },
+     "name": {
+      "type": "string",
+      "minLength": 1
+     },
+     "method": {
+      "enum": [
+       "manual",
+       "deterministic_prototype",
+       "test_fixture",
+       "live_model"
+      ]
+     },
+     "intentRefs": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+       "type": "string",
+       "minLength": 1
+      }
+     },
+     "scope": {
+      "type": "object",
+      "required": [
+       "kind"
+      ],
+      "properties": {
+       "kind": {
+        "enum": [
+         "allBeds",
+         "selectedBeds",
+         "bed",
+         "zone",
+         "classGroup"
+        ]
+       },
+       "bedIds": {
+        "type": "array",
+        "uniqueItems": true,
+        "items": {
+         "type": "string",
+         "minLength": 1
+        }
+       },
+       "bedId": {
+        "type": "string"
+       },
+       "zoneId": {
+        "type": "string"
+       },
+       "classKey": {
+        "type": "string"
+       }
+      }
+     },
+     "weightBasis": {
+      "const": "relative_count"
+     },
+     "members": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+       "type": "object",
+       "required": [
+        "id",
+        "plantId",
+        "role",
+        "weight",
+        "radiusM",
+        "heightM",
+        "spacing",
+        "clusterRadiusM",
+        "claimRefs",
+        "parameterBasis"
+       ],
+       "properties": {
+        "id": {
+         "type": "string",
+         "minLength": 1
+        },
+        "plantId": {
+         "type": "string",
+         "minLength": 1
+        },
+        "plantName": {
+         "type": "string"
+        },
+        "role": {
+         "type": "string",
+         "minLength": 1
+        },
+        "roleId": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "weight": {
+         "type": [
+          "number",
+          "null"
+         ],
+         "minimum": 0
+        },
+        "targetCoverShare": {
+         "type": "number",
+         "minimum": 0
+        },
+        "proportion": {
+         "type": "object",
+         "required": [
+          "intent",
+          "value"
+         ],
+         "properties": {
+          "intent": {
+           "enum": [
+            "count",
+            "cover"
+           ]
+          },
+          "value": {
+           "type": "number",
+           "minimum": 0
+          },
+          "basis": {
+           "type": "string"
+          },
+          "by": {
+           "type": "string"
+          },
+          "confirmed": {
+           "type": "boolean"
+          }
+         }
+        },
+        "sizeOptions": {
+         "type": "object"
+        },
+        "requested": {
+         "type": "object"
+        },
+        "radiusM": {
+         "type": [
+          "number",
+          "null"
+         ],
+         "exclusiveMinimum": 0
+        },
+        "heightM": {
+         "type": [
+          "number",
+          "null"
+         ],
+         "exclusiveMinimum": 0
+        },
+        "spacing": {
+         "type": [
+          "object",
+          "null"
+         ],
+         "required": [
+          "kind",
+          "valueM"
+         ],
+         "properties": {
+          "kind": {
+           "enum": [
+            "center_to_center_m",
+            "edge_gap_m"
+           ]
+          },
+          "valueM": {
+           "type": "number",
+           "minimum": 0
+          }
+         }
+        },
+        "clusterRadiusM": {
+         "type": [
+          "number",
+          "null"
+         ],
+         "minimum": 0
+        },
+        "claimRefs": {
+         "type": "array",
+         "uniqueItems": true,
+         "items": {
+          "type": "string",
+          "minLength": 1
+         }
+        },
+        "parameterBasis": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "required": [
+           "field",
+           "kind",
+           "refs"
+          ],
+          "properties": {
+           "field": {
+            "type": "string"
+           },
+           "kind": {
+            "enum": [
+             "claim_derived",
+             "user_selected",
+             "provisional",
+             "model_proposed",
+             "design_assumption",
+             "size_derived",
+             "unknown"
+            ]
+           },
+           "refs": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+             "type": "string",
+             "minLength": 1
+            }
+           },
+           "note": {
+            "type": "string"
+           }
+          }
+         }
+        },
+        "nicheRules": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "required": [
+           "field",
+           "operator",
+           "value",
+           "claimRefs"
+          ],
+          "properties": {
+           "field": {
+            "type": "string"
+           },
+           "operator": {
+            "enum": [
+             "in",
+             "range",
+             "light_class",
+             "min",
+             "max",
+             "equals",
+             "custom"
+            ]
+           },
+           "disputed": {
+            "type": "array"
+           },
+           "undetermined": {
+            "type": "array"
+           },
+           "conditions": {
+            "type": "array"
+           },
+           "unit": {
+            "type": [
+             "string",
+             "null"
+            ]
+           },
+           "claimRefs": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+             "type": "string",
+             "minLength": 1
+            }
+           },
+           "check": {
+            "type": "string"
+           },
+           "assumption": {
+            "type": "string"
+           },
+           "tier": {
+            "type": "string"
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "recipeRefs": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+       "type": "string",
+       "minLength": 1
+      }
+     },
+     "roles": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "id",
+        "name",
+        "required"
+       ],
+       "properties": {
+        "id": {
+         "type": "string",
+         "minLength": 1
+        },
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "required": {
+         "type": "boolean"
+        }
+       }
+      }
+     },
+     "requiredAnyOf": {
+      "type": "array"
+     },
+     "rationale": {
+      "type": [
+       "object",
+       "null"
+      ]
+     },
+     "premise": {
+      "type": [
+       "array",
+       "null"
+      ]
+     },
+     "compositionRefs": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+       "type": "string",
+       "minLength": 1
+      }
+     },
+     "proposedRelationships": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "kind",
+        "memberRefs",
+        "basis"
+       ],
+       "properties": {
+        "kind": {
+         "type": "string"
+        },
+        "memberRefs": {
+         "type": "array",
+         "uniqueItems": true,
+         "items": {
+          "type": "string",
+          "minLength": 1
+         }
+        },
+        "basis": {
+         "const": "design_proposal"
+        }
+       }
+      }
+     },
+     "relationships": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "kind",
+        "memberRefs",
+        "basis",
+        "refs"
+       ],
+       "properties": {
+        "kind": {
+         "type": "string"
+        },
+        "memberRefs": {
+         "type": "array",
+         "uniqueItems": true,
+         "items": {
+          "type": "string",
+          "minLength": 1
+         }
+        },
+        "basis": {
+         "enum": [
+          "recorded",
+          "derived",
+          "design_proposal"
+         ]
+        },
+        "refs": {
+         "type": "array",
+         "uniqueItems": true,
+         "items": {
+          "type": "string",
+          "minLength": 1
+         }
+        },
+        "method": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "placementRules": {
+      "type": "object",
+      "required": [
+       "pattern",
+       "packingRatio",
+       "seed"
+      ],
+      "properties": {
+       "pattern": {
+        "enum": [
+         "area_fill",
+         "points",
+         "row",
+         "custom",
+         "unknown"
+        ]
+       },
+       "spatialInput": {
+        "enum": [
+         "area",
+         "line",
+         "points",
+         "unknown"
+        ]
+       },
+       "packingRatio": {
+        "type": [
+         "number",
+         "null"
+        ],
+        "exclusiveMinimum": 0
+       },
+       "seed": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "bufferM": {
+        "type": [
+         "number",
+         "null"
+        ],
+        "minimum": 0
+       },
+       "layerSequence": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "geometryRef": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "memberOrder": {
+        "type": [
+         "object",
+         "null"
+        ],
+        "properties": {
+         "kind": {
+          "enum": [
+           "proportional_sequence",
+           "explicit"
+          ]
+         },
+         "memberIds": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         }
+        }
+       },
+       "pointPattern": {
+        "type": [
+         "object",
+         "null"
+        ],
+        "properties": {
+         "layout": {
+          "enum": [
+           "square",
+           "triangular"
+          ]
+         },
+         "spacingM": {
+          "type": "number",
+          "exclusiveMinimum": 0
+         }
+        }
+       }
+      }
+     },
+     "validation": {
+      "type": "object",
+      "required": [
+       "readiness",
+       "checks",
+       "blockers"
+      ],
+      "properties": {
+       "readiness": {
+        "enum": [
+         "draft",
+         "conditional",
+         "parameter_ready",
+         "stale"
+        ]
+       },
+       "placementState": {
+        "enum": [
+         "invalid",
+         "concept",
+         "provisional",
+         "validated_input"
+        ]
+       },
+       "ruleState": {
+        "enum": [
+         "invalid",
+         "concept",
+         "provisional",
+         "validated_input"
+        ]
+       },
+       "ruleBlockers": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "geometry": {
+        "type": "object"
+       },
+       "suitability": {
+        "type": "object",
+        "required": [
+         "state"
+        ],
+        "properties": {
+         "state": {
+          "enum": [
+           "known_mismatch",
+           "partial_mismatch",
+           "provisional_concept",
+           "no_known_mismatch"
+          ]
+         },
+         "personalDraft": {
+          "type": "boolean"
+         }
+        }
+       },
+       "completeness": {
+        "type": "object"
+       },
+       "checks": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "required": [
+          "kind",
+          "state",
+          "refs"
+         ],
+         "properties": {
+          "kind": {
+           "type": "string"
+          },
+          "group": {
+           "type": "string"
+          },
+          "state": {
+           "enum": [
+            "supported",
+            "not_supported",
+            "unknown",
+            "not_applicable",
+            "mixed"
+           ]
+          },
+          "memberId": {
+           "type": "string"
+          },
+          "refs": {
+           "type": "array",
+           "uniqueItems": true,
+           "items": {
+            "type": "string",
+            "minLength": 1
+           }
+          },
+          "note": {
+           "type": "string"
+          },
+          "areaM2": {
+           "type": "object",
+           "required": [
+            "supported",
+            "notSupported",
+            "unknown"
+           ],
+           "properties": {
+            "supported": {
+             "type": "number",
+             "minimum": 0
+            },
+            "notSupported": {
+             "type": "number",
+             "minimum": 0
+            },
+            "unknown": {
+             "type": "number",
+             "minimum": 0
+            }
+           }
+          }
+         }
+        }
+       },
+       "blockers": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "warnings": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "claimPins": {
+      "type": "object"
+     }
+    }
+   }
+  },
+  "palette": {
+   "type": "array",
+   "uniqueItems": true,
+   "items": {
+    "type": "string"
+   },
+   "description": "ids of the mixes the user keeps. Not bed assignments."
+  },
+  "sources": {
+   "type": "array",
+   "uniqueItems": true,
+   "items": {
+    "type": "string",
+    "minLength": 1
+   }
+  },
+  "knowledgeDelta": {
+   "type": [
+    "object",
+    "null"
+   ]
+  }
+ }
+}

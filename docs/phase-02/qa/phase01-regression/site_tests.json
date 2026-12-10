@@ -1,0 +1,1490 @@
+{
+ "ok": 45,
+ "total": 45,
+ "results": [
+  {
+   "name": "fixture: elevation of a plane is exact between cell centres",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "fixture: outside the grid elevation is null, never 0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "fixture: slope and aspect of the plane",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "fixture: a flat plane has slope 0 and null aspect",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "fixture: distance to the path edge, inside = 0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "fixture: distance to the building and to the tree trunk and crown",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "fixture: a removed tree is not a distance target",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "fixture: no target of a kind returns null, not 0 or Infinity",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "fixture: surfaces and candidate flags",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "fixture: under a building slope and sun are null and elevation is marked estimated",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "fixture: sun value, window and bounds come from the stored planes",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "fixture: soil is unknown with null values",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "fixture: mall-axis frame round trip",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "fixture: design extent by piece, lawn, section and all",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "fixture: region summary is area weighted and matches the plane",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "fixture: an override adds a value with its own evidence and leaves the source unknown",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "fixture: a later override wins where two overlap; the earlier one stays listed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "fixture: malformed overrides are rejected",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "fixture: section profile meets ground, lawn, path, building and tree",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "fixture: numeric fields report no-data as NaN and export it as null",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "main mall: model identity and frame",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "main mall: query inside a lawn (candidate piece of Section 4)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "main mall: query on the path between two lawn panels",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "main mall: query beside an oak and beside a building",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "main mall: no path cell is ever candidate (1 m lattice over the context)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "main mall: every candidate piece is existing lawn inside its section",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "main mall: two different regions, repeatable summaries",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "main mall: selection never changes the site",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "main mall: sun bounds are ordered at every candidate sample, all four days",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "main mall: elevation query equals the tree ground levels stored by the pipeline (grid registration)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "main mall: real sections along and across the mall",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "main mall: unknown layers stay unknown in the status report",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "main mall: no planting design data exists in this phase",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "drawing: a value falls in exactly one class; limits belong to the upper class; no data has no class",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "drawing: zero hours of sun is its own class, apart from small values and from no data",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "drawing: each distance target has its own limits; inside a target is 0 m and trunks have no inside",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "drawing: elevation bands are 0.5 m wide and their limits are the contour levels",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "drawing: an isoline of a plane lies where the plane has that value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "drawing: cells without a value interrupt an isoline instead of bridging it",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "drawing: clipping keeps the inside part of a segment up to the edge",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "drawing: the distance transform is exact on the raster",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "drawing: a painted pixel has the colour of the class of the value under it",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "main mall drawing: the displayed distance agrees with the exact query for every target",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "main mall drawing: the elevation drawing follows the terrain; smoothing moves it by centimetres on the lawns",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "main mall drawing: zero hours and no value are counted apart, and nothing about the drawing changes a field or a query",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "queryRecord": {
+  "lawn": {
+   "x": 12.723,
+   "y": -13.593,
+   "u": 108.58,
+   "v": -1.287,
+   "inContext": true,
+   "sectionId": "section.4",
+   "inOfficialPerimeter": true,
+   "surface": "softscape",
+   "softscapeId": "ss.2597",
+   "softscapeType": "Lawn",
+   "hardscapeId": null,
+   "hardscapeType": null,
+   "buildingId": null,
+   "waterId": null,
+   "candidatePlantable": true,
+   "candidateId": "cp.mm.04",
+   "lawnId": "lawn.mm.04",
+   "elevation": {
+    "value": 90.727,
+    "unit": "m",
+    "evidence": {
+     "status": "source",
+     "sourceId": "cov-lidar-2022",
+     "date": "2022-09-09",
+     "method": "mean of ground-class returns per 0.5 m cell of the classified point cloud (54.2 pts/m2 in the analysis square); cells without a ground return are TIN-interpolated; heights moved from CGVD28GVRD to CGVD2013 by +0.112 m (N(HT2_2010v70) - N(CGG2013a) at the site origin, NRCan grids from cdn.proj.org; constant over the square); stored to 1 mm",
+     "resolutionM": 0.5,
+     "uncertainty": "publisher states 0.081 m vertical at 95 %; the datum shift is good to a few cm; under buildings and dense canopy the ground is interpolated; acquisition 2022-09-09, later regrading not included",
+     "check": {
+      "against": "hrdem-2016",
+      "medianDifferenceOnPavingM": -0.005,
+      "medianDifferenceOnCandidateLawnsM": -0.023,
+      "groundReturnCoverageOfCandidateLawnsPct": 100
+     }
+    },
+    "datum": "CGVD2013"
+   },
+   "slope": {
+    "value": 2.75,
+    "unit": "%",
+    "evidence": {
+     "status": "calculated",
+     "inputIds": [
+      "cov-lidar-2022"
+     ],
+     "resolutionM": 2,
+     "uncertainty": "read over a 3 m window of the 0.5 m terrain: micro-relief and noise of a few cm show as slope changes of about 1-2 %; under buildings the ground is interpolated and slope is not reported"
+    },
+    "degrees": 1.58
+   },
+   "aspect": {
+    "value": 285.9,
+    "unit": "deg from grid north, downslope",
+    "evidence": {
+     "status": "calculated",
+     "inputIds": [
+      "cov-lidar-2022"
+     ],
+     "resolutionM": 2,
+     "uncertainty": "read over a 3 m window of the 0.5 m terrain: micro-relief and noise of a few cm show as slope changes of about 1-2 %; under buildings the ground is interpolated and slope is not reported"
+    }
+   },
+   "sunExposure": {
+    "value": 3.5,
+    "unit": "h/day",
+    "evidence": {
+     "status": "calculated",
+     "inputIds": [
+      "ubc-buildings",
+      "cov-lidar-2022",
+      "ubc-trees"
+     ],
+     "date": "2026-11-28",
+     "method": "ray march towards the sun on a 1 m obstacle grid, 10 min steps",
+     "resolutionM": 1,
+     "uncertainty": "clear-sky geometry only; no weather, no diffuse light, crowns opaque or absent; trees without height or crown radius cast no shade; the last shaded cell has 1 m / 10 min granularity (about +/- 0.3 h); leaf-on dates are an assumption"
+    },
+    "day": "summer-solstice",
+    "date": "2026-06-21",
+    "variant": "seasonal",
+    "windowHours": 14.833,
+    "window": [
+     "04:50",
+     "19:40"
+    ],
+    "bounds": {
+     "buildingsOnly": 12,
+     "allCanopy": 3.5
+    },
+    "analysisVersion": "b253bc0c5f3af340"
+   },
+   "soilMoisture": {
+    "value": null,
+    "unit": "class (dry / moist / wet) or volumetric %",
+    "evidence": {
+     "status": "unknown",
+     "method": null,
+     "uncertainty": "no observation, irrigation or drainage record for these lawns has been collected"
+    }
+   },
+   "soilPH": {
+    "value": null,
+    "unit": "pH",
+    "evidence": {
+     "status": "unknown",
+     "method": null,
+     "uncertainty": "no soil test; no regional value is spread over the site"
+    }
+   },
+   "soilCharacteristics": {
+    "texture": {
+     "value": null,
+     "unit": "class",
+     "evidence": {
+      "status": "unknown"
+     }
+    },
+    "effectiveDepthM": {
+     "value": null,
+     "unit": "m",
+     "evidence": {
+      "status": "unknown"
+     }
+    },
+    "drainage": {
+     "value": null,
+     "unit": "class",
+     "evidence": {
+      "status": "unknown"
+     }
+    },
+    "compaction": {
+     "value": null,
+     "unit": "class",
+     "evidence": {
+      "status": "unknown"
+     }
+    },
+    "organicMatterPct": {
+     "value": null,
+     "unit": "%",
+     "evidence": {
+      "status": "unknown"
+     }
+    }
+   },
+   "proximity": {
+    "path": {
+     "value": 5.592,
+     "unit": "m",
+     "evidence": {
+      "status": "calculated",
+      "inputIds": [
+       "ubc-landscape",
+       "ubc-buildings",
+       "ubc-trees"
+      ],
+      "uncertainty": "inherits source accuracy (metre-level for trees); a distance is not a clearance rule"
+     },
+     "nearestId": "hs.692"
+    },
+    "building": {
+     "value": 28.672,
+     "unit": "m",
+     "evidence": {
+      "status": "calculated",
+      "inputIds": [
+       "ubc-landscape",
+       "ubc-buildings",
+       "ubc-trees"
+      ],
+      "uncertainty": "inherits source accuracy (metre-level for trees); a distance is not a clearance rule"
+     },
+     "nearestId": "bld.VBL10067"
+    },
+    "treeTrunk": {
+     "value": 15.411,
+     "unit": "m",
+     "evidence": {
+      "status": "calculated",
+      "inputIds": [
+       "ubc-landscape",
+       "ubc-buildings",
+       "ubc-trees"
+      ],
+      "uncertainty": "inherits source accuracy (metre-level for trees); a distance is not a clearance rule"
+     },
+     "nearestId": "tree.1999"
+    },
+    "treeCrown": {
+     "value": 4.428,
+     "unit": "m",
+     "evidence": {
+      "status": "calculated",
+      "inputIds": [
+       "ubc-landscape",
+       "ubc-buildings",
+       "ubc-trees"
+      ],
+      "uncertainty": "inherits source accuracy (metre-level for trees); a distance is not a clearance rule"
+     },
+     "nearestId": "tree.2000",
+     "crownRadiusStatus": "measured"
+    },
+    "fixed": {
+     "value": 18.04,
+     "unit": "m",
+     "evidence": {
+      "status": "calculated",
+      "inputIds": [
+       "ubc-landscape",
+       "ubc-buildings",
+       "ubc-trees"
+      ],
+      "uncertainty": "inherits source accuracy (metre-level for trees); a distance is not a clearance rule"
+     },
+     "nearestId": "fx.outlet.09",
+     "positionUncertaintyM": 3.5
+    },
+    "water": {
+     "value": 63.45,
+     "unit": "m",
+     "evidence": {
+      "status": "calculated",
+      "inputIds": [
+       "ubc-landscape",
+       "ubc-buildings",
+       "ubc-trees"
+      ],
+      "uncertainty": "inherits source accuracy (metre-level for trees); a distance is not a clearance rule"
+     },
+     "nearestId": "fx.water.VWF10057"
+    }
+   },
+   "underCrownOf": [],
+   "versions": {
+    "geometry": "3f2da5c947636b55",
+    "terrain": "3702ed8c22c27abe",
+    "sun": "b253bc0c5f3af340"
+   }
+  },
+  "path": {
+   "x": 25.776,
+   "y": -20.945,
+   "u": 121.218,
+   "v": 6.757,
+   "inContext": true,
+   "sectionId": null,
+   "inOfficialPerimeter": false,
+   "surface": "hardscape",
+   "softscapeId": null,
+   "softscapeType": null,
+   "hardscapeId": "hs.692",
+   "hardscapeType": "Pedestrian",
+   "buildingId": null,
+   "waterId": null,
+   "candidatePlantable": false,
+   "candidateId": null,
+   "lawnId": null,
+   "elevation": {
+    "value": 90.862,
+    "unit": "m",
+    "evidence": {
+     "status": "source",
+     "sourceId": "cov-lidar-2022",
+     "date": "2022-09-09",
+     "method": "mean of ground-class returns per 0.5 m cell of the classified point cloud (54.2 pts/m2 in the analysis square); cells without a ground return are TIN-interpolated; heights moved from CGVD28GVRD to CGVD2013 by +0.112 m (N(HT2_2010v70) - N(CGG2013a) at the site origin, NRCan grids from cdn.proj.org; constant over the square); stored to 1 mm",
+     "resolutionM": 0.5,
+     "uncertainty": "publisher states 0.081 m vertical at 95 %; the datum shift is good to a few cm; under buildings and dense canopy the ground is interpolated; acquisition 2022-09-09, later regrading not included",
+     "check": {
+      "against": "hrdem-2016",
+      "medianDifferenceOnPavingM": -0.005,
+      "medianDifferenceOnCandidateLawnsM": -0.023,
+      "groundReturnCoverageOfCandidateLawnsPct": 100
+     }
+    },
+    "datum": "CGVD2013"
+   },
+   "slope": {
+    "value": 2.01,
+    "unit": "%",
+    "evidence": {
+     "status": "calculated",
+     "inputIds": [
+      "cov-lidar-2022"
+     ],
+     "resolutionM": 2,
+     "uncertainty": "read over a 3 m window of the 0.5 m terrain: micro-relief and noise of a few cm show as slope changes of about 1-2 %; under buildings the ground is interpolated and slope is not reported"
+    },
+    "degrees": 1.15
+   },
+   "aspect": {
+    "value": 300.6,
+    "unit": "deg from grid north, downslope",
+    "evidence": {
+     "status": "calculated",
+     "inputIds": [
+      "cov-lidar-2022"
+     ],
+     "resolutionM": 2,
+     "uncertainty": "read over a 3 m window of the 0.5 m terrain: micro-relief and noise of a few cm show as slope changes of about 1-2 %; under buildings the ground is interpolated and slope is not reported"
+    }
+   },
+   "sunExposure": {
+    "value": 5.2,
+    "unit": "h/day",
+    "evidence": {
+     "status": "calculated",
+     "inputIds": [
+      "ubc-buildings",
+      "cov-lidar-2022",
+      "ubc-trees"
+     ],
+     "date": "2026-11-28",
+     "method": "ray march towards the sun on a 1 m obstacle grid, 10 min steps",
+     "resolutionM": 1,
+     "uncertainty": "clear-sky geometry only; no weather, no diffuse light, crowns opaque or absent; trees without height or crown radius cast no shade; the last shaded cell has 1 m / 10 min granularity (about +/- 0.3 h); leaf-on dates are an assumption"
+    },
+    "day": "summer-solstice",
+    "date": "2026-06-21",
+    "variant": "seasonal",
+    "windowHours": 14.833,
+    "window": [
+     "04:50",
+     "19:40"
+    ],
+    "bounds": {
+     "buildingsOnly": 11.3,
+     "allCanopy": 5.2
+    },
+    "analysisVersion": "b253bc0c5f3af340"
+   },
+   "soilMoisture": {
+    "value": null,
+    "unit": "class (dry / moist / wet) or volumetric %",
+    "evidence": {
+     "status": "unknown",
+     "method": null,
+     "uncertainty": "no observation, irrigation or drainage record for these lawns has been collected"
+    }
+   },
+   "soilPH": {
+    "value": null,
+    "unit": "pH",
+    "evidence": {
+     "status": "unknown",
+     "method": null,
+     "uncertainty": "no soil test; no regional value is spread over the site"
+    }
+   },
+   "soilCharacteristics": {
+    "texture": {
+     "value": null,
+     "unit": "class",
+     "evidence": {
+      "status": "unknown"
+     }
+    },
+    "effectiveDepthM": {
+     "value": null,
+     "unit": "m",
+     "evidence": {
+      "status": "unknown"
+     }
+    },
+    "drainage": {
+     "value": null,
+     "unit": "class",
+     "evidence": {
+      "status": "unknown"
+     }
+    },
+    "compaction": {
+     "value": null,
+     "unit": "class",
+     "evidence": {
+      "status": "unknown"
+     }
+    },
+    "organicMatterPct": {
+     "value": null,
+     "unit": "%",
+     "evidence": {
+      "status": "unknown"
+     }
+    }
+   },
+   "proximity": {
+    "path": {
+     "value": 0,
+     "unit": "m",
+     "evidence": {
+      "status": "calculated",
+      "inputIds": [
+       "ubc-landscape",
+       "ubc-buildings",
+       "ubc-trees"
+      ],
+      "uncertainty": "inherits source accuracy (metre-level for trees); a distance is not a clearance rule"
+     },
+     "nearestId": "hs.692"
+    },
+    "building": {
+     "value": 21.367,
+     "unit": "m",
+     "evidence": {
+      "status": "calculated",
+      "inputIds": [
+       "ubc-landscape",
+       "ubc-buildings",
+       "ubc-trees"
+      ],
+      "uncertainty": "inherits source accuracy (metre-level for trees); a distance is not a clearance rule"
+     },
+     "nearestId": "bld.VBL10328"
+    },
+    "treeTrunk": {
+     "value": 9.329,
+     "unit": "m",
+     "evidence": {
+      "status": "calculated",
+      "inputIds": [
+       "ubc-landscape",
+       "ubc-buildings",
+       "ubc-trees"
+      ],
+      "uncertainty": "inherits source accuracy (metre-level for trees); a distance is not a clearance rule"
+     },
+     "nearestId": "tree.2011"
+    },
+    "treeCrown": {
+     "value": 0.009,
+     "unit": "m",
+     "evidence": {
+      "status": "calculated",
+      "inputIds": [
+       "ubc-landscape",
+       "ubc-buildings",
+       "ubc-trees"
+      ],
+      "uncertainty": "inherits source accuracy (metre-level for trees); a distance is not a clearance rule"
+     },
+     "nearestId": "tree.2011",
+     "crownRadiusStatus": "measured"
+    },
+    "fixed": {
+     "value": 8.656,
+     "unit": "m",
+     "evidence": {
+      "status": "calculated",
+      "inputIds": [
+       "ubc-landscape",
+       "ubc-buildings",
+       "ubc-trees"
+      ],
+      "uncertainty": "inherits source accuracy (metre-level for trees); a distance is not a clearance rule"
+     },
+     "nearestId": "fx.outlet.10",
+     "positionUncertaintyM": 3.5
+    },
+    "water": {
+     "value": 51.151,
+     "unit": "m",
+     "evidence": {
+      "status": "calculated",
+      "inputIds": [
+       "ubc-landscape",
+       "ubc-buildings",
+       "ubc-trees"
+      ],
+      "uncertainty": "inherits source accuracy (metre-level for trees); a distance is not a clearance rule"
+     },
+     "nearestId": "fx.water.VWF10057"
+    }
+   },
+   "underCrownOf": [],
+   "versions": {
+    "geometry": "3f2da5c947636b55",
+    "terrain": "3702ed8c22c27abe",
+    "sun": "b253bc0c5f3af340"
+   }
+  },
+  "tree": {
+   "x": 26.525,
+   "y": 1.164,
+   "u": 102.074,
+   "v": 17.842,
+   "inContext": true,
+   "sectionId": null,
+   "inOfficialPerimeter": false,
+   "surface": "hardscape",
+   "softscapeId": null,
+   "softscapeType": null,
+   "hardscapeId": "hs.692",
+   "hardscapeType": "Pedestrian",
+   "buildingId": null,
+   "waterId": null,
+   "candidatePlantable": false,
+   "candidateId": null,
+   "lawnId": null,
+   "elevation": {
+    "value": 90.942,
+    "unit": "m",
+    "evidence": {
+     "status": "source",
+     "sourceId": "cov-lidar-2022",
+     "date": "2022-09-09",
+     "method": "mean of ground-class returns per 0.5 m cell of the classified point cloud (54.2 pts/m2 in the analysis square); cells without a ground return are TIN-interpolated; heights moved from CGVD28GVRD to CGVD2013 by +0.112 m (N(HT2_2010v70) - N(CGG2013a) at the site origin, NRCan grids from cdn.proj.org; constant over the square); stored to 1 mm",
+     "resolutionM": 0.5,
+     "uncertainty": "publisher states 0.081 m vertical at 95 %; the datum shift is good to a few cm; under buildings and dense canopy the ground is interpolated; acquisition 2022-09-09, later regrading not included",
+     "check": {
+      "against": "hrdem-2016",
+      "medianDifferenceOnPavingM": -0.005,
+      "medianDifferenceOnCandidateLawnsM": -0.023,
+      "groundReturnCoverageOfCandidateLawnsPct": 100
+     }
+    },
+    "datum": "CGVD2013"
+   },
+   "slope": {
+    "value": 6.08,
+    "unit": "%",
+    "evidence": {
+     "status": "calculated",
+     "inputIds": [
+      "cov-lidar-2022"
+     ],
+     "resolutionM": 2,
+     "uncertainty": "read over a 3 m window of the 0.5 m terrain: micro-relief and noise of a few cm show as slope changes of about 1-2 %; under buildings the ground is interpolated and slope is not reported"
+    },
+    "degrees": 3.48
+   },
+   "aspect": {
+    "value": 45.8,
+    "unit": "deg from grid north, downslope",
+    "evidence": {
+     "status": "calculated",
+     "inputIds": [
+      "cov-lidar-2022"
+     ],
+     "resolutionM": 2,
+     "uncertainty": "read over a 3 m window of the 0.5 m terrain: micro-relief and noise of a few cm show as slope changes of about 1-2 %; under buildings the ground is interpolated and slope is not reported"
+    }
+   },
+   "sunExposure": {
+    "value": 2.7,
+    "unit": "h/day",
+    "evidence": {
+     "status": "calculated",
+     "inputIds": [
+      "ubc-buildings",
+      "cov-lidar-2022",
+      "ubc-trees"
+     ],
+     "date": "2026-11-28",
+     "method": "ray march towards the sun on a 1 m obstacle grid, 10 min steps",
+     "resolutionM": 1,
+     "uncertainty": "clear-sky geometry only; no weather, no diffuse light, crowns opaque or absent; trees without height or crown radius cast no shade; the last shaded cell has 1 m / 10 min granularity (about +/- 0.3 h); leaf-on dates are an assumption"
+    },
+    "day": "summer-solstice",
+    "date": "2026-06-21",
+    "variant": "seasonal",
+    "windowHours": 14.833,
+    "window": [
+     "04:50",
+     "19:40"
+    ],
+    "bounds": {
+     "buildingsOnly": 13,
+     "allCanopy": 2.7
+    },
+    "analysisVersion": "b253bc0c5f3af340"
+   },
+   "soilMoisture": {
+    "value": null,
+    "unit": "class (dry / moist / wet) or volumetric %",
+    "evidence": {
+     "status": "unknown",
+     "method": null,
+     "uncertainty": "no observation, irrigation or drainage record for these lawns has been collected"
+    }
+   },
+   "soilPH": {
+    "value": null,
+    "unit": "pH",
+    "evidence": {
+     "status": "unknown",
+     "method": null,
+     "uncertainty": "no soil test; no regional value is spread over the site"
+    }
+   },
+   "soilCharacteristics": {
+    "texture": {
+     "value": null,
+     "unit": "class",
+     "evidence": {
+      "status": "unknown"
+     }
+    },
+    "effectiveDepthM": {
+     "value": null,
+     "unit": "m",
+     "evidence": {
+      "status": "unknown"
+     }
+    },
+    "drainage": {
+     "value": null,
+     "unit": "class",
+     "evidence": {
+      "status": "unknown"
+     }
+    },
+    "compaction": {
+     "value": null,
+     "unit": "class",
+     "evidence": {
+      "status": "unknown"
+     }
+    },
+    "organicMatterPct": {
+     "value": null,
+     "unit": "%",
+     "evidence": {
+      "status": "unknown"
+     }
+    }
+   },
+   "proximity": {
+    "path": {
+     "value": 0,
+     "unit": "m",
+     "evidence": {
+      "status": "calculated",
+      "inputIds": [
+       "ubc-landscape",
+       "ubc-buildings",
+       "ubc-trees"
+      ],
+      "uncertainty": "inherits source accuracy (metre-level for trees); a distance is not a clearance rule"
+     },
+     "nearestId": "hs.692"
+    },
+    "building": {
+     "value": 22.202,
+     "unit": "m",
+     "evidence": {
+      "status": "calculated",
+      "inputIds": [
+       "ubc-landscape",
+       "ubc-buildings",
+       "ubc-trees"
+      ],
+      "uncertainty": "inherits source accuracy (metre-level for trees); a distance is not a clearance rule"
+     },
+     "nearestId": "bld.VBL10328"
+    },
+    "treeTrunk": {
+     "value": 2.236,
+     "unit": "m",
+     "evidence": {
+      "status": "calculated",
+      "inputIds": [
+       "ubc-landscape",
+       "ubc-buildings",
+       "ubc-trees"
+      ],
+      "uncertainty": "inherits source accuracy (metre-level for trees); a distance is not a clearance rule"
+     },
+     "nearestId": "tree.2017"
+    },
+    "treeCrown": {
+     "value": 0,
+     "unit": "m",
+     "evidence": {
+      "status": "calculated",
+      "inputIds": [
+       "ubc-landscape",
+       "ubc-buildings",
+       "ubc-trees"
+      ],
+      "uncertainty": "inherits source accuracy (metre-level for trees); a distance is not a clearance rule"
+     },
+     "nearestId": "tree.2017",
+     "crownRadiusStatus": "measured"
+    },
+    "fixed": {
+     "value": 8.53,
+     "unit": "m",
+     "evidence": {
+      "status": "calculated",
+      "inputIds": [
+       "ubc-landscape",
+       "ubc-buildings",
+       "ubc-trees"
+      ],
+      "uncertainty": "inherits source accuracy (metre-level for trees); a distance is not a clearance rule"
+     },
+     "nearestId": "fx.outlet.07",
+     "positionUncertaintyM": 3.5
+    },
+    "water": {
+     "value": 71.87,
+     "unit": "m",
+     "evidence": {
+      "status": "calculated",
+      "inputIds": [
+       "ubc-landscape",
+       "ubc-buildings",
+       "ubc-trees"
+      ],
+      "uncertainty": "inherits source accuracy (metre-level for trees); a distance is not a clearance rule"
+     },
+     "nearestId": "fx.water.VWF10057"
+    }
+   },
+   "underCrownOf": [
+    "tree.2017"
+   ],
+   "versions": {
+    "geometry": "3f2da5c947636b55",
+    "terrain": "3702ed8c22c27abe",
+    "sun": "b253bc0c5f3af340"
+   }
+  },
+  "building": {
+   "x": -10.06,
+   "y": -29.227,
+   "u": 111.627,
+   "v": -28.75,
+   "inContext": true,
+   "sectionId": null,
+   "inOfficialPerimeter": false,
+   "surface": "hardscape",
+   "softscapeId": null,
+   "softscapeType": null,
+   "hardscapeId": "hs.692",
+   "hardscapeType": "Pedestrian",
+   "buildingId": null,
+   "waterId": null,
+   "candidatePlantable": false,
+   "candidateId": null,
+   "lawnId": null,
+   "elevation": {
+    "value": 91.367,
+    "unit": "m",
+    "evidence": {
+     "status": "source",
+     "sourceId": "cov-lidar-2022",
+     "date": "2022-09-09",
+     "method": "mean of ground-class returns per 0.5 m cell of the classified point cloud (54.2 pts/m2 in the analysis square); cells without a ground return are TIN-interpolated; heights moved from CGVD28GVRD to CGVD2013 by +0.112 m (N(HT2_2010v70) - N(CGG2013a) at the site origin, NRCan grids from cdn.proj.org; constant over the square); stored to 1 mm",
+     "resolutionM": 0.5,
+     "uncertainty": "publisher states 0.081 m vertical at 95 %; the datum shift is good to a few cm; under buildings and dense canopy the ground is interpolated; acquisition 2022-09-09, later regrading not included",
+     "check": {
+      "against": "hrdem-2016",
+      "medianDifferenceOnPavingM": -0.005,
+      "medianDifferenceOnCandidateLawnsM": -0.023,
+      "groundReturnCoverageOfCandidateLawnsPct": 100
+     }
+    },
+    "datum": "CGVD2013"
+   },
+   "slope": {
+    "value": 4.15,
+    "unit": "%",
+    "evidence": {
+     "status": "calculated",
+     "inputIds": [
+      "cov-lidar-2022"
+     ],
+     "resolutionM": 2,
+     "uncertainty": "read over a 3 m window of the 0.5 m terrain: micro-relief and noise of a few cm show as slope changes of about 1-2 %; under buildings the ground is interpolated and slope is not reported"
+    },
+    "degrees": 2.38
+   },
+   "aspect": {
+    "value": 92,
+    "unit": "deg from grid north, downslope",
+    "evidence": {
+     "status": "calculated",
+     "inputIds": [
+      "cov-lidar-2022"
+     ],
+     "resolutionM": 2,
+     "uncertainty": "read over a 3 m window of the 0.5 m terrain: micro-relief and noise of a few cm show as slope changes of about 1-2 %; under buildings the ground is interpolated and slope is not reported"
+    }
+   },
+   "sunExposure": {
+    "value": 2,
+    "unit": "h/day",
+    "evidence": {
+     "status": "calculated",
+     "inputIds": [
+      "ubc-buildings",
+      "cov-lidar-2022",
+      "ubc-trees"
+     ],
+     "date": "2026-11-28",
+     "method": "ray march towards the sun on a 1 m obstacle grid, 10 min steps",
+     "resolutionM": 1,
+     "uncertainty": "clear-sky geometry only; no weather, no diffuse light, crowns opaque or absent; trees without height or crown radius cast no shade; the last shaded cell has 1 m / 10 min granularity (about +/- 0.3 h); leaf-on dates are an assumption"
+    },
+    "day": "summer-solstice",
+    "date": "2026-06-21",
+    "variant": "seasonal",
+    "windowHours": 14.833,
+    "window": [
+     "04:50",
+     "19:40"
+    ],
+    "bounds": {
+     "buildingsOnly": 6.7,
+     "allCanopy": 2
+    },
+    "analysisVersion": "b253bc0c5f3af340"
+   },
+   "soilMoisture": {
+    "value": null,
+    "unit": "class (dry / moist / wet) or volumetric %",
+    "evidence": {
+     "status": "unknown",
+     "method": null,
+     "uncertainty": "no observation, irrigation or drainage record for these lawns has been collected"
+    }
+   },
+   "soilPH": {
+    "value": null,
+    "unit": "pH",
+    "evidence": {
+     "status": "unknown",
+     "method": null,
+     "uncertainty": "no soil test; no regional value is spread over the site"
+    }
+   },
+   "soilCharacteristics": {
+    "texture": {
+     "value": null,
+     "unit": "class",
+     "evidence": {
+      "status": "unknown"
+     }
+    },
+    "effectiveDepthM": {
+     "value": null,
+     "unit": "m",
+     "evidence": {
+      "status": "unknown"
+     }
+    },
+    "drainage": {
+     "value": null,
+     "unit": "class",
+     "evidence": {
+      "status": "unknown"
+     }
+    },
+    "compaction": {
+     "value": null,
+     "unit": "class",
+     "evidence": {
+      "status": "unknown"
+     }
+    },
+    "organicMatterPct": {
+     "value": null,
+     "unit": "%",
+     "evidence": {
+      "status": "unknown"
+     }
+    }
+   },
+   "proximity": {
+    "path": {
+     "value": 0,
+     "unit": "m",
+     "evidence": {
+      "status": "calculated",
+      "inputIds": [
+       "ubc-landscape",
+       "ubc-buildings",
+       "ubc-trees"
+      ],
+      "uncertainty": "inherits source accuracy (metre-level for trees); a distance is not a clearance rule"
+     },
+     "nearestId": "hs.692"
+    },
+    "building": {
+     "value": 1.215,
+     "unit": "m",
+     "evidence": {
+      "status": "calculated",
+      "inputIds": [
+       "ubc-landscape",
+       "ubc-buildings",
+       "ubc-trees"
+      ],
+      "uncertainty": "inherits source accuracy (metre-level for trees); a distance is not a clearance rule"
+     },
+     "nearestId": "bld.VBL10067"
+    },
+    "treeTrunk": {
+     "value": 14.051,
+     "unit": "m",
+     "evidence": {
+      "status": "calculated",
+      "inputIds": [
+       "ubc-landscape",
+       "ubc-buildings",
+       "ubc-trees"
+      ],
+      "uncertainty": "inherits source accuracy (metre-level for trees); a distance is not a clearance rule"
+     },
+     "nearestId": "tree.1999"
+    },
+    "treeCrown": {
+     "value": 5.129,
+     "unit": "m",
+     "evidence": {
+      "status": "calculated",
+      "inputIds": [
+       "ubc-landscape",
+       "ubc-buildings",
+       "ubc-trees"
+      ],
+      "uncertainty": "inherits source accuracy (metre-level for trees); a distance is not a clearance rule"
+     },
+     "nearestId": "tree.2000",
+     "crownRadiusStatus": "measured"
+    },
+    "fixed": {
+     "value": 15.642,
+     "unit": "m",
+     "evidence": {
+      "status": "calculated",
+      "inputIds": [
+       "ubc-landscape",
+       "ubc-buildings",
+       "ubc-trees"
+      ],
+      "uncertainty": "inherits source accuracy (metre-level for trees); a distance is not a clearance rule"
+     },
+     "nearestId": "fx.outlet.09",
+     "positionUncertaintyM": 3.5
+    },
+    "water": {
+     "value": 66.193,
+     "unit": "m",
+     "evidence": {
+      "status": "calculated",
+      "inputIds": [
+       "ubc-landscape",
+       "ubc-buildings",
+       "ubc-trees"
+      ],
+      "uncertainty": "inherits source accuracy (metre-level for trees); a distance is not a clearance rule"
+     },
+     "nearestId": "fx.water.VWF10057"
+    }
+   },
+   "underCrownOf": [],
+   "versions": {
+    "geometry": "3f2da5c947636b55",
+    "terrain": "3702ed8c22c27abe",
+    "sun": "b253bc0c5f3af340"
+   }
+  },
+  "section3": {
+   "ids": [
+    "cp.mm.01",
+    "cp.mm.02",
+    "cp.mm.03a"
+   ],
+   "areaM2": 647.53,
+   "samples": 2588,
+   "stepM": 0.5,
+   "sampledAreaM2": 647,
+   "candidateFraction": 1,
+   "underCrownFraction": 0.104,
+   "elevation": {
+    "unit": "m",
+    "mean": 89.786,
+    "min": 89.443,
+    "max": 90.142,
+    "validCoverage": 1
+   },
+   "slope": {
+    "unit": "%",
+    "mean": 2.598,
+    "min": 0.097,
+    "max": 7.462,
+    "validCoverage": 1
+   },
+   "sunExposure": {
+    "unit": "h/day",
+    "mean": 5.593,
+    "min": 3.2,
+    "max": 10.3,
+    "validCoverage": 1,
+    "day": "summer-solstice",
+    "variant": "seasonal",
+    "windowHours": 14.833
+   },
+   "proximity": {
+    "path": {
+     "unit": "m",
+     "mean": 2.285,
+     "min": 0,
+     "max": 6.877,
+     "validCoverage": 1
+    },
+    "building": {
+     "unit": "m",
+     "mean": 31.076,
+     "min": 20.189,
+     "max": 38.817,
+     "validCoverage": 1
+    },
+    "treeCrown": {
+     "unit": "m",
+     "mean": 3.848,
+     "min": 0,
+     "max": 9.996,
+     "validCoverage": 1
+    }
+   },
+   "soil": {
+    "soilMoisture": {
+     "knownFraction": 0,
+     "unknownFraction": 1,
+     "valuesByAreaFraction": {},
+     "status": "unknown"
+    },
+    "soilPH": {
+     "knownFraction": 0,
+     "unknownFraction": 1,
+     "valuesByAreaFraction": {},
+     "status": "unknown"
+    },
+    "soilCharacteristics.texture": {
+     "knownFraction": 0,
+     "unknownFraction": 1,
+     "valuesByAreaFraction": {},
+     "status": "unknown"
+    },
+    "soilCharacteristics.effectiveDepthM": {
+     "knownFraction": 0,
+     "unknownFraction": 1,
+     "valuesByAreaFraction": {},
+     "status": "unknown"
+    },
+    "soilCharacteristics.drainage": {
+     "knownFraction": 0,
+     "unknownFraction": 1,
+     "valuesByAreaFraction": {},
+     "status": "unknown"
+    },
+    "soilCharacteristics.compaction": {
+     "knownFraction": 0,
+     "unknownFraction": 1,
+     "valuesByAreaFraction": {},
+     "status": "unknown"
+    },
+    "soilCharacteristics.organicMatterPct": {
+     "knownFraction": 0,
+     "unknownFraction": 1,
+     "valuesByAreaFraction": {},
+     "status": "unknown"
+    }
+   }
+  },
+  "section5": {
+   "ids": [
+    "cp.mm.06"
+   ],
+   "areaM2": 296.92,
+   "samples": 1189,
+   "stepM": 0.5,
+   "sampledAreaM2": 297.25,
+   "candidateFraction": 1,
+   "underCrownFraction": 0,
+   "elevation": {
+    "unit": "m",
+    "mean": 91.245,
+    "min": 91.016,
+    "max": 91.421,
+    "validCoverage": 1
+   },
+   "slope": {
+    "unit": "%",
+    "mean": 2.278,
+    "min": 0.113,
+    "max": 6.17,
+    "validCoverage": 1
+   },
+   "sunExposure": {
+    "unit": "h/day",
+    "mean": 7.214,
+    "min": 4.2,
+    "max": 8.7,
+    "validCoverage": 1,
+    "day": "summer-solstice",
+    "variant": "seasonal",
+    "windowHours": 14.833
+   },
+   "proximity": {
+    "path": {
+     "unit": "m",
+     "mean": 2.749,
+     "min": 0,
+     "max": 6.845,
+     "validCoverage": 1
+    },
+    "building": {
+     "unit": "m",
+     "mean": 25.851,
+     "min": 20.415,
+     "max": 30.755,
+     "validCoverage": 1
+    },
+    "treeCrown": {
+     "unit": "m",
+     "mean": 6.187,
+     "min": 1.438,
+     "max": 10.578,
+     "validCoverage": 1
+    }
+   },
+   "soil": {
+    "soilMoisture": {
+     "knownFraction": 0,
+     "unknownFraction": 1,
+     "valuesByAreaFraction": {},
+     "status": "unknown"
+    },
+    "soilPH": {
+     "knownFraction": 0,
+     "unknownFraction": 1,
+     "valuesByAreaFraction": {},
+     "status": "unknown"
+    },
+    "soilCharacteristics.texture": {
+     "knownFraction": 0,
+     "unknownFraction": 1,
+     "valuesByAreaFraction": {},
+     "status": "unknown"
+    },
+    "soilCharacteristics.effectiveDepthM": {
+     "knownFraction": 0,
+     "unknownFraction": 1,
+     "valuesByAreaFraction": {},
+     "status": "unknown"
+    },
+    "soilCharacteristics.drainage": {
+     "knownFraction": 0,
+     "unknownFraction": 1,
+     "valuesByAreaFraction": {},
+     "status": "unknown"
+    },
+    "soilCharacteristics.compaction": {
+     "knownFraction": 0,
+     "unknownFraction": 1,
+     "valuesByAreaFraction": {},
+     "status": "unknown"
+    },
+    "soilCharacteristics.organicMatterPct": {
+     "knownFraction": 0,
+     "unknownFraction": 1,
+     "valuesByAreaFraction": {},
+     "status": "unknown"
+    }
+   }
+  },
+  "profiles": {
+   "long": {
+    "lengthM": 228,
+    "rise": 1.906,
+    "runs": 19
+   },
+   "cross4": {
+    "lengthM": 124,
+    "runs": [
+     "building",
+     "hardscape",
+     "bed",
+     "hardscape",
+     "lawn",
+     "hardscape",
+     "candidate",
+     "hardscape",
+     "lawn",
+     "hardscape",
+     "lawn",
+     "hardscape",
+     "lawn",
+     "bed",
+     "hardscape",
+     "building"
+    ]
+   }
+  },
+  "displayProximity": {
+   "path": {
+    "samples": 1700,
+    "meanAbsM": 0.039,
+    "maxAbsM": 0.23
+   },
+   "building": {
+    "samples": 1700,
+    "meanAbsM": 0.042,
+    "maxAbsM": 0.169
+   },
+   "treeCrown": {
+    "samples": 1700,
+    "meanAbsM": 0.042,
+    "maxAbsM": 0.157
+   },
+   "treeTrunk": {
+    "samples": 1700,
+    "meanAbsM": 0.058,
+    "maxAbsM": 0.208
+   },
+   "fixed": {
+    "samples": 1700,
+    "meanAbsM": 0.056,
+    "maxAbsM": 0.177
+   },
+   "water": {
+    "samples": 1700,
+    "meanAbsM": 0.084,
+    "maxAbsM": 0.146
+   }
+  },
+  "displayElevation": {
+   "samples": 28,
+   "meanAbsM": 0.014,
+   "maxAbsM": 0.029,
+   "smoothingSigmaM": 2
+  },
+  "displayScope": {
+   "winterSolstice": {
+    "site": {
+     "cells": 39360,
+     "zeroHours": 6539,
+     "noValue": 10272
+    },
+    "plantable": {
+     "cells": 1871,
+     "zeroHours": 0,
+     "noValue": 0
+    }
+   }
+  }
+ },
+ "wallSeconds": 11.8,
+ "consoleErrors": [],
+ "runner": "headless Chrome over CDP",
+ "ran": "2026-11-29 12:50:59",
+ "page": "site-tests.html"
+}

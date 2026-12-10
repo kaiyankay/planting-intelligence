@@ -1,0 +1,50 @@
+{
+ "default": {
+  "window_uv": [
+   58,
+   -46,
+   150,
+   46
+  ],
+  "camera": {
+   "az": 292,
+   "el": 38
+  },
+  "A": {
+   "medianFrameMs": 0.8,
+   "triangles": 386523,
+   "drawCalls": 27,
+   "hiddenLines": "depth buffer, exact per pixel"
+  },
+  "B": {
+   "medianRebuildMs": 7.9,
+   "svgNodes": 523,
+   "depthSortedItems": 206,
+   "hiddenLines": "painter order by item depth: wrong where a long wall and a tree interleave"
+  }
+ },
+ "rotated": {
+  "window_uv": [
+   58,
+   -46,
+   150,
+   46
+  ],
+  "camera": {
+   "az": 22,
+   "el": 32
+  },
+  "A": {
+   "medianFrameMs": 0.3,
+   "triangles": 386523,
+   "drawCalls": 26,
+   "hiddenLines": "depth buffer, exact per pixel"
+  },
+  "B": {
+   "medianRebuildMs": 19.8,
+   "svgNodes": 523,
+   "depthSortedItems": 206,
+   "hiddenLines": "painter order by item depth: wrong where a long wall and a tree interleave"
+  }
+ }
+}

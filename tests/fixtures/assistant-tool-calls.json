@@ -1,0 +1,22 @@
+{
+ "about": "Recorded tool calls in the shape a language model would return them. Written by hand for the tests of the tool contract. This is NOT model output: no model is connected (API pending). The tests run these calls through the same checks a live reply will go through.",
+ "beds": {
+  "request": { "step": "beds", "text": "Two planting strips about 2 m wide along the long edges, open lawn in the middle." },
+  "calls": [
+   { "name": "edgeBand", "arguments": { "frameworkId": "cp.mm.06", "sides": "both", "widthM": 2, "name": "Edge bands (fixture)" } },
+   { "name": "createBed", "arguments": { "geometry": { "type": "Polygon", "coordinates": [[[0, 0], [1, 1]]] } } },
+   { "name": "deleteEverything", "arguments": {} },
+   { "name": "buffer", "arguments": { "bedId": "bed.001", "distanceM": 0.5, "andAlso": "an argument that does not exist" } }
+  ]
+ },
+ "conditions": {
+  "request": { "step": "conditions", "text": "This lawn floods in winter." },
+  "calls": [
+   { "name": "readConditions", "arguments": { "extentIds": ["lawn.mm.04"] } },
+   { "name": "defineField", "arguments": { "label": "Winter waterlogging", "type": "category", "values": ["none", "occasional", "frequent"], "temporalContext": "winter", "description": "standing water after rain" } },
+   { "name": "previewClassification", "arguments": { "scheme": "light", "extentIds": ["lawn.mm.04"] } },
+   { "name": "proposeConditionRecord", "arguments": { "values": { "soilMoisture": "wet" }, "evidence": { "kind": "observation", "date": "2026-11-20", "observedPeriod": "after rain, November" }, "extentIds": ["lawn.mm.04"] } },
+   { "name": "proposeConditionRecord", "arguments": { "values": { "soilPH": 19 }, "evidence": { "kind": "measurement", "date": "2026-11-20" }, "extentIds": ["lawn.mm.04"] } }
+  ]
+ }
+}

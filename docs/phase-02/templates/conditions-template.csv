@@ -1,0 +1,15 @@
+# Condition records for UBC Main Mall Sections 3-5 (Phase 02). Lines starting with # are comments.
+# crs: local
+# One row = one statement. Give EITHER extent_id (an area of the model) OR x and y (a point sample), never both.
+#   extent_id         cp.mm.01 cp.mm.02 cp.mm.03a cp.mm.03b cp.mm.04 cp.mm.05 cp.mm.06 | lawn.mm.01-06 | section.3 section.4 section.5 | all
+#   x, y              a point; the "# crs:" line above says in what: local (metres, frame UBC-MM-LOCAL-2026), EPSG:26910 (UTM 10N metres) or EPSG:4326 (x = longitude, y = latitude)
+#   soil_moisture     dry | moist | wet                 soil_ph        0-14
+#   texture           free text, e.g. sandy loam        drainage       poor | imperfect | moderate | well | rapid
+#   soil_depth_m      metres, 0 or more                 compaction     low | moderate | high        organic_matter_pct  0-100
+#   kind              observation | measurement | assumption   (a measurement needs its method)
+#   date              YYYY-MM-DD, not in the future
+# A point row stays a point: it changes no cell until you give it an area in the interface.
+# The two rows below are examples of the format, not data about the site. Replace them.
+extent_id,x,y,soil_moisture,soil_ph,texture,drainage,soil_depth_m,kind,date,method,source,observed_period,note
+cp.mm.05,,,moist,,sandy loam,,,observation,2026-11-20,walked the lawn and dug a hand trowel hole,example row,dry week in November,example only
+,12.7,-13.6,,6.4,,,0.35,measurement,2026-11-21,"pH meter, 1:1 water, sample at 10 cm",example row,,example only

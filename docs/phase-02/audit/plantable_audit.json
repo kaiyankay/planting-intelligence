@@ -1,0 +1,828 @@
+{
+ "generated": "2026-11-29T20:02:22Z",
+ "frame": "mall frame: u along the mall from the Agricultural Road centre line, v across (left of u); metres",
+ "dataVersions": {
+  "1.0": {
+   "geometryVersion": "3f2da5c947636b55",
+   "file": "data/main-mall/site.json"
+  },
+  "1.1": {
+   "geometryVersion": "daaa5d6faa685748",
+   "file": "data/main-mall/v1.1/site.json"
+  }
+ },
+ "rawGisVsModelSoftscape": {
+  "rawPolygonsInAnalysisSquare": 1467,
+  "modelPolygons": 91,
+  "maxAreaDifferenceM2": 0.033,
+  "rawPolygonsTouchingContextButMissingInModel": [],
+  "reading": "the softscape layer of the model is the raw GIS layer clipped to the context square and snapped to 1 mm; no polygon was lost at import"
+ },
+ "softscapeNearTheSections": [
+  {
+   "softscapeId": "ss.2676",
+   "gisObjectId": 2676,
+   "globalId": "{F5751B7C-293D-4734-9BBA-6E5A2E91CA5D}",
+   "type": "Lawn",
+   "uRange": [
+    7.478,
+    25.952
+   ],
+   "vRange": [
+    -6.903,
+    6.893
+   ],
+   "rawGisAreaM2": 234.029,
+   "modelAreaM2": 234.026,
+   "netOfPavingM2": 233.97,
+   "insideOfficialOutlinesM2": 220.334,
+   "candidateV10M2": 233.968,
+   "droppedV10M2": 0.002,
+   "role": "central lawn panel (lawn parcel)",
+   "candidateV11M2": 233.968,
+   "droppedV11M2": 0.002
+  },
+  {
+   "softscapeId": "ss.2649",
+   "gisObjectId": 2649,
+   "globalId": "{EAE26E92-9F8E-4C73-B811-55B56A2E4E82}",
+   "type": "Lawn",
+   "uRange": [
+    25.312,
+    42.137
+   ],
+   "vRange": [
+    -6.941,
+    5.375
+   ],
+   "rawGisAreaM2": 103.602,
+   "modelAreaM2": 103.598,
+   "netOfPavingM2": 103.572,
+   "insideOfficialOutlinesM2": 96.098,
+   "candidateV10M2": 103.568,
+   "droppedV10M2": 0.003,
+   "role": "central lawn panel (lawn parcel)",
+   "candidateV11M2": 103.568,
+   "droppedV11M2": 0.003
+  },
+  {
+   "softscapeId": "ss.2648",
+   "gisObjectId": 2648,
+   "globalId": "{55D8CF85-5A3E-45DA-9D7F-A2A75545508A}",
+   "type": "Lawn",
+   "uRange": [
+    30.421,
+    87.105
+   ],
+   "vRange": [
+    -6.724,
+    6.942
+   ],
+   "rawGisAreaM2": 531.269,
+   "modelAreaM2": 531.278,
+   "netOfPavingM2": 531.194,
+   "insideOfficialOutlinesM2": 494.005,
+   "candidateV10M2": 524.232,
+   "droppedV10M2": 6.962,
+   "role": "central lawn panel (lawn parcel)",
+   "candidateV11M2": 531.191,
+   "droppedV11M2": 0.003
+  },
+  {
+   "softscapeId": "ss.2597",
+   "gisObjectId": 2597,
+   "globalId": "{BEA97CB9-2466-4A2E-8AF2-3C7C12192975}",
+   "type": "Lawn",
+   "uRange": [
+    75.923,
+    123.854
+   ],
+   "vRange": [
+    -6.884,
+    6.782
+   ],
+   "rawGisAreaM2": 532.13,
+   "modelAreaM2": 532.135,
+   "netOfPavingM2": 532.069,
+   "insideOfficialOutlinesM2": 503.156,
+   "candidateV10M2": 532.063,
+   "droppedV10M2": 0.006,
+   "role": "central lawn panel (lawn parcel)",
+   "candidateV11M2": 532.063,
+   "droppedV11M2": 0.006
+  },
+  {
+   "softscapeId": "ss.2538",
+   "gisObjectId": 2538,
+   "globalId": "{56301F55-C7D7-4498-842E-7FB3D796BD57}",
+   "type": "Lawn",
+   "uRange": [
+    122.204,
+    141.414
+   ],
+   "vRange": [
+    -6.825,
+    6.789
+   ],
+   "rawGisAreaM2": 154.95,
+   "modelAreaM2": 154.952,
+   "netOfPavingM2": 154.914,
+   "insideOfficialOutlinesM2": 137.319,
+   "candidateV10M2": 136.325,
+   "droppedV10M2": 18.589,
+   "role": "central lawn panel (lawn parcel)",
+   "candidateV11M2": 154.913,
+   "droppedV11M2": 0.001
+  },
+  {
+   "softscapeId": "ss.2491",
+   "gisObjectId": 2491,
+   "globalId": "{CC724521-C3F2-4765-BDA7-C0AEC974BF9D}",
+   "type": "Lawn",
+   "uRange": [
+    133.643,
+    162.521
+   ],
+   "vRange": [
+    -6.941,
+    6.802
+   ],
+   "rawGisAreaM2": 315.171,
+   "modelAreaM2": 315.172,
+   "netOfPavingM2": 315.121,
+   "insideOfficialOutlinesM2": 288.253,
+   "candidateV10M2": 296.912,
+   "droppedV10M2": 18.209,
+   "role": "central lawn panel (lawn parcel)",
+   "candidateV11M2": 315.117,
+   "droppedV11M2": 0.004
+  },
+  {
+   "softscapeId": "ss.2720",
+   "gisObjectId": 2720,
+   "globalId": "{7D3303A9-2E82-47BF-8CF7-34DA707950AC}",
+   "type": "Lawn",
+   "uRange": [
+    -35.579,
+    -2.257
+   ],
+   "vRange": [
+    3.821,
+    41.615
+   ],
+   "rawGisAreaM2": 740.22,
+   "modelAreaM2": 740.253,
+   "netOfPavingM2": 740.123,
+   "insideOfficialOutlinesM2": 0.0,
+   "candidateV10M2": 0.0,
+   "droppedV10M2": null,
+   "role": "other softscape beyond the extent of Sections 3-5",
+   "candidateV11M2": 0.0,
+   "droppedV11M2": null
+  },
+  {
+   "softscapeId": "ss.2685",
+   "gisObjectId": 2685,
+   "globalId": "{FAD8CB1A-78A4-47F8-81F4-F2F6BA846920}",
+   "type": "Lawn",
+   "uRange": [
+    7.286,
+    19.612
+   ],
+   "vRange": [
+    12.659,
+    17.464
+   ],
+   "rawGisAreaM2": 46.21,
+   "modelAreaM2": 46.206,
+   "netOfPavingM2": 46.187,
+   "insideOfficialOutlinesM2": 0.0,
+   "candidateV10M2": 0.0,
+   "droppedV10M2": null,
+   "role": "side lawn strip outside the official 13 m outline",
+   "candidateV11M2": 0.0,
+   "droppedV11M2": null
+  },
+  {
+   "softscapeId": "ss.2663",
+   "gisObjectId": 2663,
+   "globalId": "{84689600-422F-4687-892C-6BA8CCBD03F6}",
+   "type": "Lawn",
+   "uRange": [
+    7.336,
+    21.414
+   ],
+   "vRange": [
+    -17.735,
+    -12.486
+   ],
+   "rawGisAreaM2": 70.378,
+   "modelAreaM2": 70.372,
+   "netOfPavingM2": 70.347,
+   "insideOfficialOutlinesM2": 0.0,
+   "candidateV10M2": 0.0,
+   "droppedV10M2": null,
+   "role": "side lawn strip outside the official 13 m outline",
+   "candidateV11M2": 0.0,
+   "droppedV11M2": null
+  },
+  {
+   "softscapeId": "ss.2669",
+   "gisObjectId": 2669,
+   "globalId": "{C218E64C-58AC-4FA5-9C8C-1AE776BBAA10}",
+   "type": "Lawn",
+   "uRange": [
+    18.033,
+    28.191
+   ],
+   "vRange": [
+    12.81,
+    17.632
+   ],
+   "rawGisAreaM2": 33.295,
+   "modelAreaM2": 33.302,
+   "netOfPavingM2": 33.285,
+   "insideOfficialOutlinesM2": 0.0,
+   "candidateV10M2": 0.0,
+   "droppedV10M2": null,
+   "role": "side lawn strip outside the official 13 m outline",
+   "candidateV11M2": 0.0,
+   "droppedV11M2": null
+  },
+  {
+   "softscapeId": "ss.2642",
+   "gisObjectId": 2642,
+   "globalId": "{1508150C-6C71-4E40-9821-03A022E94FA8}",
+   "type": "Lawn",
+   "uRange": [
+    22.718,
+    54.904
+   ],
+   "vRange": [
+    -17.923,
+    -12.696
+   ],
+   "rawGisAreaM2": 148.561,
+   "modelAreaM2": 148.566,
+   "netOfPavingM2": 148.516,
+   "insideOfficialOutlinesM2": 0.0,
+   "candidateV10M2": 0.0,
+   "droppedV10M2": null,
+   "role": "side lawn strip outside the official 13 m outline",
+   "candidateV11M2": 0.0,
+   "droppedV11M2": null
+  },
+  {
+   "softscapeId": "ss.2654",
+   "gisObjectId": 2654,
+   "globalId": "{A061689E-C722-463F-BC86-5B1FC88CDCDC}",
+   "type": "Lawn",
+   "uRange": [
+    29.806,
+    61.089
+   ],
+   "vRange": [
+    12.826,
+    17.617
+   ],
+   "rawGisAreaM2": 145.458,
+   "modelAreaM2": 145.463,
+   "netOfPavingM2": 145.425,
+   "insideOfficialOutlinesM2": 0.0,
+   "candidateV10M2": 0.0,
+   "droppedV10M2": null,
+   "role": "side lawn strip outside the official 13 m outline",
+   "candidateV11M2": 0.0,
+   "droppedV11M2": null
+  },
+  {
+   "softscapeId": "ss.2615",
+   "gisObjectId": 2615,
+   "globalId": "{1D2E0944-A93C-4001-B8A8-DDE4E69595BB}",
+   "type": "Lawn",
+   "uRange": [
+    52.474,
+    66.277
+   ],
+   "vRange": [
+    -17.943,
+    -12.733
+   ],
+   "rawGisAreaM2": 42.28,
+   "modelAreaM2": 42.281,
+   "netOfPavingM2": 42.261,
+   "insideOfficialOutlinesM2": 0.0,
+   "candidateV10M2": 0.0,
+   "droppedV10M2": null,
+   "role": "side lawn strip outside the official 13 m outline",
+   "candidateV11M2": 0.0,
+   "droppedV11M2": null
+  },
+  {
+   "softscapeId": "ss.2602",
+   "gisObjectId": 2602,
+   "globalId": "{1353A4F6-4D55-4E42-B125-C6DE0F3E876B}",
+   "type": "Lawn",
+   "uRange": [
+    63.647,
+    124.001
+   ],
+   "vRange": [
+    -17.928,
+    -12.657
+   ],
+   "rawGisAreaM2": 289.341,
+   "modelAreaM2": 289.348,
+   "netOfPavingM2": 289.262,
+   "insideOfficialOutlinesM2": 0.0,
+   "candidateV10M2": 0.0,
+   "droppedV10M2": null,
+   "role": "side lawn strip outside the official 13 m outline",
+   "candidateV11M2": 0.0,
+   "droppedV11M2": null
+  },
+  {
+   "softscapeId": "ss.2621",
+   "gisObjectId": 2621,
+   "globalId": "{63E08176-B975-46AA-AADA-CF3986FFDAB0}",
+   "type": "Lawn",
+   "uRange": [
+    63.656,
+    98.478
+   ],
+   "vRange": [
+    12.694,
+    17.465
+   ],
+   "rawGisAreaM2": 152.065,
+   "modelAreaM2": 152.07,
+   "netOfPavingM2": 152.016,
+   "insideOfficialOutlinesM2": 0.0,
+   "candidateV10M2": 0.0,
+   "droppedV10M2": null,
+   "role": "side lawn strip outside the official 13 m outline",
+   "candidateV11M2": 0.0,
+   "droppedV11M2": null
+  },
+  {
+   "softscapeId": "ss.2587",
+   "gisObjectId": 2587,
+   "globalId": "{4F531B2C-4A59-4834-BC7D-D26D187E8817}",
+   "type": "Lawn",
+   "uRange": [
+    96.619,
+    118.672
+   ],
+   "vRange": [
+    12.643,
+    17.373
+   ],
+   "rawGisAreaM2": 89.592,
+   "modelAreaM2": 89.596,
+   "netOfPavingM2": 89.568,
+   "insideOfficialOutlinesM2": 0.0,
+   "candidateV10M2": 0.0,
+   "droppedV10M2": null,
+   "role": "side lawn strip outside the official 13 m outline",
+   "candidateV11M2": 0.0,
+   "droppedV11M2": null
+  },
+  {
+   "softscapeId": "ss.2551",
+   "gisObjectId": 2551,
+   "globalId": "{98AFB4ED-C6C1-4285-B28B-DB41F4FA2D1C}",
+   "type": "Lawn",
+   "uRange": [
+    119.538,
+    150.36
+   ],
+   "vRange": [
+    12.687,
+    17.455
+   ],
+   "rawGisAreaM2": 133.674,
+   "modelAreaM2": 133.681,
+   "netOfPavingM2": 133.645,
+   "insideOfficialOutlinesM2": 0.0,
+   "candidateV10M2": 0.0,
+   "droppedV10M2": null,
+   "role": "side lawn strip outside the official 13 m outline",
+   "candidateV11M2": 0.0,
+   "droppedV11M2": null
+  },
+  {
+   "softscapeId": "ss.2503",
+   "gisObjectId": 2503,
+   "globalId": "{6FBB9950-6CA3-4D57-B6E2-79C878F781FC}",
+   "type": "Lawn",
+   "uRange": [
+    123.826,
+    126.859
+   ],
+   "vRange": [
+    -18.027,
+    -15.4
+   ],
+   "rawGisAreaM2": 3.98,
+   "modelAreaM2": 3.98,
+   "netOfPavingM2": 3.972,
+   "insideOfficialOutlinesM2": 0.0,
+   "candidateV10M2": 0.0,
+   "droppedV10M2": null,
+   "role": "side lawn strip outside the official 13 m outline",
+   "candidateV11M2": 0.0,
+   "droppedV11M2": null
+  },
+  {
+   "softscapeId": "ss.2496",
+   "gisObjectId": 2496,
+   "globalId": "{435EEFE3-33BC-4F3B-A677-380D6903FB15}",
+   "type": "Lawn",
+   "uRange": [
+    128.139,
+    162.518
+   ],
+   "vRange": [
+    -17.98,
+    -12.728
+   ],
+   "rawGisAreaM2": 174.047,
+   "modelAreaM2": 174.056,
+   "netOfPavingM2": 174.016,
+   "insideOfficialOutlinesM2": 0.0,
+   "candidateV10M2": 0.0,
+   "droppedV10M2": null,
+   "role": "side lawn strip outside the official 13 m outline",
+   "candidateV11M2": 0.0,
+   "droppedV11M2": null
+  },
+  {
+   "softscapeId": "ss.2474",
+   "gisObjectId": 2474,
+   "globalId": "{624E02F8-9A4F-442D-A13F-A395768CACA6}",
+   "type": "Lawn",
+   "uRange": [
+    150.472,
+    162.817
+   ],
+   "vRange": [
+    12.883,
+    17.458
+   ],
+   "rawGisAreaM2": 47.555,
+   "modelAreaM2": 47.552,
+   "netOfPavingM2": 47.527,
+   "insideOfficialOutlinesM2": 0.0,
+   "candidateV10M2": 0.0,
+   "droppedV10M2": null,
+   "role": "side lawn strip outside the official 13 m outline",
+   "candidateV11M2": 0.0,
+   "droppedV11M2": null
+  }
+ ],
+ "softscapeNearTheSectionsNote": "every softscape polygon within 12 m of an official section outline",
+ "existingPlantingBedsNearTheSections": [],
+ "droppedInV10": [
+  {
+   "n": 1,
+   "lawnId": "lawn.mm.03",
+   "softscapeId": "ss.2648",
+   "gisObjectId": 2648,
+   "areaM2": 3.403,
+   "seam": "S3 / S4",
+   "shape": "triangle",
+   "boxMinSideM": 3.386,
+   "boxMaxSideM": 32.846,
+   "uRange": [
+    30.421,
+    63.261
+   ],
+   "vRange": [
+    3.502,
+    6.942
+   ],
+   "oneMetreSquaresTouched": 9,
+   "centroidLocalXY": [
+    -3.163,
+    29.882
+   ],
+   "insideAnOfficialOutlineM2": 0.002,
+   "cause": "the official outlines of Sections 3 and 4 leave a 1.0 m gap between them at the cairn; lawn in the gap belonged to neither section and was dropped"
+  },
+  {
+   "n": 2,
+   "lawnId": "lawn.mm.03",
+   "softscapeId": "ss.2648",
+   "gisObjectId": 2648,
+   "areaM2": 3.559,
+   "seam": "S3 / S4",
+   "shape": "strip",
+   "boxMinSideM": 2.15,
+   "boxMaxSideM": 3.534,
+   "uRange": [
+    61.111,
+    63.261
+   ],
+   "vRange": [
+    -6.707,
+    -3.173
+   ],
+   "oneMetreSquaresTouched": 8,
+   "centroidLocalXY": [
+    -12.104,
+    25.096
+   ],
+   "insideAnOfficialOutlineM2": 0.001,
+   "cause": "the official outlines of Sections 3 and 4 leave a 1.0 m gap between them at the cairn; lawn in the gap belonged to neither section and was dropped"
+  },
+  {
+   "n": 3,
+   "lawnId": "lawn.mm.05",
+   "softscapeId": "ss.2538",
+   "gisObjectId": 2538,
+   "areaM2": 18.588,
+   "seam": "S4 / S5",
+   "shape": "triangle",
+   "boxMinSideM": 3.547,
+   "boxMaxSideM": 10.482,
+   "uRange": [
+    134.481,
+    141.411
+   ],
+   "vRange": [
+    -1.119,
+    6.756
+   ],
+   "oneMetreSquaresTouched": 33,
+   "centroidLocalXY": [
+    31.146,
+    -36.569
+   ],
+   "insideAnOfficialOutlineM2": 11.297,
+   "cause": "the end edges of Sections 4 and 5 are diagonal in the official drawing; version 1.0 cut each lawn with the outline stretched x 3 across the mall, which turns a diagonal edge towards the perpendicular, so the cut ran through the lawn instead of along the path"
+  },
+  {
+   "n": 4,
+   "lawnId": "lawn.mm.06",
+   "softscapeId": "ss.2491",
+   "gisObjectId": 2491,
+   "areaM2": 18.206,
+   "seam": "S4 / S5",
+   "shape": "triangle",
+   "boxMinSideM": 3.46,
+   "boxMaxSideM": 18.069,
+   "uRange": [
+    133.644,
+    145.421
+   ],
+   "vRange": [
+    -6.908,
+    6.802
+   ],
+   "oneMetreSquaresTouched": 30,
+   "centroidLocalXY": [
+    23.726,
+    -40.446
+   ],
+   "insideAnOfficialOutlineM2": 12.225,
+   "cause": "the end edges of Sections 4 and 5 are diagonal in the official drawing; version 1.0 cut each lawn with the outline stretched x 3 across the mall, which turns a diagonal edge towards the perpendicular, so the cut ran through the lawn instead of along the path"
+  }
+ ],
+ "droppedInV10TotalM2": 43.756,
+ "buildReportLawnOutsideSectionLimitsM2": 43.755,
+ "seamS4S5": {
+  "rows": [
+   {
+    "v": -6.0,
+    "lawn05EastEdgeU": 130.182,
+    "officialS4EndU": 129.738,
+    "cutUsedForS4U": 133.109,
+    "lawn06WestEdgeU": 134.419,
+    "officialS5StartU": 135.005,
+    "cutUsedForS5U": 138.462
+   },
+   {
+    "v": -3.0,
+    "lawn05EastEdgeU": 132.826,
+    "officialS4EndU": 132.267,
+    "cutUsedForS4U": 133.952,
+    "lawn06WestEdgeU": 136.997,
+    "officialS5StartU": 137.598,
+    "cutUsedForS5U": 139.326
+   },
+   {
+    "v": 0.0,
+    "lawn05EastEdgeU": 135.47,
+    "officialS4EndU": 134.795,
+    "cutUsedForS4U": 134.795,
+    "lawn06WestEdgeU": 139.575,
+    "officialS5StartU": 140.191,
+    "cutUsedForS5U": 140.191
+   },
+   {
+    "v": 3.0,
+    "lawn05EastEdgeU": 138.113,
+    "officialS4EndU": 137.324,
+    "cutUsedForS4U": 135.638,
+    "lawn06WestEdgeU": 142.153,
+    "officialS5StartU": 142.783,
+    "cutUsedForS5U": 141.055
+   },
+   {
+    "v": 6.0,
+    "lawn05EastEdgeU": 140.757,
+    "officialS4EndU": 139.852,
+    "cutUsedForS4U": 136.481,
+    "lawn06WestEdgeU": 144.732,
+    "officialS5StartU": 145.376,
+    "cutUsedForS5U": 141.919
+   }
+  ],
+  "pathWidthBetweenLawn05And06M": 3.002,
+  "angleFromPerpendicularDeg": {
+   "officialS4End": 40.126,
+   "cutUsedInV10": 15.693,
+   "realLawn05Edge": 41.368
+  },
+  "reading": "the official end edge of Section 4 follows the real lawn edge to within about a metre; the edge used for the cut was 16 degrees off the perpendicular instead of 40, so it left the lawn edge by up to 4.8 m"
+ },
+ "seamS3S4": {
+  "officialS3EndU": 62.253,
+  "officialS4StartU": 63.261,
+  "gapM": 1.008,
+  "reading": "the two outlines are drawn 1.0 m apart; lawn.mm.03 runs through the gap on both sides of the cairn octagon"
+ },
+ "edgeStrips": {
+  "rows": [
+   {
+    "lawnId": "lawn.mm.01",
+    "widthAcrossM": 13.796,
+    "lawnBeyondOfficialWidthM2": 12.677,
+    "ofWhichInCandidateV10M2": 12.676,
+    "overlapWithPavingInGisM2": 0.056
+   },
+   {
+    "lawnId": "lawn.mm.02",
+    "widthAcrossM": 12.317,
+    "lawnBeyondOfficialWidthM2": 6.919,
+    "ofWhichInCandidateV10M2": 6.919,
+    "overlapWithPavingInGisM2": 0.027
+   },
+   {
+    "lawnId": "lawn.mm.03",
+    "widthAcrossM": 13.665,
+    "lawnBeyondOfficialWidthM2": 25.975,
+    "ofWhichInCandidateV10M2": 25.414,
+    "overlapWithPavingInGisM2": 0.085
+   },
+   {
+    "lawnId": "lawn.mm.04",
+    "widthAcrossM": 13.666,
+    "lawnBeyondOfficialWidthM2": 24.273,
+    "ofWhichInCandidateV10M2": 24.267,
+    "overlapWithPavingInGisM2": 0.066
+   },
+   {
+    "lawnId": "lawn.mm.05",
+    "widthAcrossM": 13.614,
+    "lawnBeyondOfficialWidthM2": 5.837,
+    "ofWhichInCandidateV10M2": 4.757,
+    "overlapWithPavingInGisM2": 0.039
+   },
+   {
+    "lawnId": "lawn.mm.06",
+    "widthAcrossM": 13.743,
+    "lawnBeyondOfficialWidthM2": 16.368,
+    "ofWhichInCandidateV10M2": 14.64,
+    "overlapWithPavingInGisM2": 0.051
+   }
+  ],
+  "reading": "the lawn panels are 13.6 to 13.8 m wide, the official outline 13.0 m; the 0.3 to 0.4 m edge strips beyond the outline were already inside the version 1.0 candidates (this is what the widening was for), so no edge strip is missing"
+ },
+ "sideLawnStrips": {
+  "count": 13,
+  "totalAreaM2": 1376.473,
+  "ids": [
+   "ss.2685",
+   "ss.2663",
+   "ss.2669",
+   "ss.2642",
+   "ss.2654",
+   "ss.2615",
+   "ss.2602",
+   "ss.2621",
+   "ss.2587",
+   "ss.2551",
+   "ss.2503",
+   "ss.2496",
+   "ss.2474"
+  ],
+  "reading": "lawn strips about 5 m wide run under the tree rows on both sides of the central promenade (|v| 12.5 to 18 m), between its paths and the outer paths. They are real lawn in the GIS record but lie outside the official 13 m wide outlines of Sections 3-5, so they are not part of the plantable framework in either data version. Including them is a scope decision, not a repair."
+ },
+ "v11": {
+  "pieces": [
+   {
+    "id": "cp.mm.01",
+    "sectionId": "section.3",
+    "lawnId": "lawn.mm.01",
+    "v10AreaM2": 233.972,
+    "v11AreaM2": 233.972,
+    "addedM2": 0.0,
+    "v10PieceLeftOutsideV11M2": 0.0
+   },
+   {
+    "id": "cp.mm.02",
+    "sectionId": "section.3",
+    "lawnId": "lawn.mm.02",
+    "v10AreaM2": 103.57,
+    "v11AreaM2": 103.57,
+    "addedM2": 0.0,
+    "v10PieceLeftOutsideV11M2": 0.0
+   },
+   {
+    "id": "cp.mm.03a",
+    "sectionId": "section.3",
+    "lawnId": "lawn.mm.03",
+    "v10AreaM2": 309.987,
+    "v11AreaM2": 313.468,
+    "addedM2": 3.482,
+    "v10PieceLeftOutsideV11M2": 0.0
+   },
+   {
+    "id": "cp.mm.03b",
+    "sectionId": "section.4",
+    "lawnId": "lawn.mm.03",
+    "v10AreaM2": 214.26,
+    "v11AreaM2": 217.739,
+    "addedM2": 3.478,
+    "v10PieceLeftOutsideV11M2": 0.0
+   },
+   {
+    "id": "cp.mm.04",
+    "sectionId": "section.4",
+    "lawnId": "lawn.mm.04",
+    "v10AreaM2": 532.067,
+    "v11AreaM2": 532.067,
+    "addedM2": 0.0,
+    "v10PieceLeftOutsideV11M2": 0.0
+   },
+   {
+    "id": "cp.mm.05",
+    "sectionId": "section.4",
+    "lawnId": "lawn.mm.05",
+    "v10AreaM2": 136.327,
+    "v11AreaM2": 154.917,
+    "addedM2": 18.59,
+    "v10PieceLeftOutsideV11M2": 0.0
+   },
+   {
+    "id": "cp.mm.06",
+    "sectionId": "section.5",
+    "lawnId": "lawn.mm.06",
+    "v10AreaM2": 296.916,
+    "v11AreaM2": 315.124,
+    "addedM2": 18.208,
+    "v10PieceLeftOutsideV11M2": 0.0
+   }
+  ],
+  "totalAreaM2": 1870.858,
+  "v10TotalAreaM2": 1827.1,
+  "addedM2": 43.758,
+  "centralLawnNetOfPavingM2": 1870.839,
+  "lawnNotInFrameworkM2": 0.019,
+  "frameworkOutsideLawnM2": 0.0,
+  "overlapWithPavingM2": 0.021,
+  "overlapBetweenPiecesM2": 0.0,
+  "everyV10PieceInsideItsV11Piece": true
+ },
+ "cellsByGeos": {
+  "1.0": {
+   "cells": 2010,
+   "cellAreaM2": 1827.1,
+   "frameworkAreaM2": 1827.1,
+   "perPiece": {
+    "cp.mm.01": 253,
+    "cp.mm.02": 126,
+    "cp.mm.03a": 344,
+    "cp.mm.03b": 241,
+    "cp.mm.04": 568,
+    "cp.mm.05": 159,
+    "cp.mm.06": 319
+   }
+  },
+  "1.1": {
+   "cells": 2054,
+   "cellAreaM2": 1870.858,
+   "frameworkAreaM2": 1870.858,
+   "perPiece": {
+    "cp.mm.01": 253,
+    "cp.mm.02": 126,
+    "cp.mm.03a": 344,
+    "cp.mm.03b": 249,
+    "cp.mm.04": 568,
+    "cp.mm.05": 181,
+    "cp.mm.06": 341
+   }
+  }
+ }
+}

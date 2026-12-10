@@ -1,0 +1,49 @@
+{
+ "format": "planting-intelligence/knowledge-layers",
+ "version": "1.0.0",
+ "note": "Optional knowledge layers, added to the public seed in memory when their files are present. A layer under private/ is never tracked: its licence is not settled. Without it the engine runs on the public seed alone and says which layers are missing. To use another body of regional knowledge, write a file of the same format (planting-intelligence/knowledge-layer: sources, plants, claims) and list it here.",
+ "layers": [
+  {
+   "id": "usda-characteristics-2026-12-03",
+   "path": "usda_characteristics.layer.json",
+   "optional": true,
+   "visibility": "public",
+   "why": "USDA PLANTS characteristics (public domain): growth season, nitrogen fixation, lifespan, seed spread, bloom period, leaf retention, height where the seed holds none"
+  },
+  {
+   "id": "core-plant-traits-2026-12-06",
+   "path": "core_plant_traits.layer.json",
+   "optional": true,
+   "visibility": "public",
+   "why": "Knowledge Base Expansion 2026-12-06: identity, size, light, moisture, soil, season, regional presence and inherited cultivar attributes from openly licensed sources (USDA PLANTS, USDA NRCS Plant Guides, USDA Forest Service Urban Tree Database, GBIF, VASCAN, WCVP, City of Vancouver open data, Wikipedia); rebuilt by tools/kb/build_layer.py"
+  },
+  {
+   "id": "horticultural-research-2026-12-06",
+   "path": "horticultural_research.layer.json",
+   "optional": true,
+   "visibility": "public",
+   "why": "Knowledge Base round 2, 2026-12-06: mature size, light, moisture, flowering, colour and habit researched plant by plant (extension services, botanic gardens, trial reports, breeders and nurseries, government publications), each claim with its source page and a locator checked against that page; rebuilt by tools/kb/build_research_layer.py"
+  },
+  {
+   "id": "names-photos-2026-12-07",
+   "path": "names_photos.layer.json",
+   "optional": true,
+   "visibility": "public",
+   "why": "Overnight 2026-12-07: English common names (Wikidata P1843, CC0) for records without one, species level for cultivars and marked so; photo references linked (not copied) from Wikimedia Commons with author and open licence per file; rebuilt by tools/kb/build_names_photos.py"
+  },
+  {
+   "id": "regional-supplement-2026-11-29",
+   "path": "private/regional_supplement.layer.json",
+   "optional": true,
+   "visibility": "private",
+   "why": "Great Plant Picks / Grow Green Guide values: licence not settled; built locally by tools/phase03_1/make_supplement.py"
+  },
+  {
+   "id": "survey-experience-2026-11-30",
+   "path": "private/survey_experience.layer.json",
+   "optional": true,
+   "visibility": "private",
+   "why": "anonymised practice notes of the newer survey export: wording awaits the researcher's review before anything is published"
+  }
+ ]
+}

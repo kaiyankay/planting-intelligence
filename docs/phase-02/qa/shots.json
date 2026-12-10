@@ -1,0 +1,313 @@
+{
+ "runner": "headless Chrome over CDP, ANGLE Metal, device scale 1",
+ "taken": "2026-11-29 12:59:21",
+ "design": "docs/phase-02/demo/main-mall-demo-context.json",
+ "shots": [
+  {
+   "size": [
+    1440,
+    900
+   ],
+   "file": "shots/1440/01-site-default.png",
+   "note": "Default: the existing site (Phase 01), with the workflow strip as the only addition",
+   "url": "?motion=0&store=0"
+  },
+  {
+   "size": [
+    1440,
+    900
+   ],
+   "file": "shots/1440/02-conditions-unknown.png",
+   "note": "Conditions, observed data, Section 4: soil unknown, two sun classes, partial classification",
+   "url": "?view=plan&sel=cp.mm.03b%2Ccp.mm.04%2Ccp.mm.05&step=conditions&motion=0&store=0"
+  },
+  {
+   "size": [
+    1440,
+    900
+   ],
+   "file": "shots/1440/03-conditions-demo.png",
+   "note": "Conditions, Vancouver demo scenario with one assumed wet patch: three classes in Section 4",
+   "url": "?view=plan&sel=cp.mm.03b%2Ccp.mm.04%2Ccp.mm.05&step=conditions&motion=0&store=0"
+  },
+  {
+   "size": [
+    1440,
+    900
+   ],
+   "file": "shots/1440/04-condition-input-preview.png",
+   "note": "Adding a condition: a drawn area, moisture = dry, previewed (cells, area, old and new values, coverage) before Apply",
+   "url": "?view=plan&sel=cp.mm.03b%2Ccp.mm.04%2Ccp.mm.05&step=conditions&motion=0&store=0"
+  },
+  {
+   "size": [
+    1440,
+    900
+   ],
+   "file": "shots/1440/05-cell-grid-inspector.png",
+   "note": "Zoomed in: cell edges, cell ids, and the inspector for one cell (class, evidence, the wet patch)",
+   "url": "?view=plan&sel=cp.mm.04&at=9.20%2C-7.45&step=conditions&az=61.9&el=90.0&zoom=41.236&cx=7.4&cy=-4.3&cz=89.8&motion=0&store=0"
+  },
+  {
+   "size": [
+    1440,
+    900
+   ],
+   "file": "shots/1440/06-classes-all-lawns.png",
+   "note": "Classes on all seven lawn pieces with the class legend (areas of the whole plantable area)",
+   "url": "?view=plan&step=conditions&motion=0&store=0"
+  },
+  {
+   "size": [
+    1440,
+    900
+   ],
+   "file": "shots/1440/07-polygon-in-progress.png",
+   "note": "Polygon tool: four corners placed, the next edge follows the pointer; the dashed outline is the working extent",
+   "url": "?view=plan&sel=cp.mm.03b%2Ccp.mm.04%2Ccp.mm.05&step=beds&motion=0&store=0"
+  },
+  {
+   "size": [
+    1440,
+    900
+   ],
+   "file": "shots/1440/08-freehand-in-progress.png",
+   "note": "Freehand tool: the outline while the button is still down",
+   "url": "?view=plan&sel=cp.mm.03b%2Ccp.mm.04%2Ccp.mm.05&step=beds&motion=0&store=0"
+  },
+  {
+   "size": [
+    1440,
+    900
+   ],
+   "file": "shots/1440/09-brush-in-progress.png",
+   "note": "Brush tool (radius 1 m) mid-stroke: painted on the lawn, hatched where the stroke leaves it",
+   "url": "?view=plan&sel=cp.mm.03b%2Ccp.mm.04%2Ccp.mm.05&step=beds&motion=0&store=0"
+  },
+  {
+   "size": [
+    1440,
+    900
+   ],
+   "file": "shots/1440/10-beds-edit-corners.png",
+   "note": "Beds: the demo beds, one selected with its corner and midpoint handles",
+   "url": "?view=plan&sel=cp.mm.03b%2Ccp.mm.04%2Ccp.mm.05&step=beds&motion=0&store=0"
+  },
+  {
+   "size": [
+    1440,
+    900
+   ],
+   "file": "shots/1440/11-bed-conflict.png",
+   "note": "A new outline that reaches into two beds: the real intersections are hatched and the bar asks what to do; nothing is written yet",
+   "url": "?view=plan&sel=cp.mm.03b%2Ccp.mm.04%2Ccp.mm.05&step=beds&motion=0&store=0"
+  },
+  {
+   "size": [
+    1440,
+    900
+   ],
+   "file": "shots/1440/12-overlay-section-4.png",
+   "note": "Overlay of Section 4: each bed divided by class, numbers in the parts, per-bed areas and closure in the panel",
+   "url": "?view=plan&sel=cp.mm.03b%2Ccp.mm.04%2Ccp.mm.05&step=overlay&motion=0&store=0"
+  },
+  {
+   "size": [
+    1440,
+    900
+   ],
+   "file": "shots/1440/13-overlay-all-lawns.png",
+   "note": "Overlay on the whole site with the area summary of all beds",
+   "url": "?view=plan&step=overlay&motion=0&store=0"
+  },
+  {
+   "size": [
+    1440,
+    900
+   ],
+   "file": "shots/1440/14-overlay-one-bed.png",
+   "note": "One bed close up: the cell fragments inside it (cut cells keep their real part), two classes, its area summary",
+   "url": "?view=plan&sel=cp.mm.04&step=overlay&az=61.9&el=90.0&zoom=38.650&cx=7.5&cy=-3.8&cz=89.8&motion=0&store=0"
+  },
+  {
+   "size": [
+    1440,
+    900
+   ],
+   "file": "shots/1440/15-overlay-axo.png",
+   "note": "The same overlay in Axo: beds and classes lie on the terrain of the model",
+   "url": "?sel=cp.mm.03b%2Ccp.mm.04%2Ccp.mm.05&step=overlay&motion=0&store=0"
+  },
+  {
+   "size": [
+    1440,
+    900
+   ],
+   "file": "shots/1440/16-overlay-axo-detail.png",
+   "note": "Axo detail of Section 4 with the overlay",
+   "url": "?sel=cp.mm.03b%2Ccp.mm.04%2Ccp.mm.05&step=overlay&az=300.0&el=34.0&zoom=9.000&cx=-2.0&cy=14.0&cz=90.0&motion=0&store=0"
+  },
+  {
+   "size": [
+    1440,
+    900
+   ],
+   "file": "shots/1440/17-site-with-beds.png",
+   "note": "Back in Site: the existing-site drawing with the beds as quiet shapes",
+   "url": "?motion=0&store=0"
+  },
+  {
+   "size": [
+    1024,
+    520
+   ],
+   "file": "shots/1024/01-site-default.png",
+   "note": "Default: the existing site (Phase 01), with the workflow strip as the only addition",
+   "url": "?motion=0&store=0"
+  },
+  {
+   "size": [
+    1024,
+    520
+   ],
+   "file": "shots/1024/02-conditions-unknown.png",
+   "note": "Conditions, observed data, Section 4: soil unknown, two sun classes, partial classification",
+   "url": "?view=plan&sel=cp.mm.03b%2Ccp.mm.04%2Ccp.mm.05&step=conditions&motion=0&store=0"
+  },
+  {
+   "size": [
+    1024,
+    520
+   ],
+   "file": "shots/1024/03-conditions-demo.png",
+   "note": "Conditions, Vancouver demo scenario with one assumed wet patch: three classes in Section 4",
+   "url": "?view=plan&sel=cp.mm.03b%2Ccp.mm.04%2Ccp.mm.05&step=conditions&motion=0&store=0"
+  },
+  {
+   "size": [
+    1024,
+    520
+   ],
+   "file": "shots/1024/04-condition-input-preview.png",
+   "note": "Adding a condition: a drawn area, moisture = dry, previewed (cells, area, old and new values, coverage) before Apply",
+   "url": "?view=plan&sel=cp.mm.03b%2Ccp.mm.04%2Ccp.mm.05&step=conditions&motion=0&store=0"
+  },
+  {
+   "size": [
+    1024,
+    520
+   ],
+   "file": "shots/1024/05-cell-grid-inspector.png",
+   "note": "Zoomed in: cell edges, cell ids, and the inspector for one cell (class, evidence, the wet patch)",
+   "url": "?view=plan&sel=cp.mm.04&at=9.20%2C-7.45&step=conditions&az=61.9&el=90.0&zoom=25.022&cx=5.8&cy=-2.6&cz=89.8&motion=0&store=0"
+  },
+  {
+   "size": [
+    1024,
+    520
+   ],
+   "file": "shots/1024/06-classes-all-lawns.png",
+   "note": "Classes on all seven lawn pieces with the class legend (areas of the whole plantable area)",
+   "url": "?view=plan&step=conditions&motion=0&store=0"
+  },
+  {
+   "size": [
+    1024,
+    520
+   ],
+   "file": "shots/1024/07-polygon-in-progress.png",
+   "note": "Polygon tool: four corners placed, the next edge follows the pointer; the dashed outline is the working extent",
+   "url": "?view=plan&sel=cp.mm.03b%2Ccp.mm.04%2Ccp.mm.05&step=beds&motion=0&store=0"
+  },
+  {
+   "size": [
+    1024,
+    520
+   ],
+   "file": "shots/1024/08-freehand-in-progress.png",
+   "note": "Freehand tool: the outline while the button is still down",
+   "url": "?view=plan&sel=cp.mm.03b%2Ccp.mm.04%2Ccp.mm.05&step=beds&motion=0&store=0"
+  },
+  {
+   "size": [
+    1024,
+    520
+   ],
+   "file": "shots/1024/09-brush-in-progress.png",
+   "note": "Brush tool (radius 1 m) mid-stroke: painted on the lawn, hatched where the stroke leaves it",
+   "url": "?view=plan&sel=cp.mm.03b%2Ccp.mm.04%2Ccp.mm.05&step=beds&motion=0&store=0"
+  },
+  {
+   "size": [
+    1024,
+    520
+   ],
+   "file": "shots/1024/10-beds-edit-corners.png",
+   "note": "Beds: the demo beds, one selected with its corner and midpoint handles",
+   "url": "?view=plan&sel=cp.mm.03b%2Ccp.mm.04%2Ccp.mm.05&step=beds&motion=0&store=0"
+  },
+  {
+   "size": [
+    1024,
+    520
+   ],
+   "file": "shots/1024/11-bed-conflict.png",
+   "note": "A new outline that reaches into two beds: the real intersections are hatched and the bar asks what to do; nothing is written yet",
+   "url": "?view=plan&sel=cp.mm.03b%2Ccp.mm.04%2Ccp.mm.05&step=beds&motion=0&store=0"
+  },
+  {
+   "size": [
+    1024,
+    520
+   ],
+   "file": "shots/1024/12-overlay-section-4.png",
+   "note": "Overlay of Section 4: each bed divided by class, numbers in the parts, per-bed areas and closure in the panel",
+   "url": "?view=plan&sel=cp.mm.03b%2Ccp.mm.04%2Ccp.mm.05&step=overlay&motion=0&store=0"
+  },
+  {
+   "size": [
+    1024,
+    520
+   ],
+   "file": "shots/1024/13-overlay-all-lawns.png",
+   "note": "Overlay on the whole site with the area summary of all beds",
+   "url": "?view=plan&step=overlay&motion=0&store=0"
+  },
+  {
+   "size": [
+    1024,
+    520
+   ],
+   "file": "shots/1024/14-overlay-one-bed.png",
+   "note": "One bed close up: the cell fragments inside it (cut cells keep their real part), two classes, its area summary",
+   "url": "?view=plan&sel=cp.mm.04&step=overlay&az=61.9&el=90.0&zoom=23.453&cx=5.8&cy=-2.0&cz=89.8&motion=0&store=0"
+  },
+  {
+   "size": [
+    1024,
+    520
+   ],
+   "file": "shots/1024/15-overlay-axo.png",
+   "note": "The same overlay in Axo: beds and classes lie on the terrain of the model",
+   "url": "?sel=cp.mm.03b%2Ccp.mm.04%2Ccp.mm.05&step=overlay&motion=0&store=0"
+  },
+  {
+   "size": [
+    1024,
+    520
+   ],
+   "file": "shots/1024/16-overlay-axo-detail.png",
+   "note": "Axo detail of Section 4 with the overlay",
+   "url": "?sel=cp.mm.03b%2Ccp.mm.04%2Ccp.mm.05&step=overlay&az=300.0&el=34.0&zoom=6.000&cx=-2.0&cy=14.0&cz=90.0&motion=0&store=0"
+  },
+  {
+   "size": [
+    1024,
+    520
+   ],
+   "file": "shots/1024/17-site-with-beds.png",
+   "note": "Back in Site: the existing-site drawing with the beds as quiet shapes",
+   "url": "?motion=0&store=0"
+  }
+ ]
+}

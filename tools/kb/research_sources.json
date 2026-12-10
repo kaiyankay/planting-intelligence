@@ -1,0 +1,1279 @@
+{
+ "note": "Source register for tools/kb/build_research_layer.py. class: OPEN (open licence or public domain), CITE-FACTS (copyright notice on text and images; individual facts cited per plant with attribution, in this project's own structure, never in bulk, no text or image reproduced). restricted_hosts = REFERENCE ONLY: sites whose terms explicitly forbid scraping, crawling, data mining or incorporation into software or databases (KPU, Missouri Botanical Garden, standard Shopify shop terms, Plant Delights ...). They are never fetched by the scripts and never the basis of a public claim; a record an agent read there is kept only as a cross-check on a claim that rests on an independent source (claim.crossChecks: publisher, page, agrees). Terms read 2026-12-06/07; quotes in docs/knowledge-base/SOURCES.md. regional: true only where the source speaks for the Pacific Northwest / BC.",
+ "restricted_hosts": [
+  "plantdatabase.kpu.ca",
+  "missouribotanicalgarden.org",
+  "cornell.edu",
+  "provenwinners.com",
+  "monrovia.com",
+  "burkeherbarium.org",
+  "biology.burke.washington.edu",
+  "wnps.org",
+  "waltersgardens.com",
+  "wildflower.org",
+  "gov.bc.ca",
+  "wikipedia.org",
+  "fieldstonegardens.com",
+  "olddairynursery.com",
+  "burford.co.uk",
+  "cavanos.com",
+  "tendnativeplants.com",
+  "plantdelights.com",
+  "plantlust.com",
+  "gardencentermarketing.com",
+  "plants.skh.com",
+  "dutchbulbs.com",
+  "brecks.com",
+  "ebben.nl"
+ ],
+ "sources": [
+  {
+   "id": "ncstate_toolbox",
+   "title": "NC State Extension Gardener Plant Toolbox",
+   "url": "https://plants.ces.ncsu.edu/",
+   "hosts": [
+    "plants.ces.ncsu.edu"
+   ],
+   "type": "extension",
+   "class": "CITE-FACTS",
+   "country": "US",
+   "regional": false,
+   "licence": "No licence or terms stated for text or data (images carry their own licences). NC State Extension guidance for its writers: \"You can use the facts presented in copyrighted material. You cannot, however, present those facts in the same way\" (marketing.ces.ncsu.edu/guidelines-for-agent-columns). Labelled facts cited per plant with the page; text not reproduced. Read by tools/kb/read_ncstate.py, 2026-12-06."
+  },
+  {
+   "id": "osu_landscape_plants",
+   "title": "Landscape Plants, Oregon State University Department of Horticulture",
+   "url": "https://landscapeplants.oregonstate.edu/",
+   "hosts": [
+    "landscapeplants.oregonstate.edu"
+   ],
+   "type": "university",
+   "class": "CITE-FACTS",
+   "country": "US",
+   "regional": false,
+   "licence": "\"Copyright © 2026 Oregon State University\"; no reuse clause for facts. Individual facts cited with the page."
+  },
+  {
+   "id": "osu_extension",
+   "title": "Oregon State University Extension Service publications",
+   "url": "https://extension.oregonstate.edu/",
+   "hosts": [
+    "extension.oregonstate.edu",
+    "catalog.extension.oregonstate.edu"
+   ],
+   "type": "extension",
+   "class": "CITE-FACTS",
+   "country": "US",
+   "regional": true,
+   "licence": "\"© Oregon State University\"; no reuse clause for facts. Regional (Oregon / maritime Pacific Northwest) extension guidance; facts cited with the publication."
+  },
+  {
+   "id": "wsu_extension",
+   "title": "Washington State University Extension publications",
+   "url": "https://pubs.extension.wsu.edu/",
+   "hosts": [
+    "pubs.extension.wsu.edu",
+    "extension.wsu.edu"
+   ],
+   "type": "extension",
+   "class": "CITE-FACTS",
+   "country": "US",
+   "regional": true,
+   "licence": "\"© Washington State University\"; no reuse clause for facts. Regional extension guidance; facts cited with the publication."
+  },
+  {
+   "id": "usfs_feis",
+   "title": "Fire Effects Information System (USDA Forest Service)",
+   "url": "https://www.fs.usda.gov/database/feis/",
+   "hosts": [
+    "www.fs.usda.gov/database/feis",
+    "fs.usda.gov/database/feis",
+    "www.fs.fed.us/database/feis"
+   ],
+   "type": "government",
+   "class": "OPEN",
+   "country": "US",
+   "regional": false,
+   "licence": "US public domain: \"Information presented on the Forest Service website is considered public information and may be distributed or copied\" (credit requested)."
+  },
+  {
+   "id": "prairie_moon",
+   "title": "Prairie Moon Nursery plant pages",
+   "url": "https://www.prairiemoon.com/",
+   "hosts": [
+    "prairiemoon.com"
+   ],
+   "type": "nursery_spec",
+   "class": "CITE-FACTS",
+   "country": "US",
+   "regional": false,
+   "licence": "\"© Prairie Moon Nursery All Rights Reserved\"; no terms on data. A grower's specification, cited per fact."
+  },
+  {
+   "id": "north_creek",
+   "title": "North Creek Nurseries plant library",
+   "url": "https://www.northcreeknurseries.com/",
+   "hosts": [
+    "northcreeknurseries.com"
+   ],
+   "type": "nursery_spec",
+   "class": "CITE-FACTS",
+   "country": "US",
+   "regional": false,
+   "licence": "Terms cover sales only; \"© North Creek Nurseries. All Rights Reserved\". A grower's specification, cited per fact."
+  },
+  {
+   "id": "intrinsic_perennials",
+   "title": "Intrinsic Perennial Gardens",
+   "url": "https://intrinsicperennialgardens.com/",
+   "hosts": [
+    "intrinsicperennialgardens.com"
+   ],
+   "type": "nursery_spec",
+   "class": "CITE-FACTS",
+   "country": "US",
+   "regional": false,
+   "licence": "\"Copyright ©2025 Intrinsic Perennial Gardens\"; no terms on data."
+  },
+  {
+   "id": "great_plant_picks",
+   "title": "Great Plant Picks (Elisabeth C. Miller Botanical Garden)",
+   "url": "https://www.greatplantpicks.org/",
+   "hosts": [
+    "greatplantpicks.org"
+   ],
+   "type": "botanic_garden",
+   "class": "CITE-FACTS",
+   "country": "US",
+   "regional": true,
+   "licence": "Only an image and logo policy; text and photos © Great Plant Picks / Elisabeth Carey Miller Garden. A regional selection programme for gardens west of the Cascades from Eugene to Vancouver BC; facts cited per plant."
+  },
+  {
+   "id": "rhs",
+   "title": "Royal Horticultural Society plant pages",
+   "url": "https://www.rhs.org.uk/plants",
+   "hosts": [
+    "rhs.org.uk"
+   ],
+   "type": "botanic_garden",
+   "class": "CITE-FACTS",
+   "country": "UK",
+   "regional": false,
+   "licence": "\"© The Royal Horticultural Society\"; no general data terms on plant pages. UK database right: individual facts only, never a substantial part."
+  },
+  {
+   "id": "uconn_plants",
+   "title": "UConn Plant Database (M. H. Brand)",
+   "url": "https://plantdatabase.uconn.edu/",
+   "hosts": [
+    "plantdatabase.uconn.edu"
+   ],
+   "type": "university",
+   "class": "CITE-FACTS",
+   "country": "US",
+   "regional": false,
+   "licence": "\"Public use via the Internet for non-profit and educational purposes is permitted.\" Cited: Brand, M. H. UConn Plant Database."
+  },
+  {
+   "id": "umn_extension",
+   "title": "University of Minnesota Extension",
+   "url": "https://extension.umn.edu/",
+   "hosts": [
+    "extension.umn.edu"
+   ],
+   "type": "extension",
+   "class": "CITE-FACTS",
+   "country": "US",
+   "regional": false,
+   "licence": "\"© Regents of the University of Minnesota\"; no data clause."
+  },
+  {
+   "id": "uf_ifas",
+   "title": "UF/IFAS Extension (EDIS) fact sheets",
+   "url": "https://edis.ifas.ufl.edu/",
+   "hosts": [
+    "edis.ifas.ufl.edu",
+    "ask.ifas.ufl.edu",
+    "journals.flvc.org/edis"
+   ],
+   "type": "extension",
+   "class": "OPEN",
+   "country": "US",
+   "regional": false,
+   "licence": "CC BY-NC-ND 4.0 (text); facts cited, no text reproduced."
+  },
+  {
+   "id": "usda_nrcs_docs",
+   "title": "USDA NRCS plant guides and fact sheets",
+   "url": "https://plants.usda.gov/",
+   "hosts": [
+    "plants.usda.gov",
+    "plants.sc.egov.usda.gov",
+    "nrcs.usda.gov"
+   ],
+   "type": "government",
+   "class": "OPEN",
+   "country": "US",
+   "regional": false,
+   "licence": "US public domain."
+  },
+  {
+   "id": "us_plant_patents",
+   "title": "US plant patents (USPTO, read through Google Patents)",
+   "url": "https://patents.google.com/",
+   "hosts": [
+    "patents.google.com",
+    "uspto.gov"
+   ],
+   "type": "plant_patent",
+   "class": "OPEN",
+   "country": "US",
+   "regional": false,
+   "licence": "US patent text is not subject to copyright restrictions (USPTO terms of use); USPTO credited as the source."
+  },
+  {
+   "id": "mortonarb",
+   "title": "The Morton Arboretum tree and plant pages",
+   "url": "https://mortonarb.org/",
+   "hosts": [
+    "mortonarb.org"
+   ],
+   "type": "botanic_garden",
+   "class": "CITE-FACTS",
+   "country": "US",
+   "regional": false,
+   "licence": "Copyright notice on site content; facts cited per plant."
+  },
+  {
+   "id": "chicago_botanic",
+   "title": "Chicago Botanic Garden plant evaluation reports",
+   "url": "https://www.chicagobotanic.org/",
+   "hosts": [
+    "chicagobotanic.org"
+   ],
+   "type": "trial_report",
+   "class": "CITE-FACTS",
+   "country": "US",
+   "regional": false,
+   "licence": "Published research reports; measured trial facts cited per cultivar."
+  },
+  {
+   "id": "mtcuba",
+   "title": "Mt. Cuba Center trial reports",
+   "url": "https://mtcubacenter.org/",
+   "hosts": [
+    "mtcubacenter.org"
+   ],
+   "type": "trial_report",
+   "class": "CITE-FACTS",
+   "country": "US",
+   "regional": false,
+   "licence": "Published trial reports; measured trial facts cited per cultivar."
+  },
+  {
+   "id": "lurie_garden",
+   "title": "Lurie Garden plant pages (Millennium Park, Chicago)",
+   "url": "https://luriegarden.org/",
+   "hosts": [
+    "luriegarden.org"
+   ],
+   "type": "botanic_garden",
+   "class": "CITE-FACTS",
+   "country": "US",
+   "regional": false,
+   "licence": "\"© 2026 Lurie Garden. All Rights Reserved.\"; only a privacy policy, no data terms. Copyright notice on site text and images only; no terms page forbidding reuse of facts, data compilation or automated reading was found (checked 2026-12-06). Individual facts cited per plant with the page; text not reproduced."
+  },
+  {
+   "id": "calflora_nursery",
+   "title": "California Flora Nursery plant pages",
+   "url": "https://www.calfloranursery.com/",
+   "hosts": [
+    "calfloranursery.com"
+   ],
+   "type": "nursery_spec",
+   "class": "CITE-FACTS",
+   "country": "US",
+   "regional": false,
+   "licence": "\"All images and text copyright© 2026 California Flora Nursery. All Rights Reserved.\"; no data terms. Facts cited per plant; text not reproduced."
+  },
+  {
+   "id": "hima_nursery",
+   "title": "Hima Nursery native plant pages",
+   "url": "https://himanursery.com/",
+   "hosts": [
+    "himanursery.com"
+   ],
+   "type": "nursery_spec",
+   "class": "CITE-FACTS",
+   "country": "US",
+   "regional": false,
+   "licence": "No terms page or copyright clause found on the site (2026-12-06). Facts cited per plant."
+  },
+  {
+   "id": "restore_habitat_pnw",
+   "title": "Restore Habitat PNW plant pages",
+   "url": "https://www.restorehabitatpnw.com/",
+   "hosts": [
+    "restorehabitatpnw.com"
+   ],
+   "type": "nursery_spec",
+   "class": "CITE-FACTS",
+   "country": "US",
+   "regional": true,
+   "licence": "\"© 2025 Restore Habitat PNW\"; no terms page. A Pacific Northwest native-plant source; facts cited per plant."
+  },
+  {
+   "id": "beth_chatto",
+   "title": "Beth Chatto's Plants & Gardens",
+   "url": "https://www.bethchatto.co.uk/",
+   "hosts": [
+    "bethchatto.co.uk"
+   ],
+   "type": "nursery_spec",
+   "class": "CITE-FACTS",
+   "country": "UK",
+   "regional": false,
+   "licence": "Terms and conditions cover sales only; no clause on reuse of facts or automated reading. Copyright notice on site text and images only; no terms page forbidding reuse of facts, data compilation or automated reading was found (checked 2026-12-06). Individual facts cited per plant with the page; text not reproduced."
+  },
+  {
+   "id": "provender",
+   "title": "Provender Nurseries plant pages",
+   "url": "https://www.provendernurseries.co.uk/",
+   "hosts": [
+    "provendernurseries.co.uk"
+   ],
+   "type": "nursery_spec",
+   "class": "CITE-FACTS",
+   "country": "UK",
+   "regional": false,
+   "licence": "Terms (PDF) cover trade sales only. Copyright notice on site text and images only; no terms page forbidding reuse of facts, data compilation or automated reading was found (checked 2026-12-06). Individual facts cited per plant with the page; text not reproduced."
+  },
+  {
+   "id": "holland_bulb_farms",
+   "title": "Holland Bulb Farms",
+   "url": "https://www.hollandbulbfarms.com/",
+   "hosts": [
+    "hollandbulbfarms.com"
+   ],
+   "type": "nursery_spec",
+   "class": "CITE-FACTS",
+   "country": "US",
+   "regional": false,
+   "licence": "Copyright notice on site text and images only; no terms page forbidding reuse of facts, data compilation or automated reading was found (checked 2026-12-06). Individual facts cited per plant with the page; text not reproduced."
+  },
+  {
+   "id": "plantas_nativa",
+   "title": "Plantas Nativa native plant nursery (Bellingham, WA)",
+   "url": "https://plantasnativa.com/",
+   "hosts": [
+    "plantasnativa.com"
+   ],
+   "type": "nursery_spec",
+   "class": "CITE-FACTS",
+   "country": "US",
+   "regional": true,
+   "licence": "No terms page found. A Pacific Northwest native-plant nursery; facts cited per plant."
+  },
+  {
+   "id": "old_house_gardens",
+   "title": "Old House Gardens heirloom bulbs",
+   "url": "https://oldhousegardens.com/",
+   "hosts": [
+    "oldhousegardens.com"
+   ],
+   "type": "nursery_spec",
+   "class": "CITE-FACTS",
+   "country": "US",
+   "regional": false,
+   "licence": "\"© 1993-2026, Old House Gardens. All rights reserved.\"; no data terms. Facts cited per plant."
+  },
+  {
+   "id": "hardy_fern_foundation",
+   "title": "Hardy Fern Foundation fern library",
+   "url": "https://hardyferns.org/",
+   "hosts": [
+    "hardyferns.org"
+   ],
+   "type": "botanic_garden",
+   "class": "CITE-FACTS",
+   "country": "US",
+   "regional": false,
+   "licence": "Copyright notice on site text and images only; no terms page forbidding reuse of facts, data compilation or automated reading was found (checked 2026-12-06). Individual facts cited per plant with the page; text not reproduced."
+  },
+  {
+   "id": "sevenoaks_native",
+   "title": "Sevenoaks Native Nursery (Albany, OR)",
+   "url": "https://sevenoaksnativenursery.com/",
+   "hosts": [
+    "sevenoaksnativenursery.com"
+   ],
+   "type": "nursery_spec",
+   "class": "CITE-FACTS",
+   "country": "US",
+   "regional": true,
+   "licence": "\"© 2026 Sevenoaks Native Nursery | All Rights Reserved\"; terms cover sales only. A Pacific Northwest native-plant nursery; facts cited per plant."
+  },
+  {
+   "id": "hansen_nwplants",
+   "title": "Hansen's Northwest Native Plant Database",
+   "url": "https://www.nwplants.com/",
+   "hosts": [
+    "nwplants.com"
+   ],
+   "type": "nursery_spec",
+   "class": "CITE-FACTS",
+   "country": "US",
+   "regional": false,
+   "licence": "Home page did not answer the terms check; no restricting terms seen on the cited page. Facts cited per plant."
+  },
+  {
+   "id": "plant_select",
+   "title": "Plant Select (Denver Botanic Gardens / Colorado State University)",
+   "url": "https://plantselect.org/",
+   "hosts": [
+    "plantselect.org"
+   ],
+   "type": "botanic_garden",
+   "class": "CITE-FACTS",
+   "country": "US",
+   "regional": false,
+   "licence": "\"Please contact us for permission to use stories or photos.\" Stories and photos are not used; individual facts cited per plant."
+  },
+  {
+   "id": "nvk_nurseries",
+   "title": "NVK Nurseries plant pages",
+   "url": "https://www.nvknurseries.com/",
+   "hosts": [
+    "nvknurseries.com"
+   ],
+   "type": "nursery_spec",
+   "class": "CITE-FACTS",
+   "country": "US",
+   "regional": false,
+   "licence": "Copyright notice on site text and images only; no terms page forbidding reuse of facts, data compilation or automated reading was found (checked 2026-12-06). Individual facts cited per plant with the page; text not reproduced."
+  },
+  {
+   "id": "digging_dog",
+   "title": "Digging Dog Nursery",
+   "url": "https://www.diggingdog.com/",
+   "hosts": [
+    "diggingdog.com"
+   ],
+   "type": "nursery_spec",
+   "class": "CITE-FACTS",
+   "country": "US",
+   "regional": false,
+   "licence": "Copyright notice on site text and images only; no terms page forbidding reuse of facts, data compilation or automated reading was found (checked 2026-12-06). Individual facts cited per plant with the page; text not reproduced."
+  },
+  {
+   "id": "watershed_nursery",
+   "title": "The Watershed Nursery Cooperative",
+   "url": "https://watershednursery.com/",
+   "hosts": [
+    "watershednursery.com"
+   ],
+   "type": "nursery_spec",
+   "class": "CITE-FACTS",
+   "country": "US",
+   "regional": false,
+   "licence": "Copyright notice on site text and images only; no terms page forbidding reuse of facts, data compilation or automated reading was found (checked 2026-12-06). Individual facts cited per plant with the page; text not reproduced."
+  },
+  {
+   "id": "ecological_gardening",
+   "title": "Ecological Gardening (Salt Spring Island, BC)",
+   "url": "https://ecologicalgardening.ca/",
+   "hosts": [
+    "ecologicalgardening.ca"
+   ],
+   "type": "nursery_spec",
+   "class": "CITE-FACTS",
+   "country": "CA",
+   "regional": true,
+   "licence": "\"© 2026 Ecological Gardening\"; no terms page. A BC native-plant source; facts cited per plant."
+  },
+  {
+   "id": "las_pilitas",
+   "title": "Las Pilitas Nursery",
+   "url": "https://www.laspilitas.com/",
+   "hosts": [
+    "laspilitas.com"
+   ],
+   "type": "nursery_spec",
+   "class": "CITE-FACTS",
+   "country": "US",
+   "regional": false,
+   "licence": "Copyright notice on site text and images only; no terms page forbidding reuse of facts, data compilation or automated reading was found (checked 2026-12-06). Individual facts cited per plant with the page; text not reproduced."
+  },
+  {
+   "id": "pacific_bulb_society",
+   "title": "Pacific Bulb Society wiki",
+   "url": "https://www.pacificbulbsociety.org/",
+   "hosts": [
+    "pacificbulbsociety.org"
+   ],
+   "type": "botanic_garden",
+   "class": "CITE-FACTS",
+   "country": "US",
+   "regional": false,
+   "licence": "A 501(c)3 educational society wiki; no terms restricting reuse of facts. Facts cited per plant."
+  },
+  {
+   "id": "uw_madison_extension",
+   "title": "University of Wisconsin–Madison Extension Horticulture",
+   "url": "https://hort.extension.wisc.edu/",
+   "hosts": [
+    "hort.extension.wisc.edu"
+   ],
+   "type": "extension",
+   "class": "CITE-FACTS",
+   "country": "US",
+   "regional": false,
+   "licence": "Copyright notice on site text and images only; no terms page forbidding reuse of facts, data compilation or automated reading was found (checked 2026-12-06). Individual facts cited per plant with the page; text not reproduced."
+  },
+  {
+   "id": "uark_extension",
+   "title": "University of Arkansas Cooperative Extension",
+   "url": "https://www.uaex.uada.edu/",
+   "hosts": [
+    "uaex.uada.edu"
+   ],
+   "type": "extension",
+   "class": "CITE-FACTS",
+   "country": "US",
+   "regional": false,
+   "licence": "Copyright notice on site text and images only; no terms page forbidding reuse of facts, data compilation or automated reading was found (checked 2026-12-06). Individual facts cited per plant with the page; text not reproduced."
+  },
+  {
+   "id": "uw_seattle",
+   "title": "University of Washington (Botanic Gardens; restoration plant sheets)",
+   "url": "https://botanicgardens.uw.edu/",
+   "hosts": [
+    "botanicgardens.uw.edu",
+    "depts.washington.edu",
+    "courses.washington.edu",
+    "uwb.edu"
+   ],
+   "type": "university",
+   "class": "CITE-FACTS",
+   "country": "US",
+   "regional": true,
+   "licence": "University pages; no data terms. Seattle / Pacific Northwest. Facts cited per page."
+  },
+  {
+   "id": "ut_gardens",
+   "title": "UT Gardens / University of Tennessee",
+   "url": "https://tnyards.utk.edu/",
+   "hosts": [
+    "tnyards.utk.edu"
+   ],
+   "type": "university",
+   "class": "CITE-FACTS",
+   "country": "US",
+   "regional": false,
+   "licence": "Copyright notice on site text and images only; no terms page forbidding reuse of facts, data compilation or automated reading was found (checked 2026-12-06). Individual facts cited per plant with the page; text not reproduced."
+  },
+  {
+   "id": "mn_bwsr",
+   "title": "Minnesota Board of Water and Soil Resources",
+   "url": "https://bwsr.state.mn.us/",
+   "hosts": [
+    "bwsr.state.mn.us"
+   ],
+   "type": "government",
+   "class": "CITE-FACTS",
+   "country": "US",
+   "regional": false,
+   "licence": "Minnesota state agency publication. Facts cited per plant."
+  },
+  {
+   "id": "natural_lands",
+   "title": "Natural Lands (Stoneleigh garden)",
+   "url": "https://natlands.org/",
+   "hosts": [
+    "natlands.org"
+   ],
+   "type": "botanic_garden",
+   "class": "CITE-FACTS",
+   "country": "US",
+   "regional": false,
+   "licence": "Copyright notice on site text and images only; no terms page forbidding reuse of facts, data compilation or automated reading was found (checked 2026-12-06). Individual facts cited per plant with the page; text not reproduced."
+  },
+  {
+   "id": "prairie_nursery",
+   "title": "Prairie Nursery plant pages",
+   "url": "https://www.prairienursery.com/",
+   "hosts": [
+    "prairienursery.com"
+   ],
+   "type": "nursery_spec",
+   "class": "CITE-FACTS",
+   "country": "US",
+   "regional": false,
+   "licence": "Copyright notice on site text and images only; no terms page forbidding reuse of facts, data compilation or automated reading was found (checked 2026-12-06). Individual facts cited per plant with the page; text not reproduced."
+  },
+  {
+   "id": "izel_plants",
+   "title": "Izel Native Plants",
+   "url": "https://www.izelplants.com/",
+   "hosts": [
+    "izelplants.com"
+   ],
+   "type": "nursery_spec",
+   "class": "CITE-FACTS",
+   "country": "US",
+   "regional": false,
+   "licence": "Copyright notice on site text and images only; no terms page forbidding reuse of facts, data compilation or automated reading was found (checked 2026-12-06). Individual facts cited per plant with the page; text not reproduced."
+  },
+  {
+   "id": "us_perennials",
+   "title": "US Perennials",
+   "url": "https://www.usperennials.com/",
+   "hosts": [
+    "usperennials.com"
+   ],
+   "type": "nursery_spec",
+   "class": "CITE-FACTS",
+   "country": "US",
+   "regional": false,
+   "licence": "Copyright notice on site text and images only; no terms page forbidding reuse of facts, data compilation or automated reading was found (checked 2026-12-06). Individual facts cited per plant with the page; text not reproduced."
+  },
+  {
+   "id": "colesville",
+   "title": "Colesville Nursery",
+   "url": "https://colesvillenursery.com/",
+   "hosts": [
+    "colesvillenursery.com"
+   ],
+   "type": "nursery_spec",
+   "class": "CITE-FACTS",
+   "country": "US",
+   "regional": false,
+   "licence": "Terms cover wholesale sales only. Copyright notice on site text and images only; no terms page forbidding reuse of facts, data compilation or automated reading was found (checked 2026-12-06). Individual facts cited per plant with the page; text not reproduced."
+  },
+  {
+   "id": "kimmel_orchard",
+   "title": "Kimmel Orchard & Vineyard plant pages",
+   "url": "https://kimmelorchard.org/",
+   "hosts": [
+    "kimmelorchard.org"
+   ],
+   "type": "botanic_garden",
+   "class": "CITE-FACTS",
+   "country": "US",
+   "regional": false,
+   "licence": "Copyright notice on site text and images only; no terms page forbidding reuse of facts, data compilation or automated reading was found (checked 2026-12-06). Individual facts cited per plant with the page; text not reproduced."
+  },
+  {
+   "id": "hessenhof",
+   "title": "Kwekerij De Hessenhof",
+   "url": "https://www.hessenhof.nl/",
+   "hosts": [
+    "hessenhof.nl"
+   ],
+   "type": "nursery_spec",
+   "class": "CITE-FACTS",
+   "country": "NL",
+   "regional": false,
+   "licence": "Copyright notice on site text and images only; no terms page forbidding reuse of facts, data compilation or automated reading was found (checked 2026-12-06). Individual facts cited per plant with the page; text not reproduced."
+  },
+  {
+   "id": "sandys_plants",
+   "title": "Sandy's Plants",
+   "url": "https://www.sandysplants.com/",
+   "hosts": [
+    "sandysplants.com"
+   ],
+   "type": "nursery_spec",
+   "class": "CITE-FACTS",
+   "country": "US",
+   "regional": false,
+   "licence": "Copyright notice on site text and images only; no terms page forbidding reuse of facts, data compilation or automated reading was found (checked 2026-12-06). Individual facts cited per plant with the page; text not reproduced."
+  },
+  {
+   "id": "a_cultivated_art",
+   "title": "A Cultivated Art nursery",
+   "url": "https://acultivatedart.com/",
+   "hosts": [
+    "acultivatedart.com"
+   ],
+   "type": "nursery_spec",
+   "class": "CITE-FACTS",
+   "country": "US",
+   "regional": false,
+   "licence": "Copyright notice on site text and images only; no terms page forbidding reuse of facts, data compilation or automated reading was found (checked 2026-12-06). Individual facts cited per plant with the page; text not reproduced."
+  },
+  {
+   "id": "pure_air_natives",
+   "title": "Pure Air Natives",
+   "url": "https://pureairnatives.com/",
+   "hosts": [
+    "pureairnatives.com"
+   ],
+   "type": "nursery_spec",
+   "class": "CITE-FACTS",
+   "country": "US",
+   "regional": false,
+   "licence": "Copyright notice on site text and images only; no terms page forbidding reuse of facts, data compilation or automated reading was found (checked 2026-12-06). Individual facts cited per plant with the page; text not reproduced."
+  },
+  {
+   "id": "pleasant_run",
+   "title": "Pleasant Run Nursery",
+   "url": "https://pleasantrunnursery.com/",
+   "hosts": [
+    "pleasantrunnursery.com"
+   ],
+   "type": "nursery_spec",
+   "class": "CITE-FACTS",
+   "country": "US",
+   "regional": false,
+   "licence": "Terms cover wholesale sales only. Copyright notice on site text and images only; no terms page forbidding reuse of facts, data compilation or automated reading was found (checked 2026-12-06). Individual facts cited per plant with the page; text not reproduced."
+  },
+  {
+   "id": "bumbees",
+   "title": "Bumbee's native plants",
+   "url": "https://www.bumbees.com/",
+   "hosts": [
+    "bumbees.com"
+   ],
+   "type": "nursery_spec",
+   "class": "CITE-FACTS",
+   "country": "US",
+   "regional": false,
+   "licence": "Copyright notice on site text and images only; no terms page forbidding reuse of facts, data compilation or automated reading was found (checked 2026-12-06). Individual facts cited per plant with the page; text not reproduced."
+  },
+  {
+   "id": "native_plant_trust",
+   "title": "Native Plant Trust Go Botany / plant finder",
+   "url": "https://plantfinder.nativeplanttrust.org/",
+   "hosts": [
+    "plantfinder.nativeplanttrust.org",
+    "gobotany.nativeplanttrust.org"
+   ],
+   "type": "botanic_garden",
+   "class": "CITE-FACTS",
+   "country": "US",
+   "regional": false,
+   "licence": "Copyright notice on site text and images only; no terms page forbidding reuse of facts, data compilation or automated reading was found (checked 2026-12-06). Individual facts cited per plant with the page; text not reproduced."
+  },
+  {
+   "id": "nanps",
+   "title": "North American Native Plant Society",
+   "url": "https://nanps.org/",
+   "hosts": [
+    "nanps.org"
+   ],
+   "type": "botanic_garden",
+   "class": "CITE-FACTS",
+   "country": "CA",
+   "regional": false,
+   "licence": "Copyright notice on site text and images only; no terms page forbidding reuse of facts, data compilation or automated reading was found (checked 2026-12-06). Individual facts cited per plant with the page; text not reproduced."
+  },
+  {
+   "id": "not_so_hollow",
+   "title": "Not So Hollow Farm (Ontario native plants)",
+   "url": "https://notsohollowfarm.ca/",
+   "hosts": [
+    "notsohollowfarm.ca"
+   ],
+   "type": "nursery_spec",
+   "class": "CITE-FACTS",
+   "country": "CA",
+   "regional": false,
+   "licence": "Copyright notice on site text and images only; no terms page forbidding reuse of facts, data compilation or automated reading was found (checked 2026-12-06). Individual facts cited per plant with the page; text not reproduced."
+  },
+  {
+   "id": "earth_revival",
+   "title": "Earth Revival native plants",
+   "url": "https://earthrevival.ca/",
+   "hosts": [
+    "earthrevival.ca"
+   ],
+   "type": "nursery_spec",
+   "class": "CITE-FACTS",
+   "country": "CA",
+   "regional": false,
+   "licence": "Copyright notice on site text and images only; no terms page forbidding reuse of facts, data compilation or automated reading was found (checked 2026-12-06). Individual facts cited per plant with the page; text not reproduced."
+  },
+  {
+   "id": "blazing_star",
+   "title": "Blazing Star Gardens",
+   "url": "https://www.blazingstargardens.com/",
+   "hosts": [
+    "blazingstargardens.com"
+   ],
+   "type": "nursery_spec",
+   "class": "CITE-FACTS",
+   "country": "US",
+   "regional": false,
+   "licence": "Copyright notice on site text and images only; no terms page forbidding reuse of facts, data compilation or automated reading was found (checked 2026-12-06). Individual facts cited per plant with the page; text not reproduced."
+  },
+  {
+   "id": "kiefer_nursery",
+   "title": "Kiefer Nursery",
+   "url": "https://kiefernursery.com/",
+   "hosts": [
+    "kiefernursery.com"
+   ],
+   "type": "nursery_spec",
+   "class": "CITE-FACTS",
+   "country": "US",
+   "regional": false,
+   "licence": "Copyright notice on site text and images only; no terms page forbidding reuse of facts, data compilation or automated reading was found (checked 2026-12-06). Individual facts cited per plant with the page; text not reproduced."
+  },
+  {
+   "id": "usfs_wildflowers",
+   "title": "USDA Forest Service Celebrating Wildflowers (Plant of the Week; regional wildflower guides)",
+   "url": "https://www.fs.usda.gov/wildflowers/",
+   "hosts": [
+    "fs.usda.gov/wildflowers"
+   ],
+   "type": "government",
+   "class": "OPEN",
+   "country": "US",
+   "regional": false,
+   "licence": "US public domain: \"Information presented on the Forest Service website is considered public information and may be distributed or copied\" (credit requested)."
+  },
+  {
+   "id": "perennials_com",
+   "title": "Perennials.com (Valleybrook International Ventures)",
+   "url": "https://www.perennials.com/",
+   "hosts": [
+    "perennials.com"
+   ],
+   "type": "nursery_spec",
+   "class": "CITE-FACTS",
+   "country": "CA",
+   "regional": false,
+   "licence": "\"No material from the Website ... may be copied, reproduced, republished ...\" (text and images are not reproduced). Copyright notice on site content; no explicit ban on software collection found. Individual facts cited per plant (project lead's rule 2026-12-06: a copyright notice alone does not exclude a source)."
+  },
+  {
+   "id": "claire_austin",
+   "title": "Claire Austin Hardy Plants",
+   "url": "https://claireaustin-hardyplants.co.uk/",
+   "hosts": [
+    "claireaustin-hardyplants.co.uk"
+   ],
+   "type": "nursery_spec",
+   "class": "CITE-FACTS",
+   "country": "UK",
+   "regional": false,
+   "licence": "\"None of this material may be used without our written permission\" (material = text, images, design; not reproduced). Copyright notice on site content; no explicit ban on software collection found. Individual facts cited per plant (project lead's rule 2026-12-06: a copyright notice alone does not exclude a source)."
+  },
+  {
+   "id": "plants_to_grow",
+   "title": "Plants To Grow (Perennial Landscapes)",
+   "url": "https://plantstogrow.com/",
+   "hosts": [
+    "plantstogrow.com"
+   ],
+   "type": "nursery_spec",
+   "class": "CITE-FACTS",
+   "country": "US",
+   "regional": false,
+   "licence": "Copyright on all works (images and text not reproduced). Copyright notice on site content; no explicit ban on software collection found. Individual facts cited per plant (project lead's rule 2026-12-06: a copyright notice alone does not exclude a source)."
+  },
+  {
+   "id": "north_shore_plant_club",
+   "title": "North Shore Plant Club (Winnetka)",
+   "url": "https://northshoreplantclub.com/",
+   "hosts": [
+    "northshoreplantclub.com"
+   ],
+   "type": "botanic_garden",
+   "class": "CITE-FACTS",
+   "country": "US",
+   "regional": false,
+   "licence": "Terms protect site content and its compilation; not reproduced. Copyright notice on site content; no explicit ban on software collection found. Individual facts cited per plant (project lead's rule 2026-12-06: a copyright notice alone does not exclude a source)."
+  },
+  {
+   "id": "promesse_de_fleurs",
+   "title": "Promesse de Fleurs cultivar pages",
+   "url": "https://promessedefleurs.ie/",
+   "hosts": [
+    "promessedefleurs.ie"
+   ],
+   "type": "nursery_spec",
+   "class": "CITE-FACTS",
+   "country": "IE",
+   "regional": false,
+   "licence": "Terms forbid commercial reproduction only. Copyright notice on site content; no explicit ban on scraping, data mining or database incorporation seen (footer / terms glance, 2026-12-06). Individual facts cited per plant; no text or image reproduced."
+  },
+  {
+   "id": "j_parkers",
+   "title": "J. Parker's bulb and plant pages",
+   "url": "https://jparkers.co.uk/",
+   "hosts": [
+    "jparkers.co.uk"
+   ],
+   "type": "nursery_spec",
+   "class": "CITE-FACTS",
+   "country": "UK",
+   "regional": false,
+   "licence": "Copyright notice on site content; no explicit ban on scraping, data mining or database incorporation seen (footer / terms glance, 2026-12-06). Individual facts cited per plant; no text or image reproduced."
+  },
+  {
+   "id": "farmyard_nurseries",
+   "title": "Farmyard Nurseries plant pages",
+   "url": "https://farmyardnurseries.co.uk/",
+   "hosts": [
+    "farmyardnurseries.co.uk"
+   ],
+   "type": "nursery_spec",
+   "class": "CITE-FACTS",
+   "country": "UK",
+   "regional": false,
+   "licence": "Copyright notice on site content; no explicit ban on scraping, data mining or database incorporation seen (footer / terms glance, 2026-12-06). Individual facts cited per plant; no text or image reproduced."
+  },
+  {
+   "id": "emswcd",
+   "title": "East Multnomah Soil & Water Conservation District native plant guide",
+   "url": "https://emswcd.org/",
+   "hosts": [
+    "emswcd.org"
+   ],
+   "type": "government",
+   "class": "CITE-FACTS",
+   "country": "US",
+   "regional": true,
+   "licence": "Public conservation district (Portland, Oregon) recommending native plants for the region. Copyright notice on site content; no explicit ban on scraping, data mining or database incorporation seen (footer / terms glance, 2026-12-06). Individual facts cited per plant; no text or image reproduced."
+  },
+  {
+   "id": "minnesota_wildflowers",
+   "title": "Minnesota Wildflowers field guide",
+   "url": "https://minnesotawildflowers.info/",
+   "hosts": [
+    "minnesotawildflowers.info"
+   ],
+   "type": "academic",
+   "class": "CITE-FACTS",
+   "country": "US",
+   "regional": false,
+   "licence": "Copyright notice on site content; no explicit ban on scraping, data mining or database incorporation seen (footer / terms glance, 2026-12-06). Individual facts cited per plant; no text or image reproduced."
+  },
+  {
+   "id": "unl_byf",
+   "title": "University of Nebraska–Lincoln Backyard Farmer",
+   "url": "https://byf.unl.edu/",
+   "hosts": [
+    "byf.unl.edu"
+   ],
+   "type": "extension",
+   "class": "CITE-FACTS",
+   "country": "US",
+   "regional": false,
+   "licence": "Copyright notice on site content; no explicit ban on scraping, data mining or database incorporation seen (footer / terms glance, 2026-12-06). Individual facts cited per plant; no text or image reproduced."
+  },
+  {
+   "id": "clemson_hgic",
+   "title": "Clemson Cooperative Extension Home & Garden Information Center",
+   "url": "https://hgic.clemson.edu/",
+   "hosts": [
+    "hgic.clemson.edu"
+   ],
+   "type": "extension",
+   "class": "CITE-FACTS",
+   "country": "US",
+   "regional": false,
+   "licence": "Copyright notice on site content; no explicit ban on scraping, data mining or database incorporation seen (footer / terms glance, 2026-12-06). Individual facts cited per plant; no text or image reproduced."
+  },
+  {
+   "id": "purdue_arboretum",
+   "title": "Purdue Arboretum Explorer",
+   "url": "https://arboretum.purdue.edu/",
+   "hosts": [
+    "arboretum.purdue.edu"
+   ],
+   "type": "university",
+   "class": "CITE-FACTS",
+   "country": "US",
+   "regional": false,
+   "licence": "Copyright notice on site content; no explicit ban on scraping, data mining or database incorporation seen (footer / terms glance, 2026-12-06). Individual facts cited per plant; no text or image reproduced."
+  },
+  {
+   "id": "brent_becky",
+   "title": "Brent and Becky's Bulbs",
+   "url": "https://brentandbeckysbulbs.com/",
+   "hosts": [
+    "brentandbeckysbulbs.com"
+   ],
+   "type": "nursery_spec",
+   "class": "CITE-FACTS",
+   "country": "US",
+   "regional": false,
+   "licence": "Copyright notice on site content; no explicit ban on scraping, data mining or database incorporation seen (footer / terms glance, 2026-12-06). Individual facts cited per plant; no text or image reproduced."
+  },
+  {
+   "id": "avon_bulbs",
+   "title": "Avon Bulbs",
+   "url": "https://avonbulbs.co.uk/",
+   "hosts": [
+    "avonbulbs.co.uk"
+   ],
+   "type": "nursery_spec",
+   "class": "CITE-FACTS",
+   "country": "UK",
+   "regional": false,
+   "licence": "Copyright notice on site content; no explicit ban on scraping, data mining or database incorporation seen (footer / terms glance, 2026-12-06). Individual facts cited per plant; no text or image reproduced."
+  },
+  {
+   "id": "colorblends",
+   "title": "Colorblends",
+   "url": "https://colorblends.com/",
+   "hosts": [
+    "colorblends.com"
+   ],
+   "type": "nursery_spec",
+   "class": "CITE-FACTS",
+   "country": "US",
+   "regional": false,
+   "licence": "Copyright notice on site content; no explicit ban on scraping, data mining or database incorporation seen (footer / terms glance, 2026-12-06). Individual facts cited per plant; no text or image reproduced."
+  },
+  {
+   "id": "missouri_conservation",
+   "title": "Missouri Department of Conservation field guide",
+   "url": "https://mdc.mo.gov/",
+   "hosts": [
+    "mdc.mo.gov"
+   ],
+   "type": "government",
+   "class": "CITE-FACTS",
+   "country": "US",
+   "regional": false,
+   "licence": "Copyright notice on site content; no explicit ban on scraping, data mining or database incorporation seen (footer / terms glance, 2026-12-06). Individual facts cited per plant; no text or image reproduced."
+  },
+  {
+   "id": "prairie_restorations",
+   "title": "Prairie Restorations, Inc.",
+   "url": "https://prairieresto.com/",
+   "hosts": [
+    "prairieresto.com"
+   ],
+   "type": "nursery_spec",
+   "class": "CITE-FACTS",
+   "country": "US",
+   "regional": false,
+   "licence": "Copyright notice on site content; no explicit ban on scraping, data mining or database incorporation seen (footer / terms glance, 2026-12-06). Individual facts cited per plant; no text or image reproduced."
+  },
+  {
+   "id": "penn_state_extension",
+   "title": "Penn State Extension",
+   "url": "https://extension.psu.edu/",
+   "hosts": [
+    "extension.psu.edu"
+   ],
+   "type": "extension",
+   "class": "CITE-FACTS",
+   "country": "US",
+   "regional": false,
+   "licence": "Copyright notice on site content; no explicit ban on scraping, data mining or database incorporation seen (footer / terms glance, 2026-12-06). Individual facts cited per plant; no text or image reproduced."
+  },
+  {
+   "id": "shire_plants",
+   "title": "Shire Plants",
+   "url": "https://shireplants.co.uk/",
+   "hosts": [
+    "shireplants.co.uk"
+   ],
+   "type": "nursery_spec",
+   "class": "CITE-FACTS",
+   "country": "UK",
+   "regional": false,
+   "licence": "Copyright notice on site content; no explicit ban on scraping, data mining or database incorporation seen (footer / terms glance, 2026-12-06). Individual facts cited per plant; no text or image reproduced."
+  },
+  {
+   "id": "prides_corner",
+   "title": "Pride's Corner Farms",
+   "url": "https://pridescorner.com/",
+   "hosts": [
+    "pridescorner.com"
+   ],
+   "type": "nursery_spec",
+   "class": "CITE-FACTS",
+   "country": "US",
+   "regional": false,
+   "licence": "Copyright notice on site content; no explicit ban on scraping, data mining or database incorporation seen (footer / terms glance, 2026-12-06). Individual facts cited per plant; no text or image reproduced."
+  },
+  {
+   "id": "boone_county_arboretum",
+   "title": "Boone County Arboretum",
+   "url": "https://bcarboretum.org/",
+   "hosts": [
+    "bcarboretum.org"
+   ],
+   "type": "botanic_garden",
+   "class": "CITE-FACTS",
+   "country": "US",
+   "regional": false,
+   "licence": "Copyright notice on site content; no explicit ban on scraping, data mining or database incorporation seen (footer / terms glance, 2026-12-06). Individual facts cited per plant; no text or image reproduced."
+  },
+  {
+   "id": "goert",
+   "title": "Garry Oak Ecosystems Recovery Team (GOERT)",
+   "url": "https://goert.ca/",
+   "hosts": [
+    "goert.ca"
+   ],
+   "type": "native_plant_society",
+   "class": "CITE-FACTS",
+   "country": "CA",
+   "regional": true,
+   "licence": "A BC recovery team for Garry oak ecosystems; regional native-plant guidance. Copyright notice on site content; no explicit ban on scraping, data mining or database incorporation seen (footer / terms glance, 2026-12-06). Individual facts cited per plant; no text or image reproduced."
+  },
+  {
+   "id": "native_here",
+   "title": "Native Here Nursery",
+   "url": "https://nativeherenursery.org/",
+   "hosts": [
+    "nativeherenursery.org"
+   ],
+   "type": "nursery_spec",
+   "class": "CITE-FACTS",
+   "country": "US",
+   "regional": false,
+   "licence": "Copyright notice on site content; no explicit ban on scraping, data mining or database incorporation seen (footer / terms glance, 2026-12-06). Individual facts cited per plant; no text or image reproduced."
+  },
+  {
+   "id": "nps",
+   "title": "US National Park Service",
+   "url": "https://nps.gov/",
+   "hosts": [
+    "nps.gov"
+   ],
+   "type": "government",
+   "class": "CITE-FACTS",
+   "country": "US",
+   "regional": false,
+   "licence": "US public domain (federal government work)."
+  },
+  {
+   "id": "illinois_extension",
+   "title": "University of Illinois Extension",
+   "url": "https://extension.illinois.edu/",
+   "hosts": [
+    "extension.illinois.edu"
+   ],
+   "type": "extension",
+   "class": "CITE-FACTS",
+   "country": "US",
+   "regional": false,
+   "licence": "Copyright notice on site content; no explicit ban on scraping, data mining or database incorporation seen (footer / terms glance, 2026-12-06). Individual facts cited per plant; no text or image reproduced."
+  },
+  {
+   "id": "npsot",
+   "title": "Native Plant Society of Texas",
+   "url": "https://npsot.org/",
+   "hosts": [
+    "npsot.org"
+   ],
+   "type": "native_plant_society",
+   "class": "CITE-FACTS",
+   "country": "US",
+   "regional": false,
+   "licence": "Copyright notice on site content; no explicit ban on scraping, data mining or database incorporation seen (footer / terms glance, 2026-12-06). Individual facts cited per plant; no text or image reproduced."
+  },
+  {
+   "id": "usu_extension",
+   "title": "Utah State University Extension",
+   "url": "https://extension.usu.edu/",
+   "hosts": [
+    "extension.usu.edu"
+   ],
+   "type": "extension",
+   "class": "CITE-FACTS",
+   "country": "US",
+   "regional": false,
+   "licence": "Copyright notice on site content; no explicit ban on scraping, data mining or database incorporation seen (footer / terms glance, 2026-12-06). Individual facts cited per plant; no text or image reproduced."
+  },
+  {
+   "id": "missouri_wildflowers",
+   "title": "Missouri Wildflowers Nursery",
+   "url": "https://mowildflowers.net/",
+   "hosts": [
+    "mowildflowers.net"
+   ],
+   "type": "nursery_spec",
+   "class": "CITE-FACTS",
+   "country": "US",
+   "regional": false,
+   "licence": "Copyright notice on site content; no explicit ban on scraping, data mining or database incorporation seen (footer / terms glance, 2026-12-06). Individual facts cited per plant; no text or image reproduced."
+  },
+  {
+   "id": "jackson_perkins",
+   "title": "Jackson & Perkins",
+   "url": "https://jacksonandperkins.com/",
+   "hosts": [
+    "jacksonandperkins.com"
+   ],
+   "type": "nursery_spec",
+   "class": "CITE-FACTS",
+   "country": "US",
+   "regional": false,
+   "licence": "Copyright notice on site content; no explicit ban on scraping, data mining or database incorporation seen (footer / terms glance, 2026-12-06). Individual facts cited per plant; no text or image reproduced."
+  },
+  {
+   "id": "putnam_hill",
+   "title": "Putnam Hill Nursery",
+   "url": "https://putnamhillnursery.com/",
+   "hosts": [
+    "putnamhillnursery.com"
+   ],
+   "type": "nursery_spec",
+   "class": "CITE-FACTS",
+   "country": "US",
+   "regional": false,
+   "licence": "Copyright notice on site content; no explicit ban on scraping, data mining or database incorporation seen (footer / terms glance, 2026-12-06). Individual facts cited per plant; no text or image reproduced."
+  },
+  {
+   "id": "roundstone",
+   "title": "Roundstone Native Seed",
+   "url": "https://roundstoneseed.com/",
+   "hosts": [
+    "roundstoneseed.com"
+   ],
+   "type": "nursery_spec",
+   "class": "CITE-FACTS",
+   "country": "US",
+   "regional": false,
+   "licence": "Copyright notice on site content; no explicit ban on scraping, data mining or database incorporation seen (footer / terms glance, 2026-12-06). Individual facts cited per plant; no text or image reproduced."
+  },
+  {
+   "id": "intrinsic_introductions",
+   "title": "Intrinsic Introductions (introducer catalogue)",
+   "url": "https://intrinsicintroductions.com/",
+   "hosts": [
+    "intrinsicintroductions.com"
+   ],
+   "type": "breeder",
+   "class": "CITE-FACTS",
+   "country": "US",
+   "regional": false,
+   "licence": "Copyright notice on site content; no explicit ban on scraping, data mining or database incorporation seen (footer / terms glance, 2026-12-06). Individual facts cited per plant; no text or image reproduced."
+  },
+  {
+   "id": "calvin_univ",
+   "title": "Calvin University native gardens",
+   "url": "https://calvin.edu/",
+   "hosts": [
+    "calvin.edu"
+   ],
+   "type": "university",
+   "class": "CITE-FACTS",
+   "country": "US",
+   "regional": false,
+   "licence": "Copyright notice on site content; no explicit ban on scraping, data mining or database incorporation seen (footer / terms glance, 2026-12-06). Individual facts cited per plant; no text or image reproduced."
+  },
+  {
+   "id": "sooner_plant_farm",
+   "title": "Sooner Plant Farm",
+   "url": "https://soonerplantfarm.com/",
+   "hosts": [
+    "soonerplantfarm.com"
+   ],
+   "type": "nursery_spec",
+   "class": "CITE-FACTS",
+   "country": "US",
+   "regional": false,
+   "licence": "Copyright notice on site content; no explicit ban on scraping, data mining or database incorporation seen (footer / terms glance, 2026-12-06). Individual facts cited per plant; no text or image reproduced."
+  }
+ ]
+}

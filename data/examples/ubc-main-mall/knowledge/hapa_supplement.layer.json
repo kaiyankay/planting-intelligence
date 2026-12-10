@@ -1,0 +1,776 @@
+{
+ "format": "planting-intelligence/knowledge-layer",
+ "version": "1.0.0",
+ "id": "rehearsal-hapa-supplement-2026-12-08",
+ "title": "Rehearsal supplement 2026-12-08 (HAPA meadow taxa, provisional)",
+ "visibility": "public",
+ "revision": "reh-hapa-01",
+ "accessed": "2026-12-08",
+ "licence": "Individual facts from two sources this project already uses (RHS plant pages; NC State Extension Gardener Plant Toolbox), written in this project's structure with a short locator each. No text, image or data structure of a source is reproduced.",
+ "note": "PROVISIONAL and ISOLATED. Two taxa of the HAPA Ivy on the Park meadow schedule (sheet L-1.20) that the knowledge base did not hold. Served only by the rehearsal server (PI_Demo_Studio/Offline_Rehearsal/rehearsal_serve.py); not in data/knowledge, not in layers.json of the repository. Pages were read on 2026-12-08 by a fetch agent, locators are the wording it reported; no human verification. The brief named KPU and Missouri Botanical Garden for Eutrochium purpureum: both are reference-only under this project's source rule and are not a basis here (their statements are kept in RESULT.md as an unresolved disagreement). RHS H4 for Verbena is a UK rating and is not converted to a USDA zone, so no hardiness claim is recorded.",
+ "predicates": {},
+ "sources": [],
+ "plants": [
+  {
+   "id": "eutrochium-purpureum",
+   "name": "Eutrochium purpureum",
+   "scientificName": "Eutrochium purpureum",
+   "cultivar": null,
+   "taxonRank": "species",
+   "commonNames": [
+    "sweet Joe-Pye weed",
+    "purple Joe-Pye weed"
+   ],
+   "aliases": [
+    "Eupatorium purpureum",
+    "Eupatoriadelphus purpureus"
+   ],
+   "family": "Asteraceae",
+   "growthForm": "forb",
+   "growthFormBasis": "NC State Extension Gardener Plant Toolbox: herbaceous perennial",
+   "originStatus": null,
+   "originStatusBasis": null,
+   "cultivarOf": null,
+   "status": "established",
+   "profile": "kb_core",
+   "layer": "Rehearsal supplement 2026-12-08 (HAPA meadow taxa, provisional)",
+   "origin": "layer",
+   "note": "PROVISIONAL: added for the Main Mall Drift offline rehearsal only (HAPA, Ivy on the Park, sheet L-1.20 co-lists this taxon); isolated layer, not part of the shared knowledge base",
+   "legacyRef": null
+  },
+  {
+   "id": "verbena-bonariensis",
+   "name": "Verbena bonariensis",
+   "scientificName": "Verbena bonariensis",
+   "cultivar": null,
+   "taxonRank": "species",
+   "commonNames": [
+    "purple top",
+    "Argentinian vervain",
+    "tall verbena"
+   ],
+   "aliases": [
+    "Verbena bonariensis 'Buenos Aires'"
+   ],
+   "family": "Verbenaceae",
+   "growthForm": "forb",
+   "growthFormBasis": "RHS plant page: herbaceous perennial",
+   "originStatus": null,
+   "originStatusBasis": null,
+   "cultivarOf": null,
+   "status": "established",
+   "profile": "kb_core",
+   "layer": "Rehearsal supplement 2026-12-08 (HAPA meadow taxa, provisional)",
+   "origin": "layer",
+   "note": "PROVISIONAL: added for the Main Mall Drift offline rehearsal only (HAPA, Ivy on the Park, sheet L-1.20 co-lists this taxon); isolated layer, not part of the shared knowledge base",
+   "legacyRef": null
+  }
+ ],
+ "claims": [
+  {
+   "id": "eutrochium-purpureum:mature_height:reh01",
+   "subject": "eutrochium-purpureum",
+   "subjects": [
+    "eutrochium-purpureum"
+   ],
+   "objects": [],
+   "field": "mature_height",
+   "value": {
+    "kind": "quantitative",
+    "data": {
+     "min": 1.524,
+     "max": 2.134,
+     "unit": "m",
+     "raw": "Height: 5 ft. 0 in. - 7 ft. 0 in.",
+     "measure": "horticultural specification"
+    }
+   },
+   "statement": "NC State Extension Gardener Plant Toolbox: Eutrochium purpureum — 1.52–2.13 m.",
+   "place": "place:north_america",
+   "context": {
+    "text": "horticultural specification from NC State Extension Gardener Plant Toolbox; in cultivation (North Carolina extension guidance)",
+    "time": [],
+    "conditions": [
+     "in cultivation (North Carolina extension guidance)"
+    ],
+    "cultivar": null,
+    "scope": "source"
+   },
+   "source": {
+    "id": "ncstate_toolbox",
+    "type": "extension",
+    "url": "https://plants.ces.ncsu.edu/plants/eutrochium-purpureum/",
+    "accessed": "2026-12-08",
+    "also": [],
+    "locator": [
+     "Height: 5 ft. 0 in. - 7 ft. 0 in."
+    ],
+    "checked": "exact"
+   },
+   "evidenceStatus": "unverified",
+   "active": true,
+   "knowledgeKind": "horticultural_specification",
+   "confidence": 0.65,
+   "origin": "layer",
+   "layer": "Rehearsal supplement 2026-12-08 (HAPA meadow taxa, provisional)",
+   "basis": "recorded"
+  },
+  {
+   "id": "eutrochium-purpureum:mature_spread:reh01",
+   "subject": "eutrochium-purpureum",
+   "subjects": [
+    "eutrochium-purpureum"
+   ],
+   "objects": [],
+   "field": "mature_spread",
+   "value": {
+    "kind": "quantitative",
+    "data": {
+     "min": 0.61,
+     "max": 1.219,
+     "unit": "m",
+     "raw": "Width: 2 ft. 0 in. - 4 ft. 0 in.",
+     "measure": "horticultural specification"
+    }
+   },
+   "statement": "NC State Extension Gardener Plant Toolbox: Eutrochium purpureum — 0.61–1.22 m.",
+   "place": "place:north_america",
+   "context": {
+    "text": "horticultural specification from NC State Extension Gardener Plant Toolbox; in cultivation (North Carolina extension guidance)",
+    "time": [],
+    "conditions": [
+     "in cultivation (North Carolina extension guidance)"
+    ],
+    "cultivar": null,
+    "scope": "source"
+   },
+   "source": {
+    "id": "ncstate_toolbox",
+    "type": "extension",
+    "url": "https://plants.ces.ncsu.edu/plants/eutrochium-purpureum/",
+    "accessed": "2026-12-08",
+    "also": [],
+    "locator": [
+     "Width: 2 ft. 0 in. - 4 ft. 0 in."
+    ],
+    "checked": "exact"
+   },
+   "evidenceStatus": "unverified",
+   "active": true,
+   "knowledgeKind": "horticultural_specification",
+   "confidence": 0.65,
+   "origin": "layer",
+   "layer": "Rehearsal supplement 2026-12-08 (HAPA meadow taxa, provisional)",
+   "basis": "recorded"
+  },
+  {
+   "id": "eutrochium-purpureum:exposure:reh01",
+   "subject": "eutrochium-purpureum",
+   "subjects": [
+    "eutrochium-purpureum"
+   ],
+   "objects": [],
+   "field": "exposure",
+   "value": {
+    "kind": "categorical",
+    "data": [
+     "exposure:full_sun",
+     "exposure:part_sun_part_shade"
+    ],
+    "value_label": [
+     "Full sun",
+     "Part sun/part shade"
+    ]
+   },
+   "statement": "NC State Extension Gardener Plant Toolbox: Eutrochium purpureum — full sun, part sun/part shade.",
+   "place": "place:north_america",
+   "context": {
+    "text": "horticultural specification from NC State Extension Gardener Plant Toolbox; in cultivation (North Carolina extension guidance)",
+    "time": [],
+    "conditions": [
+     "in cultivation (North Carolina extension guidance)"
+    ],
+    "cultivar": null,
+    "scope": "source"
+   },
+   "source": {
+    "id": "ncstate_toolbox",
+    "type": "extension",
+    "url": "https://plants.ces.ncsu.edu/plants/eutrochium-purpureum/",
+    "accessed": "2026-12-08",
+    "also": [],
+    "locator": [
+     "Full sun (6 or more hours of direct sunlight a day)",
+     "Partial Shade (Direct sunlight only part of the day, 2-6 hours)"
+    ],
+    "checked": "exact"
+   },
+   "evidenceStatus": "unverified",
+   "active": true,
+   "knowledgeKind": "horticultural_specification",
+   "confidence": 0.65,
+   "origin": "layer",
+   "layer": "Rehearsal supplement 2026-12-08 (HAPA meadow taxa, provisional)",
+   "basis": "recorded"
+  },
+  {
+   "id": "eutrochium-purpureum:water_drainage:reh01",
+   "subject": "eutrochium-purpureum",
+   "subjects": [
+    "eutrochium-purpureum"
+   ],
+   "objects": [],
+   "field": "water_drainage",
+   "value": {
+    "kind": "categorical",
+    "data": [
+     "water:moist",
+     "water:wet"
+    ],
+    "value_label": [
+     "moist",
+     "wet"
+    ]
+   },
+   "statement": "NC State Extension Gardener Plant Toolbox: Eutrochium purpureum — moist, occasionally wet soil with good drainage; the page calls it intolerant of dry soils. Not a low-water record.",
+   "place": "place:north_america",
+   "context": {
+    "text": "horticultural specification from NC State Extension Gardener Plant Toolbox; in cultivation (North Carolina extension guidance)",
+    "time": [],
+    "conditions": [
+     "in cultivation (North Carolina extension guidance)"
+    ],
+    "cultivar": null,
+    "scope": "source"
+   },
+   "source": {
+    "id": "ncstate_toolbox",
+    "type": "extension",
+    "url": "https://plants.ces.ncsu.edu/plants/eutrochium-purpureum/",
+    "accessed": "2026-12-08",
+    "also": [],
+    "locator": [
+     "Good Drainage Moist Occasionally Wet",
+     "intolerant to dry soils"
+    ],
+    "checked": "exact"
+   },
+   "evidenceStatus": "unverified",
+   "active": true,
+   "knowledgeKind": "horticultural_specification",
+   "confidence": 0.65,
+   "origin": "layer",
+   "layer": "Rehearsal supplement 2026-12-08 (HAPA meadow taxa, provisional)",
+   "basis": "recorded"
+  },
+  {
+   "id": "eutrochium-purpureum:habit:reh01",
+   "subject": "eutrochium-purpureum",
+   "subjects": [
+    "eutrochium-purpureum"
+   ],
+   "objects": [],
+   "field": "habit",
+   "value": {
+    "kind": "categorical",
+    "data": [
+     "habit:clumping",
+     "habit:upright"
+    ],
+    "value_label": [
+     "clumping",
+     "upright"
+    ]
+   },
+   "statement": "NC State Extension Gardener Plant Toolbox: Eutrochium purpureum — habit clumping, erect.",
+   "place": "place:north_america",
+   "context": {
+    "text": "horticultural specification from NC State Extension Gardener Plant Toolbox; in cultivation (North Carolina extension guidance)",
+    "time": [],
+    "conditions": [
+     "in cultivation (North Carolina extension guidance)"
+    ],
+    "cultivar": null,
+    "scope": "source"
+   },
+   "source": {
+    "id": "ncstate_toolbox",
+    "type": "extension",
+    "url": "https://plants.ces.ncsu.edu/plants/eutrochium-purpureum/",
+    "accessed": "2026-12-08",
+    "also": [],
+    "locator": [
+     "Clumping",
+     "Erect"
+    ],
+    "checked": "exact"
+   },
+   "evidenceStatus": "unverified",
+   "active": true,
+   "knowledgeKind": "horticultural_specification",
+   "confidence": 0.65,
+   "origin": "layer",
+   "layer": "Rehearsal supplement 2026-12-08 (HAPA meadow taxa, provisional)",
+   "basis": "recorded"
+  },
+  {
+   "id": "eutrochium-purpureum:seasonal_interest:reh01",
+   "subject": "eutrochium-purpureum",
+   "subjects": [
+    "eutrochium-purpureum"
+   ],
+   "objects": [],
+   "field": "seasonal_interest",
+   "value": {
+    "kind": "qualitative",
+    "data": {
+     "flower_colour": [
+      "pink",
+      "purple"
+     ]
+    }
+   },
+   "statement": "NC State Extension Gardener Plant Toolbox: Eutrochium purpureum — flower colour pink, purple/lavender.",
+   "place": "place:north_america",
+   "context": {
+    "text": "horticultural specification from NC State Extension Gardener Plant Toolbox; in cultivation (North Carolina extension guidance)",
+    "time": [],
+    "conditions": [
+     "in cultivation (North Carolina extension guidance)"
+    ],
+    "cultivar": null,
+    "scope": "source"
+   },
+   "source": {
+    "id": "ncstate_toolbox",
+    "type": "extension",
+    "url": "https://plants.ces.ncsu.edu/plants/eutrochium-purpureum/",
+    "accessed": "2026-12-08",
+    "also": [],
+    "locator": [
+     "Pink",
+     "Purple/Lavender"
+    ],
+    "checked": "exact"
+   },
+   "evidenceStatus": "unverified",
+   "active": true,
+   "knowledgeKind": "horticultural_specification",
+   "confidence": 0.65,
+   "origin": "layer",
+   "layer": "Rehearsal supplement 2026-12-08 (HAPA meadow taxa, provisional)",
+   "basis": "recorded"
+  },
+  {
+   "id": "eutrochium-purpureum:seasonal_interest:reh02",
+   "subject": "eutrochium-purpureum",
+   "subjects": [
+    "eutrochium-purpureum"
+   ],
+   "objects": [],
+   "field": "seasonal_interest",
+   "value": {
+    "kind": "qualitative",
+    "data": {
+     "resolution": "season",
+     "flowering_seasons": [
+      "fall",
+      "summer"
+     ]
+    }
+   },
+   "statement": "NC State Extension Gardener Plant Toolbox: Eutrochium purpureum — flowers in summer, fall.",
+   "place": "place:north_america",
+   "context": {
+    "text": "horticultural specification from NC State Extension Gardener Plant Toolbox; in cultivation (North Carolina extension guidance)",
+    "time": [],
+    "conditions": [
+     "in cultivation (North Carolina extension guidance)"
+    ],
+    "cultivar": null,
+    "scope": "source"
+   },
+   "source": {
+    "id": "ncstate_toolbox",
+    "type": "extension",
+    "url": "https://plants.ces.ncsu.edu/plants/eutrochium-purpureum/",
+    "accessed": "2026-12-08",
+    "also": [],
+    "locator": [
+     "Fall",
+     "Summer"
+    ],
+    "checked": "exact"
+   },
+   "evidenceStatus": "unverified",
+   "active": true,
+   "knowledgeKind": "horticultural_specification",
+   "confidence": 0.65,
+   "origin": "layer",
+   "layer": "Rehearsal supplement 2026-12-08 (HAPA meadow taxa, provisional)",
+   "basis": "recorded"
+  },
+  {
+   "id": "verbena-bonariensis:mature_height:reh01",
+   "subject": "verbena-bonariensis",
+   "subjects": [
+    "verbena-bonariensis"
+   ],
+   "objects": [],
+   "field": "mature_height",
+   "value": {
+    "kind": "quantitative",
+    "data": {
+     "min": 1.5,
+     "max": 2.5,
+     "unit": "m",
+     "raw": "Max Height 1.5-2.5 metres",
+     "measure": "horticultural specification"
+    }
+   },
+   "statement": "Royal Horticultural Society plant pages: Verbena bonariensis — 1.5–2.5 m.",
+   "place": "place:uk",
+   "context": {
+    "text": "horticultural specification from Royal Horticultural Society plant pages",
+    "time": [],
+    "conditions": [],
+    "cultivar": null,
+    "scope": "source"
+   },
+   "source": {
+    "id": "rhs",
+    "type": "botanic_garden",
+    "url": "https://www.rhs.org.uk/plants/42079/verbena-bonariensis/details",
+    "accessed": "2026-12-08",
+    "also": [],
+    "locator": [
+     "Max Height 1.5-2.5 metres"
+    ],
+    "checked": "exact"
+   },
+   "evidenceStatus": "unverified",
+   "active": true,
+   "knowledgeKind": "horticultural_specification",
+   "confidence": 0.65,
+   "origin": "layer",
+   "layer": "Rehearsal supplement 2026-12-08 (HAPA meadow taxa, provisional)",
+   "basis": "recorded"
+  },
+  {
+   "id": "verbena-bonariensis:mature_spread:reh01",
+   "subject": "verbena-bonariensis",
+   "subjects": [
+    "verbena-bonariensis"
+   ],
+   "objects": [],
+   "field": "mature_spread",
+   "value": {
+    "kind": "quantitative",
+    "data": {
+     "min": 0.1,
+     "max": 0.5,
+     "unit": "m",
+     "raw": "Max Spread 0.1-0.5 metres",
+     "measure": "horticultural specification"
+    }
+   },
+   "statement": "Royal Horticultural Society plant pages: Verbena bonariensis — 0.1–0.5 m.",
+   "place": "place:uk",
+   "context": {
+    "text": "horticultural specification from Royal Horticultural Society plant pages",
+    "time": [],
+    "conditions": [],
+    "cultivar": null,
+    "scope": "source"
+   },
+   "source": {
+    "id": "rhs",
+    "type": "botanic_garden",
+    "url": "https://www.rhs.org.uk/plants/42079/verbena-bonariensis/details",
+    "accessed": "2026-12-08",
+    "also": [],
+    "locator": [
+     "Max Spread 0.1-0.5 metres"
+    ],
+    "checked": "exact"
+   },
+   "evidenceStatus": "unverified",
+   "active": true,
+   "knowledgeKind": "horticultural_specification",
+   "confidence": 0.65,
+   "origin": "layer",
+   "layer": "Rehearsal supplement 2026-12-08 (HAPA meadow taxa, provisional)",
+   "basis": "recorded"
+  },
+  {
+   "id": "verbena-bonariensis:exposure:reh01",
+   "subject": "verbena-bonariensis",
+   "subjects": [
+    "verbena-bonariensis"
+   ],
+   "objects": [],
+   "field": "exposure",
+   "value": {
+    "kind": "categorical",
+    "data": [
+     "exposure:full_sun"
+    ],
+    "value_label": [
+     "Full sun"
+    ]
+   },
+   "statement": "Royal Horticultural Society plant pages: Verbena bonariensis — full sun.",
+   "place": "place:uk",
+   "context": {
+    "text": "horticultural specification from Royal Horticultural Society plant pages",
+    "time": [],
+    "conditions": [],
+    "cultivar": null,
+    "scope": "source"
+   },
+   "source": {
+    "id": "rhs",
+    "type": "botanic_garden",
+    "url": "https://www.rhs.org.uk/plants/42079/verbena-bonariensis/details",
+    "accessed": "2026-12-08",
+    "also": [],
+    "locator": [
+     "Position Full sun"
+    ],
+    "checked": "exact"
+   },
+   "evidenceStatus": "unverified",
+   "active": true,
+   "knowledgeKind": "horticultural_specification",
+   "confidence": 0.65,
+   "origin": "layer",
+   "layer": "Rehearsal supplement 2026-12-08 (HAPA meadow taxa, provisional)",
+   "basis": "recorded"
+  },
+  {
+   "id": "verbena-bonariensis:water_drainage:reh01",
+   "subject": "verbena-bonariensis",
+   "subjects": [
+    "verbena-bonariensis"
+   ],
+   "objects": [],
+   "field": "water_drainage",
+   "value": {
+    "kind": "categorical",
+    "data": [
+     "water:average",
+     "water:moist"
+    ],
+    "value_label": [
+     "average",
+     "moist"
+    ]
+   },
+   "statement": "Royal Horticultural Society plant pages: Verbena bonariensis — moist but well-drained or well-drained soil (a drainage wording; not a drought-tolerance or water-use record).",
+   "place": "place:uk",
+   "context": {
+    "text": "horticultural specification from Royal Horticultural Society plant pages",
+    "time": [],
+    "conditions": [],
+    "cultivar": null,
+    "scope": "source"
+   },
+   "source": {
+    "id": "rhs",
+    "type": "botanic_garden",
+    "url": "https://www.rhs.org.uk/plants/42079/verbena-bonariensis/details",
+    "accessed": "2026-12-08",
+    "also": [],
+    "locator": [
+     "Moisture Moist but well–drained or Well–drained"
+    ],
+    "checked": "exact"
+   },
+   "evidenceStatus": "unverified",
+   "active": true,
+   "knowledgeKind": "horticultural_specification",
+   "confidence": 0.65,
+   "origin": "layer",
+   "layer": "Rehearsal supplement 2026-12-08 (HAPA meadow taxa, provisional)",
+   "basis": "recorded"
+  },
+  {
+   "id": "verbena-bonariensis:habit:reh01",
+   "subject": "verbena-bonariensis",
+   "subjects": [
+    "verbena-bonariensis"
+   ],
+   "objects": [],
+   "field": "habit",
+   "value": {
+    "kind": "categorical",
+    "data": [
+     "habit:clumping"
+    ],
+    "value_label": [
+     "clumping"
+    ]
+   },
+   "statement": "Royal Horticultural Society plant pages: Verbena bonariensis — habit clump forming.",
+   "place": "place:uk",
+   "context": {
+    "text": "horticultural specification from Royal Horticultural Society plant pages",
+    "time": [],
+    "conditions": [],
+    "cultivar": null,
+    "scope": "source"
+   },
+   "source": {
+    "id": "rhs",
+    "type": "botanic_garden",
+    "url": "https://www.rhs.org.uk/plants/42079/verbena-bonariensis/details",
+    "accessed": "2026-12-08",
+    "also": [],
+    "locator": [
+     "Habit Clump forming"
+    ],
+    "checked": "exact"
+   },
+   "evidenceStatus": "unverified",
+   "active": true,
+   "knowledgeKind": "horticultural_specification",
+   "confidence": 0.65,
+   "origin": "layer",
+   "layer": "Rehearsal supplement 2026-12-08 (HAPA meadow taxa, provisional)",
+   "basis": "recorded"
+  },
+  {
+   "id": "verbena-bonariensis:seasonal_interest:reh01",
+   "subject": "verbena-bonariensis",
+   "subjects": [
+    "verbena-bonariensis"
+   ],
+   "objects": [],
+   "field": "seasonal_interest",
+   "value": {
+    "kind": "qualitative",
+    "data": {
+     "flower_colour": [
+      "purple"
+     ]
+    }
+   },
+   "statement": "Royal Horticultural Society plant pages: Verbena bonariensis — flower colour purple.",
+   "place": "place:uk",
+   "context": {
+    "text": "horticultural specification from Royal Horticultural Society plant pages",
+    "time": [],
+    "conditions": [],
+    "cultivar": null,
+    "scope": "source"
+   },
+   "source": {
+    "id": "rhs",
+    "type": "botanic_garden",
+    "url": "https://www.rhs.org.uk/plants/42079/verbena-bonariensis/details",
+    "accessed": "2026-12-08",
+    "also": [],
+    "locator": [
+     "Purple"
+    ],
+    "checked": "exact"
+   },
+   "evidenceStatus": "unverified",
+   "active": true,
+   "knowledgeKind": "horticultural_specification",
+   "confidence": 0.65,
+   "origin": "layer",
+   "layer": "Rehearsal supplement 2026-12-08 (HAPA meadow taxa, provisional)",
+   "basis": "recorded"
+  },
+  {
+   "id": "verbena-bonariensis:seasonal_interest:reh02",
+   "subject": "verbena-bonariensis",
+   "subjects": [
+    "verbena-bonariensis"
+   ],
+   "objects": [],
+   "field": "seasonal_interest",
+   "value": {
+    "kind": "qualitative",
+    "data": {
+     "resolution": "season",
+     "flowering_seasons": [
+      "summer",
+      "fall"
+     ]
+    }
+   },
+   "statement": "Royal Horticultural Society plant pages: Verbena bonariensis — flowers in summer and autumn.",
+   "place": "place:uk",
+   "context": {
+    "text": "horticultural specification from Royal Horticultural Society plant pages",
+    "time": [],
+    "conditions": [],
+    "cultivar": null,
+    "scope": "source"
+   },
+   "source": {
+    "id": "rhs",
+    "type": "botanic_garden",
+    "url": "https://www.rhs.org.uk/plants/42079/verbena-bonariensis/details",
+    "accessed": "2026-12-08",
+    "also": [],
+    "locator": [
+     "Summer",
+     "Autumn"
+    ],
+    "checked": "exact"
+   },
+   "evidenceStatus": "unverified",
+   "active": true,
+   "knowledgeKind": "horticultural_specification",
+   "confidence": 0.65,
+   "origin": "layer",
+   "layer": "Rehearsal supplement 2026-12-08 (HAPA meadow taxa, provisional)",
+   "basis": "recorded"
+  },
+  {
+   "id": "verbena-bonariensis:seasonal_interest:reh03",
+   "subject": "verbena-bonariensis",
+   "subjects": [
+    "verbena-bonariensis"
+   ],
+   "objects": [],
+   "field": "seasonal_interest",
+   "value": {
+    "kind": "qualitative",
+    "data": {
+     "evergreen": false
+    }
+   },
+   "statement": "Royal Horticultural Society plant pages: Verbena bonariensis — deciduous.",
+   "place": "place:uk",
+   "context": {
+    "text": "horticultural specification from Royal Horticultural Society plant pages",
+    "time": [],
+    "conditions": [],
+    "cultivar": null,
+    "scope": "source"
+   },
+   "source": {
+    "id": "rhs",
+    "type": "botanic_garden",
+    "url": "https://www.rhs.org.uk/plants/42079/verbena-bonariensis/details",
+    "accessed": "2026-12-08",
+    "also": [],
+    "locator": [
+     "Foliage Deciduous"
+    ],
+    "checked": "exact"
+   },
+   "evidenceStatus": "unverified",
+   "active": true,
+   "knowledgeKind": "horticultural_specification",
+   "confidence": 0.65,
+   "origin": "layer",
+   "layer": "Rehearsal supplement 2026-12-08 (HAPA meadow taxa, provisional)",
+   "basis": "recorded"
+  }
+ ]
+}

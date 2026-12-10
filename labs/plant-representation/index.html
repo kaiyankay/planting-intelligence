@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plant Representation Lab · Planting Intelligence</title>
+<link rel="stylesheet" href="./lab.css">
+<script type="importmap">
+{ "imports": { "three": "../../vendor/three/three.module.js", "three/addons/": "../../vendor/three/addons/" } }
+</script>
+</head>
+<body>
+<div id="lab" data-scene="community" data-ready="0">
+  <header>
+    <div class="mark">Plant Representation Lab</div>
+    <nav class="tabs" role="tablist" aria-label="Scene">
+      <button type="button" role="tab" data-scene="library">Plant Library</button>
+      <button type="button" role="tab" data-scene="community">Plant Community</button>
+      <button type="button" role="tab" data-scene="bed">Actual Bed</button>
+    </nav>
+    <div class="tools">
+      <div class="seg" data-group="view" aria-label="View">
+        <button type="button" data-view="plan">Plan</button><button type="button" data-view="axo">Axo</button><button type="button" data-view="persp">Perspective</button>
+      </div>
+      <div class="seg" data-group="style" aria-label="Visual style">
+        <button type="button" data-style="A" title="Fine-line botanical drawing">A · Line</button><button type="button" data-style="B" title="Soft illustrated landscape">B · Soft</button>
+      </div>
+      <button type="button" class="btn" data-act="fit">Fit</button>
+    </div>
+  </header>
+  <main>
+    <div id="stage"><canvas id="view" aria-label="Plant drawing. Drag to turn, scroll to zoom, right-drag to move."></canvas><div id="caption"></div><div id="readout"></div></div>
+    <aside id="panel"></aside>
+  </main>
+</div>
+<script type="module" src="./lab.js"></script>
+</body>
+</html>

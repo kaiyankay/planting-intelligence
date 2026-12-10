@@ -1,0 +1,116 @@
+/* Phase 03-05 integration · what the shared community drawing and the brush recipe add to the pages that show them.
+   Stage 03 pieces are scoped under .mx (the Mix UI), stage 04 / 05 pieces under their own ids. Tokens are the product's. */
+
+/* ---- Community Plan / Individual Plan of a sample ---------------------------------------------------------------- */
+.cfig { position: relative; min-width: 0; }
+.cfig svg { display: block; width: 100%; height: auto; max-height: 230px; }
+.cfig svg.cplan text { pointer-events: none; }
+.cfig svg.cplan .cg { cursor: pointer; transition: opacity .15s; }
+.cfig svg.cplan .cg.off { opacity: .16; } .cfig svg.cplan .cl.off { opacity: .2; }
+.cfig svg.iplan [data-member] { cursor: pointer; }
+.cfig-msg { margin: 0; padding: 26px 16px; border: 1px dashed var(--hair); border-radius: 6px; color: var(--muted); font-size: 12px; text-align: center; background: #fcfcfa; }
+.cfig-msg.wait { border-style: solid; }
+.cfig-cap { margin: 6px 0 0; font-size: 11px; color: var(--muted); }
+.cfig-why { cursor: help; }
+.cfig-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 6px; font-size: 11px; color: var(--ink); }
+.cfig-legend .cleg { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; white-space: nowrap; }
+.cfig-legend .cleg i { width: 10px; height: 10px; border-radius: 50%; border: 1px solid; display: inline-block; }
+.cfig-legend .cleg b { font-weight: 600; } .cfig-legend .cleg small { color: var(--muted); }
+.cfig-legend .cleg.on { text-decoration: underline; text-underline-offset: 3px; }
+.cfig.thumb svg { max-height: 104px; width: auto; max-width: 100%; margin: 0 auto; } .cfig.thumb .cfig-msg { padding: 14px 8px; font-size: 11px; }
+.cfig.mid svg { max-height: 132px; }
+
+/* ---- 03 Customize: the Concept Plan with its arrangement ----------------------------------------------------------- */
+.mx .study .large.recipe { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: start; }
+.mx .study .large.recipe .cfig svg { height: auto; max-height: 210px; }
+.mx .conceptplan .cphead { margin-bottom: 6px; }
+.mx .seg { display: inline-flex; border: 1px solid var(--hair); border-radius: 999px; padding: 2px; background: #fff; }
+.mx .seg button { border: 0; border-radius: 999px; padding: 4px 11px; font-size: 12px; color: var(--muted); background: none; }
+.mx .seg button.on { background: var(--ink); color: #fff; }
+.mx .seg button:not(.on):hover { background: var(--chip); color: var(--ink); }
+.mx .planseg button { padding: 3px 9px; font-size: 11px; }
+.mx .arrbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0 0 9px; font-size: 12px; }
+.mx .arrbar .grow { flex: 1; }
+.mx .arrbar[data-arrangement-bar] .arrseg[data-arrangement="none"] { border-color: #c9a27c; }
+.mx .arrp { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); }
+.mx .arrp input[type=number] { width: 62px; padding: 4px 6px; border: 1px solid var(--hair); border-radius: 6px; color: var(--ink); }
+.mx .arrp select { padding: 4px 6px; border: 1px solid var(--hair); border-radius: 6px; color: var(--ink); background: #fff; }
+.mx .recipe-state { font-size: 11px; color: var(--muted); white-space: nowrap; }
+.mx .recipe-state::before { content: ''; display: inline-block; width: 6px; height: 6px; border-radius: 50%; margin-right: 5px; background: #b7bdb1; vertical-align: 1px; }
+.mx .recipe-state.validated_input { color: #47603f; } .mx .recipe-state.validated_input::before { background: #7d9b72; }
+.mx .recipe-state.provisional::before, .mx .recipe-state.none::before { background: #c9a27c; } .mx .recipe-state.concept::before { background: #b9845f; }
+
+/* ---- 03 Intention: three ways in -------------------------------------------------------------------------------------- */
+.mx .intention.three { width: min(800px, 92%); }
+.mx .intention.three h1 { margin-bottom: 14px; }
+.mx .entries { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.mx .entries .entry { display: grid; gap: 3px; justify-items: start; text-align: left; border-radius: 8px; padding: 10px 12px 11px; }
+.mx .entries .entry .eart { width: 100%; height: 40px; border-bottom: 1px solid #e3e7de; margin-bottom: 5px; display: block; }
+.mx .entries .entry .eart svg { height: 100%; width: auto; display: block; }
+.mx .entries .entry b { font-weight: 550; font-size: 14px; }
+.mx .entries .entry .eline { color: var(--ink); font-size: 12px; }
+.mx .entries .entry .epath { color: var(--muted); font-size: 10.5px; }
+.mx .entries .entry.on { border-color: #718e65; background: #f4f7f0; }
+.mx .entrybody { margin-top: 4px; }
+.mx .mymethods { margin-top: 2px; }
+.mx .mymethods .mmeth { margin-right: 12px; white-space: nowrap; }
+.mx .methodform { display: grid; gap: 6px; margin-top: 6px; }
+.mx .methodform .row { gap: 6px; } .mx .methodform input, .mx .methodform select { padding: 6px 8px; border: 1px solid var(--hair); border-radius: 6px; min-width: 0; }
+@media (max-width: 760px) { .mx .entries { grid-template-columns: 1fr; } .mx .study .large.recipe { grid-template-columns: 1fr; } }
+
+/* ---- 03 Customize / Discover / Palette / Trial: where the sample is shown ------------------------------------------------- */
+.mx .rolecell { display: inline-flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.mx .rolecell input { width: 120px; padding: 3px 6px; border: 1px solid var(--hair); border-radius: 6px; font-size: 12px; }
+.mx .detail2 .pair.planpair { grid-template-columns: 1fr; gap: 10px; }
+.mx .detail2 .detailplan .cfig svg { max-height: 190px; }
+.mx .trial .two.sample { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 10px; align-items: center; }
+.mx .trial .two.sample .cfig svg { max-height: 170px; }
+.mx .palettecard .art.planart { cursor: pointer; padding: 8px 10px 4px; display: grid; align-items: center; min-height: 96px; }
+.mx .palettecard .recipeline { gap: 6px; align-items: center; }
+.mx .tag.arr { border-color: #b8c7ae; color: #47603f; background: #f4f7f0; }
+.mx .tag.arr.warn { border-color: #c9a27c; color: #8a5a2b; background: #fbf5ee; }
+
+/* ---- 04 Composition: the brush, the stroke, the three drawings ------------------------------------------------------------- */
+#cmpcplan { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: hidden; z-index: 0; }
+#cmpcplan text { font-family: inherit; }
+/* the drawing is carried by the camera: its line weights are screen pixels at every zoom */
+#cmpcplan path, #cmpcplan circle, #cmpcplan rect { vector-effect: non-scaling-stroke; }
+#cmpbar .brushnone { font-size: 11.5px; color: var(--mut); padding: 0 10px 0 2px; white-space: nowrap; }
+#cmpbar .pmode { display: inline-flex; margin-left: 4px; padding: 1px; border: 1px solid var(--hair, #DADCD6); border-radius: 999px; }
+#cmpbar .pmode button { padding: 4px 9px; }
+#cmpbar .brushsize { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; color: var(--mut); padding: 0 8px; white-space: nowrap; }
+#cmpbar .brushsize input { width: 74px; accent-color: #496c40; }
+#cmpbar .brushsize output { color: var(--ink); min-width: 34px; }
+#cmptrial[data-cmp-trial="stroke"] { border-color: #b8c7ae; background: #f8faf5; } #cmptrial[data-cmp-trial="stroke"] .what { color: #47603f; }
+#cmptools .rep3d { display: grid; gap: 5px; margin-top: 5px; }
+#cmptools .rep3d .monthrow { display: flex; align-items: center; gap: 5px; font-size: 11px; }
+#cmptools .rep3d .monthrow button { flex: none; width: 26px; padding: 4px 0; }
+#cmptools .rep3d .monthrow input { flex: 1; min-width: 0; width: 60px; accent-color: #496c40; }
+#cmptools .rep3d .monthrow output { min-width: 24px; color: var(--ink); }
+#cmptools .rep3d .repnote { color: var(--mut); font-size: 10.5px; line-height: 1.3; }
+#app[data-cmpcur="paint"] #c3d { cursor: crosshair; }
+#cmptools .seg[data-cmp-rep] button { padding: 6px 4px; font-size: 11px; letter-spacing: 0; }
+.mx .detail2 .pair.planpair .cfig svg { height: auto; max-height: 190px; }
+.mx .detail2 .pair.planpair .cfig-legend { font-size: 10.5px; gap: 3px 9px; }
+.mx .entries { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.mx .entries .entry { min-width: 0; white-space: normal; }
+.mx .entries .entry .eline, .mx .entries .entry .epath { white-space: normal; overflow-wrap: anywhere; }
+
+#cmpcplan .cp-zooming .cl { opacity: 0; }
+
+/* B05 · the line under a drawing: figures first, one short state, the rest behind the ⓘ */
+.cfig-cap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 2px; }
+.cfig-cap .cfig-stat { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cfig-cap .tag.prov { margin-left: 8px; }
+.cfig-cap .cfig-why { margin-left: 6px; color: #8a9184; }
+/* B06 · the legend as a table: mark, code, plant, plants, groups. Names start on one line, numbers end on one */
+.cfig-legend.cols { display: grid; grid-template-columns: repeat(auto-fill, minmax(232px, 1fr)); gap: 0 22px; align-items: start; }
+.cfig-legend.cols .cleg-h, .cfig-legend.cols .cleg { display: grid; grid-template-columns: 18px 30px minmax(0, 1fr) 34px 44px; column-gap: 7px; align-items: center; width: 100%; text-align: left; white-space: normal; padding: 2px 0; border: 0; border-bottom: 1px solid rgba(60, 70, 52, .08); background: none; border-radius: 0; font: inherit; color: var(--ink); min-height: 24px; box-sizing: border-box; }
+.cfig-legend.cols .cleg-h { font-size: 11px; letter-spacing: 0; font-weight: 500; color: var(--muted); border-bottom-color: rgba(60, 70, 52, .2); }
+.cfig-legend.cols .cleg-h .n { text-align: right; }
+.mx .cfig .cfig-legend.cols { gap: 0 22px; }
+.mx .cfig .cfig-legend.cols .cleg { padding: 2px 0; column-gap: 7px; }
+.cfig-legend.cols .cleg .nm { overflow-wrap: anywhere; line-height: 1.25; }
+.cfig-legend.cols .cleg .n { text-align: right; font-variant-numeric: tabular-nums; color: var(--ink); }
+.cfig-legend.cols .cleg .n.g { color: var(--muted); font-size: .94em; }
+.cfig-legend.cols .cleg b { font-weight: 600; letter-spacing: .01em; }

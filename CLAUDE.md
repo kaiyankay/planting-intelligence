@@ -1,0 +1,1 @@
+For any work on this product, first read the project skill at .claude/skills/planting-intelligence/SKILL.md and the current refinement contract at docs/r3-1/REFINEMENT.md; they come before any general design skill.

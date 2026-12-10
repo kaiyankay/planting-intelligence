@@ -1,0 +1,1356 @@
+{
+ "ok": 26,
+ "total": 26,
+ "ran": "2026-12-01 12:17:53",
+ "page": "http://127.0.0.1:8894/index.html?layers=public",
+ "runner": "headless Chrome over CDP: real mouse moves, presses, drags and key presses on the page and on the site canvas",
+ "label": "Real Main Mall site model; the public knowledge seed alone. Journeys 1 and 2: beds drawn by hand, a mix made by hand, three hand-written example mixes (not AI). Journey 3: the demo design, loaded on request. Every count is computed on the page by the placement engine. No model was called; no ecological performance was validated.",
+ "steps": [
+  {
+   "id": "1.01",
+   "what": "Spatial Design: draw three planting beds by hand",
+   "expected": "three beds exist, each on its own lawn, made by clicking corners; nothing was loaded",
+   "ok": true,
+   "evidence": {
+    "beds": [
+     {
+      "id": "bed.001",
+      "name": "Bed A",
+      "areaM2": 27.2001,
+      "lawns": [
+       "cp.mm.04"
+      ]
+     },
+     {
+      "id": "bed.002",
+      "name": "Bed B",
+      "areaM2": 27.2,
+      "lawns": [
+       "cp.mm.03b"
+      ]
+     },
+     {
+      "id": "bed.003",
+      "name": "Bed C",
+      "areaM2": 27.2,
+      "lawns": [
+       "cp.mm.06"
+      ]
+     }
+    ],
+    "picture": "r2_01_Beds_drawn_by_hand.png"
+   },
+   "seconds": 11.6,
+   "consoleErrors": []
+  },
+  {
+   "id": "1.02",
+   "what": "Intention & Mix: compose a mix by hand, keep it; keep three hand-written examples beside it",
+   "expected": "the hand-made mix is saved in My Palette although it is still a concept (its spacing is not chosen); the examples are kept as they are; nothing is confirmed for the designer",
+   "ok": true,
+   "evidence": {
+    "found": [
+     [
+      "Polystichum munitum",
+      "polystichum-munitum"
+     ],
+     [
+      "Gaultheria shallon",
+      "gaultheria-shallon"
+     ]
+    ],
+    "kept": [
+     "Flowering rhythm",
+     "Dogwood row",
+     "Low dry carpet"
+    ],
+    "palette": [
+     {
+      "id": "mix.001",
+      "name": "Fern and salal",
+      "pattern": "area_fill",
+      "method": "manual",
+      "state": "concept"
+     },
+     {
+      "id": "mix.002",
+      "name": "Flowering rhythm",
+      "pattern": "points",
+      "method": "test_fixture",
+      "state": "provisional"
+     },
+     {
+      "id": "mix.003",
+      "name": "Dogwood row",
+      "pattern": "row",
+      "method": "test_fixture",
+      "state": "concept"
+     },
+     {
+      "id": "mix.004",
+      "name": "Low dry carpet",
+      "pattern": "area_fill",
+      "method": "test_fixture",
+      "state": "concept"
+     }
+    ],
+    "picture": "r2_02_My_Palette.png"
+   },
+   "seconds": 15.7,
+   "consoleErrors": []
+  },
+  {
+   "id": "1.03",
+   "what": "Open 04 Composition",
+   "expected": "the same site and beds; the saved mixes are in the palette under their short names with Phase 03's own swatch; no mix is in hand; there is no Apply button; nothing is placed",
+   "ok": true,
+   "evidence": {
+    "mode": "select",
+    "cards": [
+     {
+      "name": "Fern and salal",
+      "pattern": "area_fill",
+      "ready": "concept",
+      "pressed": "false",
+      "glyphs": 80,
+      "info": true
+     },
+     {
+      "name": "Flowering rhythm",
+      "pattern": "points",
+      "ready": "provisional",
+      "pressed": "false",
+      "glyphs": 60,
+      "info": true
+     },
+     {
+      "name": "Dogwood row",
+      "pattern": "row",
+      "ready": "concept",
+      "pressed": "false",
+      "glyphs": 9,
+      "info": true
+     },
+     {
+      "name": "Low dry carpet",
+      "pattern": "area_fill",
+      "ready": "concept",
+      "pressed": "false",
+      "glyphs": 80,
+      "info": true
+     }
+    ],
+    "help": "Pick up a mix in My Palette, then click beds to plant them. Or drag a mix onto a bed. With no mix in hand, a click only selects.",
+    "picture": "r2_03_Composition_open.png"
+   },
+   "seconds": 2.2,
+   "consoleErrors": []
+  },
+  {
+   "id": "1.04",
+   "what": "Pick the hand-made mix up; read what it needs; settle it in one place",
+   "expected": "the inspector names the mix in hand and, by plant, what is still open in real values (never a field name); the dialog shows the engine's proposal for each plant and applies nothing by itself; one click that says so confirms the values, and the mix is ready",
+   "ok": true,
+   "evidence": {
+    "inspector": "MIX IN HAND Fern and salal Area fill A click plants The whole bed One environment zone Every zone of one class A region I draw A concept mix: placement parameters to settle Western sword fern · spacing proposed (plants touch · 1.25 m centre to centre) Salal · spacing proposed (plants touch · 0.75 m centre to centre) A bed you plant is saved without plants until these are settle",
+    "dialogRows": [
+     "Western sword fern Polystichum munitum 50 % 0.63 m from the records plants touch · 1.25 m centre to centre proposed now · not applied yet 1.14 m from the records",
+     "Salal Gaultheria shallon 50 % 0.38 m from the records plants touch · 0.75 m centre to centre proposed now · not applied yet 1.65 m from the records"
+    ],
+    "buttons": [
+     "Close",
+     "Open in Intention & Mix",
+     "Use proposed values",
+     "Confirm values"
+    ],
+    "nothingAppliedByOpening": true,
+    "after": {
+     "ready": "validated_input",
+     "callout": "Ready to place.",
+     "toast": "Values confirmed: this mix is ready to place.",
+     "still": "mix.001",
+     "spacing": [
+      [
+       {
+        "kind": "edge_gap_m",
+        "valueM": 0
+       },
+       "user_selected"
+      ],
+      [
+       {
+        "kind": "edge_gap_m",
+        "valueM": 0
+       },
+       "user_selected"
+      ]
+     ]
+    },
+    "pictures": [
+     "r2_04_Mix_in_hand_needs_parameters.png",
+     "r2_05_Parameters_by_plant.png"
+    ]
+   },
+   "seconds": 2.6,
+   "consoleErrors": []
+  },
+  {
+   "id": "1.05",
+   "what": "DRAG the mix from My Palette onto the first bed and let go",
+   "expected": "while it is dragged the real bed under the pointer is highlighted with its area; on the drop the real plants are there at once: no Apply, the same tab, the same camera, the mix stays in hand",
+   "ok": true,
+   "evidence": {
+    "whileDragging": {
+     "hover": {
+      "key": "{\"kind\":\"bed\",\"bedId\":\"bed.001\"}",
+      "soft": false,
+      "areaM2": 27.2001,
+      "bedIds": [
+       "bed.001"
+      ]
+     },
+     "dragging": true,
+     "ghost": "Fern and salal Bed A · 27.2 m²",
+     "ghostOk": "1",
+     "plantsBeforeDrop": 0,
+     "hoverLine": true,
+     "picture": "r2_06_Dragging_onto_a_bed.png"
+    },
+    "afterDrop": [
+     {
+      "id": "asg.001",
+      "mix": "Fern and salal",
+      "pattern": "area_fill",
+      "target": "Bed A",
+      "kind": "bed",
+      "state": "placed",
+      "plants": 20,
+      "areaM2": 27.2001,
+      "bed": "bed.001"
+     }
+    ],
+    "tab": "assign",
+    "mixStillInHand": true,
+    "cameraUnchanged": true,
+    "independentCheck": {
+     "ok": true,
+     "checks": 12,
+     "failed": [],
+     "book": true
+    },
+    "toast": "Fern and salal placed · 20 plants",
+    "picture": "r2_07_Dropped_plants_appear.png"
+   },
+   "seconds": 2.3,
+   "consoleErrors": []
+  },
+  {
+   "id": "1.06",
+   "what": "With the mix still in hand: hover the second bed, click it; drag the map across the third bed; click beside the beds; click the third bed",
+   "expected": "the bed under the pointer is outlined before the click; each click on a bed places at once; a drag only moves the map and a click off a bed does nothing; three beds are planted one after another with no Apply, no page change and the mix never put down",
+   "ok": true,
+   "evidence": {
+    "hoverBeforeClick": {
+     "key": "{\"kind\":\"bed\",\"bedId\":\"bed.002\"}",
+     "soft": false,
+     "areaM2": 27.2,
+     "bedIds": [
+      "bed.002"
+     ]
+    },
+    "cursor": "paint",
+    "afterSecondClick": [
+     [
+      "bed.001",
+      20
+     ],
+     [
+      "bed.002",
+      20
+     ]
+    ],
+    "cameraUnchangedByPainting": true,
+    "aDragOnlyMovesTheMap": {
+     "asg": 2,
+     "camMoved": true
+    },
+    "aClickOffABed": {
+     "onBed": false,
+     "assignments": 2
+    },
+    "threeBeds": [
+     [
+      "bed.001",
+      "placed",
+      20
+     ],
+     [
+      "bed.002",
+      "placed",
+      20
+     ],
+     [
+      "bed.003",
+      "placed",
+      20
+     ]
+    ],
+    "paintedInARow": 3,
+    "clickOnABedItAlreadyHolds": {
+     "asg": 3,
+     "toast": "Fern and salal already holds this ground. To set it out again, use Refine placement in Planting.",
+     "sig": true
+    },
+    "tally": {
+     "current": 60,
+     "trial": 0,
+     "stale": 0,
+     "asg": {
+      "current": 3,
+      "trial": 0,
+      "stale": 0,
+      "open": 0
+     },
+     "empty": 0,
+     "emptyBy": {},
+     "unknown": 60,
+     "stopped": 0,
+     "under": 0,
+     "off": 0
+    },
+    "independentCheck": {
+     "ok": true,
+     "checks": 12,
+     "failed": [],
+     "book": true
+    },
+    "pictures": [
+     "r2_08_Hover_shows_the_real_target.png",
+     "r2_09_Three_beds_planted_one_after_another.png"
+    ]
+   },
+   "seconds": 4.9,
+   "consoleErrors": []
+  },
+  {
+   "id": "1.07",
+   "what": "Planting: the same result, looked at. Click a bed, then a plant",
+   "expected": "Assign and Planting draw the same plants (same coordinates) and switching moves no camera; here a click selects and never places; a plant shows its real radius and height, or says that no height is on record",
+   "ok": true,
+   "evidence": {
+    "samePlantsAsOnAssign": true,
+    "cameraUnchangedByTheTab": true,
+    "nothingPlacedByClicks": true,
+    "bedInspector": "LOOKING AT · BED Fern and salal Area fill Bed A · 27.2 m² 20 Placed plants 20 Fit unknown 0 supported by recorded conditions · 20 unverified Count-share target retained 50 / 50 target · 50 / 50 achieved (plant count). PLANTS IN THIS MIX Western sword fern 10 Salal 10 Placement details Change assignmentRefine placementClear assig",
+    "plantInspector": "← Back to bed LOOKING AT · PLANT Salal Gaultheria shallon Operational radius 0.375 m Height 1.65 m Recorded fit Unknown Unknown because no record for: moisture, ph. Bed A · Fern and salal · instance 4 Keep this locationMove plant A kept plant stays where it is when this fill is refined or placed again. A move is tested like any ",
+    "plant": {
+     "id": "asg.001:p0004",
+     "name": "Gaultheria shallon",
+     "radiusM": 0.375,
+     "heightM": 1.65,
+     "fit": "unknown"
+    },
+    "pictures": [
+     "r2_10_Planting_plan.png",
+     "r2_11_One_plant.png"
+    ]
+   },
+   "seconds": 3.8,
+   "consoleErrors": []
+  },
+  {
+   "id": "1.08",
+   "what": "Axo and Section of the same plants",
+   "expected": "Axo: Phase 03's plant forms stand at the recorded height and width; a plant with no recorded height is a footprint only and the view says how many; Section: the bed on the real ground with the plants of the cut",
+   "ok": true,
+   "evidence": {
+    "axo": {
+     "symbols": 60,
+     "volumes": 60,
+     "flat": 0,
+     "visible": true,
+     "pending": 0
+    },
+    "heightsOnRecord": {
+     "withHeight": 60,
+     "without": 0
+    },
+    "axoNote": "Each plant stands at the radius and the height its mix records.",
+    "section": {
+     "view": "section",
+     "plants": 11,
+     "cut": 5,
+     "noHeight": 0,
+     "real": true
+    },
+    "pictures": [
+     "r2_12_Axo.png",
+     "r2_13_Axo_one_bed.png",
+     "r2_14_Section.png"
+    ]
+   },
+   "seconds": 10.6,
+   "consoleErrors": []
+  },
+  {
+   "id": "1.09",
+   "what": "Schedule, and the three exports: CSV, Composition file, plan drawing",
+   "expected": "the schedule counts the placed plants by species and equals the plan; the CSV holds the same totals; the file holds every plant with its coordinates; the plan drawing has every plant once",
+   "ok": true,
+   "evidence": {
+    "plants": "60",
+    "species": "2",
+    "area": "81.6 m²",
+    "tally": "60 current · Only current plants are in the totals below.",
+    "rows": [
+     "Salal Gaultheria shallon Fern and salal 0.375 m 30 30",
+     "Western sword fern Polystichum munitum Fern and salal 0.625 m 30 30"
+    ],
+    "asg": 3,
+    "csvHead": [
+     "Plant,Scientific name,Plant id,Mixes,Radius (m),Quantity,Fit unknown",
+     "Salal,Gaultheria shallon,gaultheria-shallon,Fern and salal,0.375,30,30",
+     "Western sword fern,Polystichum munitum,polystichum-munitum,Fern and salal,0.625,30,30",
+     "Total,,,,,60,60"
+    ],
+    "file": {
+     "schema": "planting-intelligence/composition",
+     "version": "1.0.0",
+     "assignments": 3,
+     "plants": 60
+    },
+    "planDrawing": {
+     "plants": 60,
+     "bytes": 183132
+    },
+    "picture": "r2_15_Schedule.png"
+   },
+   "seconds": 3.0,
+   "consoleErrors": []
+  },
+  {
+   "id": "1.10",
+   "what": "Reload the page and come back",
+   "expected": "the design is there as it was: the same beds, the same plants at the same coordinates, nothing placed again (every result keeps the time it was solved); no mix is in hand after a reload, so a first click cannot plant by accident",
+   "ok": true,
+   "evidence": {
+    "sameCoordinates": true,
+    "solvedAtUnchanged": true,
+    "restored": {
+     "assignments": 3,
+     "plants": 60,
+     "stale": 0
+    },
+    "stale": 0,
+    "mix": null,
+    "mode": "select",
+    "beds": 3,
+    "palette": 4,
+    "picture": "r2_16_After_reload.png"
+   },
+   "seconds": 8.6,
+   "consoleErrors": []
+  },
+  {
+   "id": "1.11",
+   "what": "What the page asked for",
+   "expected": "only static files of this origin: no API path, no model, no private knowledge layer",
+   "ok": true,
+   "evidence": {
+    "requests": 86,
+    "outsideOrPrivate": [],
+    "ai": "offline"
+   },
+   "seconds": 0.0,
+   "consoleErrors": []
+  },
+  {
+   "id": "2.00",
+   "what": "The same start by hand: three beds, the hand-made mix and three examples; confirm the hand-made mix; plant the first two beds by click",
+   "expected": "set up through the page as in journey 1",
+   "ok": true,
+   "evidence": {
+    "assignments": [
+     {
+      "id": "asg.001",
+      "mix": "Fern and salal",
+      "pattern": "area_fill",
+      "target": "Bed B",
+      "kind": "bed",
+      "state": "placed",
+      "plants": 20,
+      "areaM2": 27.2,
+      "bed": "bed.002"
+     },
+     {
+      "id": "asg.002",
+      "mix": "Fern and salal",
+      "pattern": "area_fill",
+      "target": "Bed C",
+      "kind": "bed",
+      "state": "placed",
+      "plants": 20,
+      "areaM2": 27.2,
+      "bed": "bed.003"
+     }
+    ]
+   },
+   "seconds": 32.5,
+   "consoleErrors": []
+  },
+  {
+   "id": "2.01",
+   "what": "A region drawn by hand on the third bed, reaching over its edge",
+   "expected": "while the corners are clicked the page shows the part that lies inside the bed and says how much is cut off; closing plants exactly that part: every plant's centre is inside the cut region, the whole plant inside the bed",
+   "ok": true,
+   "evidence": {
+    "whileDrawing": {
+     "clip": {
+      "bedId": "bed.001",
+      "areaM2": 11.097,
+      "drawnM2": 33.9702,
+      "clipped": true
+     },
+     "note": "11.1 m² inside Bed A would be planted · 22.9 m² outside it is cut off",
+     "lines": {
+      "Sel": 1,
+      "Draft": 1,
+      "Clip": 1
+     },
+     "plants": 0
+    },
+    "planted": {
+     "id": "asg.003",
+     "mix": "Fern and salal",
+     "pattern": "area_fill",
+     "target": "Bed A · drawn region",
+     "kind": "region",
+     "state": "placed",
+     "plants": 10,
+     "areaM2": 11.097,
+     "bed": "bed.001"
+    },
+    "check": {
+     "kind": "region",
+     "clippedToBed": true,
+     "drawnM2": 33.9702,
+     "areaM2": 11.097,
+     "centresInRegion": true,
+     "wholeInBed": true
+    },
+    "pictures": [
+     "r2_20_Region_cut_shown_before_planting.png",
+     "r2_21_Region_planted.png"
+    ]
+   },
+   "seconds": 4.1,
+   "consoleErrors": []
+  },
+  {
+   "id": "2.02",
+   "what": "Pattern: pick the pattern mix up; its values are not confirmed, so read why; place the third bed as a trial; then confirm",
+   "expected": "the dialog lists by plant what is on record and what the engine proposes (a grid, an order), in real values; a trial is asked for explicitly, is marked, is in no total and changes no plant and no count of the committed design; cancelling it leaves that design as it was; confirming makes the same placement current",
+   "ok": true,
+   "evidence": {
+    "mixBefore": "provisional",
+    "currentBefore": 50,
+    "note": "the trial changes no plant and no count of the committed design (same result hashes, same schedule totals); cancelling it leaves that design as it was. Only after Confirm is the pattern part of the design: then a fill plant whose crown stands in its way makes room (the pattern is set out before the fills), and the page says so",
+    "committedUnchangedByTrial": true,
+    "trialImpact": {
+     "wouldDisplace": 1,
+     "note": "Committing this trial would take 1 plant(s) out of Fern and salal; they stand untouched while it is a trial, and the gaps would be filled again where the mix allows."
+    },
+    "cancelLeavesDesign": true,
+    "checkedApart": {
+     "ok": true,
+     "trials": [
+      true
+     ]
+    },
+    "overlapQuestion": "COMPOSITION Replace this assignment? Fern and salal is already assigned to this ground (11.1 m² shared). Replace it there, or keep it and give Flowering rhythm only the free ground. The bed boundary a",
+    "cancelChangedNothing": true,
+    "assigned": {
+     "id": "asg.004",
+     "mix": "Flowering rhythm",
+     "pattern": "points",
+     "target": "Bed A",
+     "kind": "bed",
+     "state": "provisional",
+     "plants": 0,
+     "areaM2": 16.103,
+     "bed": "bed.001"
+    },
+    "dialog": "COMPOSITION Placement parameters · Flowering rhythm Sizes come from the records of each plant. Where the mix has not chosen a value yet, the stated rule of the mix engine proposes one. It is shown below and applied only if you choose so. Plant Share Radius Spacing Height Yarrow Achillea millefolium 50 % not confirmed 0.28 m from the records — set by the grid 0.9 m from the records Blanketflower Gaillardia aristata 50 % not confirmed 0.28 m from the records — set by the grid 0.61 m from the records Order of the plants each plant as often as its share, spread evenly model proposal · not confirmed Grid of the pattern square grid, 0.56 m between points (the widest plant, with its spacing) propos",
+    "buttons": [
+     "Close",
+     "Open in Intention & Mix",
+     "Place as a trial",
+     "Confirm and place (1)"
+    ],
+    "trial": {
+     "id": "asg.004",
+     "mix": "Flowering rhythm",
+     "pattern": "points",
+     "target": "Bed A",
+     "kind": "bed",
+     "state": "trial",
+     "plants": 19,
+     "areaM2": 16.103,
+     "bed": "bed.001"
+    },
+    "tallyWithTrial": {
+     "current": 50,
+     "trial": 19,
+     "stale": 0,
+     "asg": {
+      "current": 3,
+      "trial": 1,
+      "stale": 0,
+      "open": 0
+     },
+     "empty": 33,
+     "emptyBy": {
+      "edge": 10,
+      "environment": 23
+     },
+     "unknown": 69,
+     "stopped": 0,
+     "under": 0,
+     "off": 0
+    },
+    "scheduleWithTrial": {
+     "plants": 50,
+     "trials": 1
+    },
+    "confirmed": {
+     "id": "asg.004",
+     "mix": "Flowering rhythm",
+     "pattern": "points",
+     "target": "Bed A",
+     "kind": "bed",
+     "state": "placed",
+     "plants": 19,
+     "areaM2": 16.103,
+     "bed": "bed.001"
+    },
+    "tallyAfterConfirm": {
+     "current": 68,
+     "trial": 0,
+     "stale": 0,
+     "asg": {
+      "current": 4,
+      "trial": 0,
+      "stale": 0,
+      "open": 0
+     },
+     "empty": 33,
+     "emptyBy": {
+      "edge": 10,
+      "environment": 23
+     },
+     "unknown": 68,
+     "stopped": 0,
+     "under": 0,
+     "off": 0
+    },
+    "pictures": [
+     "r2_22_Assigned_not_placed.png",
+     "r2_23_Trial_shows_real_values.png",
+     "r2_24_Trial_placed.png"
+    ]
+   },
+   "seconds": 8.3,
+   "consoleErrors": []
+  },
+  {
+   "id": "2.03",
+   "what": "Diagnostics, on request: the same result read for what is wrong",
+   "expected": "the design view shows the pattern as it was placed and fills no empty point; the summary on the map names what is wrong; the diagnostic layer marks every empty point by reason and changes no plant",
+   "ok": true,
+   "evidence": {
+    "pattern": {
+     "filled": 19,
+     "candidates": 52,
+     "by": {
+      "edge": 10,
+      "environment": 23
+     },
+     "unknown": 19
+    },
+    "emptyPoints": 33,
+    "designView": {
+     "lines": {
+      "Sel": 1
+     },
+     "sum": "23 environment conflicts · 10 edge restrictions · 68 fit unknown Show diagnostics",
+     "legend": "design",
+     "drawn": 68
+    },
+    "diagnosticView": {
+     "lines": {
+      "Sel": 1,
+      "Asg": 1,
+      "Cross": 1,
+      "Edge": 1
+     },
+     "legend": "diagnostic",
+     "drawn": 68,
+     "sig": true
+    },
+    "pictures": [
+     "r2_25_Design_view.png",
+     "r2_26_Diagnostic_view.png"
+    ]
+   },
+   "seconds": 2.3,
+   "consoleErrors": []
+  },
+  {
+   "id": "2.04",
+   "what": "Linear: pick the row mix up, settle it, click a start, move, click an end",
+   "expected": "after the first click the plants the engine would set on the line follow the pointer; a line that leaves the bed is refused and nothing is placed; the second click places exactly the plants that were previewed",
+   "ok": true,
+   "evidence": {
+    "previewHalfway": {
+     "ok": true,
+     "plants": 2,
+     "lengthM": 3.1,
+     "note": null
+    },
+    "aLineThatLeavesTheBed": {
+     "candidate": {
+      "ok": false,
+      "plants": null,
+      "lengthM": null,
+      "note": "The centreline must stay inside one connected part of the bed."
+     },
+     "note": "The centreline must stay inside one connected part of the bed.",
+     "lines": 1,
+     "placed": 0,
+     "toast": "The centreline must stay inside one connected part of the bed. Click its end inside that part, or press Esc."
+    },
+    "previewAtTheEnd": {
+     "ok": true,
+     "plants": 2,
+     "lengthM": 5.2001,
+     "note": null
+    },
+    "note": "2 plants on 5.2 m · click to place",
+    "placed": {
+     "id": "asg.005",
+     "mix": "Dogwood row",
+     "pattern": "row",
+     "target": "Bed B",
+     "kind": "line",
+     "state": "placed",
+     "plants": 2,
+     "areaM2": null,
+     "bed": "bed.002"
+    },
+    "samePlantsAsPreviewed": true,
+    "independentCheck": {
+     "ok": true,
+     "checks": 12,
+     "failed": [],
+     "book": true
+    },
+    "pictures": [
+     "r2_27_Linear_preview.png",
+     "r2_28_Linear_placed.png"
+    ]
+   },
+   "seconds": 5.9,
+   "consoleErrors": []
+  },
+  {
+   "id": "2.05",
+   "what": "A mix with a real knowledge gap: pick it up, read it, plant a bed with it",
+   "expected": "the page names the plant whose size the sources do not agree on, proposes nothing for it and offers no confirmation; a bed planted with it is saved without plants, hatched, counted as not placed; nothing is invented",
+   "ok": true,
+   "evidence": {
+    "realGap": true,
+    "byPlant": [
+     [
+      "Kinnikinnick",
+      null,
+      true,
+      true
+     ],
+     [
+      "Yarrow",
+      0.275,
+      false,
+      false
+     ]
+    ],
+    "inspector": "MIX IN HAND Low dry carpet Area fill A click plants The whole bed One environment zone Every zone of one class A region I draw A concept mix: placement parameters to settle Kinnikinnick · radius: the sources differ, choose one; spacing not chosen Yarrow · spacing proposed (plants touch · 0.55 m centre to centre) A bed you plant is saved without plants until these are settled. Review parameters… About this mix Put dow",
+    "dialog": "COMPOSITION Placement parameters · Low dry carpet Some sizes this mix needs are not there, and nothing on record gives a basis to propose them. They are completed in Intention & Mix, from knowledge; nothing is filled in here. Plant Share Radius Spacing Height Kinnikinnick Arctostaphylos uva-ursi 70 % not confirmed Sources differ choose one recorded value in Intention & Mix Not chosen follows from the radius 0.15 m from the records Yarrow Achillea millefolium 30 % not confirmed 0.28 m from the records plants touch ·",
+    "buttons": [
+     "Close",
+     "Open in Intention & Mix"
+    ],
+    "planted": {
+     "assigned": [
+      {
+       "id": "asg.006",
+       "mix": "Low dry carpet",
+       "pattern": "area_fill",
+       "target": "Bed C",
+       "kind": "bed",
+       "state": "blocked",
+       "plants": 0,
+       "areaM2": 27.2,
+       "bed": "bed.003"
+      }
+     ],
+     "tally": {
+      "current": 36,
+      "trial": 0,
+      "stale": 0,
+      "asg": {
+       "current": 4,
+       "trial": 0,
+       "stale": 0,
+       "open": 1
+      },
+      "empty": 33,
+      "emptyBy": {
+       "edge": 10,
+       "environment": 23
+      },
+      "unknown": 36,
+      "stopped": 0,
+      "under": 0,
+      "off": 1
+     },
+     "summary": "23 environment conflicts · 10 edge restrictions · 1 assignment not placed · 1 fill off the mix proportions Show diagnostics",
+     "picture": "r2_30_Assigned_without_plants.png",
+     "afterUndo": {
+      "assignments": 5,
+      "current": true
+     }
+    },
+    "picture": "r2_29_Knowledge_gap.png"
+   },
+   "seconds": 4.6,
+   "consoleErrors": []
+  },
+  {
+   "id": "2.06",
+   "what": "Replace: plant the pattern mix on a bed the hand-made mix holds; Cancel, then Replace; Undo",
+   "expected": "the page asks; Cancel changes nothing; Replace gives the bed to the new mix and removes the plants of the old one there; Undo brings them back exactly",
+   "ok": true,
+   "evidence": {
+    "question": "COMPOSITION Replace this assignment? Fern and salal is already assigned to this ground (27.2 m² shared). Replace it there, or keep it and give Flowering rhythm only the free ground. The bed boundary and the saved mixes s",
+    "cancelChangedNothing": true,
+    "afterReplace": [
+     {
+      "id": "asg.006",
+      "mix": "Flowering rhythm",
+      "pattern": "points",
+      "target": "Bed C",
+      "kind": "bed",
+      "state": "placed",
+      "plants": 77,
+      "areaM2": 27.2,
+      "bed": "bed.003"
+     }
+    ],
+    "undoBroughtEverythingBack": true,
+    "picture": "r2_31_Replace_question.png"
+   },
+   "seconds": 5.7,
+   "consoleErrors": []
+  },
+  {
+   "id": "2.07",
+   "what": "Refine the area fill of the first bed: place the whole fill again, look at the preview, discard; again, apply; undo",
+   "expected": "the preview changes nothing and shows three things apart: placed anew (green ring), taken out (red, crossed), staying (faint); Apply is one step that Undo takes back",
+   "ok": true,
+   "evidence": {
+    "preview": {
+     "drawing": false,
+     "preview": {
+      "ok": true,
+      "added": 4,
+      "removed": 6
+     }
+    },
+    "legend": [
+     [
+      "added",
+      4
+     ],
+     [
+      "removed",
+      6
+     ],
+     [
+      "kept",
+      0
+     ]
+    ],
+    "lines": {
+     "RefAdd": 1,
+     "RefGone": 1
+    },
+    "previewChangedNothing": true,
+    "discardChangedNothing": true,
+    "applied": {
+     "changed": true,
+     "check": {
+      "ok": true,
+      "checks": 12,
+      "failed": [],
+      "book": true
+     }
+    },
+    "undo": true,
+    "picture": "r2_32_Refine_preview.png"
+   },
+   "seconds": 9.2,
+   "consoleErrors": []
+  },
+  {
+   "id": "2.08",
+   "what": "Change a bed in Spatial Design, come back",
+   "expected": "what stands on the changed bed is out of date: its plants stay, faint, counted apart and in no total; nothing was placed again by the visit; ONE button here checks the mix against the new bed and places it again, without a detour through Intention & Mix",
+   "ok": true,
+   "evidence": {
+    "bedAfterEdit": {
+     "areaM2": 20.13
+    },
+    "plantsUntouchedByTheVisit": true,
+    "outOfDate": [
+     "asg.001",
+     "asg.005"
+    ],
+    "mixesStage03HoldsAsStale": [
+     "Fern and salal",
+     "Flowering rhythm",
+     "Dogwood row",
+     "Low dry carpet"
+    ],
+    "tallyWhileOutOfDate": {
+     "current": 48,
+     "trial": 0,
+     "stale": 8,
+     "asg": {
+      "current": 3,
+      "trial": 0,
+      "stale": 2,
+      "open": 0
+     },
+     "empty": 33,
+     "emptyBy": {
+      "edge": 10,
+      "environment": 23
+     },
+     "unknown": 48,
+     "stopped": 0,
+     "under": 0,
+     "off": 0
+    },
+    "scheduleBefore": 56,
+    "scheduleWhileOutOfDate": 48,
+    "dialog": "COMPOSITION Re-check 2 assignments These were made against an earlier state of the design or of a mix. Their last plants stay on the plan, faint, and are in no total until they are checked again. Mix Where Why Last result Fern and salal Bed B Its bed was changed in Spatial Design. 6 plants Dogwood row Bed B Its bed was changed in Spatial Design. 2 plants What re-checking does Each mix is checked against the beds as t",
+    "afterOneStep": {
+     "step": "compose",
+     "waiting": [],
+     "tally": {
+      "current": 54,
+      "trial": 0,
+      "stale": 0,
+      "asg": {
+       "current": 5,
+       "trial": 0,
+       "stale": 0,
+       "open": 0
+      },
+      "empty": 33,
+      "emptyBy": {
+       "edge": 10,
+       "environment": 23
+      },
+      "unknown": 54,
+      "stopped": 0,
+      "under": 0,
+      "off": 0
+     },
+     "check": {
+      "ok": true,
+      "checks": 12,
+      "failed": [],
+      "book": true
+     },
+     "total": 54
+    },
+    "pictures": [
+     "r2_33_Out_of_date.png",
+     "r2_34_Recheck_list.png",
+     "r2_35_Rechecked.png"
+    ]
+   },
+   "seconds": 6.6,
+   "consoleErrors": []
+  },
+  {
+   "id": "2.09",
+   "what": "Undo back through the session, then reload",
+   "expected": "Undo takes the steps back one at a time; after a reload the design is as it was left: the same plants, the same states, nothing placed again",
+   "ok": true,
+   "evidence": {
+    "undone": [
+     [
+      "Undone: re-check Dogwood row",
+      5,
+      52
+     ],
+     [
+      "Undone: re-check Fern and salal",
+      5,
+      48
+     ],
+     [
+      "Undone: apply Dogwood row",
+      4,
+      48
+     ]
+    ],
+    "sameAfterReload": true,
+    "states": [
+     [
+      "Fern and salal",
+      "stale",
+      6
+     ],
+     [
+      "Fern and salal",
+      "placed",
+      20
+     ],
+     [
+      "Fern and salal",
+      "placed",
+      9
+     ],
+     [
+      "Flowering rhythm",
+      "placed",
+      19
+     ],
+     [
+      "Dogwood row",
+      "stale",
+      2
+     ]
+    ],
+    "restored": {
+     "assignments": 5,
+     "plants": 56,
+     "stale": 2
+    },
+    "picture": "r2_36_Restored.png"
+   },
+   "seconds": 8.3,
+   "consoleErrors": []
+  },
+  {
+   "id": "3.01",
+   "what": "Load demo design: read the question, cancel, then load",
+   "expected": "the loader asks before it replaces anything and cancelling changes nothing; the three example mixes are placed by the engine on this page: 85, 95 and 5 plants, the counts of the reviewed case, the same plants a fresh project gives, and the independent check passes; no mix is in hand afterwards",
+   "ok": true,
+   "evidence": {
+    "question": "COMPOSITION Load the demo design? A worked example, placed by the engine on this page: the three sample beds of Spatial Design, three hand-written example mixes (not AI, not a recommendation) and one ",
+    "counts": [
+     [
+      "Low dry carpet",
+      "area_fill",
+      85
+     ],
+     [
+      "Flowering rhythm",
+      "points",
+      95
+     ],
+     [
+      "Dogwood row",
+      "row",
+      5
+     ]
+    ],
+    "sameAsFresh": true,
+    "verify": [
+     true,
+     12,
+     true
+    ],
+    "engine": "1.0.0",
+    "mixInHand": null,
+    "picture": "r2_40_Demo_design.png"
+   },
+   "seconds": 7.0,
+   "consoleErrors": []
+  },
+  {
+   "id": "3.02",
+   "what": "Design view and Diagnostic view of the pattern bed",
+   "expected": "one result, two readings: the design view draws the 95 plants and leaves the 115 other points empty, with a summary of why; the diagnostic layer marks 66 known mismatches and 49 edge restrictions and flags the plants whose fit is unknown; switching changes no plant, and the exported plan follows the view",
+   "ok": true,
+   "evidence": {
+    "pattern": {
+     "filled": 95,
+     "candidates": 210,
+     "by": {
+      "environment": 66,
+      "edge": 49
+     },
+     "substituted": 0
+    },
+    "designView": {
+     "lines": {
+      "Sel": 1,
+      "Rows": 1
+     },
+     "sum": "66 environment conflicts · 49 edge restrictions · 183 fit unknown Show diagnostics",
+     "legend": "design",
+     "svgCross": 0,
+     "svgPlants": 185
+    },
+    "diagnosticView": {
+     "lines": {
+      "Sel": 1,
+      "Rows": 1,
+      "Cross": 1,
+      "Edge": 1
+     },
+     "legend": "diagnostic",
+     "svgCross": 66,
+     "svgPlants": 185,
+     "sig": true
+    },
+    "pictures": [
+     "r2_41_Design_view.png",
+     "r2_42_Diagnostic_view.png",
+     "r2_43_Mix_areas_layer.png"
+    ]
+   },
+   "seconds": 3.9,
+   "consoleErrors": []
+  },
+  {
+   "id": "3.03",
+   "what": "Zones as what a click plants: clear, pick the carpet mix up, set the click to one zone, hover, click; then to every zone of a class",
+   "expected": "the zone under the pointer is outlined before the click and only that zone is planted (centres inside the zone, whole plants inside the bed); the class target outlines and plants every zone of that class",
+   "ok": true,
+   "evidence": {
+    "zone": {
+     "id": "bed.003/sunExposure:b2|underCrown:open|soilMoisture:moist|soilPH:b1|custom.fld.winter_waterlogging:unknown@rule.ad3cbd47",
+     "areaM2": 26.3337
+    },
+    "hover": {
+     "key": "{\"kind\":\"zone\",\"zoneId\":\"bed.003/sunExposure:b2|underCrown:open|soilMoisture:moist|soilPH:b1|custom.fld.winter_waterlogging:unknown@rule.ad3cbd47\"}",
+     "soft": false,
+     "areaM2": 26.3337,
+     "bedIds": [
+      "bed.003"
+     ]
+    },
+    "planted": {
+     "id": "asg.004",
+     "mix": "Low dry carpet",
+     "pattern": "area_fill",
+     "target": "Sample across the path · Sun ≥ 6 h · Open sky · Moist · pH 6 – < 7 · Winter waterlogging unknown",
+     "kind": "zone",
+     "state": "placed",
+     "plants": 42,
+     "areaM2": 26.3337,
+     "bed": "bed.003"
+    },
+    "check": {
+     "target": {
+      "kind": "zone",
+      "zoneId": "bed.003/sunExposure:b2|underCrown:open|soilMoisture:moist|soilPH:b1|custom.fld.winter_waterlogging:unknown@rule.ad3cbd47"
+     },
+     "centresInZone": true,
+     "wholeInBed": true,
+     "over": 22
+    },
+    "classHover": {
+     "key": "{\"kind\":\"classGroup\",\"classKey\":\"sunExposure:b2|underCrown:open|soilMoisture:moist|soilPH:b1|custom.fld.winter_waterlogging:unknown@rule.ad3cbd47\"}",
+     "soft": false,
+     "areaM2": 35.7606,
+     "bedIds": [
+      "bed.001",
+      "bed.003"
+     ]
+    },
+    "classBeds": [
+     "bed.001",
+     "bed.003"
+    ],
+    "classPlanted": {
+     "id": "asg.004",
+     "mix": "Low dry carpet",
+     "pattern": "area_fill",
+     "target": "Sun ≥ 6 h · Open sky · Moist · pH 6 – < 7 · Winter waterlogging unknown · 2 beds",
+     "kind": "classGroup",
+     "state": "placed",
+     "plants": 53,
+     "areaM2": 35.7606,
+     "bed": "bed.001"
+    },
+    "pictures": [
+     "r2_44_Zone_under_the_pointer.png",
+     "r2_45_Every_zone_of_a_class.png"
+    ]
+   },
+   "seconds": 8.4,
+   "consoleErrors": []
+  },
+  {
+   "id": "3.04",
+   "what": "Pattern with its grid started at the clicked point and turned 45 degrees",
+   "expected": "direction and origin belong to the placement, the grid and the order to the mix: the placed grid has that angle and passes through the clicked point",
+   "ok": true,
+   "evidence": {
+    "placed": {
+     "id": "asg.005",
+     "mix": "Flowering rhythm",
+     "pattern": "points",
+     "target": "Sample island",
+     "kind": "bed",
+     "state": "placed",
+     "plants": 59,
+     "areaM2": 75.3441,
+     "bed": "bed.002"
+    },
+    "grid": {
+     "angleDeg": -16.8711,
+     "origin": [
+      9.4556,
+      -6.6123
+     ],
+     "originRule": "given"
+    },
+    "picture": "r2_46_Pattern_from_the_clicked_point.png"
+   },
+   "seconds": 2.4,
+   "consoleErrors": []
+  },
+  {
+   "id": "3.05",
+   "what": "window 1024 x 768: Assign with a mix in hand, Planting, the parameter dialog",
+   "expected": "nothing is cut off or covered: the view buttons, the layer buttons, the summary, the palette and the inspector keep their room; a click on a bed still plants",
+   "ok": true,
+   "evidence": {
+    "layout": {
+     "seg": [
+      584,
+      144,
+      733,
+      175
+     ],
+     "frame": [
+      0,
+      239,
+      753,
+      607
+     ],
+     "insp": [
+      754,
+      130,
+      1024,
+      644
+     ],
+     "tray": [
+      0,
+      644,
+      1024,
+      768
+     ],
+     "sum": [
+      356,
+      249,
+      731,
+      280
+     ],
+     "tools": [
+      22,
+      249,
+      102,
+      477
+     ],
+     "brush": [
+      763,
+      141,
+      1015,
+      542
+     ],
+     "w": 1024,
+     "h": 768,
+     "scrollX": 1024
+    },
+    "aClickStillPlants": true,
+    "dialog": [
+     152,
+     128,
+     872,
+     647
+    ],
+    "pictures": [
+     "r2_47_Assign_1024.png",
+     "r2_48_Planting_1024.png",
+     "r2_49_About_a_mix_1024.png"
+    ]
+   },
+   "seconds": 7.2,
+   "consoleErrors": []
+  }
+ ],
+ "pictures": {
+  "r2_01_Beds_drawn_by_hand": "r2_01_Beds_drawn_by_hand.png",
+  "r2_02_My_Palette": "r2_02_My_Palette.png",
+  "r2_03_Composition_open": "r2_03_Composition_open.png",
+  "r2_04_Mix_in_hand_needs_parameters": "r2_04_Mix_in_hand_needs_parameters.png",
+  "r2_05_Parameters_by_plant": "r2_05_Parameters_by_plant.png",
+  "r2_06_Dragging_onto_a_bed": "r2_06_Dragging_onto_a_bed.png",
+  "r2_07_Dropped_plants_appear": "r2_07_Dropped_plants_appear.png",
+  "r2_08_Hover_shows_the_real_target": "r2_08_Hover_shows_the_real_target.png",
+  "r2_09_Three_beds_planted_one_after_another": "r2_09_Three_beds_planted_one_after_another.png",
+  "r2_10_Planting_plan": "r2_10_Planting_plan.png",
+  "r2_11_One_plant": "r2_11_One_plant.png",
+  "r2_12_Axo": "r2_12_Axo.png",
+  "r2_13_Axo_one_bed": "r2_13_Axo_one_bed.png",
+  "r2_14_Section": "r2_14_Section.png",
+  "r2_15_Schedule": "r2_15_Schedule.png",
+  "r2_16_After_reload": "r2_16_After_reload.png",
+  "r2_20_Region_cut_shown_before_planting": "r2_20_Region_cut_shown_before_planting.png",
+  "r2_21_Region_planted": "r2_21_Region_planted.png",
+  "r2_22_Assigned_not_placed": "r2_22_Assigned_not_placed.png",
+  "r2_23_Trial_shows_real_values": "r2_23_Trial_shows_real_values.png",
+  "r2_24_Trial_placed": "r2_24_Trial_placed.png",
+  "r2_25_Design_view": "r2_25_Design_view.png",
+  "r2_26_Diagnostic_view": "r2_26_Diagnostic_view.png",
+  "r2_27_Linear_preview": "r2_27_Linear_preview.png",
+  "r2_28_Linear_placed": "r2_28_Linear_placed.png",
+  "r2_29_Knowledge_gap": "r2_29_Knowledge_gap.png",
+  "r2_30_Assigned_without_plants": "r2_30_Assigned_without_plants.png",
+  "r2_31_Replace_question": "r2_31_Replace_question.png",
+  "r2_32_Refine_preview": "r2_32_Refine_preview.png",
+  "r2_33_Out_of_date": "r2_33_Out_of_date.png",
+  "r2_34_Recheck_list": "r2_34_Recheck_list.png",
+  "r2_35_Rechecked": "r2_35_Rechecked.png",
+  "r2_36_Restored": "r2_36_Restored.png",
+  "r2_40_Demo_design": "r2_40_Demo_design.png",
+  "r2_41_Design_view": "r2_41_Design_view.png",
+  "r2_42_Diagnostic_view": "r2_42_Diagnostic_view.png",
+  "r2_43_Mix_areas_layer": "r2_43_Mix_areas_layer.png",
+  "r2_44_Zone_under_the_pointer": "r2_44_Zone_under_the_pointer.png",
+  "r2_45_Every_zone_of_a_class": "r2_45_Every_zone_of_a_class.png",
+  "r2_46_Pattern_from_the_clicked_point": "r2_46_Pattern_from_the_clicked_point.png",
+  "r2_47_Assign_1024": "r2_47_Assign_1024.png",
+  "r2_48_Planting_1024": "r2_48_Planting_1024.png",
+  "r2_49_About_a_mix_1024": "r2_49_About_a_mix_1024.png"
+ }
+}

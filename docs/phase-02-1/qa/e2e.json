@@ -1,0 +1,1880 @@
+{
+ "runner": "headless Chrome over CDP, ANGLE Metal; real mouse / wheel / keyboard events; one browser profile",
+ "started": "2026-11-29 14:28:33",
+ "viewport": [
+  1440,
+  900
+ ],
+ "journeys": {
+  "1": {
+   "recording": "recordings/j1-selection-and-camera.webp",
+   "frames": 10
+  },
+  "2": {
+   "sizes": [
+    {
+     "panelOpen": {
+      "screenBox": [
+       637.1,
+       170.8,
+       1141.8,
+       540.3
+      ],
+      "safeRect": [
+       339,
+       50,
+       1440,
+       661
+      ],
+      "inside": true,
+      "coveredBy": [],
+      "zoomPxPerM": 30
+     },
+     "panelMin": {
+      "screenBox": [
+       308.7,
+       296.3,
+       813.3,
+       665.7
+      ],
+      "safeRect": [
+       0,
+       147,
+       1122,
+       815
+      ],
+      "inside": true,
+      "coveredBy": [],
+      "zoomPxPerM": 30
+     },
+     "layersOpen": {
+      "screenBox": [
+       478.1,
+       264.3,
+       982.8,
+       633.7
+      ],
+      "safeRect": [
+       339,
+       50,
+       1122,
+       848
+      ],
+      "inside": true,
+      "coveredBy": [],
+      "zoomPxPerM": 30
+     },
+     "restored": {
+      "screenBox": [
+       637.1,
+       170.8,
+       1141.8,
+       540.3
+      ],
+      "safeRect": [
+       339,
+       50,
+       1440,
+       661
+      ],
+      "inside": true,
+      "coveredBy": [],
+      "zoomPxPerM": 30
+     },
+     "window": [
+      1440,
+      900
+     ],
+     "pickErrorPx": 2.2088784240736423e-08
+    },
+    {
+     "panelOpen": {
+      "screenBox": [
+       356.9,
+       107.3,
+       740,
+       387.7
+      ],
+      "safeRect": [
+       339,
+       50,
+       758,
+       445
+      ],
+      "inside": true,
+      "coveredBy": [],
+      "zoomPxPerM": 22.77
+     },
+     "panelMin": {
+      "screenBox": [
+       225,
+       165,
+       583,
+       427
+      ],
+      "safeRect": [
+       50,
+       147,
+       758,
+       445
+      ],
+      "inside": true,
+      "coveredBy": [],
+      "zoomPxPerM": 21.28
+     },
+     "layersOpen": {
+      "screenBox": [
+       356.9,
+       123.4,
+       696,
+       371.6
+      ],
+      "safeRect": [
+       339,
+       50,
+       714,
+       445
+      ],
+      "inside": true,
+      "coveredBy": [],
+      "zoomPxPerM": 20.16
+     },
+     "restored": {
+      "screenBox": [
+       356.9,
+       107.3,
+       740,
+       387.7
+      ],
+      "safeRect": [
+       339,
+       50,
+       758,
+       445
+      ],
+      "inside": true,
+      "coveredBy": [],
+      "zoomPxPerM": 22.77
+     },
+     "window": [
+      1024,
+      520
+     ],
+     "pickErrorPx": 6.9672465400344676e-09
+    },
+    {
+     "panelOpen": {
+      "screenBox": [
+       529.2,
+       68,
+       629.7,
+       141.6
+      ],
+      "safeRect": [
+       339,
+       50,
+       820,
+       160
+      ],
+      "inside": true,
+      "coveredBy": [],
+      "zoomPxPerM": 5.98
+     },
+     "panelMin": {
+      "screenBox": [
+       24.7,
+       115.3,
+       529.3,
+       484.7
+      ],
+      "safeRect": [
+       0,
+       89,
+       554,
+       511
+      ],
+      "inside": true,
+      "coveredBy": [],
+      "zoomPxPerM": 30
+     },
+     "layersOpen": {
+      "screenBox": [
+       374.2,
+       68,
+       474.7,
+       141.6
+      ],
+      "safeRect": [
+       339,
+       50,
+       510,
+       160
+      ],
+      "inside": true,
+      "coveredBy": [],
+      "zoomPxPerM": 5.98
+     },
+     "restored": {
+      "screenBox": [
+       529.2,
+       68,
+       629.7,
+       141.6
+      ],
+      "safeRect": [
+       339,
+       50,
+       820,
+       160
+      ],
+      "inside": true,
+      "coveredBy": [],
+      "zoomPxPerM": 5.98
+     },
+     "window": [
+      820,
+      620
+     ],
+     "pickErrorPx": 4.4514723343156585e-09
+    }
+   ]
+  },
+  "3": {
+   "recording": "recordings/j3-conditions.webp",
+   "frames": 45
+  },
+  "4a": {
+   "recording": "recordings/j4-reported-case.webp",
+   "frames": 15
+  },
+  "4b": {
+   "recording": "recordings/j4-tools.webp",
+   "frames": 37
+  },
+  "4": {
+   "beds": [
+    {
+     "id": "bed.001",
+     "name": "Sample bands \u00b7 Lawn 01",
+     "area": 68.0706,
+     "rev": 1,
+     "parts": 2,
+     "holes": 0,
+     "lawns": [
+      "cp.mm.01"
+     ]
+    },
+    {
+     "id": "bed.002",
+     "name": "Bed B",
+     "area": 5.8594,
+     "rev": 1,
+     "parts": 1,
+     "holes": 0,
+     "lawns": [
+      "cp.mm.02"
+     ]
+    },
+    {
+     "id": "bed.003",
+     "name": "Bed C",
+     "area": 30.9237,
+     "rev": 4,
+     "parts": 1,
+     "holes": 1,
+     "lawns": [
+      "cp.mm.04"
+     ]
+    },
+    {
+     "id": "bed.004",
+     "name": "Bed D",
+     "area": 31.1711,
+     "rev": 3,
+     "parts": 1,
+     "holes": 1,
+     "lawns": [
+      "cp.mm.04"
+     ]
+    },
+    {
+     "id": "bed.005",
+     "name": "Bed E",
+     "area": 4.7771,
+     "rev": 3,
+     "parts": 1,
+     "holes": 0,
+     "lawns": [
+      "cp.mm.04"
+     ]
+    },
+    {
+     "id": "bed.006",
+     "name": "Bed F",
+     "area": 22.0366,
+     "rev": 1,
+     "parts": 2,
+     "holes": 0,
+     "lawns": [
+      "cp.mm.03b"
+     ]
+    },
+    {
+     "id": "bed.007",
+     "name": "Bed G",
+     "area": 30.2898,
+     "rev": 1,
+     "parts": 2,
+     "holes": 0,
+     "lawns": [
+      "cp.mm.05",
+      "cp.mm.06"
+     ]
+    },
+    {
+     "id": "bed.008",
+     "name": "Bed H",
+     "area": 4.0355,
+     "rev": 1,
+     "parts": 1,
+     "holes": 0,
+     "lawns": [
+      "cp.mm.01"
+     ]
+    },
+    {
+     "id": "bed.009",
+     "name": "Bed I",
+     "area": 6.8722,
+     "rev": 1,
+     "parts": 1,
+     "holes": 0,
+     "lawns": [
+      "cp.mm.06"
+     ]
+    }
+   ]
+  },
+  "5": {
+   "assistantStatus": {
+    "state": "notConfigured",
+    "connected": false,
+    "endpoint": null,
+    "model": null,
+    "label": "AI not connected \u00b7 API pending",
+    "detail": "The Claude API for this project has been requested and is not available yet. Nothing here is sent anywhere, and nothing is generated. Everything on this page works by hand."
+   },
+   "toolsBeds": [
+    "getContext",
+    "queryAt",
+    "createBed",
+    "wholePiece",
+    "edgeBand",
+    "editBed",
+    "union",
+    "difference",
+    "erase",
+    "buffer",
+    "split",
+    "clip",
+    "merge",
+    "simplify",
+    "validate"
+   ],
+   "toolsConditions": [
+    "getContext",
+    "queryAt",
+    "readConditions",
+    "defineField",
+    "proposeConditionRecord",
+    "previewClassification"
+   ]
+  },
+  "6": {
+   "exported": "tools/.cache/phase02_1-e2e-context.json (not committed; checked with Shapely by tools/phase02/verify_context.py)",
+   "recording": "recordings/j6-overlay.webp",
+   "frames": 18
+  },
+  "7": {
+   "what": "a scripted first visit by the agent, without the brief; it is not a test with a person",
+   "notes": [
+    {
+     "at": "arrival",
+     "sees": "PLANTABLE AREA\n6 lawns \u00b7 1871 m\u00b2\nclick a lawn \u00b7 Shift adds \u00b7 or use the whole site\nAll\nContinue with the whole site",
+     "clicksToNextStep": 1
+    },
+    {
+     "at": "Conditions",
+     "panelWords": 91,
+     "firstLines": [
+      "CONDITIONS",
+      "Whole site",
+      "\u2013",
+      "UNDERSTAND",
+      "soil unknown",
+      "\u2013"
+     ]
+    },
+    {
+     "at": "Classification",
+     "panelWords": 100,
+     "legend": [
+      "Environmental classes Habitatpartial",
+      "Whole site",
+      "1871 m\u00b2",
+      "01",
+      "Sun < 3 h \u00b7 Open sky",
+      "117 m\u00b2",
+      "6 %",
+      "02"
+     ]
+    },
+    {
+     "at": "Beds",
+     "panelWords": 28,
+     "entries": [
+      "Draw",
+      "Use whole area",
+      "Describe"
+     ]
+    },
+    {
+     "at": "first bed",
+     "clicksFromArrival": 5,
+     "zoomPxPerM": 6.532753510617911,
+     "bed": {
+      "id": "bed.001",
+      "name": "Bed A",
+      "area": 27.8133,
+      "rev": 1,
+      "parts": 1,
+      "holes": 0,
+      "lawns": [
+       "cp.mm.03a"
+      ]
+     },
+     "message": {
+      "text": "Bed A \u00b7 28 m\u00b2 drawn",
+      "kind": "info",
+      "action": "Undo"
+     }
+    },
+    {
+     "at": "Overlay",
+     "panelWords": 68
+    }
+   ],
+   "recording": "recordings/j7-first-visit.webp",
+   "frames": 13
+  }
+ },
+ "steps": [
+  {
+   "n": 1,
+   "journey": "1",
+   "do": "open the page",
+   "expect": "the whole site in axonometry; no S3 / S4 / S5 navigation; the bar offers to continue with the whole site",
+   "ok": true,
+   "observed": {
+    "ok": true,
+    "view": "axo",
+    "sectionButtons": false,
+    "bar": "PLANTABLE AREA\n6 lawns \u00b7 1871 m\u00b2\nclick a lawn \u00b7 Shift adds \u00b7 or use the whole site\nAll\nContinue with the whole site",
+    "panel": false
+   },
+   "seconds": 0.21
+  },
+  {
+   "n": 2,
+   "journey": "1",
+   "do": "Conditions (nothing selected)",
+   "expect": "the view turns to Plan and the whole framework is fitted into the free part of the window; classes of the whole site are drawn",
+   "ok": true,
+   "observed": {
+    "ok": true,
+    "view": "plan",
+    "fit": {
+     "screenBox": [
+      383,
+      310.2,
+      1395.9,
+      400.9
+     ],
+     "safeRect": [
+      339,
+      50,
+      1440,
+      661
+     ],
+     "inside": true,
+     "coveredBy": [],
+     "zoomPxPerM": 6.53
+    },
+    "scheme": "habitat",
+    "classes": [
+     [
+      "01",
+      "Sun < 3 h \u00b7 Open sky",
+      117.3766
+     ],
+     [
+      "02",
+      "Sun 3 \u2013 < 6 h \u00b7 Open sky",
+      894.9649
+     ],
+     [
+      "03",
+      "Sun \u2265 6 h \u00b7 Open sky",
+      633.4509
+     ],
+     [
+      "04",
+      "Sun < 3 h \u00b7 Under crown",
+      42.8066
+     ],
+     [
+      "05",
+      "Sun 3 \u2013 < 6 h \u00b7 Under crown",
+      168.3755
+     ],
+     [
+      "06",
+      "Sun \u2265 6 h \u00b7 Under crown",
+      13.8835
+     ]
+    ]
+   },
+   "seconds": 1.21
+  },
+  {
+   "n": 3,
+   "journey": "1",
+   "do": "click one lawn (the one a section line cuts in two)",
+   "expect": "the whole physical lawn is selected as one; the classes of every lawn stay on the drawing; the camera does not move",
+   "ok": true,
+   "observed": {
+    "ok": true,
+    "sel": [
+     "cp.mm.03a",
+     "cp.mm.03b"
+    ],
+    "label": "Lawn 03",
+    "bar": "Lawn 03 \u00b7 531 m\u00b2",
+    "note": "the lawn is cut by the Section 3 / 4 line into cp.mm.03a and cp.mm.03b; one click takes the physical lawn",
+    "labelsOnDrawing": 20
+   },
+   "seconds": 0.9
+  },
+  {
+   "n": 4,
+   "journey": "1",
+   "do": "Shift-click two more lawns, not adjacent, in other sections",
+   "expect": "three lawns across Sections 3, 4 and 5 are selected together; selecting does not move the camera",
+   "ok": true,
+   "observed": {
+    "ok": true,
+    "sel": [
+     "cp.mm.01",
+     "cp.mm.03a",
+     "cp.mm.03b",
+     "cp.mm.06"
+    ],
+    "sections": [
+     "section.3",
+     "section.4",
+     "section.5"
+    ],
+    "cameraMoved": false
+   },
+   "seconds": 1.12
+  },
+  {
+   "n": 5,
+   "journey": "1",
+   "do": "Focus",
+   "expect": "the union of the selected lawns is fitted into the free part of the window; picking still maps pixels to the same ground",
+   "ok": true,
+   "observed": {
+    "ok": true,
+    "fit": {
+     "screenBox": [
+      383,
+      310.2,
+      1395.9,
+      400.9
+     ],
+     "safeRect": [
+      339,
+      50,
+      1440,
+      661
+     ],
+     "inside": true,
+     "coveredBy": [],
+     "zoomPxPerM": 6.53
+    },
+    "pickErrorPx": 5.733404018940431e-09
+   },
+   "seconds": 0.9
+  },
+  {
+   "n": 6,
+   "journey": "1",
+   "do": "All, then Clear",
+   "expect": "all seven framework pieces (six lawns), then nothing: the whole site again",
+   "ok": true,
+   "observed": {
+    "ok": true,
+    "all": 7,
+    "afterClear": [],
+    "areaM2": 1870.858
+   },
+   "seconds": 0.85
+  },
+  {
+   "n": 7,
+   "journey": "1",
+   "do": "double-click a small lawn, then Back to site",
+   "expect": "the lawn is selected and brought into view; Back to site shows all lawns again",
+   "ok": true,
+   "observed": {
+    "ok": true,
+    "sel": [
+     "cp.mm.02"
+    ],
+    "zoomBefore": 6.532753510617911,
+    "zoomFocused": 30,
+    "zoomBack": 6.53
+   },
+   "seconds": 1.63
+  },
+  {
+   "n": 8,
+   "journey": "2",
+   "do": "1440 \u00d7 900: a lawn in focus; minimise the panel, open it, open Layers, close Layers",
+   "expect": "after each change the lawn lies inside the measured free rectangle and under no panel; picking is unchanged",
+   "ok": true,
+   "observed": {
+    "ok": true,
+    "zoom": [
+     30,
+     30,
+     30,
+     30
+    ],
+    "pickErrorPx": 2.2088784240736423e-08,
+    "narrowLayout": false
+   },
+   "seconds": 3.19
+  },
+  {
+   "n": 9,
+   "journey": "2",
+   "do": "1024 \u00d7 520: a lawn in focus; minimise the panel, open it, open Layers, close Layers",
+   "expect": "after each change the lawn lies inside the measured free rectangle and under no panel; picking is unchanged",
+   "ok": true,
+   "observed": {
+    "ok": true,
+    "zoom": [
+     22.77,
+     21.28,
+     20.16,
+     22.77
+    ],
+    "pickErrorPx": 6.9672465400344676e-09,
+    "narrowLayout": false
+   },
+   "seconds": 3.0
+  },
+  {
+   "n": 10,
+   "journey": "2",
+   "do": "820 \u00d7 620: a lawn in focus; minimise the panel, open it, open Layers, close Layers",
+   "expect": "after each change the lawn lies inside the measured free rectangle and under no panel; picking is unchanged",
+   "ok": true,
+   "observed": {
+    "ok": true,
+    "zoom": [
+     5.98,
+     30,
+     5.98,
+     5.98
+    ],
+    "pickErrorPx": 4.4514723343156585e-09,
+    "narrowLayout": true
+   },
+   "seconds": 2.99
+  },
+  {
+   "n": 11,
+   "journey": "2",
+   "do": "zoom in by wheel and pan by hand in Conditions, then Beds, Overlay, Beds",
+   "expect": "the position and the scale the user set stay exactly as they are through the step changes",
+   "ok": true,
+   "observed": {
+    "ok": true,
+    "zoom": 32.74966691140306,
+    "conditionsToBeds": true,
+    "bedsToOverlay": true,
+    "overlayToBeds": true
+   },
+   "seconds": 3.03
+  },
+  {
+   "n": 12,
+   "journey": "2",
+   "do": "while a freehand stroke is in progress: the panel grows and a fit is requested",
+   "expect": "the camera does not move during the stroke; the fit waits and runs when the stroke ends; the stroke becomes a bed",
+   "ok": true,
+   "observed": {
+    "ok": true,
+    "cameraFrozenWhileDrawing": true,
+    "fitWasDeferred": true,
+    "panelHeight": [
+     164.328125,
+     458
+    ],
+    "fitRanAfterTheStroke": true,
+    "bed": [
+     {
+      "id": "bed.001",
+      "name": "Bed A",
+      "area": 8.3104,
+      "rev": 1,
+      "parts": 1,
+      "holes": 0,
+      "lawns": [
+       "cp.mm.04"
+      ]
+     }
+    ]
+   },
+   "seconds": 2.79
+  },
+  {
+   "n": 13,
+   "journey": "3",
+   "do": "Classification: Light, Habitat, Spatial with soil unknown",
+   "expect": "three different groupings of the real cells, each closing on the framework area; the soil is unknown and says so; no soil class is invented",
+   "ok": true,
+   "observed": {
+    "ok": true,
+    "schemes": {
+     "light": {
+      "classCount": 3,
+      "partial": true,
+      "ruleVersion": "rule.68e3c4fb",
+      "classes": [
+       [
+        "01",
+        "Sun < 3 h",
+        160.1832,
+        0.0856
+       ],
+       [
+        "02",
+        "Sun 3 \u2013 < 6 h",
+        1063.3404,
+        0.5684
+       ],
+       [
+        "03",
+        "Sun \u2265 6 h",
+        647.3344,
+        0.346
+       ]
+      ]
+     },
+     "habitat": {
+      "classCount": 6,
+      "partial": true,
+      "ruleVersion": "rule.f7f6997f",
+      "classes": [
+       [
+        "01",
+        "Sun < 3 h \u00b7 Open sky",
+        117.3766,
+        0.0627
+       ],
+       [
+        "02",
+        "Sun 3 \u2013 < 6 h \u00b7 Open sky",
+        894.9649,
+        0.4784
+       ],
+       [
+        "03",
+        "Sun \u2265 6 h \u00b7 Open sky",
+        633.4509,
+        0.3386
+       ],
+       [
+        "04",
+        "Sun < 3 h \u00b7 Under crown",
+        42.8066,
+        0.0229
+       ],
+       [
+        "05",
+        "Sun 3 \u2013 < 6 h \u00b7 Under crown",
+        168.3755,
+        0.09
+       ],
+       [
+        "06",
+        "Sun \u2265 6 h \u00b7 Under crown",
+        13.8835,
+        0.0074
+       ]
+      ]
+     },
+     "spatial": {
+      "classCount": 4,
+      "partial": true,
+      "ruleVersion": "rule.6a5cf5f2",
+      "classes": [
+       [
+        "01",
+        "Path < 1 m \u00b7 Open sky",
+        349.7924,
+        0.187
+       ],
+       [
+        "02",
+        "Path \u2265 1 m \u00b7 Open sky",
+        1296,
+        0.6927
+       ],
+       [
+        "03",
+        "Path < 1 m \u00b7 Under crown",
+        85.0657,
+        0.0455
+       ],
+       [
+        "04",
+        "Path \u2265 1 m \u00b7 Under crown",
+        140,
+        0.0748
+       ]
+      ]
+     }
+    },
+    "soilAllUnknown": true,
+    "areasCloseOnTheFramework": true,
+    "note": "Not known anywhere, so not used: Soil moisture, Soil pH, Drainage. They join the classes as soon as you state them."
+   },
+   "seconds": 3.46
+  },
+  {
+   "n": 14,
+   "journey": "3",
+   "do": "Demo: switch the Vancouver demo scenario on, then off",
+   "expect": "marked as demo; uniform values add no spatial difference (same number of classes); off restores exactly the classes before",
+   "ok": true,
+   "observed": {
+    "ok": true,
+    "before": 6,
+    "withDemo": [
+     6,
+     "Sun < 3 h \u00b7 Open sky \u00b7 Moist \u00b7 pH 6 \u2013 < 7"
+    ],
+    "flow": "ANGUS\nMATH ANNEX\nDAVID LAM\nCHEMISTRY\n03\n02\n02\n03\n02\n02\n01\n02\n03\n02\n05\n03\n05\n03\n05\n04\n02\n02\n04\n02\nUBC MAIN MALL\n\nMAIN MALL LAWNS / WORKING DESIGN\n\nAxo\nPlan\nSection\nLayers\nFit\nReset\nPLANTABLE AREA\n6 lawns \u00b7 1871 m\u00b2\nclick a lawn to focus on it\nAll\nBack to site\nEnvironmental classes Habitatpartial\nWhole site\n1871 m\u00b2\n01\nSun < 3 h \u00b7 Open sky\n117 m\u00b2\n6 %\n02\nSun 3 \u2013 < 6 h \u00b7 Open sky\n895 m\u00b2\n48 %\n03\nSun \u2265 6 h \u00b7 Open sky\n633 m\u00b2\n34 %\n04\nSun < 3 h \u00b7 Under crown\n42.8 m\u00b2\n2 %\n05\nSun 3 \u2013 < 6 h \u00b7 Under crown\n168 m\u00b2\n9 %\n06\nSun \u2265 6 h \u00b7 Under crown\n13.9 m\u00b2\n1 %\nSun: potential direct sun on Jun 21, seasonal canopy. Classes group 1 m cells with like conditions; they are not a suitability rating and the limits are working limits. Unknown here: moisture, ph, texture, drainage, soil depth.\nN\nrest\n01\nSite\n02\nConditions\n03\nBeds\n04\nOverlay\nCONDITIONS\nWhole site\n\u2013\nUNDERSTAND\nsoil unknown\n+\nADD WHAT YOU KNOW\noptional\n\u2013\nFill in\nImport\nDemo\nDescribe\n\nThe Vancouver demo scenario fills texture with the regional description of the upland soil group, and pH 6.5 and \u201cmoist\u201d as trial values. None of it is a measurement of these lawns. The values are the same everywhere, so they add no difference between places.\n\nSwitch the demo on\noff: observed data only\nCLASSIFICATION\nHabitat \u00b7 6 classes\n+\nBack to observed data: soil is unknown again.\nnull\n\u00d7\nMall aligned\nNorth up",
+    "afterOff": 6,
+    "note": "the demo values are uniform: they lengthen the class names and add no class"
+   },
+   "seconds": 2.63
+  },
+  {
+   "n": 15,
+   "journey": "3",
+   "do": "Fill in: draw an area on a lawn, moisture = wet (observation), Preview, Apply",
+   "expect": "the preview lists the cells; after Apply the Habitat classes gain a moisture axis: wet where stated, unknown everywhere else",
+   "ok": true,
+   "observed": {
+    "ok": true,
+    "previewCells": 65,
+    "classes": [
+     6,
+     8
+    ],
+    "moistureKnownFraction": 0.0347,
+    "labels": [
+     "Sun < 3 h \u00b7 Open sky \u00b7 Wet",
+     "Sun 3 \u2013 < 6 h \u00b7 Open sky \u00b7 Wet",
+     "Sun < 3 h \u00b7 Open sky \u00b7 Moisture unknown",
+     "Sun 3 \u2013 < 6 h \u00b7 Open sky \u00b7 Moisture unknown",
+     "Sun \u2265 6 h \u00b7 Open sky \u00b7 Moisture unknown",
+     "Sun < 3 h \u00b7 Under crown \u00b7 Moisture unknown",
+     "Sun 3 \u2013 < 6 h \u00b7 Under crown \u00b7 Moisture unknown",
+     "Sun \u2265 6 h \u00b7 Under crown \u00b7 Moisture unknown"
+    ],
+    "hint": {
+     "text": "rec.001 applied to 65 cells \u00b7 6 \u2192 8 classes on the site",
+     "kind": "info",
+     "action": "Undo"
+    }
+   },
+   "seconds": 5.25
+  },
+  {
+   "n": 16,
+   "journey": "3",
+   "do": "define a field of one's own: Winter waterlogging (none / occasional / frequent, in winter)",
+   "expect": "the field exists with a stable id, ordered values and its context; it holds no value and does not touch the classes",
+   "ok": true,
+   "observed": {
+    "ok": true,
+    "field": {
+     "fieldId": "fld.winter_waterlogging",
+     "label": "Winter waterlogging",
+     "type": "category",
+     "unit": null,
+     "values": [
+      "none",
+      "occasional",
+      "frequent"
+     ],
+     "min": null,
+     "max": null,
+     "description": "standing water after rain",
+     "temporalContext": "winter",
+     "source": null,
+     "status": "user_defined",
+     "classify": false,
+     "breaks": null,
+     "createdAt": "2026-11-29T21:29:22.459Z",
+     "revision": 1,
+     "seq": 1
+    },
+    "hint": {
+     "text": "Field \u201cWinter waterlogging\u201d defined. It holds no value yet: state one for an area under Fill in.",
+     "kind": "info",
+     "action": "Undo"
+    }
+   },
+   "seconds": 2.99
+  },
+  {
+   "n": 17,
+   "journey": "3",
+   "do": "try a duplicate name, then a number without a unit",
+   "expect": "both are refused with a reason; nothing is defined",
+   "ok": true,
+   "observed": {
+    "ok": true,
+    "duplicate": "a field named \"winter Waterlogging\" already exists",
+    "numberWithoutUnit": "a number needs its unit (cm, %, days per year, ...); write \"index\" for a unitless score",
+    "fields": 1
+   },
+   "seconds": 2.8
+  },
+  {
+   "n": 18,
+   "journey": "3",
+   "do": "state Winter waterlogging = frequent for one lawn (assumption); then choose the field for classification",
+   "expect": "a value changes no class by itself; once the user chooses the field, the classes split by it and unknown stays unknown elsewhere",
+   "ok": true,
+   "observed": {
+    "ok": true,
+    "knownFraction": 0.2844,
+    "classesBeforeAfterValue": [
+     8,
+     8
+    ],
+    "classesAfterChoosingIt": 12,
+    "axes": [
+     "Sun exposure",
+     "Tree crowns",
+     "Soil moisture",
+     "Winter waterlogging"
+    ],
+    "evidence": {
+     "kind": "assumption",
+     "status": "user_defined",
+     "date": "2026-11-29",
+     "method": "standing water seen after rain",
+     "source": null,
+     "observedPeriod": null,
+     "uncertainty": "assumption, not an observation"
+    }
+   },
+   "seconds": 4.63
+  },
+  {
+   "n": 19,
+   "journey": "3",
+   "do": "undo everything (\u2318Z)",
+   "expect": "the field, the records and the classes they made are gone: soil unknown again, nothing left behind",
+   "ok": true,
+   "observed": {
+    "ok": true,
+    "undoSteps": 4,
+    "classCount": 6,
+    "fields": 0,
+    "scheme": "habitat"
+   },
+   "seconds": 2.06
+  },
+  {
+   "n": 20,
+   "journey": "3",
+   "do": "Import the CSV template",
+   "expect": "areas become records after the preview; point samples stay points and change no cell",
+   "ok": true,
+   "observed": {
+    "ok": true,
+    "file": "docs/phase-02/templates/conditions-template.csv",
+    "read": {
+     "ok": true,
+     "areas": 1,
+     "points": 1
+    },
+    "records": 1,
+    "pointsKeptAsPoints": 1
+   },
+   "seconds": 2.32
+  },
+  {
+   "n": 21,
+   "journey": "4",
+   "do": "the reported case: Sample bands on Lawn 01 selected, the lawn itself selected, then draw freehand on the neighbouring Lawn 02",
+   "expect": "a new bed appears on Lawn 02 at once; the sample bed is untouched; no 'Keep' bar; the selection did not clip anything",
+   "ok": true,
+   "observed": {
+    "ok": true,
+    "before": [
+     {
+      "id": "bed.001",
+      "name": "Sample bands \u00b7 Lawn 01",
+      "area": 68.0706,
+      "rev": 1,
+      "parts": 2,
+      "holes": 0,
+      "lawns": [
+       "cp.mm.01"
+      ]
+     }
+    ],
+    "armed": {
+     "mode": "draw",
+     "selectedBed": "bed.001",
+     "targetOfTheShape": null
+    },
+    "liveTag": "16 m\u00b2",
+    "after": [
+     {
+      "id": "bed.001",
+      "name": "Sample bands \u00b7 Lawn 01",
+      "area": 68.0706,
+      "rev": 1,
+      "parts": 2,
+      "holes": 0,
+      "lawns": [
+       "cp.mm.01"
+      ]
+     },
+     {
+      "id": "bed.002",
+      "name": "Bed B",
+      "area": 5.8594,
+      "rev": 1,
+      "parts": 1,
+      "holes": 0,
+      "lawns": [
+       "cp.mm.02"
+      ]
+     }
+    ],
+    "message": {
+     "text": "Bed B \u00b7 5.9 m\u00b2 drawn",
+     "kind": "info",
+     "action": "Undo"
+    },
+    "selection": [
+     "cp.mm.01"
+    ],
+    "comparedWithBaseline": "docs/phase-02-1/qa/before/repro.json: there the same stroke was reported as off the plantable area and the bar offered 'Keep 76.0 m\u00b2'"
+   },
+   "seconds": 6.64
+  },
+  {
+   "n": 22,
+   "journey": "4",
+   "do": "\u2318Z, then \u21e7\u2318Z",
+   "expect": "the new bed goes and comes back",
+   "ok": true,
+   "observed": {
+    "ok": true,
+    "afterUndo": 1,
+    "afterRedo": 2
+   },
+   "seconds": 0.85
+  },
+  {
+   "n": 23,
+   "journey": "4",
+   "do": "P, four corners on Lawn 04, Enter",
+   "expect": "a polygon bed of the drawn area; the area travelled with the pointer while drawing",
+   "ok": true,
+   "observed": {
+    "ok": true,
+    "tagWhileDrawing": "34 m\u00b2",
+    "bed": {
+     "id": "bed.003",
+     "name": "Bed C",
+     "area": 34.25,
+     "rev": 1,
+     "parts": 1,
+     "holes": 0,
+     "lawns": [
+      "cp.mm.04"
+     ]
+    }
+   },
+   "seconds": 3.64
+  },
+  {
+   "n": 24,
+   "journey": "4",
+   "do": "B (brush): one stroke, a second stroke beside it, Done",
+   "expect": "the first stroke makes a new bed; the second joins that same bed (named in the banner); Done ends the session",
+   "ok": true,
+   "observed": {
+    "ok": true,
+    "afterFirstStroke": {
+     "id": "bed.004",
+     "name": "Bed D",
+     "area": 23.2534,
+     "rev": 1,
+     "parts": 1,
+     "holes": 0,
+     "lawns": [
+      "cp.mm.04"
+     ]
+    },
+    "afterSecondStroke": {
+     "id": "bed.004",
+     "name": "Bed D",
+     "area": 36.7155,
+     "rev": 2,
+     "parts": 1,
+     "holes": 0,
+     "lawns": [
+      "cp.mm.04"
+     ]
+    },
+    "stateAfterSecond": {
+     "mode": "draw",
+     "shape": "brush",
+     "session": {
+      "bedId": "bed.004",
+      "strokes": 2
+     },
+     "targetBed": "bed.004",
+     "lastDecision": {
+      "op": "union",
+      "action": "commit",
+      "why": null,
+      "areaM2": 36.71547987965855,
+      "lossShare": 0
+     },
+     "message": {
+      "text": "Bed D \u00b7 now 37 m\u00b2 (+13)",
+      "kind": "info",
+      "action": "Undo"
+     },
+     "proposal": null
+    },
+    "banner": "Painting <bed>: strokes join this bed until Done"
+   },
+   "seconds": 1.96
+  },
+  {
+   "n": 25,
+   "journey": "4",
+   "do": "Erase on the active bed, Done",
+   "expect": "only the active bed loses area",
+   "ok": true,
+   "observed": {
+    "ok": true,
+    "erased": [
+     36.7155,
+     31.1711
+    ],
+    "otherBedUntouched": true
+   },
+   "seconds": 1.18
+  },
+  {
+   "n": 26,
+   "journey": "4",
+   "do": "explicit Add (a shape at the bed's edge), then explicit Cut (a hole in its middle)",
+   "expect": "the named bed grows, then gets a hole; each mode ends after its shape and returns to the bed",
+   "ok": true,
+   "observed": {
+    "ok": true,
+    "area": [
+     34.25,
+     40.1767,
+     37.7346
+    ],
+    "holes": 1,
+    "modeAfterEach": [
+     "bed",
+     "bed"
+    ],
+    "banner": "Adding to / Cutting from <bed>"
+   },
+   "seconds": 5.38
+  },
+  {
+   "n": 27,
+   "journey": "4",
+   "do": "Split: a straight line across the bed",
+   "expect": "two beds whose areas add up to the bed before",
+   "ok": true,
+   "observed": {
+    "ok": true,
+    "parts": [
+     30.9237,
+     6.8109
+    ],
+    "sum": 37.7346,
+    "before": 37.7346
+   },
+   "seconds": 1.01
+  },
+  {
+   "n": 28,
+   "journey": "4",
+   "do": "Offset +0.5 m, then \u22120.5 m",
+   "expect": "the bed grows and shrinks; a neighbour it would meet asks first",
+   "ok": true,
+   "observed": {
+    "ok": true,
+    "area": [
+     6.8109,
+     12.3715,
+     4.7771
+    ],
+    "neighbourMet": true,
+    "nothingWrittenBeforeTheChoice": true,
+    "otherButtonsInertWhileDeciding": true
+   },
+   "seconds": 2.3
+  },
+  {
+   "n": 29,
+   "journey": "4",
+   "do": "freehand outline that crosses itself (a bow tie)",
+   "expect": "the even-odd shape is shown as it will be (two parts); nothing is repaired silently: the result is said, or asked when much would be lost",
+   "ok": true,
+   "observed": {
+    "ok": true,
+    "askedFirst": false,
+    "decision": {
+     "op": "createBed",
+     "action": "commit",
+     "why": null,
+     "areaM2": 22.036593515184492,
+     "lossShare": 0.052189428852677015
+    },
+    "bed": {
+     "id": "bed.006",
+     "name": "Bed F",
+     "area": 22.0366,
+     "rev": 1,
+     "parts": 2,
+     "holes": 0,
+     "lawns": [
+      "cp.mm.03b"
+     ]
+    },
+    "message": {
+     "text": "Bed F \u00b7 22 m\u00b2 drawn \u00b7 1.2 m\u00b2 off the lawn was left out \u00b7 the outline crossed itself: doubly enclosed parts were left open",
+     "kind": "note",
+     "action": "Undo"
+    }
+   },
+   "seconds": 3.37
+  },
+  {
+   "n": 30,
+   "journey": "4",
+   "do": "one freehand shape across the path between two lawns",
+   "expect": "one bed in two parts on the two lawns; the path is left out and that is said",
+   "ok": true,
+   "observed": {
+    "ok": true,
+    "bed": {
+     "id": "bed.007",
+     "name": "Bed G",
+     "area": 30.2898,
+     "rev": 1,
+     "parts": 2,
+     "holes": 0,
+     "lawns": [
+      "cp.mm.05",
+      "cp.mm.06"
+     ]
+    },
+    "decision": {
+     "op": "createBed",
+     "action": "confirm",
+     "why": "loss",
+     "areaM2": 30.28983284550202,
+     "lossShare": 0.37019193657909755
+    },
+    "message": {
+     "text": "Bed G \u00b7 30 m\u00b2 drawn \u00b7 18 m\u00b2 off the lawn was left out",
+     "kind": "note",
+     "action": "Undo"
+    },
+    "cornersStrictlyOnPaving": 0
+   },
+   "seconds": 2.75
+  },
+  {
+   "n": 31,
+   "journey": "4",
+   "do": "a freehand shape entirely on paving",
+   "expect": "nothing is written, no history entry, no 'Keep' button; a short reason and what to do",
+   "ok": true,
+   "observed": {
+    "ok": true,
+    "message": {
+     "text": "Nothing to plant there: the shape lies on paving or outside the lawns. Nothing was changed. Draw on a lawn.",
+     "kind": "warn",
+     "action": null
+    },
+    "history": [
+     13,
+     13
+    ],
+    "decision": {
+     "op": "createBed",
+     "action": "reject",
+     "why": "OUTSIDE_FRAMEWORK",
+     "areaM2": 0,
+     "lossShare": 1
+    }
+   },
+   "seconds": 2.14
+  },
+  {
+   "n": 32,
+   "journey": "4",
+   "do": "Add a shape that lies wholly inside the bed already (no change)",
+   "expect": "nothing is written and no history entry; the reason is said",
+   "ok": true,
+   "observed": {
+    "ok": true,
+    "message": {
+     "text": "The shape is already part of Sample bands \u00b7 Lawn 01: nothing to add.",
+     "kind": "warn",
+     "action": null
+    },
+    "decision": {
+     "op": "union",
+     "action": "reject",
+     "why": "NOTHING_ADDED",
+     "areaM2": 68.0705671193316,
+     "lossShare": 0
+    }
+   },
+   "seconds": 2.95
+  },
+  {
+   "n": 33,
+   "journey": "4",
+   "do": "a new shape over an existing bed",
+   "expect": "the overlap is shown in red and asks; nothing is written before the choice; 'Trim this shape' keeps the other bed whole; no area is counted twice",
+   "ok": true,
+   "observed": {
+    "ok": true,
+    "asked": true,
+    "nothingWrittenBeforeTheChoice": true,
+    "canvasWaitsForTheDecision": true,
+    "afterTrim": [
+     68.0706,
+     4.0355
+    ],
+    "doubleCountedM2": 2.842170943040401e-14
+   },
+   "seconds": 2.99
+  },
+  {
+   "n": 34,
+   "journey": "4",
+   "do": "Limit work to the selection, draw outside it, lift the limit, draw again",
+   "expect": "the limit is explicit and always shown; outside it nothing is drawn and the reason offers to lift it; after lifting the same shape is a bed",
+   "ok": true,
+   "observed": {
+    "ok": true,
+    "limited": [
+     "cp.mm.05"
+    ],
+    "bar": "WORKING AREA\nLawn 05 \u00b7 155 m\u00b2\nLift limit\nSELECTION\nLawn 05 \u00b7 155 m\u00b2\nFocus\nAll\nClear\nBack to site",
+    "refusedOutside": {
+     "text": "That lawn is outside the working area (Lawn 05). Nothing was drawn.",
+     "kind": "warn",
+     "action": "Lift the limit"
+    },
+    "afterLifting": 1,
+    "stateAfterLifting": {
+     "mode": "draw",
+     "workArea": null
+    },
+    "decision": {
+     "op": "createBed",
+     "action": "commit",
+     "why": null,
+     "areaM2": 6.872218031834791,
+     "lossShare": 0
+    }
+   },
+   "seconds": 6.3
+  },
+  {
+   "n": 35,
+   "journey": "4",
+   "do": "cancel in the middle: Esc with three polygon corners, Esc during a stroke, then leave the step and come back",
+   "expect": "nothing is committed by a cancelled operation and no state is left hanging",
+   "ok": true,
+   "observed": {
+    "ok": true,
+    "cornersBeforeEsc": 3,
+    "afterEsc": 0,
+    "strokeCancelledByEsc": true,
+    "beds": [
+     9,
+     9
+    ],
+    "modeAfterStepChange": "idle"
+   },
+   "seconds": 3.11
+  },
+  {
+   "n": 36,
+   "journey": "5",
+   "do": "Conditions \u203a Add what you know \u203a Describe: type a sentence and press the button",
+   "expect": "the true state is shown (AI not connected \u00b7 API pending); the button is disabled; typing creates nothing; Fill in still works",
+   "ok": true,
+   "observed": {
+    "ok": true,
+    "status": "AI not connected \u00b7 API pending",
+    "sendDisabled": true,
+    "nothingCreatedByTyping": [
+     0,
+     0
+    ],
+    "manualEntryStillThere": true,
+    "context": null
+   },
+   "seconds": 1.87
+  },
+  {
+   "n": 37,
+   "journey": "5",
+   "do": "Beds \u203a Describe: type and press Generate; then 'Load editable example'",
+   "expect": "no bed is generated; the example is a real two-band bed made by the bed engine, labelled sample \u00b7 deterministic, not AI",
+   "ok": true,
+   "observed": {
+    "ok": true,
+    "status": "AI not connected \u00b7 API pending",
+    "generateDisabled": true,
+    "bedsAfterPressingGenerate": 0,
+    "example": {
+     "bed": {
+      "id": "bed.001",
+      "name": "Sample bands \u00b7 Lawn 04",
+      "area": 153.9942,
+      "rev": 1,
+      "parts": 2,
+      "holes": 0,
+      "lawns": [
+       "cp.mm.04"
+      ]
+     },
+     "source": {
+      "author": "designer",
+      "method": "sample: edge bands (deterministic)",
+      "demo": true,
+      "note": "editable sample, not an existing UBC design"
+     },
+     "message": "Sample loaded on Lawn 04: two bands about 2 m wide, the middle left as lawn. Made by the geometry tools, not by AI. Edit it like any bed."
+    }
+   },
+   "seconds": 2.51
+  },
+  {
+   "n": 38,
+   "journey": "5",
+   "do": "edit a corner of the example by hand, then View overlay",
+   "expect": "it is an ordinary editable bed; its overlay closes on its area",
+   "ok": true,
+   "observed": {
+    "ok": true,
+    "area": [
+     153.9942,
+     154.033
+    ],
+    "overlayClosed": true,
+    "classes": [
+     [
+      "01",
+      29.4843
+     ],
+     [
+      "02",
+      52.7599
+     ],
+     [
+      "03",
+      0.0254
+     ],
+     [
+      "04",
+      30.6916
+     ],
+     [
+      "05",
+      37.1271
+     ],
+     [
+      "06",
+      3.9448
+     ]
+    ]
+   },
+   "seconds": 1.75
+  },
+  {
+   "n": 39,
+   "journey": "5",
+   "do": "fixture: recorded tool calls through the assistant tools (no model): preview, apply, apply twice, stale, wrong step, bad arguments, undo",
+   "expect": "preview writes nothing; apply is one undoable step; a used or stale proposal and a tool of another step are refused with a code",
+   "ok": true,
+   "observed": {
+    "ok": true,
+    "fixture": "tests/fixtures/assistant-tool-calls.json (recorded tool calls, not a model)",
+    "previewWroteNothing": true,
+    "applied": [
+     {
+      "bedId": "bed.002",
+      "name": "Edge bands (fixture)",
+      "areaM2": 91.2689,
+      "revision": 1
+     }
+    ],
+    "applyTwice": "NO_PROPOSAL",
+    "staleProposal": "STALE_PROPOSAL",
+    "toolOfAnotherStep": "WRONG_STEP",
+    "invalidGeometry": [
+     {
+      "code": "TOO_FEW_VERTICES",
+      "message": "polygon 1, outline: needs at least 3 corners"
+     }
+    ],
+    "unknownTool": {
+     "code": "NO_TOOL",
+     "message": "unknown tool deleteEverything"
+    },
+    "unknownArgument": {
+     "code": "BAD_ARGUMENTS",
+     "message": "buffer has no argument andAlso"
+    },
+    "undoRestores": true,
+    "llm": {
+     "connected": false,
+     "status": "API pending",
+     "note": "LLM live integration: NOT IMPLEMENTED (API pending). GP.design.assistant holds the provider state, the context and the tools a model will call."
+    }
+   },
+   "seconds": 0.32
+  },
+  {
+   "n": 40,
+   "journey": "6",
+   "do": "draw a bed, then View overlay",
+   "expect": "the same place and scale; the bed is divided by class; numbers on the drawing, rows in the panel and the computed areas agree and close on the bed",
+   "ok": true,
+   "observed": {
+    "ok": true,
+    "cameraUnchanged": true,
+    "bed": {
+     "id": "bed.001",
+     "name": "Bed A",
+     "area": 43.7663,
+     "rev": 1,
+     "parts": 1,
+     "holes": 0,
+     "lawns": [
+      "cp.mm.04"
+     ]
+    },
+    "byClass": [
+     [
+      "01",
+      "Sun < 3 h \u00b7 Open sky",
+      1.8901
+     ],
+     [
+      "02",
+      "Sun 3 \u2013 < 6 h \u00b7 Open sky",
+      41.8761
+     ]
+    ],
+    "closure": {
+     "bedAreaM2": 43.7663,
+     "fragmentAreaM2": 43.7663,
+     "differenceM2": -1.59e-07,
+     "toleranceM2": 0.001,
+     "closed": true
+    },
+    "numbersOnDrawing": [
+     "02",
+     "01"
+    ],
+    "panelRows": [
+     [
+      "01",
+      "1.89 m\u00b2"
+     ],
+     [
+      "02",
+      "41.9 m\u00b2"
+     ]
+    ]
+   },
+   "seconds": 4.53
+  },
+  {
+   "n": 41,
+   "journey": "6",
+   "do": "Axo in Overlay, then Beds and back",
+   "expect": "the same geometry on the terrain with the crowns as outlines; a view the user chose is not switched back by a step change",
+   "ok": true,
+   "observed": {
+    "ok": true,
+    "treeCrowns": "outline",
+    "viewKeptWhenChangingStep": "axo"
+   },
+   "seconds": 3.65
+  },
+  {
+   "n": 42,
+   "journey": "6",
+   "do": "change the classification, then the bed",
+   "expect": "a classification change leaves the bed's geometry alone and re-divides it; a bed change is re-divided at once and still closes",
+   "ok": true,
+   "observed": {
+    "ok": true,
+    "classesBefore": 2,
+    "afterSchemeChange": 2,
+    "bedAreaUnchangedByConditions": true,
+    "afterBedChange": [
+     56.4097,
+     true
+    ]
+   },
+   "seconds": 1.48
+  },
+  {
+   "n": 43,
+   "journey": "6",
+   "do": "Import a design file written by Phase 02 on site data 1.0",
+   "expect": "every bed and record as drawn, its own rule kept (not silently changed to the new default), overlays recomputed and closed; the user is told",
+   "ok": true,
+   "observed": {
+    "ok": true,
+    "file": "tests/fixtures/design-context-site-data-1.0.json (written by Phase 02 on site data 1.0)",
+    "beds": [
+     [
+      "bed.001",
+      "Sample bands \u00b7 west lawn",
+      74.4987
+     ],
+     [
+      "bed.002",
+      "Sample island",
+      75.3441
+     ],
+     [
+      "bed.003",
+      "Sample across the path",
+      69.5769
+     ]
+    ],
+    "schemeKept": "custom",
+    "ruleKept": [
+     {
+      "field": "sunExposure",
+      "breaks": [
+       6
+      ]
+     },
+     {
+      "field": "soilMoisture"
+     }
+    ],
+    "overlaysClose": true,
+    "message": "Design loaded: 3 beds, 1 condition record. This design was drawn on site data 1.0.0. The plantable area has grown since (site data 1.1.0): beds and condition re"
+   },
+   "seconds": 1.79
+  },
+  {
+   "n": 44,
+   "journey": "6",
+   "do": "undo the import; add a field, a record and a working-area limit; reload the page",
+   "expect": "beds, field, record, scheme and the limit come back from this browser's storage",
+   "ok": true,
+   "observed": {
+    "ok": true,
+    "beds": 1,
+    "fields": [
+     "Irrigation coverage"
+    ],
+    "workArea": [
+     "cp.mm.04",
+     "cp.mm.05"
+    ],
+    "scheme": "habitat",
+    "records": 1
+   },
+   "seconds": 3.54
+  },
+  {
+   "n": 45,
+   "journey": "6",
+   "do": "Export JSON, Reset design, Import the exported file",
+   "expect": "the file carries the Phase 02.1 blocks (classification, customFields, workingArea, lawns) beside the 0.1.0 contract; re-imported it is the same design",
+   "ok": true,
+   "observed": {
+    "ok": true,
+    "file": "main-mall-design-context-2026-11-29.json",
+    "bytes": 2695212,
+    "blocks": {
+     "schema": "str",
+     "schemaVersion": "str",
+     "apiVersion": "str",
+     "exportedAt": "str",
+     "phase": "str",
+     "site": "dict",
+     "frame": "dict",
+     "units": "dict",
+     "grid": "dict",
+     "sun": "dict",
+     "scenario": "dict",
+     "scenarios": 2,
+     "activeScenarioId": "str",
+     "extensions": 1,
+     "classification": "dict",
+     "customFields": 1,
+     "workingArea": "dict",
+     "lawns": 6,
+     "rule": "dict",
+     "classRegistry": "dict",
+     "classLegend": "dict",
+     "evidenceCatalog": "dict",
+     "framework": 7,
+     "constraints": "dict",
+     "coverage": "dict",
+     "cells": 2054,
+     "beds": 1,
+     "bedSeq": "int",
+     "overlay": "dict",
+     "toolContract": 14,
+     "notes": 3
+    },
+    "sameAfterReimport": true
+   },
+   "seconds": 2.94
+  },
+  {
+   "n": 46,
+   "journey": "7",
+   "do": "arrive with nothing stored; Continue; See the classes; Beds; Draw; one freehand loop; View overlay",
+   "expect": "from arrival to a first bed and its overlay without reading instructions: every panel is short and the next action is one visible button",
+   "ok": true,
+   "observed": {
+    "ok": true,
+    "notes": [
+     {
+      "at": "arrival",
+      "sees": "PLANTABLE AREA\n6 lawns \u00b7 1871 m\u00b2\nclick a lawn \u00b7 Shift adds \u00b7 or use the whole site\nAll\nContinue with the whole site",
+      "clicksToNextStep": 1
+     },
+     {
+      "at": "Conditions",
+      "panelWords": 91,
+      "firstLines": [
+       "CONDITIONS",
+       "Whole site",
+       "\u2013",
+       "UNDERSTAND",
+       "soil unknown",
+       "\u2013"
+      ]
+     },
+     {
+      "at": "Classification",
+      "panelWords": 100,
+      "legend": [
+       "Environmental classes Habitatpartial",
+       "Whole site",
+       "1871 m\u00b2",
+       "01",
+       "Sun < 3 h \u00b7 Open sky",
+       "117 m\u00b2",
+       "6 %",
+       "02"
+      ]
+     },
+     {
+      "at": "Beds",
+      "panelWords": 28,
+      "entries": [
+       "Draw",
+       "Use whole area",
+       "Describe"
+      ]
+     },
+     {
+      "at": "first bed",
+      "clicksFromArrival": 5,
+      "zoomPxPerM": 6.532753510617911,
+      "bed": {
+       "id": "bed.001",
+       "name": "Bed A",
+       "area": 27.8133,
+       "rev": 1,
+       "parts": 1,
+       "holes": 0,
+       "lawns": [
+        "cp.mm.03a"
+       ]
+      },
+      "message": {
+       "text": "Bed A \u00b7 28 m\u00b2 drawn",
+       "kind": "info",
+       "action": "Undo"
+      }
+     },
+     {
+      "at": "Overlay",
+      "panelWords": 68
+     }
+    ]
+   },
+   "seconds": 6.53
+  }
+ ],
+ "consoleErrors": [],
+ "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+ "gl": "ANGLE (Intel, ANGLE Metal Renderer: Intel(R) Iris(TM) Plus Graphics 650, Unspecified Version)",
+ "ok": 46,
+ "total": 46,
+ "finished": "2026-11-29 14:31:05"
+}

@@ -1,0 +1,2454 @@
+{
+ "_excerpt": {
+  "note": "EXCERPT for reading. Long lists are cut and long outlines shortened; the full file is written by the page (Tools > Files > Spatial Design output) and by this script into tools/.cache/. Source: the hypothetical demo design (assumed soil values, sample beds) on the real Main Mall site data 1.1. Nothing in it is a UBC design or a measurement of the lawns.",
+  "counts": {
+   "cells": 2054,
+   "beds": 3,
+   "zones": 10,
+   "fragments": 302,
+   "classes": 9,
+   "records": 4,
+   "fullFileBytes": 3771328
+  }
+ },
+ "schema": "planting-intelligence/spatial-design-output",
+ "schemaVersion": "1.0.0",
+ "exportedAt": "2026-11-29T12:00:00Z",
+ "producedBy": {
+  "stage": "02 Spatial Design",
+  "product": "Planting Intelligence",
+  "designContext": "generative-planting/design-context@0.1.0",
+  "designApiVersion": "0.2.0",
+  "note": "a view over the design context; the design context export of Phase 02 is unchanged and remains the file that is imported back"
+ },
+ "versions": {
+  "site": {
+   "id": "ubc-main-mall-s3-5",
+   "name": "UBC Main Mall, Sections 3-5",
+   "siteSchemaVersion": "0.2.0",
+   "dataVersion": "1.1.0",
+   "modelVersions": {
+    "data": "1.1.0",
+    "geometry": "daaa5d6faa685748",
+    "terrain": "3702ed8c22c27abe",
+    "sun": "b253bc0c5f3af340",
+    "grid": "grid.9f4eb7c4"
+   }
+  },
+  "grid": "grid.9f4eb7c4",
+  "scenario": {
+   "id": "vancouver-demo",
+   "revision": 2,
+   "kind": "demo",
+   "assumption": true
+  },
+  "classification": {
+   "scheme": "habitat",
+   "schemeLabel": "Habitat",
+   "ruleVersion": "rule.ad3cbd47",
+   "ruleRevision": 3,
+   "axes": [
+    {
+     "field": "sunExposure",
+     "label": "Sun exposure",
+     "unit": "h",
+     "limits": [
+      3,
+      6
+     ],
+     "groups": null,
+     "custom": false
+    },
+    {
+     "field": "underCrown",
+     "label": "Tree crowns",
+     "unit": null,
+     "limits": null,
+     "groups": [
+      "open",
+      "under"
+     ],
+     "custom": false
+    },
+    {
+     "field": "soilMoisture",
+     "label": "Soil moisture",
+     "unit": null,
+     "limits": null,
+     "groups": [
+      "dry",
+      "moist",
+      "wet"
+     ],
+     "custom": false
+    },
+    {
+     "field": "soilPH",
+     "label": "Soil pH",
+     "unit": null,
+     "limits": [
+      6,
+      7
+     ],
+     "groups": null,
+     "custom": false
+    },
+    {
+     "field": "custom.fld.winter_waterlogging",
+     "label": "Winter waterlogging",
+     "unit": null,
+     "limits": null,
+     "groups": [
+      "none",
+      "occasional",
+      "frequent"
+     ],
+     "custom": true
+    }
+   ]
+  },
+  "sun": {
+   "day": "summer-solstice",
+   "date": "2026-06-21",
+   "variant": "seasonal",
+   "variantMeaning": "buildings + evergreen crowns + deciduous crowns between 05-01 and 10-15: default",
+   "analysisVersion": "b253bc0c5f3af340",
+   "note": "shade includes every building in the UBC record, among them the buildings under construction at their recorded height; clear-sky geometry, not field-checked"
+  },
+  "extensions": [
+   {
+    "id": "phase-02.1",
+    "version": "1.0.0",
+    "adds": [
+     "classification",
+     "customFields",
+     "workingArea",
+     "lawns"
+    ]
+   }
+  ]
+ },
+ "frame": {
+  "name": "UBC-MM-LOCAL-2026",
+  "units": "metres",
+  "crs": "EPSG:26910",
+  "definition": "x = grid east, y = grid north of EPSG:26910 minus the origin; z = orthometric height",
+  "originEN": [
+   481560,
+   5457000
+  ],
+  "originLonLat": [
+   -123.2534605,
+   49.26548431
+  ],
+  "mallAxis": {
+   "origin": [
+    -37.333,
+    82.77
+   ],
+   "dir": [
+    0.47145724,
+    -0.88188892
+   ],
+   "bearingGridDeg": 151.871,
+   "definition": "u along Main Mall from the Agricultural Road centre line towards University Boulevard, v to the left of u (towards the Chemistry Building); u = 0 at the Agricultural Road crossing"
+  },
+  "verticalDatum": "CGVD2013"
+ },
+ "units": {
+  "length": "m",
+  "area": "m2",
+  "sunExposure": "h/day of potential direct sun (clear sky)",
+  "slope": "%",
+  "soilPH": "pH",
+  "soilDepth": "m"
+ },
+ "provenance": {
+  "raw": {
+   "environment.cells[].conditions (elevation, slope, sun, distances, crowns)": "site model: surveyed or calculated, see environment.evidenceCatalog",
+   "environment.cells[].conditions (soil) and .custom": "stated by the user in environment.records, each with scope and evidence; null where nothing was stated",
+   "beds[].geometry": "authored by the designer",
+   "lawns": "site model"
+  },
+  "derived": {
+   "environment.cells[].classId / classKey": "from the cell values by classification.rule",
+   "classes": "from the rule and the active scenario",
+   "zones": "exact intersection of bed and cells, grouped by class",
+   "fragments": "exact intersection of one bed and one cell",
+   "closure": "area check of fragments against beds"
+  },
+  "nulls": "a missing value is null (never 0, false or a default); its evidence reads \"unknown\""
+ },
+ "environment": {
+  "cellSizeM": 1,
+  "cells": [
+   {
+    "cellId": "c.47.75",
+    "col": 47,
+    "row": 75,
+    "centre": [
+     -39.529349,
+     73.091361
+    ],
+    "samplePoint": [
+     -39.529349,
+     73.091361
+    ],
+    "sampleMethod": "cell centre",
+    "areaM2": 0.465624,
+    "coverage": 0.465624,
+    "frameworkIds": [
+     "cp.mm.01"
+    ],
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": "… outline of about 1 points; first three of the first ring: [[-39.885, 72.927], [-39.638862, 72.46585], [-38.852676, 72.886145]]"
+    },
+    "classId": "05",
+    "classKey": "sunExposure:b1|underCrown:open|soilMoisture:moist|soilPH:b1|custom.fld.winter_waterlogging:unknown@rule.ad3cbd47",
+    "classLabel": "Sun 3 – < 6 h · Open sky · Moist · pH 6 – < 7 · Winter waterlogging unknown",
+    "ruleVersion": "rule.ad3cbd47",
+    "scenarioId": "vancouver-demo",
+    "custom": {
+     "fld.winter_waterlogging": null
+    },
+    "customEvidence": {
+     "fld.winter_waterlogging": "unknown"
+    },
+    "conditions": {
+     "elevationM": 89.458,
+     "slopePct": 1.03,
+     "aspectDeg": 161.4,
+     "sunHours": 4.3,
+     "soilMoisture": "moist",
+     "soilPH": 6.5,
+     "texture": "coarse: gravelly sandy loam or loamy sand",
+     "drainage": null,
+     "soilDepthM": null,
+     "compaction": null,
+     "organicMatterPct": null,
+     "distPathM": 0.025,
+     "distBuildingM": 30.341,
+     "distTreeTrunkM": 9.776,
+     "distTreeCrownM": 1.246,
+     "distFixedM": 9.239,
+     "distWaterM": 164.645,
+     "underCrownOf": []
+    },
+    "evidence": {
+     "elevation": "source",
+     "slope": "calculated",
+     "sunExposure": "calculated",
+     "proximity": "calculated",
+     "soilMoisture": "user_defined:demo.moisture",
+     "soilPH": "user_defined:demo.ph",
+     "texture": "estimated:demo.texture",
+     "drainage": "unknown",
+     "soilDepthM": "unknown",
+     "compaction": "unknown",
+     "organicMatterPct": "unknown"
+    }
+   },
+   {
+    "cellId": "c.48.75",
+    "col": 48,
+    "row": 75,
+    "centre": [
+     -39.057891,
+     72.209472
+    ],
+    "samplePoint": [
+     -39.057891,
+     72.209472
+    ],
+    "sampleMethod": "cell centre",
+    "areaM2": 0.891811,
+    "coverage": 0.891811,
+    "frameworkIds": [
+     "cp.mm.01"
+    ],
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": "… outline of about 1 points; first three of the first ring: [[-39.638862, 72.46585], [-39.167989, 71.583649], [-38.381218, 72.004256]]"
+    },
+    "classId": "05",
+    "classKey": "sunExposure:b1|underCrown:open|soilMoisture:moist|soilPH:b1|custom.fld.winter_waterlogging:unknown@rule.ad3cbd47",
+    "classLabel": "Sun 3 – < 6 h · Open sky · Moist · pH 6 – < 7 · Winter waterlogging unknown",
+    "ruleVersion": "rule.ad3cbd47",
+    "scenarioId": "vancouver-demo",
+    "custom": {
+     "fld.winter_waterlogging": null
+    },
+    "customEvidence": {
+     "fld.winter_waterlogging": "unknown"
+    },
+    "conditions": {
+     "elevationM": 89.448,
+     "slopePct": 0.71,
+     "aspectDeg": 107.8,
+     "sunHours": 4.3,
+     "soilMoisture": "moist",
+     "soilPH": 6.5,
+     "texture": "coarse: gravelly sandy loam or loamy sand",
+     "drainage": null,
+     "soilDepthM": null,
+     "compaction": null,
+     "organicMatterPct": null,
+     "distPathM": 0.392,
+     "distBuildingM": 30.064,
+     "distTreeTrunkM": 9.405,
+     "distTreeCrownM": 0.875,
+     "distFixedM": 9.551,
+     "distWaterM": 163.646,
+     "underCrownOf": []
+    },
+    "evidence": {
+     "elevation": "source",
+     "slope": "calculated",
+     "sunExposure": "calculated",
+     "proximity": "calculated",
+     "soilMoisture": "user_defined:demo.moisture",
+     "soilPH": "user_defined:demo.ph",
+     "texture": "estimated:demo.texture",
+     "drainage": "unknown",
+     "soilDepthM": "unknown",
+     "compaction": "unknown",
+     "organicMatterPct": "unknown"
+    }
+   },
+   {
+    "cellId": "c.49.75",
+    "col": 49,
+    "row": 75,
+    "centre": [
+     -38.586434,
+     71.327583
+    ],
+    "samplePoint": [
+     -38.586434,
+     71.327583
+    ],
+    "sampleMethod": "cell centre",
+    "areaM2": 0.892474,
+    "coverage": 0.892474,
+    "frameworkIds": [
+     "cp.mm.01"
+    ],
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": "… outline of about 1 points; first three of the first ring: [[-39.167989, 71.583649], [-38.697116, 70.701448], [-37.909761, 71.122367]]"
+    },
+    "classId": "05",
+    "classKey": "sunExposure:b1|underCrown:open|soilMoisture:moist|soilPH:b1|custom.fld.winter_waterlogging:unknown@rule.ad3cbd47",
+    "classLabel": "Sun 3 – < 6 h · Open sky · Moist · pH 6 – < 7 · Winter waterlogging unknown",
+    "ruleVersion": "rule.ad3cbd47",
+    "scenarioId": "vancouver-demo",
+    "custom": {
+     "fld.winter_waterlogging": null
+    },
+    "customEvidence": {
+     "fld.winter_waterlogging": "unknown"
+    },
+    "conditions": {
+     "elevationM": 89.449,
+     "slopePct": 1.07,
+     "aspectDeg": 40.9,
+     "sunHours": 3.8,
+     "soilMoisture": "moist",
+     "soilPH": 6.5,
+     "texture": "coarse: gravelly sandy loam or loamy sand",
+     "drainage": null,
+     "soilDepthM": null,
+     "compaction": null,
+     "organicMatterPct": null,
+     "distPathM": 0.392,
+     "distBuildingM": 29.819,
+     "distTreeTrunkM": 9.129,
+     "distTreeCrownM": 0.599,
+     "distFixedM": 9.954,
+     "distWaterM": 162.647,
+     "underCrownOf": []
+    },
+    "evidence": {
+     "elevation": "source",
+     "slope": "calculated",
+     "sunExposure": "calculated",
+     "proximity": "calculated",
+     "soilMoisture": "user_defined:demo.moisture",
+     "soilPH": "user_defined:demo.ph",
+     "texture": "estimated:demo.texture",
+     "drainage": "unknown",
+     "soilDepthM": "unknown",
+     "compaction": "unknown",
+     "organicMatterPct": "unknown"
+    }
+   },
+   "… 2051 more cells in the full file"
+  ],
+  "coverage": {
+   "ids": [
+    "cp.mm.01",
+    "cp.mm.02",
+    "cp.mm.03a",
+    "cp.mm.03b",
+    "cp.mm.04",
+    "cp.mm.05",
+    "cp.mm.06"
+   ],
+   "areaM2": 1870.858,
+   "cellCount": 2054,
+   "scenarioId": "vancouver-demo",
+   "layers": {
+    "soilMoisture": {
+     "label": "Moisture",
+     "knownAreaM2": 1870.858,
+     "unknownAreaM2": 0,
+     "knownFraction": 1,
+     "byEvidenceM2": {
+      "assumption": 1870.858
+     }
+    },
+    "soilPH": {
+     "label": "pH",
+     "knownAreaM2": 1870.858,
+     "unknownAreaM2": 0,
+     "knownFraction": 1,
+     "byEvidenceM2": {
+      "assumption": 1870.858
+     }
+    },
+    "soilCharacteristics.texture": {
+     "label": "Texture",
+     "knownAreaM2": 1870.858,
+     "unknownAreaM2": 0,
+     "knownFraction": 1,
+     "byEvidenceM2": {
+      "regional": 1870.858
+     }
+    },
+    "soilCharacteristics.drainage": {
+     "label": "Drainage",
+     "knownAreaM2": 0,
+     "unknownAreaM2": 1870.858,
+     "knownFraction": 0,
+     "byEvidenceM2": {}
+    },
+    "soilCharacteristics.effectiveDepthM": {
+     "label": "Soil depth",
+     "knownAreaM2": 0,
+     "unknownAreaM2": 1870.858,
+     "knownFraction": 0,
+     "byEvidenceM2": {}
+    },
+    "soilCharacteristics.compaction": {
+     "label": "Compaction",
+     "knownAreaM2": 0,
+     "unknownAreaM2": 1870.858,
+     "knownFraction": 0,
+     "byEvidenceM2": {}
+    },
+    "soilCharacteristics.organicMatterPct": {
+     "label": "Organic matter",
+     "knownAreaM2": 0,
+     "unknownAreaM2": 1870.858,
+     "knownFraction": 0,
+     "byEvidenceM2": {}
+    }
+   },
+   "custom": {
+    "fld.winter_waterlogging": {
+     "label": "Winter waterlogging",
+     "knownAreaM2": 102,
+     "unknownAreaM2": 1768.858,
+     "knownFraction": 0.0545
+    }
+   }
+  },
+  "customFields": [
+   {
+    "fieldId": "fld.winter_waterlogging",
+    "label": "Winter waterlogging",
+    "type": "category",
+    "unit": null,
+    "values": [
+     "none",
+     "occasional",
+     "frequent"
+    ],
+    "min": null,
+    "max": null,
+    "description": "standing water after rain (demo field)",
+    "temporalContext": "winter",
+    "source": "demo: defined for the demonstration",
+    "status": "user_defined",
+    "classify": true,
+    "breaks": null,
+    "createdAt": "2026-11-29T21:19:54.908Z",
+    "revision": 2,
+    "seq": 1
+   }
+  ],
+  "records": [
+   {
+    "id": "demo.texture",
+    "scenarioId": "vancouver-demo",
+    "level": "base",
+    "label": "Regional texture",
+    "values": {
+     "soilCharacteristics.texture": "coarse: gravelly sandy loam or loamy sand"
+    },
+    "extent": {
+     "ids": [
+      "all"
+     ]
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": "… outline of about 1 points; first three of the first ring: [[-19.03, 63.129], [-32.594, 59.267], [-39.885, 72.927]]"
+    },
+    "drawn": false,
+    "evidence": {
+     "kind": "regional",
+     "status": "estimated",
+     "date": "2026-11-28",
+     "source": "UBC Plants in the Landscape, \"Classifying a Site for Planting in Vancouver\" (Vancouver Soil Map, 2013): Bose-Heron soil management group",
+     "method": "regional soil group description applied uniformly",
+     "uncertainty": "regional parent material of the upland; the lawns are built and backfilled soils that were not surveyed"
+    },
+    "origin": "demo",
+    "seq": 0,
+    "areaM2": 1870.858
+   },
+   {
+    "id": "demo.ph",
+    "scenarioId": "vancouver-demo",
+    "level": "base",
+    "label": "Trial pH",
+    "values": {
+     "soilPH": 6.5
+    },
+    "extent": {
+     "ids": [
+      "all"
+     ]
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": "… outline of about 1 points; first three of the first ring: [[-19.03, 63.129], [-32.594, 59.267], [-39.885, 72.927]]"
+    },
+    "drawn": false,
+    "evidence": {
+     "kind": "assumption",
+     "status": "user_defined",
+     "date": "2026-11-28",
+     "method": "trial value for the demo scenario; no soil test exists",
+     "uncertainty": "not a regional figure and not a measurement"
+    },
+    "origin": "demo",
+    "seq": 0,
+    "areaM2": 1870.858
+   },
+   {
+    "id": "demo.moisture",
+    "scenarioId": "vancouver-demo",
+    "level": "base",
+    "label": "Trial moisture",
+    "values": {
+     "soilMoisture": "moist"
+    },
+    "extent": {
+     "ids": [
+      "all"
+     ]
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": "… outline of about 1 points; first three of the first ring: [[-19.03, 63.129], [-32.594, 59.267], [-39.885, 72.927]]"
+    },
+    "drawn": false,
+    "evidence": {
+     "kind": "assumption",
+     "status": "user_defined",
+     "date": "2026-11-28",
+     "method": "trial value for the demo scenario; no observation exists",
+     "uncertainty": "not derived from terrain, irrigation or drainage records"
+    },
+    "origin": "demo",
+    "seq": 0,
+    "areaM2": 1870.858
+   },
+   {
+    "id": "rec.001",
+    "scenarioId": "vancouver-demo",
+    "level": "user",
+    "seq": 1,
+    "values": {
+     "custom.fld.winter_waterlogging": "frequent",
+     "soilMoisture": "wet"
+    },
+    "evidence": {
+     "kind": "assumption",
+     "status": "user_defined",
+     "date": "2026-11-29",
+     "method": "a low spot placed by hand for the demonstration; nobody observed it",
+     "source": null,
+     "observedPeriod": null,
+     "uncertainty": "assumption, not an observation"
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": "… outline of about 1 points; first three of the first ring: [[2.51686, -3.649608], [4.81647, -9.223816], [9.939799, -14.98936]]"
+    },
+    "extent": null,
+    "drawn": true,
+    "note": "demo: assumed wet, waterlogged patch",
+    "origin": "manual",
+    "pointId": null,
+    "areaM2": 102.5,
+    "cellAreaM2": 102,
+    "cells": 102,
+    "createdAt": "2026-11-29T21:19:55.026Z",
+    "overrides": []
+   }
+  ],
+  "points": [],
+  "evidenceCatalog": {
+   "elevation": {
+    "status": "source",
+    "sourceId": "cov-lidar-2022",
+    "date": "2022-09-09",
+    "method": "mean of ground-class returns per 0.5 m cell of the classified point cloud (54.2 pts/m2 in the analysis square); cells without a ground return are TIN-interpolated; heights moved from CGVD28GVRD to CGVD2013 by +0.112 m (N(HT2_2010v70) - N(CGG2013a) at the site origin, NRCan grids from cdn.proj.org; constant over the square); stored to 1 mm",
+    "resolutionM": 0.5,
+    "uncertainty": "publisher states 0.081 m vertical at 95 %; the datum shift is good to a few cm; under buildings and dense canopy the ground is interpolated; acquisition 2022-09-09, later regrading not included",
+    "check": {
+     "against": "hrdem-2016",
+     "medianDifferenceOnPavingM": -0.005,
+     "medianDifferenceOnCandidateLawnsM": -0.023,
+     "groundReturnCoverageOfCandidateLawnsPct": 100
+    }
+   },
+   "slope": {
+    "status": "calculated",
+    "inputIds": [
+     "cov-lidar-2022"
+    ],
+    "resolutionM": 2,
+    "uncertainty": "read over a 3 m window of the 0.5 m terrain: micro-relief and noise of a few cm show as slope changes of about 1-2 %; under buildings the ground is interpolated and slope is not reported"
+   },
+   "sunExposure": {
+    "status": "calculated",
+    "inputIds": [
+     "ubc-buildings",
+     "cov-lidar-2022",
+     "ubc-trees"
+    ],
+    "date": "2026-11-28",
+    "method": "ray march towards the sun on a 1 m obstacle grid, 10 min steps",
+    "resolutionM": 1,
+    "uncertainty": "clear-sky geometry only; no weather, no diffuse light, crowns opaque or absent; trees without height or crown radius cast no shade; the last shaded cell has 1 m / 10 min granularity (about +/- 0.3 h); leaf-on dates are an assumption"
+   },
+   "proximity": {
+    "status": "calculated",
+    "inputIds": [
+     "ubc-landscape",
+     "ubc-buildings",
+     "ubc-trees"
+    ],
+    "uncertainty": "inherits source accuracy (metre-level for trees); a distance is not a clearance rule"
+   },
+   "soilUnknown": {
+    "status": "unknown",
+    "method": null,
+    "uncertainty": "no observation, irrigation or drainage record for these lawns has been collected"
+   },
+   "soilValues": "see scenario.records[].evidence; a cell names the record as \"<status>:<record id>\""
+  },
+  "rule": {
+   "version": "rule.ad3cbd47",
+   "revision": 3,
+   "axes": [
+    {
+     "field": "sunExposure",
+     "breaks": [
+      3,
+      6
+     ]
+    },
+    {
+     "field": "underCrown"
+    },
+    {
+     "field": "soilMoisture"
+    },
+    {
+     "field": "soilPH",
+     "breaks": [
+      6,
+      7
+     ]
+    },
+    {
+     "field": "custom.fld.winter_waterlogging"
+    }
+   ],
+   "day": "summer-solstice",
+   "variant": "seasonal",
+   "method": "deterministic rule: numeric conditions split at stated limits (a value equal to a limit belongs to the upper group), categories as stated, missing values as \"unknown\""
+  }
+ },
+ "classes": [
+  {
+   "classId": "01",
+   "classKey": "sunExposure:b0|underCrown:open|soilMoisture:wet|soilPH:b1|custom.fld.winter_waterlogging:frequent@rule.ad3cbd47",
+   "label": "Sun < 3 h · Open sky · Wet · pH 6 – < 7 · Winter waterlogging frequent",
+   "conditions": [
+    {
+     "field": "sunExposure",
+     "group": "b0",
+     "label": "Sun < 3 h",
+     "min": null,
+     "maxExclusive": 3,
+     "unknown": false
+    },
+    {
+     "field": "underCrown",
+     "group": "open",
+     "label": "Open sky",
+     "min": null,
+     "maxExclusive": null,
+     "unknown": false
+    },
+    {
+     "field": "soilMoisture",
+     "group": "wet",
+     "label": "Wet",
+     "min": null,
+     "maxExclusive": null,
+     "unknown": false
+    },
+    {
+     "field": "soilPH",
+     "group": "b1",
+     "label": "pH 6 – < 7",
+     "min": 6,
+     "maxExclusive": 7,
+     "unknown": false
+    },
+    {
+     "field": "custom.fld.winter_waterlogging",
+     "group": "frequent",
+     "label": "Winter waterlogging frequent",
+     "min": null,
+     "maxExclusive": null,
+     "unknown": false
+    }
+   ],
+   "hasUnknown": false,
+   "presentOnSite": true,
+   "siteAreaM2": 49
+  },
+  {
+   "classId": "02",
+   "classKey": "sunExposure:b1|underCrown:open|soilMoisture:wet|soilPH:b1|custom.fld.winter_waterlogging:frequent@rule.ad3cbd47",
+   "label": "Sun 3 – < 6 h · Open sky · Wet · pH 6 – < 7 · Winter waterlogging frequent",
+   "conditions": [
+    {
+     "field": "sunExposure",
+     "group": "b1",
+     "label": "Sun 3 – < 6 h",
+     "min": 3,
+     "maxExclusive": 6,
+     "unknown": false
+    },
+    {
+     "field": "underCrown",
+     "group": "open",
+     "label": "Open sky",
+     "min": null,
+     "maxExclusive": null,
+     "unknown": false
+    },
+    {
+     "field": "soilMoisture",
+     "group": "wet",
+     "label": "Wet",
+     "min": null,
+     "maxExclusive": null,
+     "unknown": false
+    },
+    {
+     "field": "soilPH",
+     "group": "b1",
+     "label": "pH 6 – < 7",
+     "min": 6,
+     "maxExclusive": 7,
+     "unknown": false
+    },
+    {
+     "field": "custom.fld.winter_waterlogging",
+     "group": "frequent",
+     "label": "Winter waterlogging frequent",
+     "min": null,
+     "maxExclusive": null,
+     "unknown": false
+    }
+   ],
+   "hasUnknown": false,
+   "presentOnSite": true,
+   "siteAreaM2": 39
+  },
+  {
+   "classId": "03",
+   "classKey": "sunExposure:b0|underCrown:under|soilMoisture:wet|soilPH:b1|custom.fld.winter_waterlogging:frequent@rule.ad3cbd47",
+   "label": "Sun < 3 h · Under crown · Wet · pH 6 – < 7 · Winter waterlogging frequent",
+   "conditions": [
+    {
+     "field": "sunExposure",
+     "group": "b0",
+     "label": "Sun < 3 h",
+     "min": null,
+     "maxExclusive": 3,
+     "unknown": false
+    },
+    {
+     "field": "underCrown",
+     "group": "under",
+     "label": "Under crown",
+     "min": null,
+     "maxExclusive": null,
+     "unknown": false
+    },
+    {
+     "field": "soilMoisture",
+     "group": "wet",
+     "label": "Wet",
+     "min": null,
+     "maxExclusive": null,
+     "unknown": false
+    },
+    {
+     "field": "soilPH",
+     "group": "b1",
+     "label": "pH 6 – < 7",
+     "min": 6,
+     "maxExclusive": 7,
+     "unknown": false
+    },
+    {
+     "field": "custom.fld.winter_waterlogging",
+     "group": "frequent",
+     "label": "Winter waterlogging frequent",
+     "min": null,
+     "maxExclusive": null,
+     "unknown": false
+    }
+   ],
+   "hasUnknown": false,
+   "presentOnSite": true,
+   "siteAreaM2": 14
+  },
+  {
+   "classId": "04",
+   "classKey": "sunExposure:b0|underCrown:open|soilMoisture:moist|soilPH:b1|custom.fld.winter_waterlogging:unknown@rule.ad3cbd47",
+   "label": "Sun < 3 h · Open sky · Moist · pH 6 – < 7 · Winter waterlogging unknown",
+   "conditions": [
+    {
+     "field": "sunExposure",
+     "group": "b0",
+     "label": "Sun < 3 h",
+     "min": null,
+     "maxExclusive": 3,
+     "unknown": false
+    },
+    {
+     "field": "underCrown",
+     "group": "open",
+     "label": "Open sky",
+     "min": null,
+     "maxExclusive": null,
+     "unknown": false
+    },
+    {
+     "field": "soilMoisture",
+     "group": "moist",
+     "label": "Moist",
+     "min": null,
+     "maxExclusive": null,
+     "unknown": false
+    },
+    {
+     "field": "soilPH",
+     "group": "b1",
+     "label": "pH 6 – < 7",
+     "min": 6,
+     "maxExclusive": 7,
+     "unknown": false
+    },
+    {
+     "field": "custom.fld.winter_waterlogging",
+     "group": "unknown",
+     "label": "Winter waterlogging unknown",
+     "min": null,
+     "maxExclusive": null,
+     "unknown": true
+    }
+   ],
+   "hasUnknown": true,
+   "presentOnSite": true,
+   "siteAreaM2": 68.3766
+  },
+  {
+   "classId": "05",
+   "classKey": "sunExposure:b1|underCrown:open|soilMoisture:moist|soilPH:b1|custom.fld.winter_waterlogging:unknown@rule.ad3cbd47",
+   "label": "Sun 3 – < 6 h · Open sky · Moist · pH 6 – < 7 · Winter waterlogging unknown",
+   "conditions": [
+    {
+     "field": "sunExposure",
+     "group": "b1",
+     "label": "Sun 3 – < 6 h",
+     "min": 3,
+     "maxExclusive": 6,
+     "unknown": false
+    },
+    {
+     "field": "underCrown",
+     "group": "open",
+     "label": "Open sky",
+     "min": null,
+     "maxExclusive": null,
+     "unknown": false
+    },
+    {
+     "field": "soilMoisture",
+     "group": "moist",
+     "label": "Moist",
+     "min": null,
+     "maxExclusive": null,
+     "unknown": false
+    },
+    {
+     "field": "soilPH",
+     "group": "b1",
+     "label": "pH 6 – < 7",
+     "min": 6,
+     "maxExclusive": 7,
+     "unknown": false
+    },
+    {
+     "field": "custom.fld.winter_waterlogging",
+     "group": "unknown",
+     "label": "Winter waterlogging unknown",
+     "min": null,
+     "maxExclusive": null,
+     "unknown": true
+    }
+   ],
+   "hasUnknown": true,
+   "presentOnSite": true,
+   "siteAreaM2": 855.9649
+  },
+  {
+   "classId": "06",
+   "classKey": "sunExposure:b2|underCrown:open|soilMoisture:moist|soilPH:b1|custom.fld.winter_waterlogging:unknown@rule.ad3cbd47",
+   "label": "Sun ≥ 6 h · Open sky · Moist · pH 6 – < 7 · Winter waterlogging unknown",
+   "conditions": [
+    {
+     "field": "sunExposure",
+     "group": "b2",
+     "label": "Sun ≥ 6 h",
+     "min": 6,
+     "maxExclusive": null,
+     "unknown": false
+    },
+    {
+     "field": "underCrown",
+     "group": "open",
+     "label": "Open sky",
+     "min": null,
+     "maxExclusive": null,
+     "unknown": false
+    },
+    {
+     "field": "soilMoisture",
+     "group": "moist",
+     "label": "Moist",
+     "min": null,
+     "maxExclusive": null,
+     "unknown": false
+    },
+    {
+     "field": "soilPH",
+     "group": "b1",
+     "label": "pH 6 – < 7",
+     "min": 6,
+     "maxExclusive": 7,
+     "unknown": false
+    },
+    {
+     "field": "custom.fld.winter_waterlogging",
+     "group": "unknown",
+     "label": "Winter waterlogging unknown",
+     "min": null,
+     "maxExclusive": null,
+     "unknown": true
+    }
+   ],
+   "hasUnknown": true,
+   "presentOnSite": true,
+   "siteAreaM2": 633.4509
+  },
+  {
+   "classId": "07",
+   "classKey": "sunExposure:b0|underCrown:under|soilMoisture:moist|soilPH:b1|custom.fld.winter_waterlogging:unknown@rule.ad3cbd47",
+   "label": "Sun < 3 h · Under crown · Moist · pH 6 – < 7 · Winter waterlogging unknown",
+   "conditions": [
+    {
+     "field": "sunExposure",
+     "group": "b0",
+     "label": "Sun < 3 h",
+     "min": null,
+     "maxExclusive": 3,
+     "unknown": false
+    },
+    {
+     "field": "underCrown",
+     "group": "under",
+     "label": "Under crown",
+     "min": null,
+     "maxExclusive": null,
+     "unknown": false
+    },
+    {
+     "field": "soilMoisture",
+     "group": "moist",
+     "label": "Moist",
+     "min": null,
+     "maxExclusive": null,
+     "unknown": false
+    },
+    {
+     "field": "soilPH",
+     "group": "b1",
+     "label": "pH 6 – < 7",
+     "min": 6,
+     "maxExclusive": 7,
+     "unknown": false
+    },
+    {
+     "field": "custom.fld.winter_waterlogging",
+     "group": "unknown",
+     "label": "Winter waterlogging unknown",
+     "min": null,
+     "maxExclusive": null,
+     "unknown": true
+    }
+   ],
+   "hasUnknown": true,
+   "presentOnSite": true,
+   "siteAreaM2": 28.8066
+  },
+  {
+   "classId": "08",
+   "classKey": "sunExposure:b1|underCrown:under|soilMoisture:moist|soilPH:b1|custom.fld.winter_waterlogging:unknown@rule.ad3cbd47",
+   "label": "Sun 3 – < 6 h · Under crown · Moist · pH 6 – < 7 · Winter waterlogging unknown",
+   "conditions": [
+    {
+     "field": "sunExposure",
+     "group": "b1",
+     "label": "Sun 3 – < 6 h",
+     "min": 3,
+     "maxExclusive": 6,
+     "unknown": false
+    },
+    {
+     "field": "underCrown",
+     "group": "under",
+     "label": "Under crown",
+     "min": null,
+     "maxExclusive": null,
+     "unknown": false
+    },
+    {
+     "field": "soilMoisture",
+     "group": "moist",
+     "label": "Moist",
+     "min": null,
+     "maxExclusive": null,
+     "unknown": false
+    },
+    {
+     "field": "soilPH",
+     "group": "b1",
+     "label": "pH 6 – < 7",
+     "min": 6,
+     "maxExclusive": 7,
+     "unknown": false
+    },
+    {
+     "field": "custom.fld.winter_waterlogging",
+     "group": "unknown",
+     "label": "Winter waterlogging unknown",
+     "min": null,
+     "maxExclusive": null,
+     "unknown": true
+    }
+   ],
+   "hasUnknown": true,
+   "presentOnSite": true,
+   "siteAreaM2": 168.3755
+  },
+  {
+   "classId": "09",
+   "classKey": "sunExposure:b2|underCrown:under|soilMoisture:moist|soilPH:b1|custom.fld.winter_waterlogging:unknown@rule.ad3cbd47",
+   "label": "Sun ≥ 6 h · Under crown · Moist · pH 6 – < 7 · Winter waterlogging unknown",
+   "conditions": [
+    {
+     "field": "sunExposure",
+     "group": "b2",
+     "label": "Sun ≥ 6 h",
+     "min": 6,
+     "maxExclusive": null,
+     "unknown": false
+    },
+    {
+     "field": "underCrown",
+     "group": "under",
+     "label": "Under crown",
+     "min": null,
+     "maxExclusive": null,
+     "unknown": false
+    },
+    {
+     "field": "soilMoisture",
+     "group": "moist",
+     "label": "Moist",
+     "min": null,
+     "maxExclusive": null,
+     "unknown": false
+    },
+    {
+     "field": "soilPH",
+     "group": "b1",
+     "label": "pH 6 – < 7",
+     "min": 6,
+     "maxExclusive": 7,
+     "unknown": false
+    },
+    {
+     "field": "custom.fld.winter_waterlogging",
+     "group": "unknown",
+     "label": "Winter waterlogging unknown",
+     "min": null,
+     "maxExclusive": null,
+     "unknown": true
+    }
+   ],
+   "hasUnknown": true,
+   "presentOnSite": true,
+   "siteAreaM2": 13.8835
+  }
+ ],
+ "classNote": "classId is a short alias that is stable for one rule and scenario; classKey (group keys @ rule version) is the identity. A class is not a suitability rating and not a planting mix.",
+ "lawns": [
+  {
+   "lawnId": "lawn.mm.01",
+   "ids": [
+    "cp.mm.01"
+   ],
+   "areaM2": 233.972,
+   "sectionIds": [
+    "section.3"
+   ],
+   "name": "Lawn 01"
+  },
+  {
+   "lawnId": "lawn.mm.02",
+   "ids": [
+    "cp.mm.02"
+   ],
+   "areaM2": 103.57,
+   "sectionIds": [
+    "section.3"
+   ],
+   "name": "Lawn 02"
+  },
+  {
+   "lawnId": "lawn.mm.03",
+   "ids": [
+    "cp.mm.03a",
+    "cp.mm.03b"
+   ],
+   "areaM2": 531.207,
+   "sectionIds": [
+    "section.3",
+    "section.4"
+   ],
+   "name": "Lawn 03"
+  },
+  {
+   "lawnId": "lawn.mm.04",
+   "ids": [
+    "cp.mm.04"
+   ],
+   "areaM2": 532.067,
+   "sectionIds": [
+    "section.4"
+   ],
+   "name": "Lawn 04"
+  },
+  {
+   "lawnId": "lawn.mm.05",
+   "ids": [
+    "cp.mm.05"
+   ],
+   "areaM2": 154.917,
+   "sectionIds": [
+    "section.4"
+   ],
+   "name": "Lawn 05"
+  },
+  {
+   "lawnId": "lawn.mm.06",
+   "ids": [
+    "cp.mm.06"
+   ],
+   "areaM2": 315.124,
+   "sectionIds": [
+    "section.5"
+   ],
+   "name": "Lawn 06"
+  }
+ ],
+ "framework": [
+  {
+   "id": "cp.mm.01",
+   "sectionId": "section.3",
+   "lawnId": "lawn.mm.01",
+   "areaM2": 233.972,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": "… outline of about 1 points; first three of the first ring: [[-19.03, 63.129], [-32.594, 59.267], [-39.885, 72.927]]"
+   },
+   "cellCount": 253
+  },
+  {
+   "id": "cp.mm.02",
+   "sectionId": "section.3",
+   "lawnId": "lawn.mm.02",
+   "areaM2": 103.57,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": "… outline of about 1 points; first three of the first ring: [[-23.58, 42.344], [-31.52, 57.175], [-19.319, 60.473]]"
+   },
+   "cellCount": 126
+  },
+  "… 5 more framework pieces in the full file"
+ ],
+ "beds": [
+  {
+   "bedId": "bed.001",
+   "name": "Sample bands · Lawn 03",
+   "revision": 1,
+   "areaM2": 68.9606,
+   "frameworkIds": [
+    "cp.mm.03b"
+   ],
+   "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": "… outline of about 1 points; first three of the first ring: [[-13.66, 24.264], [-13.423, 23.819], [-8.893, 15.313]]"
+   },
+   "source": {
+    "author": "designer",
+    "method": "sample: edge bands (deterministic)",
+    "demo": true,
+    "note": "editable sample, not an existing UBC design"
+   },
+   "createdAt": "2026-11-29T21:19:55.200Z",
+   "updatedAt": "2026-11-29T21:19:55.200Z"
+  },
+  {
+   "bedId": "bed.002",
+   "name": "Sample island",
+   "revision": 2,
+   "areaM2": 75.3441,
+   "frameworkIds": [
+    "cp.mm.04"
+   ],
+   "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": "… outline of about 1 points; first three of the first ring: [[5.204803, -3.508694], [5.270178, -4.426742], [5.379462, -4.937539]]"
+   },
+   "source": {
+    "author": "designer",
+    "method": "sample: free curve",
+    "demo": true,
+    "note": "editable sample, not an existing UBC design"
+   },
+   "createdAt": "2026-11-29T21:19:55.212Z",
+   "updatedAt": "2026-11-29T21:19:55.223Z"
+  },
+  {
+   "bedId": "bed.003",
+   "name": "Sample across the path",
+   "revision": 1,
+   "areaM2": 69.5769,
+   "frameworkIds": [
+    "cp.mm.04",
+    "cp.mm.05"
+   ],
+   "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": "… outline of about 1 points; first three of the first ring: [[14.298267, -20.596833], [18.334398, -26.575587], [22.555423, -22.635827]]"
+   },
+   "source": {
+    "author": "designer",
+    "method": "sample: polygon",
+    "demo": true,
+    "note": "editable sample, not an existing UBC design"
+   },
+   "createdAt": "2026-11-29T21:19:55.232Z",
+   "updatedAt": "2026-11-29T21:19:55.232Z"
+  }
+ ],
+ "zones": [
+  {
+   "zoneId": "bed.001/sunExposure:b1|underCrown:open|soilMoisture:moist|soilPH:b1|custom.fld.winter_waterlogging:unknown@rule.ad3cbd47",
+   "bedId": "bed.001",
+   "bedRevision": 1,
+   "classId": "05",
+   "classKey": "sunExposure:b1|underCrown:open|soilMoisture:moist|soilPH:b1|custom.fld.winter_waterlogging:unknown@rule.ad3cbd47",
+   "label": "Sun 3 – < 6 h · Open sky · Moist · pH 6 – < 7 · Winter waterlogging unknown",
+   "hasUnknown": true,
+   "areaM2": 17.2232,
+   "shareOfBed": 0.2498,
+   "contiguousParts": 4,
+   "parts": [
+    {
+     "areaM2": 11.0627,
+     "labelPoint": [
+      -12.172,
+      23.811
+     ]
+    },
+    {
+     "areaM2": 2.6961,
+     "labelPoint": [
+      -2.69,
+      29.412
+     ]
+    },
+    {
+     "areaM2": 0.2043,
+     "labelPoint": [
+      -8.285,
+      15.31
+     ]
+    },
+    {
+     "areaM2": 3.2601,
+     "labelPoint": [
+      4.851,
+      15.305
+     ]
+    }
+   ],
+   "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": "… outline of about 1 points; first three of the first ring: [[-13.66, 24.264], [-13.423, 23.819], [-11.195276, 19.635994]]"
+   },
+   "fragmentIds": [
+    "bed.001:c.102.75",
+    "bed.001:c.103.75",
+    "bed.001:c.104.75",
+    "bed.001:c.105.75",
+    "… 28 more fragment ids in the full file"
+   ],
+   "conditions": {
+    "areaM2": 17.2232,
+    "numeric": {
+     "elevation": {
+      "unit": "m",
+      "mean": 90.152,
+      "min": 90.051,
+      "max": 90.351,
+      "knownAreaM2": 17.2232,
+      "unknownAreaM2": 0,
+      "knownFraction": 1
+     },
+     "slope": {
+      "unit": "%",
+      "mean": 3.255,
+      "min": 0.64,
+      "max": 4.9,
+      "knownAreaM2": 17.2232,
+      "unknownAreaM2": 0,
+      "knownFraction": 1
+     },
+     "sunExposure": {
+      "unit": "h/day",
+      "mean": 4.948,
+      "min": 3.8,
+      "max": 5.8,
+      "knownAreaM2": 17.2232,
+      "unknownAreaM2": 0,
+      "knownFraction": 1
+     },
+     "soilPH": {
+      "unit": "pH",
+      "mean": 6.5,
+      "min": 6.5,
+      "max": 6.5,
+      "knownAreaM2": 17.2232,
+      "unknownAreaM2": 0,
+      "knownFraction": 1
+     },
+     "soilCharacteristics.effectiveDepthM": {
+      "unit": "m",
+      "mean": null,
+      "min": null,
+      "max": null,
+      "knownAreaM2": 0,
+      "unknownAreaM2": 17.2232,
+      "knownFraction": 0
+     },
+     "proximity.path": {
+      "unit": "m",
+      "mean": 1.114,
+      "min": 0.187,
+      "max": 2.358,
+      "knownAreaM2": 17.2232,
+      "unknownAreaM2": 0,
+      "knownFraction": 1
+     },
+     "proximity.building": {
+      "unit": "m",
+      "mean": 25.232,
+      "min": 20.34,
+      "max": 34.014,
+      "knownAreaM2": 17.2232,
+      "unknownAreaM2": 0,
+      "knownFraction": 1
+     },
+     "proximity.treeCrown": {
+      "unit": "m",
+      "mean": 2.528,
+      "min": 0.203,
+      "max": 5.771,
+      "knownAreaM2": 17.2232,
+      "unknownAreaM2": 0,
+      "knownFraction": 1
+     }
+    },
+    "category": {
+     "soilMoisture": {
+      "valuesByAreaM2": {
+       "moist": 17.2232
+      },
+      "knownAreaM2": 17.2232,
+      "unknownAreaM2": 0,
+      "knownFraction": 1
+     },
+     "soilCharacteristics.texture": {
+      "valuesByAreaM2": {
+       "coarse: gravelly sandy loam or loamy sand": 17.2232
+      },
+      "knownAreaM2": 17.2232,
+      "unknownAreaM2": 0,
+      "knownFraction": 1
+     },
+     "soilCharacteristics.drainage": {
+      "valuesByAreaM2": {},
+      "knownAreaM2": 0,
+      "unknownAreaM2": 17.2232,
+      "knownFraction": 0
+     }
+    },
+    "underCrownAreaM2": 0
+   }
+  },
+  {
+   "zoneId": "bed.001/sunExposure:b2|underCrown:open|soilMoisture:moist|soilPH:b1|custom.fld.winter_waterlogging:unknown@rule.ad3cbd47",
+   "bedId": "bed.001",
+   "bedRevision": 1,
+   "classId": "06",
+   "classKey": "sunExposure:b2|underCrown:open|soilMoisture:moist|soilPH:b1|custom.fld.winter_waterlogging:unknown@rule.ad3cbd47",
+   "label": "Sun ≥ 6 h · Open sky · Moist · pH 6 – < 7 · Winter waterlogging unknown",
+   "hasUnknown": true,
+   "areaM2": 9.4269,
+   "shareOfBed": 0.1367,
+   "contiguousParts": 1,
+   "parts": [
+    {
+     "areaM2": 9.4269,
+     "labelPoint": [
+      -8.47,
+      16.422
+     ]
+    }
+   ],
+   "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": "… outline of about 1 points; first three of the first ring: [[-11.195276, 19.635994], [-8.893, 15.313], [-8.758785, 15.268892]]"
+   },
+   "fragmentIds": [
+    "bed.001:c.108.75",
+    "bed.001:c.109.75",
+    "bed.001:c.110.75",
+    "bed.001:c.111.75",
+    "… 12 more fragment ids in the full file"
+   ],
+   "conditions": {
+    "areaM2": 9.4269,
+    "numeric": {
+     "elevation": {
+      "unit": "m",
+      "mean": 90.201,
+      "min": 90.134,
+      "max": 90.283,
+      "knownAreaM2": 9.4269,
+      "unknownAreaM2": 0,
+      "knownFraction": 1
+     },
+     "slope": {
+      "unit": "%",
+      "mean": 2.415,
+      "min": 1.32,
+      "max": 3.78,
+      "knownAreaM2": 9.4269,
+      "unknownAreaM2": 0,
+      "knownFraction": 1
+     },
+     "sunExposure": {
+      "unit": "h/day",
+      "mean": 6.664,
+      "min": 6,
+      "max": 7.2,
+      "knownAreaM2": 9.4269,
+      "unknownAreaM2": 0,
+      "knownFraction": 1
+     },
+     "soilPH": {
+      "unit": "pH",
+      "mean": 6.5,
+      "min": 6.5,
+      "max": 6.5,
+      "knownAreaM2": 9.4269,
+      "unknownAreaM2": 0,
+      "knownFraction": 1
+     },
+     "soilCharacteristics.effectiveDepthM": {
+      "unit": "m",
+      "mean": null,
+      "min": null,
+      "max": null,
+      "knownAreaM2": 0,
+      "unknownAreaM2": 9.4269,
+      "knownFraction": 0
+     },
+     "proximity.path": {
+      "unit": "m",
+      "mean": 0.699,
+      "min": 0.2,
+      "max": 2.22,
+      "knownAreaM2": 9.4269,
+      "unknownAreaM2": 0,
+      "knownFraction": 1
+     },
+     "proximity.building": {
+      "unit": "m",
+      "mean": 22.628,
+      "min": 20.97,
+      "max": 25.519,
+      "knownAreaM2": 9.4269,
+      "unknownAreaM2": 0,
+      "knownFraction": 1
+     },
+     "proximity.treeCrown": {
+      "unit": "m",
+      "mean": 6.3,
+      "min": 4.944,
+      "max": 7.871,
+      "knownAreaM2": 9.4269,
+      "unknownAreaM2": 0,
+      "knownFraction": 1
+     }
+    },
+    "category": {
+     "soilMoisture": {
+      "valuesByAreaM2": {
+       "moist": 9.4269
+      },
+      "knownAreaM2": 9.4269,
+      "unknownAreaM2": 0,
+      "knownFraction": 1
+     },
+     "soilCharacteristics.texture": {
+      "valuesByAreaM2": {
+       "coarse: gravelly sandy loam or loamy sand": 9.4269
+      },
+      "knownAreaM2": 9.4269,
+      "unknownAreaM2": 0,
+      "knownFraction": 1
+     },
+     "soilCharacteristics.drainage": {
+      "valuesByAreaM2": {},
+      "knownAreaM2": 0,
+      "unknownAreaM2": 9.4269,
+      "knownFraction": 0
+     }
+    },
+    "underCrownAreaM2": 0
+   }
+  },
+  {
+   "zoneId": "bed.001/sunExposure:b1|underCrown:under|soilMoisture:moist|soilPH:b1|custom.fld.winter_waterlogging:unknown@rule.ad3cbd47",
+   "bedId": "bed.001",
+   "bedRevision": 1,
+   "classId": "08",
+   "classKey": "sunExposure:b1|underCrown:under|soilMoisture:moist|soilPH:b1|custom.fld.winter_waterlogging:unknown@rule.ad3cbd47",
+   "label": "Sun 3 – < 6 h · Under crown · Moist · pH 6 – < 7 · Winter waterlogging unknown",
+   "hasUnknown": true,
+   "areaM2": 37.5565,
+   "shareOfBed": 0.5446,
+   "contiguousParts": 1,
+   "parts": [
+    {
+     "areaM2": 37.5565,
+     "labelPoint": [
+      -0.733,
+      26.262
+     ]
+    }
+   ],
+   "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": "… outline of about 1 points; first three of the first ring: [[-2.33986, 30.039741], [-1.868403, 29.157853], [-2.750292, 28.686395]]"
+   },
+   "fragmentIds": [
+    "bed.001:c.106.86",
+    "bed.001:c.107.86",
+    "bed.001:c.108.86",
+    "bed.001:c.109.86",
+    "… 42 more fragment ids in the full file"
+   ],
+   "conditions": {
+    "areaM2": 37.5565,
+    "numeric": {
+     "elevation": {
+      "unit": "m",
+      "mean": 90.188,
+      "min": 90.065,
+      "max": 90.349,
+      "knownAreaM2": 37.5565,
+      "unknownAreaM2": 0,
+      "knownFraction": 1
+     },
+     "slope": {
+      "unit": "%",
+      "mean": 2.839,
+      "min": 0.6,
+      "max": 5.9,
+      "knownAreaM2": 37.5565,
+      "unknownAreaM2": 0,
+      "knownFraction": 1
+     },
+     "sunExposure": {
+      "unit": "h/day",
+      "mean": 4.658,
+      "min": 3.5,
+      "max": 5.8,
+      "knownAreaM2": 37.5565,
+      "unknownAreaM2": 0,
+      "knownFraction": 1
+     },
+     "soilPH": {
+      "unit": "pH",
+      "mean": 6.5,
+      "min": 6.5,
+      "max": 6.5,
+      "knownAreaM2": 37.5565,
+      "unknownAreaM2": 0,
+      "knownFraction": 1
+     },
+     "soilCharacteristics.effectiveDepthM": {
+      "unit": "m",
+      "mean": null,
+      "min": null,
+      "max": null,
+      "knownAreaM2": 0,
+      "unknownAreaM2": 37.5565,
+      "knownFraction": 0
+     },
+     "proximity.path": {
+      "unit": "m",
+      "mean": 0.919,
+      "min": 0.348,
+      "max": 2.379,
+      "knownAreaM2": 37.5565,
+      "unknownAreaM2": 0,
+      "knownFraction": 1
+     },
+     "proximity.building": {
+      "unit": "m",
+      "mean": 31.955,
+      "min": 31.105,
+      "max": 33.017,
+      "knownAreaM2": 37.5565,
+      "unknownAreaM2": 0,
+      "knownFraction": 1
+     },
+     "proximity.treeCrown": {
+      "unit": "m",
+      "mean": 0,
+      "min": 0,
+      "max": 0,
+      "knownAreaM2": 37.5565,
+      "unknownAreaM2": 0,
+      "knownFraction": 1
+     }
+    },
+    "category": {
+     "soilMoisture": {
+      "valuesByAreaM2": {
+       "moist": 37.5565
+      },
+      "knownAreaM2": 37.5565,
+      "unknownAreaM2": 0,
+      "knownFraction": 1
+     },
+     "soilCharacteristics.texture": {
+      "valuesByAreaM2": {
+       "coarse: gravelly sandy loam or loamy sand": 37.5565
+      },
+      "knownAreaM2": 37.5565,
+      "unknownAreaM2": 0,
+      "knownFraction": 1
+     },
+     "soilCharacteristics.drainage": {
+      "valuesByAreaM2": {},
+      "knownAreaM2": 0,
+      "unknownAreaM2": 37.5565,
+      "knownFraction": 0
+     }
+    },
+    "underCrownAreaM2": 37.5565
+   }
+  },
+  {
+   "zoneId": "bed.001/sunExposure:b2|underCrown:under|soilMoisture:moist|soilPH:b1|custom.fld.winter_waterlogging:unknown@rule.ad3cbd47",
+   "bedId": "bed.001",
+   "bedRevision": 1,
+   "classId": "09",
+   "classKey": "sunExposure:b2|underCrown:under|soilMoisture:moist|soilPH:b1|custom.fld.winter_waterlogging:unknown@rule.ad3cbd47",
+   "label": "Sun ≥ 6 h · Under crown · Moist · pH 6 – < 7 · Winter waterlogging unknown",
+   "hasUnknown": true,
+   "areaM2": 4.7539,
+   "shareOfBed": 0.0689,
+   "contiguousParts": 1,
+   "parts": [
+    {
+     "areaM2": 4.7539,
+     "labelPoint": [
+      7.301,
+      10.659
+     ]
+    }
+   ],
+   "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": "… outline of about 1 points; first three of the first ring: [[5.22254, 12.537932], [5.322872, 12.300603], [5.794329, 11.418714]]"
+   },
+   "fragmentIds": [
+    "bed.001:c.122.86",
+    "bed.001:c.123.86",
+    "bed.001:c.124.86",
+    "bed.001:c.125.86",
+    "… 6 more fragment ids in the full file"
+   ],
+   "conditions": {
+    "areaM2": 4.7539,
+    "numeric": {
+     "elevation": {
+      "unit": "m",
+      "mean": 90.379,
+      "min": 90.337,
+      "max": 90.414,
+      "knownAreaM2": 4.7539,
+      "unknownAreaM2": 0,
+      "knownFraction": 1
+     },
+     "slope": {
+      "unit": "%",
+      "mean": 4.16,
+      "min": 1.5,
+      "max": 5.77,
+      "knownAreaM2": 4.7539,
+      "unknownAreaM2": 0,
+      "knownFraction": 1
+     },
+     "sunExposure": {
+      "unit": "h/day",
+      "mean": 6.505,
+      "min": 6.2,
+      "max": 6.8,
+      "knownAreaM2": 4.7539,
+      "unknownAreaM2": 0,
+      "knownFraction": 1
+     },
+     "soilPH": {
+      "unit": "pH",
+      "mean": 6.5,
+      "min": 6.5,
+      "max": 6.5,
+      "knownAreaM2": 4.7539,
+      "unknownAreaM2": 0,
+      "knownFraction": 1
+     },
+     "soilCharacteristics.effectiveDepthM": {
+      "unit": "m",
+      "mean": null,
+      "min": null,
+      "max": null,
+      "knownAreaM2": 0,
+      "unknownAreaM2": 4.7539,
+      "knownFraction": 0
+     },
+     "proximity.path": {
+      "unit": "m",
+      "mean": 0.57,
+      "min": 0.029,
+      "max": 1.485,
+      "knownAreaM2": 4.7539,
+      "unknownAreaM2": 0,
+      "knownFraction": 1
+     },
+     "proximity.building": {
+      "unit": "m",
+      "mean": 33.049,
+      "min": 31.682,
+      "max": 34.005,
+      "knownAreaM2": 4.7539,
+      "unknownAreaM2": 0,
+      "knownFraction": 1
+     },
+     "proximity.treeCrown": {
+      "unit": "m",
+      "mean": 0,
+      "min": 0,
+      "max": 0,
+      "knownAreaM2": 4.7539,
+      "unknownAreaM2": 0,
+      "knownFraction": 1
+     }
+    },
+    "category": {
+     "soilMoisture": {
+      "valuesByAreaM2": {
+       "moist": 4.7539
+      },
+      "knownAreaM2": 4.7539,
+      "unknownAreaM2": 0,
+      "knownFraction": 1
+     },
+     "soilCharacteristics.texture": {
+      "valuesByAreaM2": {
+       "coarse: gravelly sandy loam or loamy sand": 4.7539
+      },
+      "knownAreaM2": 4.7539,
+      "unknownAreaM2": 0,
+      "knownFraction": 1
+     },
+     "soilCharacteristics.drainage": {
+      "valuesByAreaM2": {},
+      "knownAreaM2": 0,
+      "unknownAreaM2": 4.7539,
+      "knownFraction": 0
+     }
+    },
+    "underCrownAreaM2": 4.7539
+   }
+  },
+  {
+   "zoneId": "bed.002/sunExposure:b0|underCrown:open|soilMoisture:wet|soilPH:b1|custom.fld.winter_waterlogging:frequent@rule.ad3cbd47",
+   "bedId": "bed.002",
+   "bedRevision": 2,
+   "classId": "01",
+   "classKey": "sunExposure:b0|underCrown:open|soilMoisture:wet|soilPH:b1|custom.fld.winter_waterlogging:frequent@rule.ad3cbd47",
+   "label": "Sun < 3 h · Open sky · Wet · pH 6 – < 7 · Winter waterlogging frequent",
+   "hasUnknown": false,
+   "areaM2": 32.6857,
+   "shareOfBed": 0.4338,
+   "contiguousParts": 2,
+   "parts": [
+    {
+     "areaM2": 31.6857,
+     "labelPoint": [
+      8.085,
+      -5.211
+     ]
+    },
+    {
+     "areaM2": 1,
+     "labelPoint": [
+      11.432,
+      -7.388
+     ]
+    }
+   ],
+   "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": "… outline of about 1 points; first three of the first ring: [[6.051952, -1.943819], [5.829712, -2.074445], [5.465381, -2.487834]]"
+   },
+   "fragmentIds": [
+    "bed.002:c.135.78",
+    "bed.002:c.136.78",
+    "bed.002:c.137.78",
+    "bed.002:c.138.78",
+    "… 34 more fragment ids in the full file"
+   ],
+   "conditions": {
+    "areaM2": 32.6857,
+    "numeric": {
+     "elevation": {
+      "unit": "m",
+      "mean": 90.636,
+      "min": 90.568,
+      "max": 90.693,
+      "knownAreaM2": 32.6857,
+      "unknownAreaM2": 0,
+      "knownFraction": 1
+     },
+     "slope": {
+      "unit": "%",
+      "mean": 1.973,
+      "min": 0.65,
+      "max": 5.56,
+      "knownAreaM2": 32.6857,
+      "unknownAreaM2": 0,
+      "knownFraction": 1
+     },
+     "sunExposure": {
+      "unit": "h/day",
+      "mean": 2.403,
+      "min": 1.7,
+      "max": 2.8,
+      "knownAreaM2": 32.6857,
+      "unknownAreaM2": 0,
+      "knownFraction": 1
+     },
+     "soilPH": {
+      "unit": "pH",
+      "mean": 6.5,
+      "min": 6.5,
+      "max": 6.5,
+      "knownAreaM2": 32.6857,
+      "unknownAreaM2": 0,
+      "knownFraction": 1
+     },
+     "soilCharacteristics.effectiveDepthM": {
+      "unit": "m",
+      "mean": null,
+      "min": null,
+      "max": null,
+      "knownAreaM2": 0,
+      "unknownAreaM2": 32.6857,
+      "knownFraction": 0
+     },
+     "proximity.path": {
+      "unit": "m",
+      "mean": 5.155,
+      "min": 3.375,
+      "max": 6.377,
+      "knownAreaM2": 32.6857,
+      "unknownAreaM2": 0,
+      "knownFraction": 1
+     },
+     "proximity.building": {
+      "unit": "m",
+      "mean": 28.631,
+      "min": 26.434,
+      "max": 31.444,
+      "knownAreaM2": 32.6857,
+      "unknownAreaM2": 0,
+      "knownFraction": 1
+     },
+     "proximity.treeCrown": {
+      "unit": "m",
+      "mean": 2.392,
+      "min": 0.615,
+      "max": 4.174,
+      "knownAreaM2": 32.6857,
+      "unknownAreaM2": 0,
+      "knownFraction": 1
+     }
+    },
+    "category": {
+     "soilMoisture": {
+      "valuesByAreaM2": {
+       "wet": 32.6857
+      },
+      "knownAreaM2": 32.6857,
+      "unknownAreaM2": 0,
+      "knownFraction": 1
+     },
+     "soilCharacteristics.texture": {
+      "valuesByAreaM2": {
+       "coarse: gravelly sandy loam or loamy sand": 32.6857
+      },
+      "knownAreaM2": 32.6857,
+      "unknownAreaM2": 0,
+      "knownFraction": 1
+     },
+     "soilCharacteristics.drainage": {
+      "valuesByAreaM2": {},
+      "knownAreaM2": 0,
+      "unknownAreaM2": 32.6857,
+      "knownFraction": 0
+     }
+    },
+    "underCrownAreaM2": 0
+   }
+  },
+  "… 5 more zones in the full file"
+ ],
+ "fragments": [
+  {
+   "fragmentId": "bed.001:c.102.75",
+   "bedId": "bed.001",
+   "bedRevision": 1,
+   "cellId": "c.102.75",
+   "classId": "05",
+   "classKey": "sunExposure:b1|underCrown:open|soilMoisture:moist|soilPH:b1|custom.fld.winter_waterlogging:unknown@rule.ad3cbd47",
+   "areaM2": 0.171903,
+   "coverageOfCell": 0.243586,
+   "coverageOfSquare": 0.171903,
+   "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": "… outline of about 1 points; first three of the first ring: [[-13.66, 24.264], [-13.545584, 24.049169], [-12.922527, 24.382255]]"
+   },
+   "conditions": {
+    "elevationM": 90.051,
+    "slopePct": 1.6,
+    "aspectDeg": 327.7,
+    "sunHours": 4.2,
+    "soilMoisture": "moist",
+    "soilPH": 6.5,
+    "texture": "coarse: gravelly sandy loam or loamy sand",
+    "drainage": null,
+    "soilDepthM": null,
+    "compaction": null,
+    "organicMatterPct": null,
+    "distPathM": 0.206,
+    "distBuildingM": 20.34,
+    "distTreeTrunkM": 9.843,
+    "distTreeCrownM": 1.243,
+    "distFixedM": 3.324,
+    "distWaterM": 109.708,
+    "underCrownOf": []
+   },
+   "evidence": {
+    "elevation": "source",
+    "slope": "calculated",
+    "sunExposure": "calculated",
+    "proximity": "calculated",
+    "soilMoisture": "user_defined:demo.moisture",
+    "soilPH": "user_defined:demo.ph",
+    "texture": "estimated:demo.texture",
+    "drainage": "unknown",
+    "soilDepthM": "unknown",
+    "compaction": "unknown",
+    "organicMatterPct": "unknown"
+   },
+   "scenarioId": "vancouver-demo",
+   "ruleVersion": "rule.ad3cbd47",
+   "modelVersion": "daaa5d6faa685748"
+  },
+  {
+   "fragmentId": "bed.001:c.103.75",
+   "bedId": "bed.001",
+   "bedRevision": 1,
+   "cellId": "c.103.75",
+   "classId": "05",
+   "classKey": "sunExposure:b1|underCrown:open|soilMoisture:moist|soilPH:b1|custom.fld.winter_waterlogging:unknown@rule.ad3cbd47",
+   "areaM2": 0.707291,
+   "coverageOfCell": 1,
+   "coverageOfSquare": 0.707291,
+   "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": "… outline of about 1 points; first three of the first ring: [[-13.545584, 24.049169], [-13.423, 23.819], [-13.07552, 23.166535]]"
+   },
+   "conditions": {
+    "elevationM": 90.073,
+    "slopePct": 0.64,
+    "aspectDeg": 13.6,
+    "sunHours": 4.5,
+    "soilMoisture": "moist",
+    "soilPH": 6.5,
+    "texture": "coarse: gravelly sandy loam or loamy sand",
+    "drainage": null,
+    "soilDepthM": null,
+    "compaction": null,
+    "organicMatterPct": null,
+    "distPathM": 0.207,
+    "distBuildingM": 20.346,
+    "distTreeTrunkM": 10.311,
+    "distTreeCrownM": 1.711,
+    "distFixedM": 3.322,
+    "distWaterM": 108.71,
+    "underCrownOf": []
+   },
+   "evidence": {
+    "elevation": "source",
+    "slope": "calculated",
+    "sunExposure": "calculated",
+    "proximity": "calculated",
+    "soilMoisture": "user_defined:demo.moisture",
+    "soilPH": "user_defined:demo.ph",
+    "texture": "estimated:demo.texture",
+    "drainage": "unknown",
+    "soilDepthM": "unknown",
+    "compaction": "unknown",
+    "organicMatterPct": "unknown"
+   },
+   "scenarioId": "vancouver-demo",
+   "ruleVersion": "rule.ad3cbd47",
+   "modelVersion": "daaa5d6faa685748"
+  },
+  {
+   "fragmentId": "bed.001:c.104.75",
+   "bedId": "bed.001",
+   "bedRevision": 1,
+   "cellId": "c.104.75",
+   "classId": "05",
+   "classKey": "sunExposure:b1|underCrown:open|soilMoisture:moist|soilPH:b1|custom.fld.winter_waterlogging:unknown@rule.ad3cbd47",
+   "areaM2": 0.708874,
+   "coverageOfCell": 1,
+   "coverageOfSquare": 0.708874,
+   "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": "… outline of about 1 points; first three of the first ring: [[-13.07552, 23.166535], [-12.605459, 22.2839], [-11.979613, 22.618477]]"
+   },
+   "conditions": {
+    "elevationM": 90.067,
+    "slopePct": 1.21,
+    "aspectDeg": 19.2,
+    "sunHours": 4.8,
+    "soilMoisture": "moist",
+    "soilPH": 6.5,
+    "texture": "coarse: gravelly sandy loam or loamy sand",
+    "drainage": null,
+    "soilDepthM": null,
+    "compaction": null,
+    "organicMatterPct": null,
+    "distPathM": 0.209,
+    "distBuildingM": 20.374,
+    "distTreeTrunkM": 10.851,
+    "distTreeCrownM": 2.251,
+    "distFixedM": 3.371,
+    "distWaterM": 107.712,
+    "underCrownOf": []
+   },
+   "evidence": {
+    "elevation": "source",
+    "slope": "calculated",
+    "sunExposure": "calculated",
+    "proximity": "calculated",
+    "soilMoisture": "user_defined:demo.moisture",
+    "soilPH": "user_defined:demo.ph",
+    "texture": "estimated:demo.texture",
+    "drainage": "unknown",
+    "soilDepthM": "unknown",
+    "compaction": "unknown",
+    "organicMatterPct": "unknown"
+   },
+   "scenarioId": "vancouver-demo",
+   "ruleVersion": "rule.ad3cbd47",
+   "modelVersion": "daaa5d6faa685748"
+  },
+  {
+   "fragmentId": "bed.001:c.105.75",
+   "bedId": "bed.001",
+   "bedRevision": 1,
+   "cellId": "c.105.75",
+   "classId": "05",
+   "classKey": "sunExposure:b1|underCrown:open|soilMoisture:moist|soilPH:b1|custom.fld.winter_waterlogging:unknown@rule.ad3cbd47",
+   "areaM2": 0.710457,
+   "coverageOfCell": 1,
+   "coverageOfSquare": 0.710457,
+   "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": "… outline of about 1 points; first three of the first ring: [[-12.605459, 22.2839], [-12.135398, 21.401264], [-11.508156, 21.736588]]"
+   },
+   "conditions": {
+    "elevationM": 90.089,
+    "slopePct": 2,
+    "aspectDeg": 350.5,
+    "sunHours": 5,
+    "soilMoisture": "moist",
+    "soilPH": 6.5,
+    "texture": "coarse: gravelly sandy loam or loamy sand",
+    "drainage": null,
+    "soilDepthM": null,
+    "compaction": null,
+    "organicMatterPct": null,
+    "distPathM": 0.21,
+    "distBuildingM": 20.451,
+    "distTreeTrunkM": 11.453,
+    "distTreeCrownM": 2.853,
+    "distFixedM": 3.677,
+    "distWaterM": 106.714,
+    "underCrownOf": []
+   },
+   "evidence": {
+    "elevation": "source",
+    "slope": "calculated",
+    "sunExposure": "calculated",
+    "proximity": "calculated",
+    "soilMoisture": "user_defined:demo.moisture",
+    "soilPH": "user_defined:demo.ph",
+    "texture": "estimated:demo.texture",
+    "drainage": "unknown",
+    "soilDepthM": "unknown",
+    "compaction": "unknown",
+    "organicMatterPct": "unknown"
+   },
+   "scenarioId": "vancouver-demo",
+   "ruleVersion": "rule.ad3cbd47",
+   "modelVersion": "daaa5d6faa685748"
+  },
+  "… 298 more fragments in the full file"
+ ],
+ "closure": {
+  "perBed": [
+   {
+    "bedId": "bed.001",
+    "bedRevision": 1,
+    "bedAreaM2": 68.9606,
+    "fragmentAreaM2": 68.9606,
+    "differenceM2": -2.51e-07,
+    "toleranceM2": 0.001,
+    "closed": true
+   },
+   {
+    "bedId": "bed.002",
+    "bedRevision": 2,
+    "bedAreaM2": 75.3441,
+    "fragmentAreaM2": 75.3441,
+    "differenceM2": -2.74e-07,
+    "toleranceM2": 0.001,
+    "closed": true
+   },
+   {
+    "bedId": "bed.003",
+    "bedRevision": 1,
+    "bedAreaM2": 69.5769,
+    "fragmentAreaM2": 69.5769,
+    "differenceM2": -9.05e-07,
+    "toleranceM2": 0.001,
+    "closed": true
+   }
+  ],
+  "allClosed": true,
+  "note": "the fragments of a bed add up to the bed within toleranceM2; cut cells count with their real part"
+ },
+ "targets": {
+  "kinds": [
+   "bed",
+   "classGroup",
+   "zone"
+  ],
+  "forms": {
+   "bed": {
+    "kind": "bed",
+    "bedId": "<bedId>"
+   },
+   "classGroup": {
+    "kind": "classGroup",
+    "classKey": "<classKey>",
+    "bedIds": [
+     "<bedId>",
+     "…"
+    ]
+   },
+   "zone": {
+    "kind": "zone",
+    "zoneId": "<bedId>/<classKey>"
+   }
+  },
+  "note": "A later stage names its subject explicitly with one of these. A subject is a scope for intention and knowledge, not a planting prescription: nothing here says that a zone needs its own mix.",
+  "selection": {
+   "kind": "bed",
+   "bedId": "bed.001"
+  },
+  "examples": [
+   {
+    "kind": "bed",
+    "bedId": "bed.001"
+   },
+   {
+    "kind": "zone",
+    "zoneId": "bed.001/sunExposure:b1|underCrown:open|soilMoisture:moist|soilPH:b1|custom.fld.winter_waterlogging:unknown@rule.ad3cbd47"
+   },
+   {
+    "kind": "classGroup",
+    "classKey": "sunExposure:b1|underCrown:open|soilMoisture:moist|soilPH:b1|custom.fld.winter_waterlogging:unknown@rule.ad3cbd47",
+    "bedIds": [
+     "bed.001",
+     "bed.002",
+     "bed.003"
+    ]
+   }
+  ]
+ },
+ "unknowns": {
+  "site": [
+   {
+    "field": "soilCharacteristics.drainage",
+    "label": "Drainage",
+    "knownFraction": 0,
+    "unknownAreaM2": 1870.858
+   },
+   {
+    "field": "soilCharacteristics.effectiveDepthM",
+    "label": "Soil depth",
+    "knownFraction": 0,
+    "unknownAreaM2": 1870.858
+   },
+   {
+    "field": "soilCharacteristics.compaction",
+    "label": "Compaction",
+    "knownFraction": 0,
+    "unknownAreaM2": 1870.858
+   },
+   {
+    "field": "soilCharacteristics.organicMatterPct",
+    "label": "Organic matter",
+    "knownFraction": 0,
+    "unknownAreaM2": 1870.858
+   }
+  ],
+  "perBed": {
+   "bed.001": [
+    {
+     "field": "drainage",
+     "unknownAreaM2": 68.9606,
+     "knownFraction": 0
+    },
+    {
+     "field": "soilDepthM",
+     "unknownAreaM2": 68.9606,
+     "knownFraction": 0
+    }
+   ],
+   "bed.002": [
+    {
+     "field": "drainage",
+     "unknownAreaM2": 75.3441,
+     "knownFraction": 0
+    },
+    {
+     "field": "soilDepthM",
+     "unknownAreaM2": 75.3441,
+     "knownFraction": 0
+    }
+   ],
+   "bed.003": [
+    {
+     "field": "drainage",
+     "unknownAreaM2": 69.5769,
+     "knownFraction": 0
+    },
+    {
+     "field": "soilDepthM",
+     "unknownAreaM2": 69.5769,
+     "knownFraction": 0
+    }
+   ]
+  },
+  "notVerified": [
+   "tree root zones",
+   "irrigation",
+   "buried services",
+   "soil (unless a scenario record says otherwise)",
+   "sun exposure is not field-checked"
+  ]
+ },
+ "constraints": {
+  "knownExclusions": "the framework is the candidatePlantable layer of the site model: whole GIS lawn panel minus hard landscape, buildings and water features, up to its real paving edge; the official section outlines do not cut lawn away, they only assign the section; a panel crossed by a seam is divided on the centre line of the gap between the two outlines",
+  "frameworkRule": 2,
+  "notVerified": [
+   "tree root zones",
+   "irrigation",
+   "buried services",
+   "soil (unless a scenario record says otherwise)",
+   "sun exposure is not field-checked"
+  ],
+  "permission": "the framework is a candidate mask for study, not a construction permission",
+  "workingArea": {
+   "locked": false,
+   "ids": null,
+   "note": "no limit: the whole plantable framework can be designed"
+  },
+  "workingAreaNote": "a limit of the drawing session, not a property of the site"
+ },
+ "downstream": {
+  "intent": null,
+  "knowledge": null,
+  "mixes": null,
+  "note": "Design intention, plant knowledge and planting mixes belong to later stages and are not part of this file.",
+  "rules": [
+   "No plant is recommended or assigned by this stage.",
+   "The same mix may be used across several zones and beds.",
+   "The same class may receive different mixes under different design intentions.",
+   "Raw cell values are kept so that a later stage can reason from conditions directly, without recomputing the site."
+  ],
+  "invalidation": [
+   {
+    "change": "a bed is edited, split, merged or deleted (its revision changes or its id disappears)",
+    "invalidates": "everything that refers to that bed, its zones and its fragments",
+    "check": "fingerprint.beds[bedId]"
+   },
+   {
+    "change": "a bed is added",
+    "invalidates": "nothing existing; summaries over all beds",
+    "check": "fingerprint.beds"
+   },
+   {
+    "change": "a condition record is added, removed or changed, or the scenario is switched",
+    "invalidates": "cell values, and with them classes, zones and every summary of conditions",
+    "check": "fingerprint.scenario"
+   },
+   {
+    "change": "the classification rule or scheme is changed",
+    "invalidates": "class identity (classKey), zones and class groups; raw cell values and bed geometry stay valid",
+    "check": "fingerprint.rule"
+   },
+   {
+    "change": "a condition field is defined, changed or removed",
+    "invalidates": "that field in every cell; classes when the field takes part in them",
+    "check": "fingerprint.fields"
+   },
+   {
+    "change": "the site data version changes",
+    "invalidates": "everything; designs are migrated by the workspace on import",
+    "check": "fingerprint.siteData"
+   },
+   {
+    "change": "the working-area limit or the selection changes",
+    "invalidates": "nothing: they are aids of the session, not properties of the site or the design",
+    "check": null
+   }
+  ],
+  "fingerprint": {
+   "siteData": "1.1.0",
+   "rule": "rule.ad3cbd47",
+   "scenario": "vancouver-demo#2",
+   "fields": "fld.winter_waterlogging:2",
+   "beds": {
+    "bed.001": 1,
+    "bed.002": 2,
+    "bed.003": 1
+   }
+  }
+ }
+}

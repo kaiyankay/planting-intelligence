@@ -1,0 +1,8293 @@
+{
+ "acer-palmatum": {
+  "scientificName": "Acer palmatum",
+  "symbol": "ACPA2",
+  "usdaId": 92841,
+  "usdaName": "Acer palmatum Thunb.",
+  "commonName": "Japanese maple",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Shrub",
+   "Tree"
+  ],
+  "characteristics": [],
+  "accessed": "2026-12-03"
+ },
+ "achillea-millefolium": {
+  "scientificName": "Achillea millefolium",
+  "symbol": "ACMI2",
+  "usdaId": 31206,
+  "usdaName": "Achillea millefolium L.",
+  "commonName": "common yarrow",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Forb/herb"
+  ],
+  "characteristics": [
+   {
+    "name": "Active Growth Period",
+    "value": "Spring"
+   },
+   {
+    "name": "C:N Ratio",
+    "value": "Medium"
+   },
+   {
+    "name": "Fall Conspicuous",
+    "value": "No"
+   },
+   {
+    "name": "Flower Color",
+    "value": "White"
+   },
+   {
+    "name": "Flower Conspicuous",
+    "value": "Yes"
+   },
+   {
+    "name": "Foliage Porosity Summer",
+    "value": "Porous"
+   },
+   {
+    "name": "Foliage Porosity Winter",
+    "value": "Porous"
+   },
+   {
+    "name": "Foliage Texture",
+    "value": "Fine"
+   },
+   {
+    "name": "Growth Form",
+    "value": "Rhizomatous"
+   },
+   {
+    "name": "Growth Rate",
+    "value": "Moderate"
+   },
+   {
+    "name": "Height, Mature (feet)",
+    "value": "3.0"
+   },
+   {
+    "name": "Leaf Retention",
+    "value": "No"
+   },
+   {
+    "name": "Lifespan",
+    "value": "Moderate"
+   },
+   {
+    "name": "Nitrogen Fixation",
+    "value": "None"
+   },
+   {
+    "name": "Shape and Orientation",
+    "value": "Erect"
+   },
+   {
+    "name": "Anaerobic Tolerance",
+    "value": "None"
+   },
+   {
+    "name": "Drought Tolerance",
+    "value": "Medium"
+   },
+   {
+    "name": "Moisture Use",
+    "value": "Medium"
+   },
+   {
+    "name": "pH, Maximum",
+    "value": "8.0"
+   },
+   {
+    "name": "pH, Minimum",
+    "value": "6.0"
+   },
+   {
+    "name": "Shade Tolerance",
+    "value": "Medium"
+   },
+   {
+    "name": "Bloom Period",
+    "value": "Early Summer"
+   },
+   {
+    "name": "Seed Spread Rate",
+    "value": "Slow"
+   },
+   {
+    "name": "Vegetative Spread Rate",
+    "value": "Slow"
+   }
+  ],
+  "accessed": "2026-12-03"
+ },
+ "arctostaphylos-uva-ursi": {
+  "scientificName": "Arctostaphylos uva-ursi",
+  "symbol": "ARUV",
+  "usdaId": 65063,
+  "usdaName": "Arctostaphylos uva-ursi (L.) Spreng.",
+  "commonName": "kinnikinnick",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Shrub",
+   "Subshrub"
+  ],
+  "characteristics": [
+   {
+    "name": "Active Growth Period",
+    "value": "Spring and Summer"
+   },
+   {
+    "name": "C:N Ratio",
+    "value": "High"
+   },
+   {
+    "name": "Fall Conspicuous",
+    "value": "Yes"
+   },
+   {
+    "name": "Flower Color",
+    "value": "Purple"
+   },
+   {
+    "name": "Flower Conspicuous",
+    "value": "Yes"
+   },
+   {
+    "name": "Foliage Porosity Summer",
+    "value": "Porous"
+   },
+   {
+    "name": "Foliage Porosity Winter",
+    "value": "Porous"
+   },
+   {
+    "name": "Foliage Texture",
+    "value": "Coarse"
+   },
+   {
+    "name": "Growth Form",
+    "value": "Multiple Stem"
+   },
+   {
+    "name": "Growth Rate",
+    "value": "Moderate"
+   },
+   {
+    "name": "Height, Mature (feet)",
+    "value": "0.5"
+   },
+   {
+    "name": "Leaf Retention",
+    "value": "Yes"
+   },
+   {
+    "name": "Lifespan",
+    "value": "Long"
+   },
+   {
+    "name": "Nitrogen Fixation",
+    "value": "None"
+   },
+   {
+    "name": "Shape and Orientation",
+    "value": "Prostrate"
+   },
+   {
+    "name": "Anaerobic Tolerance",
+    "value": "None"
+   },
+   {
+    "name": "Drought Tolerance",
+    "value": "High"
+   },
+   {
+    "name": "Moisture Use",
+    "value": "Low"
+   },
+   {
+    "name": "pH, Maximum",
+    "value": "8.0"
+   },
+   {
+    "name": "pH, Minimum",
+    "value": "5.5"
+   },
+   {
+    "name": "Shade Tolerance",
+    "value": "Medium"
+   },
+   {
+    "name": "Bloom Period",
+    "value": "Late Spring"
+   },
+   {
+    "name": "Seed Spread Rate",
+    "value": "Slow"
+   },
+   {
+    "name": "Vegetative Spread Rate",
+    "value": "Moderate"
+   }
+  ],
+  "accessed": "2026-12-03"
+ },
+ "cercidiphyllum-japonicum": {
+  "scientificName": "Cercidiphyllum japonicum",
+  "symbol": "CEJA2",
+  "usdaId": 70538,
+  "usdaName": "Cercidiphyllum japonicum Siebold & Zucc.",
+  "commonName": "katsura tree",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Tree"
+  ],
+  "characteristics": [],
+  "accessed": "2026-12-03"
+ },
+ "cornus-nuttallii": {
+  "scientificName": "Cornus nuttallii",
+  "symbol": "CONU4",
+  "usdaId": 75187,
+  "usdaName": "Cornus nuttallii Audubon ex Torr. & A. Gray",
+  "commonName": "Pacific dogwood",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Tree"
+  ],
+  "characteristics": [
+   {
+    "name": "Active Growth Period",
+    "value": "Spring, Summer, Fall"
+   },
+   {
+    "name": "C:N Ratio",
+    "value": "High"
+   },
+   {
+    "name": "Fall Conspicuous",
+    "value": "Yes"
+   },
+   {
+    "name": "Flower Color",
+    "value": "Green"
+   },
+   {
+    "name": "Flower Conspicuous",
+    "value": "Yes"
+   },
+   {
+    "name": "Foliage Porosity Summer",
+    "value": "Dense"
+   },
+   {
+    "name": "Foliage Porosity Winter",
+    "value": "Porous"
+   },
+   {
+    "name": "Foliage Texture",
+    "value": "Medium"
+   },
+   {
+    "name": "Growth Form",
+    "value": "Multiple Stem"
+   },
+   {
+    "name": "Growth Rate",
+    "value": "Moderate"
+   },
+   {
+    "name": "Height, Mature (feet)",
+    "value": "50.0"
+   },
+   {
+    "name": "Leaf Retention",
+    "value": "No"
+   },
+   {
+    "name": "Lifespan",
+    "value": "Long"
+   },
+   {
+    "name": "Nitrogen Fixation",
+    "value": "None"
+   },
+   {
+    "name": "Shape and Orientation",
+    "value": "Erect"
+   },
+   {
+    "name": "Anaerobic Tolerance",
+    "value": "Low"
+   },
+   {
+    "name": "Drought Tolerance",
+    "value": "Low"
+   },
+   {
+    "name": "Moisture Use",
+    "value": "Medium"
+   },
+   {
+    "name": "pH, Maximum",
+    "value": "7.3"
+   },
+   {
+    "name": "pH, Minimum",
+    "value": "4.9"
+   },
+   {
+    "name": "Shade Tolerance",
+    "value": "Low"
+   },
+   {
+    "name": "Bloom Period",
+    "value": "Mid Spring"
+   },
+   {
+    "name": "Seed Spread Rate",
+    "value": "Moderate"
+   },
+   {
+    "name": "Vegetative Spread Rate",
+    "value": "None"
+   }
+  ],
+  "accessed": "2026-12-03"
+ },
+ "cornus-sericea": {
+  "scientificName": "Cornus sericea",
+  "symbol": "COSE16",
+  "usdaId": 75206,
+  "usdaName": "Cornus sericea L.",
+  "commonName": "redosier dogwood",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Shrub",
+   "Tree"
+  ],
+  "characteristics": [],
+  "accessed": "2026-12-03"
+ },
+ "gaillardia-aristata": {
+  "scientificName": "Gaillardia aristata",
+  "symbol": "GAAR",
+  "usdaId": 35770,
+  "usdaName": "Gaillardia aristata Pursh",
+  "commonName": "blanketflower",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Forb/herb"
+  ],
+  "characteristics": [
+   {
+    "name": "Active Growth Period",
+    "value": "Spring"
+   },
+   {
+    "name": "C:N Ratio",
+    "value": "Medium"
+   },
+   {
+    "name": "Fall Conspicuous",
+    "value": "No"
+   },
+   {
+    "name": "Flower Color",
+    "value": "Yellow"
+   },
+   {
+    "name": "Flower Conspicuous",
+    "value": "Yes"
+   },
+   {
+    "name": "Foliage Porosity Summer",
+    "value": "Moderate"
+   },
+   {
+    "name": "Foliage Porosity Winter",
+    "value": "Porous"
+   },
+   {
+    "name": "Foliage Texture",
+    "value": "Coarse"
+   },
+   {
+    "name": "Growth Form",
+    "value": "Bunch"
+   },
+   {
+    "name": "Growth Rate",
+    "value": "Moderate"
+   },
+   {
+    "name": "Height, Mature (feet)",
+    "value": "2.0"
+   },
+   {
+    "name": "Leaf Retention",
+    "value": "No"
+   },
+   {
+    "name": "Lifespan",
+    "value": "Moderate"
+   },
+   {
+    "name": "Nitrogen Fixation",
+    "value": "None"
+   },
+   {
+    "name": "Shape and Orientation",
+    "value": "Erect"
+   },
+   {
+    "name": "Anaerobic Tolerance",
+    "value": "None"
+   },
+   {
+    "name": "Drought Tolerance",
+    "value": "Medium"
+   },
+   {
+    "name": "Moisture Use",
+    "value": "Medium"
+   },
+   {
+    "name": "pH, Maximum",
+    "value": "7.9"
+   },
+   {
+    "name": "pH, Minimum",
+    "value": "5.5"
+   },
+   {
+    "name": "Shade Tolerance",
+    "value": "High"
+   },
+   {
+    "name": "Bloom Period",
+    "value": "Spring"
+   },
+   {
+    "name": "Seed Spread Rate",
+    "value": "Slow"
+   },
+   {
+    "name": "Vegetative Spread Rate",
+    "value": "None"
+   }
+  ],
+  "accessed": "2026-12-03"
+ },
+ "gaultheria-shallon": {
+  "scientificName": "Gaultheria shallon",
+  "symbol": "GASH",
+  "usdaId": 65160,
+  "usdaName": "Gaultheria shallon Pursh",
+  "commonName": "salal",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Shrub",
+   "Subshrub"
+  ],
+  "characteristics": [
+   {
+    "name": "Active Growth Period",
+    "value": "Spring, Summer, Fall"
+   },
+   {
+    "name": "C:N Ratio",
+    "value": "High"
+   },
+   {
+    "name": "Fall Conspicuous",
+    "value": "No"
+   },
+   {
+    "name": "Flower Color",
+    "value": "White"
+   },
+   {
+    "name": "Flower Conspicuous",
+    "value": "Yes"
+   },
+   {
+    "name": "Foliage Porosity Summer",
+    "value": "Moderate"
+   },
+   {
+    "name": "Foliage Porosity Winter",
+    "value": "Porous"
+   },
+   {
+    "name": "Foliage Texture",
+    "value": "Medium"
+   },
+   {
+    "name": "Growth Form",
+    "value": "Rhizomatous"
+   },
+   {
+    "name": "Growth Rate",
+    "value": "Rapid"
+   },
+   {
+    "name": "Height, Mature (feet)",
+    "value": "6.0"
+   },
+   {
+    "name": "Leaf Retention",
+    "value": "Yes"
+   },
+   {
+    "name": "Lifespan",
+    "value": "Moderate"
+   },
+   {
+    "name": "Nitrogen Fixation",
+    "value": "None"
+   },
+   {
+    "name": "Shape and Orientation",
+    "value": "Erect"
+   },
+   {
+    "name": "Anaerobic Tolerance",
+    "value": "Low"
+   },
+   {
+    "name": "Drought Tolerance",
+    "value": "Low"
+   },
+   {
+    "name": "Moisture Use",
+    "value": "High"
+   },
+   {
+    "name": "pH, Maximum",
+    "value": "7.0"
+   },
+   {
+    "name": "pH, Minimum",
+    "value": "5.5"
+   },
+   {
+    "name": "Shade Tolerance",
+    "value": "Low"
+   },
+   {
+    "name": "Bloom Period",
+    "value": "Mid Spring"
+   },
+   {
+    "name": "Seed Spread Rate",
+    "value": "Rapid"
+   },
+   {
+    "name": "Vegetative Spread Rate",
+    "value": "Rapid"
+   }
+  ],
+  "accessed": "2026-12-03"
+ },
+ "polystichum-munitum": {
+  "scientificName": "Polystichum munitum",
+  "symbol": "POMU",
+  "usdaId": 13822,
+  "usdaName": "Polystichum munitum (Kaulf.) C. Presl",
+  "commonName": "western swordfern",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Forb/herb"
+  ],
+  "characteristics": [
+   {
+    "name": "Active Growth Period",
+    "value": "Spring, Summer, Fall"
+   },
+   {
+    "name": "C:N Ratio",
+    "value": "High"
+   },
+   {
+    "name": "Fall Conspicuous",
+    "value": "Yes"
+   },
+   {
+    "name": "Flower Color",
+    "value": "Brown"
+   },
+   {
+    "name": "Flower Conspicuous",
+    "value": "Yes"
+   },
+   {
+    "name": "Foliage Porosity Summer",
+    "value": "Dense"
+   },
+   {
+    "name": "Foliage Porosity Winter",
+    "value": "Moderate"
+   },
+   {
+    "name": "Foliage Texture",
+    "value": "Medium"
+   },
+   {
+    "name": "Growth Form",
+    "value": "Rhizomatous"
+   },
+   {
+    "name": "Growth Rate",
+    "value": "Moderate"
+   },
+   {
+    "name": "Height, Mature (feet)",
+    "value": "3.5"
+   },
+   {
+    "name": "Leaf Retention",
+    "value": "No"
+   },
+   {
+    "name": "Lifespan",
+    "value": "Long"
+   },
+   {
+    "name": "Nitrogen Fixation",
+    "value": "None"
+   },
+   {
+    "name": "Shape and Orientation",
+    "value": "Semi-Erect"
+   },
+   {
+    "name": "Anaerobic Tolerance",
+    "value": "Low"
+   },
+   {
+    "name": "Drought Tolerance",
+    "value": "Low"
+   },
+   {
+    "name": "Moisture Use",
+    "value": "High"
+   },
+   {
+    "name": "pH, Maximum",
+    "value": "7.5"
+   },
+   {
+    "name": "pH, Minimum",
+    "value": "5.8"
+   },
+   {
+    "name": "Shade Tolerance",
+    "value": "Low"
+   },
+   {
+    "name": "Seed Spread Rate",
+    "value": "None"
+   },
+   {
+    "name": "Vegetative Spread Rate",
+    "value": "Moderate"
+   }
+  ],
+  "accessed": "2026-12-03"
+ },
+ "taxon:allium-caeruleum": {
+  "scientificName": "Allium caeruleum",
+  "symbol": null
+ },
+ "taxon:allium-christophii": {
+  "scientificName": "Allium christophii",
+  "symbol": null
+ },
+ "taxon:allium-nigrum": {
+  "scientificName": "Allium nigrum",
+  "symbol": "ALNI",
+  "usdaId": 28009,
+  "usdaName": "Allium nigrum L.",
+  "commonName": "black garlic",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Forb/herb"
+  ],
+  "characteristics": [],
+  "accessed": "2026-12-03"
+ },
+ "taxon:allium-obliquum": {
+  "scientificName": "Allium obliquum",
+  "symbol": null
+ },
+ "taxon:amelanchier-lamarckii": {
+  "scientificName": "Amelanchier lamarckii",
+  "symbol": "AMLA9",
+  "usdaId": 88691,
+  "usdaName": "Amelanchier lamarckii F.G. Schroed.",
+  "commonName": null,
+  "durations": [],
+  "growthHabits": [],
+  "characteristics": [],
+  "accessed": "2026-12-03"
+ },
+ "taxon:amorpha-canescens": {
+  "scientificName": "Amorpha canescens",
+  "symbol": "AMCA6",
+  "usdaId": 76869,
+  "usdaName": "Amorpha canescens Pursh",
+  "commonName": "leadplant",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Shrub",
+   "Subshrub"
+  ],
+  "characteristics": [
+   {
+    "name": "Active Growth Period",
+    "value": "Spring and Summer"
+   },
+   {
+    "name": "C:N Ratio",
+    "value": "Medium"
+   },
+   {
+    "name": "Fall Conspicuous",
+    "value": "No"
+   },
+   {
+    "name": "Flower Color",
+    "value": "Purple"
+   },
+   {
+    "name": "Flower Conspicuous",
+    "value": "Yes"
+   },
+   {
+    "name": "Foliage Porosity Summer",
+    "value": "Dense"
+   },
+   {
+    "name": "Foliage Porosity Winter",
+    "value": "Porous"
+   },
+   {
+    "name": "Foliage Texture",
+    "value": "Coarse"
+   },
+   {
+    "name": "Growth Form",
+    "value": "Multiple Stem"
+   },
+   {
+    "name": "Growth Rate",
+    "value": "Moderate"
+   },
+   {
+    "name": "Height, Mature (feet)",
+    "value": "4.0"
+   },
+   {
+    "name": "Leaf Retention",
+    "value": "No"
+   },
+   {
+    "name": "Lifespan",
+    "value": "Long"
+   },
+   {
+    "name": "Nitrogen Fixation",
+    "value": "Medium"
+   },
+   {
+    "name": "Shape and Orientation",
+    "value": "Semi-Erect"
+   },
+   {
+    "name": "Anaerobic Tolerance",
+    "value": "None"
+   },
+   {
+    "name": "Drought Tolerance",
+    "value": "High"
+   },
+   {
+    "name": "Moisture Use",
+    "value": "Low"
+   },
+   {
+    "name": "pH, Maximum",
+    "value": "8.0"
+   },
+   {
+    "name": "pH, Minimum",
+    "value": "5.5"
+   },
+   {
+    "name": "Shade Tolerance",
+    "value": "Low"
+   },
+   {
+    "name": "Bloom Period",
+    "value": "Early Summer"
+   },
+   {
+    "name": "Seed Spread Rate",
+    "value": "Slow"
+   },
+   {
+    "name": "Vegetative Spread Rate",
+    "value": "None"
+   }
+  ],
+  "accessed": "2026-12-03"
+ },
+ "taxon:amsonia-hubrichtii": {
+  "scientificName": "Amsonia hubrichtii",
+  "symbol": "AMHU",
+  "usdaId": 43211,
+  "usdaName": "Amsonia hubrichtii Woodson",
+  "commonName": "Hubricht's bluestar",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Forb/herb"
+  ],
+  "characteristics": [],
+  "accessed": "2026-12-03"
+ },
+ "taxon:andropogon-gerardii": {
+  "scientificName": "Andropogon gerardii",
+  "symbol": "ANGE",
+  "usdaId": 20316,
+  "usdaName": "Andropogon gerardii Vitman",
+  "commonName": "big bluestem",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Graminoid"
+  ],
+  "characteristics": [
+   {
+    "name": "Active Growth Period",
+    "value": "Summer"
+   },
+   {
+    "name": "C:N Ratio",
+    "value": "Medium"
+   },
+   {
+    "name": "Fall Conspicuous",
+    "value": "No"
+   },
+   {
+    "name": "Flower Color",
+    "value": "Yellow"
+   },
+   {
+    "name": "Flower Conspicuous",
+    "value": "No"
+   },
+   {
+    "name": "Foliage Porosity Summer",
+    "value": "Dense"
+   },
+   {
+    "name": "Foliage Porosity Winter",
+    "value": "Porous"
+   },
+   {
+    "name": "Foliage Texture",
+    "value": "Medium"
+   },
+   {
+    "name": "Growth Form",
+    "value": "Bunch"
+   },
+   {
+    "name": "Growth Rate",
+    "value": "Moderate"
+   },
+   {
+    "name": "Height, Mature (feet)",
+    "value": "6.0"
+   },
+   {
+    "name": "Leaf Retention",
+    "value": "No"
+   },
+   {
+    "name": "Lifespan",
+    "value": "Long"
+   },
+   {
+    "name": "Nitrogen Fixation",
+    "value": "None"
+   },
+   {
+    "name": "Shape and Orientation",
+    "value": "Erect"
+   },
+   {
+    "name": "Anaerobic Tolerance",
+    "value": "Medium"
+   },
+   {
+    "name": "Drought Tolerance",
+    "value": "High"
+   },
+   {
+    "name": "Moisture Use",
+    "value": "Low"
+   },
+   {
+    "name": "pH, Maximum",
+    "value": "7.5"
+   },
+   {
+    "name": "pH, Minimum",
+    "value": "6.0"
+   },
+   {
+    "name": "Shade Tolerance",
+    "value": "High"
+   },
+   {
+    "name": "Bloom Period",
+    "value": "Summer"
+   },
+   {
+    "name": "Seed Spread Rate",
+    "value": "Slow"
+   },
+   {
+    "name": "Vegetative Spread Rate",
+    "value": "Slow"
+   }
+  ],
+  "accessed": "2026-12-03"
+ },
+ "taxon:anemone-canadensis": {
+  "scientificName": "Anemone canadensis",
+  "symbol": "ANCA8",
+  "usdaId": 72524,
+  "usdaName": "Anemone canadensis L.",
+  "commonName": "Canadian anemone",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Forb/herb"
+  ],
+  "characteristics": [],
+  "accessed": "2026-12-03"
+ },
+ "taxon:angelica-atropurpurea": {
+  "scientificName": "Angelica atropurpurea",
+  "symbol": "ANAT",
+  "usdaId": 73723,
+  "usdaName": "Angelica atropurpurea L.",
+  "commonName": "purplestem angelica",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Forb/herb"
+  ],
+  "characteristics": [],
+  "accessed": "2026-12-03"
+ },
+ "taxon:aquilegia-canadensis": {
+  "scientificName": "Aquilegia canadensis",
+  "symbol": "AQCA",
+  "usdaId": 72621,
+  "usdaName": "Aquilegia canadensis L.",
+  "commonName": "red columbine",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Forb/herb"
+  ],
+  "characteristics": [],
+  "accessed": "2026-12-03"
+ },
+ "taxon:arnoglossum-atriplicifolium": {
+  "scientificName": "Arnoglossum atriplicifolium",
+  "symbol": "ARAT",
+  "usdaId": 32122,
+  "usdaName": "Arnoglossum atriplicifolium (L.) H. Rob.",
+  "commonName": "pale Indian plantain",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Forb/herb"
+  ],
+  "characteristics": [],
+  "accessed": "2026-12-03"
+ },
+ "taxon:aronia-prunifolia": {
+  "scientificName": "Aronia prunifolia",
+  "symbol": null
+ },
+ "taxon:asclepias-incarnata": {
+  "scientificName": "Asclepias incarnata",
+  "symbol": "ASIN",
+  "usdaId": 43539,
+  "usdaName": "Asclepias incarnata L.",
+  "commonName": "swamp milkweed",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Forb/herb"
+  ],
+  "characteristics": [
+   {
+    "name": "Active Growth Period",
+    "value": "Spring"
+   },
+   {
+    "name": "Fall Conspicuous",
+    "value": "No"
+   },
+   {
+    "name": "Flower Color",
+    "value": "Red"
+   },
+   {
+    "name": "Flower Conspicuous",
+    "value": "Yes"
+   },
+   {
+    "name": "Foliage Porosity Summer",
+    "value": "Moderate"
+   },
+   {
+    "name": "Foliage Porosity Winter",
+    "value": "Porous"
+   },
+   {
+    "name": "Foliage Texture",
+    "value": "Coarse"
+   },
+   {
+    "name": "Growth Form",
+    "value": "Rhizomatous"
+   },
+   {
+    "name": "Growth Rate",
+    "value": "Moderate"
+   },
+   {
+    "name": "Height, Mature (feet)",
+    "value": "4.9"
+   },
+   {
+    "name": "Leaf Retention",
+    "value": "No"
+   },
+   {
+    "name": "Lifespan",
+    "value": "Moderate"
+   },
+   {
+    "name": "Nitrogen Fixation",
+    "value": "None"
+   },
+   {
+    "name": "Shape and Orientation",
+    "value": "Erect"
+   },
+   {
+    "name": "Anaerobic Tolerance",
+    "value": "High"
+   },
+   {
+    "name": "Drought Tolerance",
+    "value": "None"
+   },
+   {
+    "name": "Moisture Use",
+    "value": "High"
+   },
+   {
+    "name": "pH, Maximum",
+    "value": "8.0"
+   },
+   {
+    "name": "pH, Minimum",
+    "value": "5.0"
+   },
+   {
+    "name": "Shade Tolerance",
+    "value": "High"
+   },
+   {
+    "name": "Bloom Period",
+    "value": "Fall"
+   },
+   {
+    "name": "Seed Spread Rate",
+    "value": "Slow"
+   },
+   {
+    "name": "Vegetative Spread Rate",
+    "value": "Slow"
+   }
+  ],
+  "accessed": "2026-12-03"
+ },
+ "taxon:asclepias-purpurascens": {
+  "scientificName": "Asclepias purpurascens",
+  "symbol": "ASPU2",
+  "usdaId": 43579,
+  "usdaName": "Asclepias purpurascens L.",
+  "commonName": "purple milkweed",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Forb/herb"
+  ],
+  "characteristics": [],
+  "accessed": "2026-12-03"
+ },
+ "taxon:asclepias-tuberosa": {
+  "scientificName": "Asclepias tuberosa",
+  "symbol": "ASTU",
+  "usdaId": 43605,
+  "usdaName": "Asclepias tuberosa L.",
+  "commonName": "butterfly milkweed",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Forb/herb"
+  ],
+  "characteristics": [
+   {
+    "name": "Active Growth Period",
+    "value": "Spring and Summer"
+   },
+   {
+    "name": "C:N Ratio",
+    "value": "Low"
+   },
+   {
+    "name": "Fall Conspicuous",
+    "value": "No"
+   },
+   {
+    "name": "Flower Color",
+    "value": "Orange"
+   },
+   {
+    "name": "Flower Conspicuous",
+    "value": "Yes"
+   },
+   {
+    "name": "Foliage Porosity Summer",
+    "value": "Moderate"
+   },
+   {
+    "name": "Foliage Porosity Winter",
+    "value": "Porous"
+   },
+   {
+    "name": "Foliage Texture",
+    "value": "Coarse"
+   },
+   {
+    "name": "Growth Form",
+    "value": "Multiple Stem"
+   },
+   {
+    "name": "Growth Rate",
+    "value": "Slow"
+   },
+   {
+    "name": "Height, Mature (feet)",
+    "value": "2.0"
+   },
+   {
+    "name": "Leaf Retention",
+    "value": "No"
+   },
+   {
+    "name": "Lifespan",
+    "value": "Moderate"
+   },
+   {
+    "name": "Nitrogen Fixation",
+    "value": "None"
+   },
+   {
+    "name": "Shape and Orientation",
+    "value": "Erect"
+   },
+   {
+    "name": "Anaerobic Tolerance",
+    "value": "None"
+   },
+   {
+    "name": "Drought Tolerance",
+    "value": "High"
+   },
+   {
+    "name": "Moisture Use",
+    "value": "Low"
+   },
+   {
+    "name": "pH, Maximum",
+    "value": "6.8"
+   },
+   {
+    "name": "pH, Minimum",
+    "value": "4.8"
+   },
+   {
+    "name": "Shade Tolerance",
+    "value": "High"
+   },
+   {
+    "name": "Bloom Period",
+    "value": "Mid Summer"
+   },
+   {
+    "name": "Seed Spread Rate",
+    "value": "Slow"
+   },
+   {
+    "name": "Vegetative Spread Rate",
+    "value": "None"
+   }
+  ],
+  "accessed": "2026-12-03"
+ },
+ "taxon:baptisia-australis": {
+  "scientificName": "Baptisia australis",
+  "symbol": "BAAU",
+  "usdaId": 78033,
+  "usdaName": "Baptisia australis (L.) R. Br.",
+  "commonName": "blue wild indigo",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Forb/herb"
+  ],
+  "characteristics": [],
+  "accessed": "2026-12-03"
+ },
+ "taxon:baptisia-lactea": {
+  "scientificName": "Baptisia lactea",
+  "symbol": null
+ },
+ "taxon:baptisia-leucantha": {
+  "scientificName": "Baptisia leucantha",
+  "symbol": null
+ },
+ "taxon:carex-bebbii": {
+  "scientificName": "Carex bebbii",
+  "symbol": "CABE2",
+  "usdaId": 18223,
+  "usdaName": "Carex bebbii Olney ex Fernald",
+  "commonName": "Bebb's sedge",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Graminoid"
+  ],
+  "characteristics": [
+   {
+    "name": "Active Growth Period",
+    "value": "Spring and Summer"
+   },
+   {
+    "name": "C:N Ratio",
+    "value": "Medium"
+   },
+   {
+    "name": "Fall Conspicuous",
+    "value": "No"
+   },
+   {
+    "name": "Flower Color",
+    "value": "Green"
+   },
+   {
+    "name": "Flower Conspicuous",
+    "value": "No"
+   },
+   {
+    "name": "Foliage Porosity Summer",
+    "value": "Moderate"
+   },
+   {
+    "name": "Foliage Porosity Winter",
+    "value": "Porous"
+   },
+   {
+    "name": "Foliage Texture",
+    "value": "Fine"
+   },
+   {
+    "name": "Growth Form",
+    "value": "Bunch"
+   },
+   {
+    "name": "Growth Rate",
+    "value": "Moderate"
+   },
+   {
+    "name": "Height, Mature (feet)",
+    "value": "3.0"
+   },
+   {
+    "name": "Leaf Retention",
+    "value": "No"
+   },
+   {
+    "name": "Lifespan",
+    "value": "Long"
+   },
+   {
+    "name": "Nitrogen Fixation",
+    "value": "None"
+   },
+   {
+    "name": "Shape and Orientation",
+    "value": "Erect"
+   },
+   {
+    "name": "Anaerobic Tolerance",
+    "value": "High"
+   },
+   {
+    "name": "Drought Tolerance",
+    "value": "None"
+   },
+   {
+    "name": "Moisture Use",
+    "value": "High"
+   },
+   {
+    "name": "pH, Maximum",
+    "value": "7.0"
+   },
+   {
+    "name": "pH, Minimum",
+    "value": "4.6"
+   },
+   {
+    "name": "Shade Tolerance",
+    "value": "Low"
+   },
+   {
+    "name": "Bloom Period",
+    "value": "Late Spring"
+   },
+   {
+    "name": "Seed Spread Rate",
+    "value": "Slow"
+   },
+   {
+    "name": "Vegetative Spread Rate",
+    "value": "None"
+   }
+  ],
+  "accessed": "2026-12-03"
+ },
+ "taxon:carex-bromoides": {
+  "scientificName": "Carex bromoides",
+  "symbol": "CABR14",
+  "usdaId": 18246,
+  "usdaName": "Carex bromoides Schkuhr ex Willd.",
+  "commonName": "brome-like sedge",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Graminoid"
+  ],
+  "characteristics": [],
+  "accessed": "2026-12-03"
+ },
+ "taxon:carex-comosa": {
+  "scientificName": "Carex comosa",
+  "symbol": "CACO8",
+  "usdaId": 18321,
+  "usdaName": "Carex comosa Boott",
+  "commonName": "longhair sedge",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Graminoid"
+  ],
+  "characteristics": [
+   {
+    "name": "Active Growth Period",
+    "value": "Spring, Summer, Fall"
+   },
+   {
+    "name": "C:N Ratio",
+    "value": "Medium"
+   },
+   {
+    "name": "Fall Conspicuous",
+    "value": "No"
+   },
+   {
+    "name": "Flower Color",
+    "value": "Green"
+   },
+   {
+    "name": "Flower Conspicuous",
+    "value": "No"
+   },
+   {
+    "name": "Foliage Porosity Summer",
+    "value": "Moderate"
+   },
+   {
+    "name": "Foliage Porosity Winter",
+    "value": "Porous"
+   },
+   {
+    "name": "Foliage Texture",
+    "value": "Medium"
+   },
+   {
+    "name": "Growth Form",
+    "value": "Rhizomatous"
+   },
+   {
+    "name": "Growth Rate",
+    "value": "Slow"
+   },
+   {
+    "name": "Height, Mature (feet)",
+    "value": "5.0"
+   },
+   {
+    "name": "Leaf Retention",
+    "value": "No"
+   },
+   {
+    "name": "Lifespan",
+    "value": "Long"
+   },
+   {
+    "name": "Nitrogen Fixation",
+    "value": "None"
+   },
+   {
+    "name": "Shape and Orientation",
+    "value": "Erect"
+   },
+   {
+    "name": "Anaerobic Tolerance",
+    "value": "High"
+   },
+   {
+    "name": "Drought Tolerance",
+    "value": "Low"
+   },
+   {
+    "name": "Moisture Use",
+    "value": "High"
+   },
+   {
+    "name": "pH, Maximum",
+    "value": "7.5"
+   },
+   {
+    "name": "pH, Minimum",
+    "value": "4.6"
+   },
+   {
+    "name": "Shade Tolerance",
+    "value": "Medium"
+   },
+   {
+    "name": "Bloom Period",
+    "value": "Mid Summer"
+   },
+   {
+    "name": "Seed Spread Rate",
+    "value": "Slow"
+   },
+   {
+    "name": "Vegetative Spread Rate",
+    "value": "Moderate"
+   }
+  ],
+  "accessed": "2026-12-03"
+ },
+ "taxon:carex-cristatella": {
+  "scientificName": "Carex cristatella",
+  "symbol": "CACR7",
+  "usdaId": 18336,
+  "usdaName": "Carex cristatella Britton",
+  "commonName": "crested sedge",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Graminoid"
+  ],
+  "characteristics": [
+   {
+    "name": "Active Growth Period",
+    "value": "Spring and Summer"
+   },
+   {
+    "name": "C:N Ratio",
+    "value": "Medium"
+   },
+   {
+    "name": "Fall Conspicuous",
+    "value": "No"
+   },
+   {
+    "name": "Flower Color",
+    "value": "Green"
+   },
+   {
+    "name": "Flower Conspicuous",
+    "value": "No"
+   },
+   {
+    "name": "Foliage Porosity Summer",
+    "value": "Porous"
+   },
+   {
+    "name": "Foliage Porosity Winter",
+    "value": "Porous"
+   },
+   {
+    "name": "Foliage Texture",
+    "value": "Coarse"
+   },
+   {
+    "name": "Growth Form",
+    "value": "Bunch"
+   },
+   {
+    "name": "Growth Rate",
+    "value": "Moderate"
+   },
+   {
+    "name": "Height, Mature (feet)",
+    "value": "3.0"
+   },
+   {
+    "name": "Leaf Retention",
+    "value": "No"
+   },
+   {
+    "name": "Lifespan",
+    "value": "Long"
+   },
+   {
+    "name": "Nitrogen Fixation",
+    "value": "None"
+   },
+   {
+    "name": "Shape and Orientation",
+    "value": "Erect"
+   },
+   {
+    "name": "Anaerobic Tolerance",
+    "value": "High"
+   },
+   {
+    "name": "Drought Tolerance",
+    "value": "Low"
+   },
+   {
+    "name": "Moisture Use",
+    "value": "High"
+   },
+   {
+    "name": "pH, Maximum",
+    "value": "6.8"
+   },
+   {
+    "name": "pH, Minimum",
+    "value": "4.9"
+   },
+   {
+    "name": "Shade Tolerance",
+    "value": "Low"
+   },
+   {
+    "name": "Bloom Period",
+    "value": "Late Spring"
+   },
+   {
+    "name": "Seed Spread Rate",
+    "value": "Slow"
+   },
+   {
+    "name": "Vegetative Spread Rate",
+    "value": "None"
+   }
+  ],
+  "accessed": "2026-12-03"
+ },
+ "taxon:carex-grayi": {
+  "scientificName": "Carex grayi",
+  "symbol": "CAGR5",
+  "usdaId": 17225,
+  "usdaName": "Carex grayi Carey",
+  "commonName": "Gray's sedge",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Graminoid"
+  ],
+  "characteristics": [
+   {
+    "name": "Active Growth Period",
+    "value": "Spring and Summer"
+   },
+   {
+    "name": "C:N Ratio",
+    "value": "Medium"
+   },
+   {
+    "name": "Fall Conspicuous",
+    "value": "No"
+   },
+   {
+    "name": "Flower Color",
+    "value": "Green"
+   },
+   {
+    "name": "Flower Conspicuous",
+    "value": "No"
+   },
+   {
+    "name": "Foliage Porosity Summer",
+    "value": "Moderate"
+   },
+   {
+    "name": "Foliage Porosity Winter",
+    "value": "Porous"
+   },
+   {
+    "name": "Foliage Texture",
+    "value": "Medium"
+   },
+   {
+    "name": "Growth Form",
+    "value": "Bunch"
+   },
+   {
+    "name": "Growth Rate",
+    "value": "Slow"
+   },
+   {
+    "name": "Height, Mature (feet)",
+    "value": "3.0"
+   },
+   {
+    "name": "Leaf Retention",
+    "value": "No"
+   },
+   {
+    "name": "Lifespan",
+    "value": "Long"
+   },
+   {
+    "name": "Nitrogen Fixation",
+    "value": "None"
+   },
+   {
+    "name": "Shape and Orientation",
+    "value": "Erect"
+   },
+   {
+    "name": "Anaerobic Tolerance",
+    "value": "High"
+   },
+   {
+    "name": "Drought Tolerance",
+    "value": "Low"
+   },
+   {
+    "name": "Moisture Use",
+    "value": "High"
+   },
+   {
+    "name": "pH, Maximum",
+    "value": "7.2"
+   },
+   {
+    "name": "pH, Minimum",
+    "value": "5.7"
+   },
+   {
+    "name": "Shade Tolerance",
+    "value": "Low"
+   },
+   {
+    "name": "Bloom Period",
+    "value": "Late Spring"
+   },
+   {
+    "name": "Seed Spread Rate",
+    "value": "Slow"
+   },
+   {
+    "name": "Vegetative Spread Rate",
+    "value": "Slow"
+   }
+  ],
+  "accessed": "2026-12-03"
+ },
+ "taxon:carex-lurida": {
+  "scientificName": "Carex lurida",
+  "symbol": "CALU5",
+  "usdaId": 17458,
+  "usdaName": "Carex lurida Wahlenb.",
+  "commonName": "shallow sedge",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Graminoid"
+  ],
+  "characteristics": [
+   {
+    "name": "Active Growth Period",
+    "value": "Spring"
+   },
+   {
+    "name": "Fall Conspicuous",
+    "value": "No"
+   },
+   {
+    "name": "Flower Color",
+    "value": "Green"
+   },
+   {
+    "name": "Flower Conspicuous",
+    "value": "No"
+   },
+   {
+    "name": "Foliage Porosity Summer",
+    "value": "Porous"
+   },
+   {
+    "name": "Foliage Porosity Winter",
+    "value": "Porous"
+   },
+   {
+    "name": "Foliage Texture",
+    "value": "Fine"
+   },
+   {
+    "name": "Growth Form",
+    "value": "Bunch"
+   },
+   {
+    "name": "Growth Rate",
+    "value": "Moderate"
+   },
+   {
+    "name": "Height, Mature (feet)",
+    "value": "3.2"
+   },
+   {
+    "name": "Leaf Retention",
+    "value": "No"
+   },
+   {
+    "name": "Lifespan",
+    "value": "Long"
+   },
+   {
+    "name": "Nitrogen Fixation",
+    "value": "None"
+   },
+   {
+    "name": "Shape and Orientation",
+    "value": "Erect"
+   },
+   {
+    "name": "Anaerobic Tolerance",
+    "value": "Medium"
+   },
+   {
+    "name": "Drought Tolerance",
+    "value": "Low"
+   },
+   {
+    "name": "Moisture Use",
+    "value": "Medium"
+   },
+   {
+    "name": "pH, Maximum",
+    "value": "6.8"
+   },
+   {
+    "name": "pH, Minimum",
+    "value": "4.9"
+   },
+   {
+    "name": "Shade Tolerance",
+    "value": "Medium"
+   },
+   {
+    "name": "Bloom Period",
+    "value": "Spring"
+   },
+   {
+    "name": "Seed Spread Rate",
+    "value": "Moderate"
+   },
+   {
+    "name": "Vegetative Spread Rate",
+    "value": "None"
+   }
+  ],
+  "accessed": "2026-12-03"
+ },
+ "taxon:carex-radiata": {
+  "scientificName": "Carex radiata",
+  "symbol": "CARA8",
+  "usdaId": 17749,
+  "usdaName": "Carex radiata (Wahlenb.) Small",
+  "commonName": "eastern star sedge",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Graminoid"
+  ],
+  "characteristics": [],
+  "accessed": "2026-12-03"
+ },
+ "taxon:carex-scoparia": {
+  "scientificName": "Carex scoparia",
+  "symbol": "CASC11",
+  "usdaId": 17826,
+  "usdaName": "Carex scoparia Schkuhr ex Willd.",
+  "commonName": "broom sedge",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Graminoid"
+  ],
+  "characteristics": [
+   {
+    "name": "Active Growth Period",
+    "value": "Spring and Summer"
+   },
+   {
+    "name": "C:N Ratio",
+    "value": "Medium"
+   },
+   {
+    "name": "Fall Conspicuous",
+    "value": "No"
+   },
+   {
+    "name": "Flower Color",
+    "value": "Green"
+   },
+   {
+    "name": "Flower Conspicuous",
+    "value": "No"
+   },
+   {
+    "name": "Foliage Porosity Summer",
+    "value": "Moderate"
+   },
+   {
+    "name": "Foliage Porosity Winter",
+    "value": "Porous"
+   },
+   {
+    "name": "Foliage Texture",
+    "value": "Medium"
+   },
+   {
+    "name": "Growth Form",
+    "value": "Bunch"
+   },
+   {
+    "name": "Growth Rate",
+    "value": "Moderate"
+   },
+   {
+    "name": "Height, Mature (feet)",
+    "value": "2.5"
+   },
+   {
+    "name": "Leaf Retention",
+    "value": "No"
+   },
+   {
+    "name": "Lifespan",
+    "value": "Long"
+   },
+   {
+    "name": "Nitrogen Fixation",
+    "value": "None"
+   },
+   {
+    "name": "Shape and Orientation",
+    "value": "Erect"
+   },
+   {
+    "name": "Anaerobic Tolerance",
+    "value": "High"
+   },
+   {
+    "name": "Drought Tolerance",
+    "value": "None"
+   },
+   {
+    "name": "Moisture Use",
+    "value": "High"
+   },
+   {
+    "name": "pH, Maximum",
+    "value": "6.9"
+   },
+   {
+    "name": "pH, Minimum",
+    "value": "4.6"
+   },
+   {
+    "name": "Shade Tolerance",
+    "value": "Low"
+   },
+   {
+    "name": "Bloom Period",
+    "value": "Late Spring"
+   },
+   {
+    "name": "Seed Spread Rate",
+    "value": "Slow"
+   },
+   {
+    "name": "Vegetative Spread Rate",
+    "value": "None"
+   }
+  ],
+  "accessed": "2026-12-03"
+ },
+ "taxon:carex-sprengelii": {
+  "scientificName": "Carex sprengelii",
+  "symbol": "CASP7",
+  "usdaId": 17884,
+  "usdaName": "Carex sprengelii Dewey ex Spreng.",
+  "commonName": "Sprengel's sedge",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Graminoid"
+  ],
+  "characteristics": [],
+  "accessed": "2026-12-03"
+ },
+ "taxon:carex-squarrosa": {
+  "scientificName": "Carex squarrosa",
+  "symbol": "CASQ2",
+  "usdaId": 17885,
+  "usdaName": "Carex squarrosa L.",
+  "commonName": "squarrose sedge",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Graminoid"
+  ],
+  "characteristics": [
+   {
+    "name": "Active Growth Period",
+    "value": "Spring and Summer"
+   },
+   {
+    "name": "C:N Ratio",
+    "value": "Medium"
+   },
+   {
+    "name": "Fall Conspicuous",
+    "value": "No"
+   },
+   {
+    "name": "Flower Color",
+    "value": "Green"
+   },
+   {
+    "name": "Flower Conspicuous",
+    "value": "No"
+   },
+   {
+    "name": "Foliage Porosity Summer",
+    "value": "Moderate"
+   },
+   {
+    "name": "Foliage Porosity Winter",
+    "value": "Porous"
+   },
+   {
+    "name": "Foliage Texture",
+    "value": "Fine"
+   },
+   {
+    "name": "Growth Form",
+    "value": "Bunch"
+   },
+   {
+    "name": "Growth Rate",
+    "value": "Slow"
+   },
+   {
+    "name": "Height, Mature (feet)",
+    "value": "3.0"
+   },
+   {
+    "name": "Leaf Retention",
+    "value": "No"
+   },
+   {
+    "name": "Lifespan",
+    "value": "Moderate"
+   },
+   {
+    "name": "Nitrogen Fixation",
+    "value": "None"
+   },
+   {
+    "name": "Shape and Orientation",
+    "value": "Erect"
+   },
+   {
+    "name": "Anaerobic Tolerance",
+    "value": "High"
+   },
+   {
+    "name": "Drought Tolerance",
+    "value": "None"
+   },
+   {
+    "name": "Moisture Use",
+    "value": "Medium"
+   },
+   {
+    "name": "pH, Maximum",
+    "value": "7.3"
+   },
+   {
+    "name": "pH, Minimum",
+    "value": "5.6"
+   },
+   {
+    "name": "Shade Tolerance",
+    "value": "Low"
+   },
+   {
+    "name": "Bloom Period",
+    "value": "Mid Spring"
+   },
+   {
+    "name": "Seed Spread Rate",
+    "value": "Slow"
+   },
+   {
+    "name": "Vegetative Spread Rate",
+    "value": "Slow"
+   }
+  ],
+  "accessed": "2026-12-03"
+ },
+ "taxon:carex-stricta": {
+  "scientificName": "Carex stricta",
+  "symbol": "CAST8",
+  "usdaId": 17921,
+  "usdaName": "Carex stricta Lam.",
+  "commonName": "upright sedge",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Graminoid"
+  ],
+  "characteristics": [
+   {
+    "name": "Active Growth Period",
+    "value": "Spring"
+   },
+   {
+    "name": "Fall Conspicuous",
+    "value": "No"
+   },
+   {
+    "name": "Flower Color",
+    "value": "Green"
+   },
+   {
+    "name": "Flower Conspicuous",
+    "value": "No"
+   },
+   {
+    "name": "Foliage Porosity Summer",
+    "value": "Porous"
+   },
+   {
+    "name": "Foliage Porosity Winter",
+    "value": "Porous"
+   },
+   {
+    "name": "Foliage Texture",
+    "value": "Fine"
+   },
+   {
+    "name": "Growth Form",
+    "value": "Bunch"
+   },
+   {
+    "name": "Growth Rate",
+    "value": "Moderate"
+   },
+   {
+    "name": "Height, Mature (feet)",
+    "value": "4.2"
+   },
+   {
+    "name": "Leaf Retention",
+    "value": "No"
+   },
+   {
+    "name": "Lifespan",
+    "value": "Long"
+   },
+   {
+    "name": "Nitrogen Fixation",
+    "value": "None"
+   },
+   {
+    "name": "Shape and Orientation",
+    "value": "Erect"
+   },
+   {
+    "name": "Anaerobic Tolerance",
+    "value": "Medium"
+   },
+   {
+    "name": "Drought Tolerance",
+    "value": "Low"
+   },
+   {
+    "name": "Moisture Use",
+    "value": "Medium"
+   },
+   {
+    "name": "pH, Maximum",
+    "value": "7.0"
+   },
+   {
+    "name": "pH, Minimum",
+    "value": "3.5"
+   },
+   {
+    "name": "Shade Tolerance",
+    "value": "Low"
+   },
+   {
+    "name": "Bloom Period",
+    "value": "Spring"
+   },
+   {
+    "name": "Seed Spread Rate",
+    "value": "Slow"
+   },
+   {
+    "name": "Vegetative Spread Rate",
+    "value": "None"
+   }
+  ],
+  "accessed": "2026-12-03"
+ },
+ "taxon:carex-tenera": {
+  "scientificName": "Carex tenera",
+  "symbol": "CATE3",
+  "usdaId": 17957,
+  "usdaName": "Carex tenera Dewey",
+  "commonName": "quill sedge",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Graminoid"
+  ],
+  "characteristics": [
+   {
+    "name": "Active Growth Period",
+    "value": "Spring and Summer"
+   },
+   {
+    "name": "C:N Ratio",
+    "value": "Medium"
+   },
+   {
+    "name": "Fall Conspicuous",
+    "value": "No"
+   },
+   {
+    "name": "Flower Color",
+    "value": "Green"
+   },
+   {
+    "name": "Flower Conspicuous",
+    "value": "No"
+   },
+   {
+    "name": "Foliage Porosity Summer",
+    "value": "Moderate"
+   },
+   {
+    "name": "Foliage Porosity Winter",
+    "value": "Porous"
+   },
+   {
+    "name": "Foliage Texture",
+    "value": "Fine"
+   },
+   {
+    "name": "Growth Form",
+    "value": "Bunch"
+   },
+   {
+    "name": "Growth Rate",
+    "value": "Slow"
+   },
+   {
+    "name": "Height, Mature (feet)",
+    "value": "2.5"
+   },
+   {
+    "name": "Leaf Retention",
+    "value": "No"
+   },
+   {
+    "name": "Lifespan",
+    "value": "Moderate"
+   },
+   {
+    "name": "Nitrogen Fixation",
+    "value": "None"
+   },
+   {
+    "name": "Shape and Orientation",
+    "value": "Erect"
+   },
+   {
+    "name": "Anaerobic Tolerance",
+    "value": "High"
+   },
+   {
+    "name": "Drought Tolerance",
+    "value": "Medium"
+   },
+   {
+    "name": "Moisture Use",
+    "value": "Medium"
+   },
+   {
+    "name": "pH, Maximum",
+    "value": "7.0"
+   },
+   {
+    "name": "pH, Minimum",
+    "value": "4.9"
+   },
+   {
+    "name": "Shade Tolerance",
+    "value": "Low"
+   },
+   {
+    "name": "Bloom Period",
+    "value": "Mid Spring"
+   },
+   {
+    "name": "Seed Spread Rate",
+    "value": "Slow"
+   },
+   {
+    "name": "Vegetative Spread Rate",
+    "value": "Slow"
+   }
+  ],
+  "accessed": "2026-12-03"
+ },
+ "taxon:carex-vulpinoidea": {
+  "scientificName": "Carex vulpinoidea",
+  "symbol": "CAVU2",
+  "usdaId": 18058,
+  "usdaName": "Carex vulpinoidea Michx.",
+  "commonName": "fox sedge",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Graminoid"
+  ],
+  "characteristics": [
+   {
+    "name": "Active Growth Period",
+    "value": "Spring"
+   },
+   {
+    "name": "Fall Conspicuous",
+    "value": "No"
+   },
+   {
+    "name": "Flower Color",
+    "value": "Green"
+   },
+   {
+    "name": "Flower Conspicuous",
+    "value": "No"
+   },
+   {
+    "name": "Foliage Porosity Summer",
+    "value": "Porous"
+   },
+   {
+    "name": "Foliage Porosity Winter",
+    "value": "Porous"
+   },
+   {
+    "name": "Foliage Texture",
+    "value": "Fine"
+   },
+   {
+    "name": "Growth Form",
+    "value": "Bunch"
+   },
+   {
+    "name": "Growth Rate",
+    "value": "Moderate"
+   },
+   {
+    "name": "Height, Mature (feet)",
+    "value": "3.2"
+   },
+   {
+    "name": "Leaf Retention",
+    "value": "No"
+   },
+   {
+    "name": "Lifespan",
+    "value": "Long"
+   },
+   {
+    "name": "Nitrogen Fixation",
+    "value": "None"
+   },
+   {
+    "name": "Shape and Orientation",
+    "value": "Erect"
+   },
+   {
+    "name": "Anaerobic Tolerance",
+    "value": "Medium"
+   },
+   {
+    "name": "Drought Tolerance",
+    "value": "Low"
+   },
+   {
+    "name": "Moisture Use",
+    "value": "Medium"
+   },
+   {
+    "name": "pH, Maximum",
+    "value": "8.9"
+   },
+   {
+    "name": "pH, Minimum",
+    "value": "6.8"
+   },
+   {
+    "name": "Shade Tolerance",
+    "value": "Medium"
+   },
+   {
+    "name": "Bloom Period",
+    "value": "Spring"
+   },
+   {
+    "name": "Seed Spread Rate",
+    "value": "Moderate"
+   },
+   {
+    "name": "Vegetative Spread Rate",
+    "value": "None"
+   }
+  ],
+  "accessed": "2026-12-03"
+ },
+ "taxon:cephalanthus-occidentalis": {
+  "scientificName": "Cephalanthus occidentalis",
+  "symbol": "CEOC2",
+  "usdaId": 47594,
+  "usdaName": "Cephalanthus occidentalis L.",
+  "commonName": "common buttonbush",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Shrub",
+   "Tree"
+  ],
+  "characteristics": [
+   {
+    "name": "Active Growth Period",
+    "value": "Spring"
+   },
+   {
+    "name": "C:N Ratio",
+    "value": "Medium"
+   },
+   {
+    "name": "Fall Conspicuous",
+    "value": "No"
+   },
+   {
+    "name": "Flower Color",
+    "value": "White"
+   },
+   {
+    "name": "Flower Conspicuous",
+    "value": "Yes"
+   },
+   {
+    "name": "Foliage Porosity Summer",
+    "value": "Moderate"
+   },
+   {
+    "name": "Foliage Porosity Winter",
+    "value": "Porous"
+   },
+   {
+    "name": "Foliage Texture",
+    "value": "Coarse"
+   },
+   {
+    "name": "Growth Form",
+    "value": "Multiple Stem"
+   },
+   {
+    "name": "Growth Rate",
+    "value": "Moderate"
+   },
+   {
+    "name": "Height, Mature (feet)",
+    "value": "15.0"
+   },
+   {
+    "name": "Leaf Retention",
+    "value": "No"
+   },
+   {
+    "name": "Lifespan",
+    "value": "Short"
+   },
+   {
+    "name": "Nitrogen Fixation",
+    "value": "None"
+   },
+   {
+    "name": "Shape and Orientation",
+    "value": "Erect"
+   },
+   {
+    "name": "Anaerobic Tolerance",
+    "value": "High"
+   },
+   {
+    "name": "Drought Tolerance",
+    "value": "Medium"
+   },
+   {
+    "name": "Moisture Use",
+    "value": "High"
+   },
+   {
+    "name": "pH, Maximum",
+    "value": "8.6"
+   },
+   {
+    "name": "pH, Minimum",
+    "value": "4.7"
+   },
+   {
+    "name": "Shade Tolerance",
+    "value": "Low"
+   },
+   {
+    "name": "Bloom Period",
+    "value": "Summer"
+   },
+   {
+    "name": "Seed Spread Rate",
+    "value": "Moderate"
+   },
+   {
+    "name": "Vegetative Spread Rate",
+    "value": "None"
+   }
+  ],
+  "accessed": "2026-12-03"
+ },
+ "taxon:chelone-glabra": {
+  "scientificName": "Chelone glabra",
+  "symbol": "CHGL2",
+  "usdaId": 50704,
+  "usdaName": "Chelone glabra L.",
+  "commonName": "white turtlehead",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Forb/herb"
+  ],
+  "characteristics": [],
+  "accessed": "2026-12-03"
+ },
+ "taxon:chionanthus-virginicus": {
+  "scientificName": "Chionanthus virginicus",
+  "symbol": "CHVI3",
+  "usdaId": 49693,
+  "usdaName": "Chionanthus virginicus L.",
+  "commonName": "white fringetree",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Shrub",
+   "Tree"
+  ],
+  "characteristics": [
+   {
+    "name": "Active Growth Period",
+    "value": "Spring and Summer"
+   },
+   {
+    "name": "C:N Ratio",
+    "value": "High"
+   },
+   {
+    "name": "Fall Conspicuous",
+    "value": "No"
+   },
+   {
+    "name": "Flower Color",
+    "value": "White"
+   },
+   {
+    "name": "Flower Conspicuous",
+    "value": "Yes"
+   },
+   {
+    "name": "Foliage Porosity Summer",
+    "value": "Dense"
+   },
+   {
+    "name": "Foliage Porosity Winter",
+    "value": "Porous"
+   },
+   {
+    "name": "Foliage Texture",
+    "value": "Medium"
+   },
+   {
+    "name": "Growth Form",
+    "value": "Multiple Stem"
+   },
+   {
+    "name": "Growth Rate",
+    "value": "Slow"
+   },
+   {
+    "name": "Height, Mature (feet)",
+    "value": "25.0"
+   },
+   {
+    "name": "Leaf Retention",
+    "value": "No"
+   },
+   {
+    "name": "Lifespan",
+    "value": "Short"
+   },
+   {
+    "name": "Nitrogen Fixation",
+    "value": "None"
+   },
+   {
+    "name": "Shape and Orientation",
+    "value": "Erect"
+   },
+   {
+    "name": "Anaerobic Tolerance",
+    "value": "Low"
+   },
+   {
+    "name": "Drought Tolerance",
+    "value": "Medium"
+   },
+   {
+    "name": "Moisture Use",
+    "value": "High"
+   },
+   {
+    "name": "pH, Maximum",
+    "value": "6.5"
+   },
+   {
+    "name": "pH, Minimum",
+    "value": "4.5"
+   },
+   {
+    "name": "Shade Tolerance",
+    "value": "Low"
+   },
+   {
+    "name": "Bloom Period",
+    "value": "Mid Spring"
+   },
+   {
+    "name": "Seed Spread Rate",
+    "value": "Slow"
+   },
+   {
+    "name": "Vegetative Spread Rate",
+    "value": "None"
+   }
+  ],
+  "accessed": "2026-12-03"
+ },
+ "taxon:clethra-alnifolia": {
+  "scientificName": "Clethra alnifolia",
+  "symbol": "CLAL3",
+  "usdaId": 64788,
+  "usdaName": "Clethra alnifolia L.",
+  "commonName": "coastal sweetpepperbush",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Shrub"
+  ],
+  "characteristics": [
+   {
+    "name": "Active Growth Period",
+    "value": "Spring and Summer"
+   },
+   {
+    "name": "C:N Ratio",
+    "value": "High"
+   },
+   {
+    "name": "Fall Conspicuous",
+    "value": "No"
+   },
+   {
+    "name": "Flower Color",
+    "value": "White"
+   },
+   {
+    "name": "Flower Conspicuous",
+    "value": "No"
+   },
+   {
+    "name": "Foliage Porosity Summer",
+    "value": "Moderate"
+   },
+   {
+    "name": "Foliage Porosity Winter",
+    "value": "Porous"
+   },
+   {
+    "name": "Foliage Texture",
+    "value": "Coarse"
+   },
+   {
+    "name": "Growth Form",
+    "value": "Multiple Stem"
+   },
+   {
+    "name": "Growth Rate",
+    "value": "Moderate"
+   },
+   {
+    "name": "Height, Mature (feet)",
+    "value": "16.0"
+   },
+   {
+    "name": "Leaf Retention",
+    "value": "No"
+   },
+   {
+    "name": "Lifespan",
+    "value": "Moderate"
+   },
+   {
+    "name": "Nitrogen Fixation",
+    "value": "None"
+   },
+   {
+    "name": "Shape and Orientation",
+    "value": "Erect"
+   },
+   {
+    "name": "Anaerobic Tolerance",
+    "value": "Medium"
+   },
+   {
+    "name": "Drought Tolerance",
+    "value": "Low"
+   },
+   {
+    "name": "Moisture Use",
+    "value": "High"
+   },
+   {
+    "name": "pH, Maximum",
+    "value": "7.0"
+   },
+   {
+    "name": "pH, Minimum",
+    "value": "4.5"
+   },
+   {
+    "name": "Shade Tolerance",
+    "value": "Medium"
+   },
+   {
+    "name": "Bloom Period",
+    "value": "Summer"
+   },
+   {
+    "name": "Seed Spread Rate",
+    "value": "Slow"
+   },
+   {
+    "name": "Vegetative Spread Rate",
+    "value": "Slow"
+   }
+  ],
+  "accessed": "2026-12-03"
+ },
+ "taxon:coreopsis-tripteris": {
+  "scientificName": "Coreopsis tripteris",
+  "symbol": "COTR4",
+  "usdaId": 33987,
+  "usdaName": "Coreopsis tripteris L.",
+  "commonName": "tall tickseed",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Forb/herb"
+  ],
+  "characteristics": [],
+  "accessed": "2026-12-03"
+ },
+ "taxon:cornus-foemina": {
+  "scientificName": "Cornus foemina",
+  "symbol": "COFO",
+  "usdaId": 75174,
+  "usdaName": "Cornus foemina Mill.",
+  "commonName": "stiff dogwood",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Shrub",
+   "Tree"
+  ],
+  "characteristics": [
+   {
+    "name": "Active Growth Period",
+    "value": "Spring and Summer"
+   },
+   {
+    "name": "C:N Ratio",
+    "value": "Medium"
+   },
+   {
+    "name": "Fall Conspicuous",
+    "value": "Yes"
+   },
+   {
+    "name": "Flower Color",
+    "value": "White"
+   },
+   {
+    "name": "Flower Conspicuous",
+    "value": "Yes"
+   },
+   {
+    "name": "Foliage Porosity Summer",
+    "value": "Moderate"
+   },
+   {
+    "name": "Foliage Porosity Winter",
+    "value": "Porous"
+   },
+   {
+    "name": "Foliage Texture",
+    "value": "Fine"
+   },
+   {
+    "name": "Growth Form",
+    "value": "Thicket Forming"
+   },
+   {
+    "name": "Growth Rate",
+    "value": "Moderate"
+   },
+   {
+    "name": "Height, Mature (feet)",
+    "value": "16.0"
+   },
+   {
+    "name": "Leaf Retention",
+    "value": "No"
+   },
+   {
+    "name": "Lifespan",
+    "value": "Moderate"
+   },
+   {
+    "name": "Nitrogen Fixation",
+    "value": "None"
+   },
+   {
+    "name": "Shape and Orientation",
+    "value": "Erect"
+   },
+   {
+    "name": "Anaerobic Tolerance",
+    "value": "Medium"
+   },
+   {
+    "name": "Drought Tolerance",
+    "value": "Low"
+   },
+   {
+    "name": "Moisture Use",
+    "value": "Medium"
+   },
+   {
+    "name": "pH, Maximum",
+    "value": "7.2"
+   },
+   {
+    "name": "pH, Minimum",
+    "value": "5.8"
+   },
+   {
+    "name": "Shade Tolerance",
+    "value": "Medium"
+   },
+   {
+    "name": "Bloom Period",
+    "value": "Mid Spring"
+   },
+   {
+    "name": "Seed Spread Rate",
+    "value": "Moderate"
+   },
+   {
+    "name": "Vegetative Spread Rate",
+    "value": "Moderate"
+   }
+  ],
+  "accessed": "2026-12-03"
+ },
+ "taxon:dalea-purpurea": {
+  "scientificName": "Dalea purpurea",
+  "symbol": "DAPU5",
+  "usdaId": 78885,
+  "usdaName": "Dalea purpurea Vent.",
+  "commonName": "purple prairie clover",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Forb/herb",
+   "Subshrub"
+  ],
+  "characteristics": [],
+  "accessed": "2026-12-03"
+ },
+ "taxon:dasiphora-fruticosa": {
+  "scientificName": "Dasiphora fruticosa",
+  "symbol": "DAFRF",
+  "usdaId": 89644,
+  "usdaName": "Dasiphora fruticosa (L.) Rydb. ssp. floribunda (Pursh) Kartesz",
+  "commonName": "shrubby cinquefoil",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Shrub"
+  ],
+  "characteristics": [],
+  "accessed": "2026-12-03"
+ },
+ "taxon:desmodium-canadense": {
+  "scientificName": "Desmodium canadense",
+  "symbol": "DECA7",
+  "usdaId": 78996,
+  "usdaName": "Desmodium canadense (L.) DC.",
+  "commonName": "showy ticktrefoil",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Forb/herb"
+  ],
+  "characteristics": [],
+  "accessed": "2026-12-03"
+ },
+ "taxon:echinacea-purpurea": {
+  "scientificName": "Echinacea purpurea",
+  "symbol": "ECPU",
+  "usdaId": 34475,
+  "usdaName": "Echinacea purpurea (L.) Moench",
+  "commonName": "eastern purple coneflower",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Forb/herb"
+  ],
+  "characteristics": [
+   {
+    "name": "Active Growth Period",
+    "value": "Spring and Summer"
+   },
+   {
+    "name": "C:N Ratio",
+    "value": "Medium"
+   },
+   {
+    "name": "Fall Conspicuous",
+    "value": "No"
+   },
+   {
+    "name": "Flower Color",
+    "value": "Purple"
+   },
+   {
+    "name": "Flower Conspicuous",
+    "value": "Yes"
+   },
+   {
+    "name": "Foliage Porosity Summer",
+    "value": "Porous"
+   },
+   {
+    "name": "Foliage Porosity Winter",
+    "value": "Porous"
+   },
+   {
+    "name": "Foliage Texture",
+    "value": "Fine"
+   },
+   {
+    "name": "Growth Form",
+    "value": "Single Stem"
+   },
+   {
+    "name": "Growth Rate",
+    "value": "Moderate"
+   },
+   {
+    "name": "Height, Mature (feet)",
+    "value": "1.2"
+   },
+   {
+    "name": "Leaf Retention",
+    "value": "No"
+   },
+   {
+    "name": "Lifespan",
+    "value": "Long"
+   },
+   {
+    "name": "Nitrogen Fixation",
+    "value": "None"
+   },
+   {
+    "name": "Shape and Orientation",
+    "value": "Erect"
+   },
+   {
+    "name": "Anaerobic Tolerance",
+    "value": "None"
+   },
+   {
+    "name": "Drought Tolerance",
+    "value": "Low"
+   },
+   {
+    "name": "Moisture Use",
+    "value": "Medium"
+   },
+   {
+    "name": "pH, Maximum",
+    "value": "7.2"
+   },
+   {
+    "name": "pH, Minimum",
+    "value": "6.5"
+   },
+   {
+    "name": "Shade Tolerance",
+    "value": "High"
+   },
+   {
+    "name": "Bloom Period",
+    "value": "Early Summer"
+   },
+   {
+    "name": "Seed Spread Rate",
+    "value": "Moderate"
+   },
+   {
+    "name": "Vegetative Spread Rate",
+    "value": "Moderate"
+   }
+  ],
+  "accessed": "2026-12-03"
+ },
+ "taxon:eleocharis-obtusa": {
+  "scientificName": "Eleocharis obtusa",
+  "symbol": "ELOB2",
+  "usdaId": 19007,
+  "usdaName": "Eleocharis obtusa (Willd.) Schult.",
+  "commonName": "blunt spikerush",
+  "durations": [
+   "Annual",
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Graminoid"
+  ],
+  "characteristics": [
+   {
+    "name": "Active Growth Period",
+    "value": "Spring"
+   },
+   {
+    "name": "C:N Ratio",
+    "value": "High"
+   },
+   {
+    "name": "Fall Conspicuous",
+    "value": "No"
+   },
+   {
+    "name": "Flower Color",
+    "value": "Yellow"
+   },
+   {
+    "name": "Flower Conspicuous",
+    "value": "No"
+   },
+   {
+    "name": "Foliage Porosity Summer",
+    "value": "Moderate"
+   },
+   {
+    "name": "Foliage Porosity Winter",
+    "value": "Porous"
+   },
+   {
+    "name": "Foliage Texture",
+    "value": "Fine"
+   },
+   {
+    "name": "Growth Form",
+    "value": "Rhizomatous"
+   },
+   {
+    "name": "Growth Rate",
+    "value": "Moderate"
+   },
+   {
+    "name": "Height, Mature (feet)",
+    "value": "1.6"
+   },
+   {
+    "name": "Leaf Retention",
+    "value": "No"
+   },
+   {
+    "name": "Lifespan",
+    "value": "Short"
+   },
+   {
+    "name": "Nitrogen Fixation",
+    "value": "None"
+   },
+   {
+    "name": "Shape and Orientation",
+    "value": "Erect"
+   },
+   {
+    "name": "Anaerobic Tolerance",
+    "value": "Medium"
+   },
+   {
+    "name": "Drought Tolerance",
+    "value": "Low"
+   },
+   {
+    "name": "Moisture Use",
+    "value": "Medium"
+   },
+   {
+    "name": "pH, Maximum",
+    "value": "8.7"
+   },
+   {
+    "name": "pH, Minimum",
+    "value": "4.1"
+   },
+   {
+    "name": "Shade Tolerance",
+    "value": "High"
+   },
+   {
+    "name": "Bloom Period",
+    "value": "Summer"
+   },
+   {
+    "name": "Seed Spread Rate",
+    "value": "Moderate"
+   },
+   {
+    "name": "Vegetative Spread Rate",
+    "value": "Moderate"
+   }
+  ],
+  "accessed": "2026-12-03"
+ },
+ "taxon:elymus-virginicus": {
+  "scientificName": "Elymus virginicus",
+  "symbol": "ELVI3",
+  "usdaId": 22656,
+  "usdaName": "Elymus virginicus L.",
+  "commonName": "Virginia wildrye",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Graminoid"
+  ],
+  "characteristics": [
+   {
+    "name": "Active Growth Period",
+    "value": "Spring"
+   },
+   {
+    "name": "C:N Ratio",
+    "value": "Medium"
+   },
+   {
+    "name": "Fall Conspicuous",
+    "value": "No"
+   },
+   {
+    "name": "Flower Color",
+    "value": "Yellow"
+   },
+   {
+    "name": "Flower Conspicuous",
+    "value": "No"
+   },
+   {
+    "name": "Foliage Porosity Summer",
+    "value": "Moderate"
+   },
+   {
+    "name": "Foliage Porosity Winter",
+    "value": "Porous"
+   },
+   {
+    "name": "Foliage Texture",
+    "value": "Coarse"
+   },
+   {
+    "name": "Growth Form",
+    "value": "Bunch"
+   },
+   {
+    "name": "Growth Rate",
+    "value": "Moderate"
+   },
+   {
+    "name": "Height, Mature (feet)",
+    "value": "2.5"
+   },
+   {
+    "name": "Leaf Retention",
+    "value": "No"
+   },
+   {
+    "name": "Lifespan",
+    "value": "Short"
+   },
+   {
+    "name": "Nitrogen Fixation",
+    "value": "None"
+   },
+   {
+    "name": "Shape and Orientation",
+    "value": "Erect"
+   },
+   {
+    "name": "Anaerobic Tolerance",
+    "value": "Medium"
+   },
+   {
+    "name": "Drought Tolerance",
+    "value": "Medium"
+   },
+   {
+    "name": "Moisture Use",
+    "value": "Medium"
+   },
+   {
+    "name": "pH, Maximum",
+    "value": "7.0"
+   },
+   {
+    "name": "pH, Minimum",
+    "value": "5.0"
+   },
+   {
+    "name": "Shade Tolerance",
+    "value": "Low"
+   },
+   {
+    "name": "Bloom Period",
+    "value": "Early Spring"
+   },
+   {
+    "name": "Seed Spread Rate",
+    "value": "Moderate"
+   },
+   {
+    "name": "Vegetative Spread Rate",
+    "value": "None"
+   }
+  ],
+  "accessed": "2026-12-03"
+ },
+ "taxon:eragrostis-spectabilis": {
+  "scientificName": "Eragrostis spectabilis",
+  "symbol": "ERSP",
+  "usdaId": 22864,
+  "usdaName": "Eragrostis spectabilis (Pursh) Steud.",
+  "commonName": "purple lovegrass",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Graminoid"
+  ],
+  "characteristics": [
+   {
+    "name": "Active Growth Period",
+    "value": "Spring"
+   },
+   {
+    "name": "Fall Conspicuous",
+    "value": "No"
+   },
+   {
+    "name": "Flower Color",
+    "value": "Green"
+   },
+   {
+    "name": "Flower Conspicuous",
+    "value": "No"
+   },
+   {
+    "name": "Foliage Porosity Summer",
+    "value": "Porous"
+   },
+   {
+    "name": "Foliage Porosity Winter",
+    "value": "Porous"
+   },
+   {
+    "name": "Foliage Texture",
+    "value": "Fine"
+   },
+   {
+    "name": "Growth Form",
+    "value": "Rhizomatous"
+   },
+   {
+    "name": "Growth Rate",
+    "value": "Moderate"
+   },
+   {
+    "name": "Height, Mature (feet)",
+    "value": "0.9"
+   },
+   {
+    "name": "Leaf Retention",
+    "value": "No"
+   },
+   {
+    "name": "Lifespan",
+    "value": "Moderate"
+   },
+   {
+    "name": "Nitrogen Fixation",
+    "value": "None"
+   },
+   {
+    "name": "Shape and Orientation",
+    "value": "Erect"
+   },
+   {
+    "name": "Anaerobic Tolerance",
+    "value": "None"
+   },
+   {
+    "name": "Drought Tolerance",
+    "value": "High"
+   },
+   {
+    "name": "Moisture Use",
+    "value": "Low"
+   },
+   {
+    "name": "pH, Maximum",
+    "value": "7.5"
+   },
+   {
+    "name": "pH, Minimum",
+    "value": "4.0"
+   },
+   {
+    "name": "Shade Tolerance",
+    "value": "High"
+   },
+   {
+    "name": "Bloom Period",
+    "value": "Spring"
+   },
+   {
+    "name": "Seed Spread Rate",
+    "value": "Slow"
+   },
+   {
+    "name": "Vegetative Spread Rate",
+    "value": "Moderate"
+   }
+  ],
+  "accessed": "2026-12-03"
+ },
+ "taxon:eryngium-bourgatii": {
+  "scientificName": "Eryngium bourgatii",
+  "symbol": null
+ },
+ "taxon:eryngium-yuccifolium": {
+  "scientificName": "Eryngium yuccifolium",
+  "symbol": "ERYU",
+  "usdaId": 74019,
+  "usdaName": "Eryngium yuccifolium Michx.",
+  "commonName": "button eryngo",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Forb/herb"
+  ],
+  "characteristics": [],
+  "accessed": "2026-12-03"
+ },
+ "taxon:eupatorium-hyssopifolium": {
+  "scientificName": "Eupatorium hyssopifolium",
+  "symbol": "EUHY",
+  "usdaId": 35396,
+  "usdaName": "Eupatorium hyssopifolium L.",
+  "commonName": "hyssopleaf thoroughwort",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Forb/herb"
+  ],
+  "characteristics": [],
+  "accessed": "2026-12-03"
+ },
+ "taxon:eupatorium-perfoliatum": {
+  "scientificName": "Eupatorium perfoliatum",
+  "symbol": "EUPE3",
+  "usdaId": 35415,
+  "usdaName": "Eupatorium perfoliatum L.",
+  "commonName": "common boneset",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Forb/herb"
+  ],
+  "characteristics": [],
+  "accessed": "2026-12-03"
+ },
+ "taxon:euphorbia-corollata": {
+  "scientificName": "Euphorbia corollata",
+  "symbol": "EUCO10",
+  "usdaId": 76059,
+  "usdaName": "Euphorbia corollata L.",
+  "commonName": "flowering spurge",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Forb/herb"
+  ],
+  "characteristics": [],
+  "accessed": "2026-12-03"
+ },
+ "taxon:euthamia-graminifolia": {
+  "scientificName": "Euthamia graminifolia",
+  "symbol": "EUGR5",
+  "usdaId": 35594,
+  "usdaName": "Euthamia graminifolia (L.) Nutt.",
+  "commonName": "flat-top goldentop",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Forb/herb"
+  ],
+  "characteristics": [],
+  "accessed": "2026-12-03"
+ },
+ "taxon:eutrochium-maculatum": {
+  "scientificName": "Eutrochium maculatum",
+  "symbol": "EUMA9",
+  "usdaId": 35642,
+  "usdaName": "Eutrochium maculatum (L.) E.E. Lamont",
+  "commonName": "spotted joe pye weed",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Forb/herb"
+  ],
+  "characteristics": [],
+  "accessed": "2026-12-03"
+ },
+ "taxon:gentiana-andrewsii": {
+  "scientificName": "Gentiana andrewsii",
+  "symbol": "GEAN",
+  "usdaId": 44057,
+  "usdaName": "Gentiana andrewsii Griseb.",
+  "commonName": "closed bottle gentian",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Forb/herb"
+  ],
+  "characteristics": [
+   {
+    "name": "Active Growth Period",
+    "value": "Spring, Summer, Fall"
+   },
+   {
+    "name": "C:N Ratio",
+    "value": "Medium"
+   },
+   {
+    "name": "Fall Conspicuous",
+    "value": "Yes"
+   },
+   {
+    "name": "Flower Color",
+    "value": "Purple"
+   },
+   {
+    "name": "Flower Conspicuous",
+    "value": "Yes"
+   },
+   {
+    "name": "Foliage Porosity Summer",
+    "value": "Porous"
+   },
+   {
+    "name": "Foliage Porosity Winter",
+    "value": "Porous"
+   },
+   {
+    "name": "Foliage Texture",
+    "value": "Fine"
+   },
+   {
+    "name": "Growth Form",
+    "value": "Bunch"
+   },
+   {
+    "name": "Growth Rate",
+    "value": "Moderate"
+   },
+   {
+    "name": "Height, Mature (feet)",
+    "value": "2.0"
+   },
+   {
+    "name": "Leaf Retention",
+    "value": "No"
+   },
+   {
+    "name": "Lifespan",
+    "value": "Moderate"
+   },
+   {
+    "name": "Nitrogen Fixation",
+    "value": "None"
+   },
+   {
+    "name": "Shape and Orientation",
+    "value": "Erect"
+   },
+   {
+    "name": "Anaerobic Tolerance",
+    "value": "Low"
+   },
+   {
+    "name": "Drought Tolerance",
+    "value": "Medium"
+   },
+   {
+    "name": "Moisture Use",
+    "value": "Medium"
+   },
+   {
+    "name": "pH, Maximum",
+    "value": "7.2"
+   },
+   {
+    "name": "pH, Minimum",
+    "value": "5.8"
+   },
+   {
+    "name": "Shade Tolerance",
+    "value": "Medium"
+   },
+   {
+    "name": "Bloom Period",
+    "value": "Mid Summer"
+   },
+   {
+    "name": "Seed Spread Rate",
+    "value": "Moderate"
+   },
+   {
+    "name": "Vegetative Spread Rate",
+    "value": "None"
+   }
+  ],
+  "accessed": "2026-12-03"
+ },
+ "taxon:geranium-maculatum": {
+  "scientificName": "Geranium maculatum",
+  "symbol": "GEMA",
+  "usdaId": 83748,
+  "usdaName": "Geranium maculatum L.",
+  "commonName": "spotted geranium",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Forb/herb"
+  ],
+  "characteristics": [],
+  "accessed": "2026-12-03"
+ },
+ "taxon:geranium-psilostemon": {
+  "scientificName": "Geranium psilostemon",
+  "symbol": null
+ },
+ "taxon:geum-triflorum": {
+  "scientificName": "Geum triflorum",
+  "symbol": "GETR",
+  "usdaId": 89830,
+  "usdaName": "Geum triflorum Pursh",
+  "commonName": "old man's whiskers",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Forb/herb"
+  ],
+  "characteristics": [
+   {
+    "name": "Active Growth Period",
+    "value": "Spring and Summer"
+   },
+   {
+    "name": "C:N Ratio",
+    "value": "Medium"
+   },
+   {
+    "name": "Fall Conspicuous",
+    "value": "No"
+   },
+   {
+    "name": "Flower Color",
+    "value": "Purple"
+   },
+   {
+    "name": "Flower Conspicuous",
+    "value": "Yes"
+   },
+   {
+    "name": "Foliage Porosity Summer",
+    "value": "Moderate"
+   },
+   {
+    "name": "Foliage Porosity Winter",
+    "value": "Porous"
+   },
+   {
+    "name": "Foliage Texture",
+    "value": "Medium"
+   },
+   {
+    "name": "Growth Form",
+    "value": "Rhizomatous"
+   },
+   {
+    "name": "Growth Rate",
+    "value": "Moderate"
+   },
+   {
+    "name": "Height, Mature (feet)",
+    "value": "1.5"
+   },
+   {
+    "name": "Leaf Retention",
+    "value": "No"
+   },
+   {
+    "name": "Lifespan",
+    "value": "Short"
+   },
+   {
+    "name": "Nitrogen Fixation",
+    "value": "None"
+   },
+   {
+    "name": "Shape and Orientation",
+    "value": "Erect"
+   },
+   {
+    "name": "Anaerobic Tolerance",
+    "value": "None"
+   },
+   {
+    "name": "Drought Tolerance",
+    "value": "High"
+   },
+   {
+    "name": "Moisture Use",
+    "value": "Medium"
+   },
+   {
+    "name": "pH, Maximum",
+    "value": "7.5"
+   },
+   {
+    "name": "pH, Minimum",
+    "value": "6.0"
+   },
+   {
+    "name": "Shade Tolerance",
+    "value": "Medium"
+   },
+   {
+    "name": "Bloom Period",
+    "value": "Late Summer"
+   },
+   {
+    "name": "Seed Spread Rate",
+    "value": "Rapid"
+   },
+   {
+    "name": "Vegetative Spread Rate",
+    "value": "None"
+   }
+  ],
+  "accessed": "2026-12-03"
+ },
+ "taxon:glyceria-striata": {
+  "scientificName": "Glyceria striata",
+  "symbol": "GLST",
+  "usdaId": 23276,
+  "usdaName": "Glyceria striata (Lam.) Hitchc.",
+  "commonName": "fowl mannagrass",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Graminoid"
+  ],
+  "characteristics": [
+   {
+    "name": "Active Growth Period",
+    "value": "Spring"
+   },
+   {
+    "name": "Fall Conspicuous",
+    "value": "No"
+   },
+   {
+    "name": "Flower Color",
+    "value": "Green"
+   },
+   {
+    "name": "Flower Conspicuous",
+    "value": "No"
+   },
+   {
+    "name": "Foliage Porosity Summer",
+    "value": "Moderate"
+   },
+   {
+    "name": "Foliage Porosity Winter",
+    "value": "Porous"
+   },
+   {
+    "name": "Foliage Texture",
+    "value": "Fine"
+   },
+   {
+    "name": "Growth Form",
+    "value": "Rhizomatous"
+   },
+   {
+    "name": "Growth Rate",
+    "value": "Moderate"
+   },
+   {
+    "name": "Height, Mature (feet)",
+    "value": "5.7"
+   },
+   {
+    "name": "Leaf Retention",
+    "value": "No"
+   },
+   {
+    "name": "Lifespan",
+    "value": "Short"
+   },
+   {
+    "name": "Nitrogen Fixation",
+    "value": "None"
+   },
+   {
+    "name": "Shape and Orientation",
+    "value": "Semi-Erect"
+   },
+   {
+    "name": "Anaerobic Tolerance",
+    "value": "High"
+   },
+   {
+    "name": "Drought Tolerance",
+    "value": "Low"
+   },
+   {
+    "name": "Moisture Use",
+    "value": "Medium"
+   },
+   {
+    "name": "pH, Maximum",
+    "value": "8.0"
+   },
+   {
+    "name": "pH, Minimum",
+    "value": "4.0"
+   },
+   {
+    "name": "Shade Tolerance",
+    "value": "Low"
+   },
+   {
+    "name": "Bloom Period",
+    "value": "Early Summer"
+   },
+   {
+    "name": "Seed Spread Rate",
+    "value": "Moderate"
+   },
+   {
+    "name": "Vegetative Spread Rate",
+    "value": "Slow"
+   }
+  ],
+  "accessed": "2026-12-03"
+ },
+ "taxon:halesia-carolina": {
+  "scientificName": "Halesia carolina",
+  "symbol": "HACA3",
+  "usdaId": 64728,
+  "usdaName": "Halesia carolina L.",
+  "commonName": "Carolina silverbell",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Shrub",
+   "Tree"
+  ],
+  "characteristics": [
+   {
+    "name": "Active Growth Period",
+    "value": "Spring and Summer"
+   },
+   {
+    "name": "C:N Ratio",
+    "value": "High"
+   },
+   {
+    "name": "Fall Conspicuous",
+    "value": "Yes"
+   },
+   {
+    "name": "Flower Color",
+    "value": "White"
+   },
+   {
+    "name": "Flower Conspicuous",
+    "value": "Yes"
+   },
+   {
+    "name": "Foliage Porosity Summer",
+    "value": "Moderate"
+   },
+   {
+    "name": "Foliage Porosity Winter",
+    "value": "Porous"
+   },
+   {
+    "name": "Foliage Texture",
+    "value": "Medium"
+   },
+   {
+    "name": "Growth Form",
+    "value": "Single Stem"
+   },
+   {
+    "name": "Growth Rate",
+    "value": "Moderate"
+   },
+   {
+    "name": "Height, Mature (feet)",
+    "value": "30.0"
+   },
+   {
+    "name": "Leaf Retention",
+    "value": "No"
+   },
+   {
+    "name": "Lifespan",
+    "value": "Moderate"
+   },
+   {
+    "name": "Nitrogen Fixation",
+    "value": "None"
+   },
+   {
+    "name": "Shape and Orientation",
+    "value": "Erect"
+   },
+   {
+    "name": "Anaerobic Tolerance",
+    "value": "Medium"
+   },
+   {
+    "name": "Drought Tolerance",
+    "value": "Low"
+   },
+   {
+    "name": "Moisture Use",
+    "value": "Medium"
+   },
+   {
+    "name": "pH, Maximum",
+    "value": "7.0"
+   },
+   {
+    "name": "pH, Minimum",
+    "value": "4.7"
+   },
+   {
+    "name": "Shade Tolerance",
+    "value": "Low"
+   },
+   {
+    "name": "Bloom Period",
+    "value": "Mid Spring"
+   },
+   {
+    "name": "Seed Spread Rate",
+    "value": "Slow"
+   },
+   {
+    "name": "Vegetative Spread Rate",
+    "value": "None"
+   }
+  ],
+  "accessed": "2026-12-03"
+ },
+ "taxon:hamamelis-vernalis": {
+  "scientificName": "Hamamelis vernalis",
+  "symbol": "HAVE2",
+  "usdaId": 70548,
+  "usdaName": "Hamamelis vernalis Sarg.",
+  "commonName": "Ozark witchhazel",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Shrub",
+   "Tree"
+  ],
+  "characteristics": [],
+  "accessed": "2026-12-03"
+ },
+ "taxon:helenium-autumnale": {
+  "scientificName": "Helenium autumnale",
+  "symbol": "HEAU",
+  "usdaId": 36117,
+  "usdaName": "Helenium autumnale L.",
+  "commonName": "common sneezeweed",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Forb/herb"
+  ],
+  "characteristics": [
+   {
+    "name": "Active Growth Period",
+    "value": "Spring and Summer"
+   },
+   {
+    "name": "Fall Conspicuous",
+    "value": "No"
+   },
+   {
+    "name": "Flower Color",
+    "value": "Yellow"
+   },
+   {
+    "name": "Flower Conspicuous",
+    "value": "Yes"
+   },
+   {
+    "name": "Foliage Porosity Summer",
+    "value": "Moderate"
+   },
+   {
+    "name": "Foliage Porosity Winter",
+    "value": "Porous"
+   },
+   {
+    "name": "Foliage Texture",
+    "value": "Fine"
+   },
+   {
+    "name": "Growth Form",
+    "value": "Single Stem"
+   },
+   {
+    "name": "Growth Rate",
+    "value": "Rapid"
+   },
+   {
+    "name": "Height, Mature (feet)",
+    "value": "4.9"
+   },
+   {
+    "name": "Leaf Retention",
+    "value": "No"
+   },
+   {
+    "name": "Lifespan",
+    "value": "Moderate"
+   },
+   {
+    "name": "Nitrogen Fixation",
+    "value": "None"
+   },
+   {
+    "name": "Shape and Orientation",
+    "value": "Erect"
+   },
+   {
+    "name": "Anaerobic Tolerance",
+    "value": "Low"
+   },
+   {
+    "name": "Drought Tolerance",
+    "value": "Low"
+   },
+   {
+    "name": "Moisture Use",
+    "value": "Medium"
+   },
+   {
+    "name": "pH, Maximum",
+    "value": "7.5"
+   },
+   {
+    "name": "pH, Minimum",
+    "value": "4.0"
+   },
+   {
+    "name": "Shade Tolerance",
+    "value": "High"
+   },
+   {
+    "name": "Bloom Period",
+    "value": "Fall"
+   },
+   {
+    "name": "Seed Spread Rate",
+    "value": "Rapid"
+   },
+   {
+    "name": "Vegetative Spread Rate",
+    "value": "None"
+   }
+  ],
+  "accessed": "2026-12-03"
+ },
+ "taxon:hibiscus-moscheutos": {
+  "scientificName": "Hibiscus moscheutos",
+  "symbol": "HIMO",
+  "usdaId": 66050,
+  "usdaName": "Hibiscus moscheutos L.",
+  "commonName": "crimsoneyed rosemallow",
+  "durations": [
+   "Annual",
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Forb/herb",
+   "Subshrub"
+  ],
+  "characteristics": [
+   {
+    "name": "Active Growth Period",
+    "value": "Spring"
+   },
+   {
+    "name": "Fall Conspicuous",
+    "value": "No"
+   },
+   {
+    "name": "Flower Color",
+    "value": "White"
+   },
+   {
+    "name": "Flower Conspicuous",
+    "value": "Yes"
+   },
+   {
+    "name": "Foliage Porosity Summer",
+    "value": "Moderate"
+   },
+   {
+    "name": "Foliage Porosity Winter",
+    "value": "Porous"
+   },
+   {
+    "name": "Foliage Texture",
+    "value": "Coarse"
+   },
+   {
+    "name": "Growth Form",
+    "value": "Multiple Stem"
+   },
+   {
+    "name": "Growth Rate",
+    "value": "Rapid"
+   },
+   {
+    "name": "Height, Mature (feet)",
+    "value": "6.6"
+   },
+   {
+    "name": "Leaf Retention",
+    "value": "No"
+   },
+   {
+    "name": "Lifespan",
+    "value": "Moderate"
+   },
+   {
+    "name": "Nitrogen Fixation",
+    "value": "None"
+   },
+   {
+    "name": "Shape and Orientation",
+    "value": "Erect"
+   },
+   {
+    "name": "Anaerobic Tolerance",
+    "value": "High"
+   },
+   {
+    "name": "Drought Tolerance",
+    "value": "None"
+   },
+   {
+    "name": "Moisture Use",
+    "value": "High"
+   },
+   {
+    "name": "pH, Maximum",
+    "value": "7.5"
+   },
+   {
+    "name": "pH, Minimum",
+    "value": "4.0"
+   },
+   {
+    "name": "Shade Tolerance",
+    "value": "High"
+   },
+   {
+    "name": "Bloom Period",
+    "value": "Summer"
+   },
+   {
+    "name": "Seed Spread Rate",
+    "value": "Slow"
+   },
+   {
+    "name": "Vegetative Spread Rate",
+    "value": "None"
+   }
+  ],
+  "accessed": "2026-12-03"
+ },
+ "taxon:ilex-verticillata": {
+  "scientificName": "Ilex verticillata",
+  "symbol": "ILVE",
+  "usdaId": 74975,
+  "usdaName": "Ilex verticillata (L.) A. Gray",
+  "commonName": "common winterberry",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Shrub",
+   "Tree"
+  ],
+  "characteristics": [
+   {
+    "name": "Active Growth Period",
+    "value": "Spring and Summer"
+   },
+   {
+    "name": "C:N Ratio",
+    "value": "High"
+   },
+   {
+    "name": "Fall Conspicuous",
+    "value": "Yes"
+   },
+   {
+    "name": "Flower Color",
+    "value": "White"
+   },
+   {
+    "name": "Flower Conspicuous",
+    "value": "No"
+   },
+   {
+    "name": "Foliage Porosity Summer",
+    "value": "Dense"
+   },
+   {
+    "name": "Foliage Porosity Winter",
+    "value": "Moderate"
+   },
+   {
+    "name": "Foliage Texture",
+    "value": "Coarse"
+   },
+   {
+    "name": "Growth Form",
+    "value": "Multiple Stem"
+   },
+   {
+    "name": "Growth Rate",
+    "value": "Moderate"
+   },
+   {
+    "name": "Height, Mature (feet)",
+    "value": "10.0"
+   },
+   {
+    "name": "Leaf Retention",
+    "value": "No"
+   },
+   {
+    "name": "Lifespan",
+    "value": "Moderate"
+   },
+   {
+    "name": "Nitrogen Fixation",
+    "value": "None"
+   },
+   {
+    "name": "Shape and Orientation",
+    "value": "Climbing"
+   },
+   {
+    "name": "Anaerobic Tolerance",
+    "value": "Low"
+   },
+   {
+    "name": "Drought Tolerance",
+    "value": "Low"
+   },
+   {
+    "name": "Moisture Use",
+    "value": "High"
+   },
+   {
+    "name": "pH, Maximum",
+    "value": "7.5"
+   },
+   {
+    "name": "pH, Minimum",
+    "value": "4.5"
+   },
+   {
+    "name": "Shade Tolerance",
+    "value": "Medium"
+   },
+   {
+    "name": "Bloom Period",
+    "value": "Late Spring"
+   },
+   {
+    "name": "Seed Spread Rate",
+    "value": "Slow"
+   },
+   {
+    "name": "Vegetative Spread Rate",
+    "value": "None"
+   }
+  ],
+  "accessed": "2026-12-03"
+ },
+ "taxon:iris-fulva": {
+  "scientificName": "Iris fulva",
+  "symbol": "IRFU",
+  "usdaId": 27444,
+  "usdaName": "Iris fulva Ker Gawl.",
+  "commonName": "copper iris",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Forb/herb"
+  ],
+  "characteristics": [
+   {
+    "name": "Active Growth Period",
+    "value": "Spring"
+   },
+   {
+    "name": "C:N Ratio",
+    "value": "Medium"
+   },
+   {
+    "name": "Fall Conspicuous",
+    "value": "No"
+   },
+   {
+    "name": "Flower Color",
+    "value": "Red"
+   },
+   {
+    "name": "Flower Conspicuous",
+    "value": "Yes"
+   },
+   {
+    "name": "Foliage Porosity Summer",
+    "value": "Moderate"
+   },
+   {
+    "name": "Foliage Porosity Winter",
+    "value": "Porous"
+   },
+   {
+    "name": "Foliage Texture",
+    "value": "Medium"
+   },
+   {
+    "name": "Growth Form",
+    "value": "Rhizomatous"
+   },
+   {
+    "name": "Growth Rate",
+    "value": "Moderate"
+   },
+   {
+    "name": "Height, Mature (feet)",
+    "value": "3.3"
+   },
+   {
+    "name": "Leaf Retention",
+    "value": "No"
+   },
+   {
+    "name": "Lifespan",
+    "value": "Moderate"
+   },
+   {
+    "name": "Nitrogen Fixation",
+    "value": "None"
+   },
+   {
+    "name": "Shape and Orientation",
+    "value": "Erect"
+   },
+   {
+    "name": "Anaerobic Tolerance",
+    "value": "High"
+   },
+   {
+    "name": "Drought Tolerance",
+    "value": "Low"
+   },
+   {
+    "name": "Moisture Use",
+    "value": "High"
+   },
+   {
+    "name": "pH, Maximum",
+    "value": "8.5"
+   },
+   {
+    "name": "pH, Minimum",
+    "value": "5.0"
+   },
+   {
+    "name": "Shade Tolerance",
+    "value": "Low"
+   },
+   {
+    "name": "Bloom Period",
+    "value": "Mid Spring"
+   },
+   {
+    "name": "Seed Spread Rate",
+    "value": "Slow"
+   },
+   {
+    "name": "Vegetative Spread Rate",
+    "value": "Moderate"
+   }
+  ],
+  "accessed": "2026-12-03"
+ },
+ "taxon:iris-virginica": {
+  "scientificName": "Iris virginica",
+  "symbol": "IRVI",
+  "usdaId": 27620,
+  "usdaName": "Iris virginica L.",
+  "commonName": "Virginia iris",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Forb/herb"
+  ],
+  "characteristics": [
+   {
+    "name": "Active Growth Period",
+    "value": "Spring"
+   },
+   {
+    "name": "Fall Conspicuous",
+    "value": "No"
+   },
+   {
+    "name": "Flower Color",
+    "value": "Blue"
+   },
+   {
+    "name": "Flower Conspicuous",
+    "value": "Yes"
+   },
+   {
+    "name": "Foliage Porosity Summer",
+    "value": "Porous"
+   },
+   {
+    "name": "Foliage Porosity Winter",
+    "value": "Porous"
+   },
+   {
+    "name": "Foliage Texture",
+    "value": "Coarse"
+   },
+   {
+    "name": "Growth Form",
+    "value": "Rhizomatous"
+   },
+   {
+    "name": "Growth Rate",
+    "value": "Moderate"
+   },
+   {
+    "name": "Height, Mature (feet)",
+    "value": "3.3"
+   },
+   {
+    "name": "Leaf Retention",
+    "value": "No"
+   },
+   {
+    "name": "Lifespan",
+    "value": "Moderate"
+   },
+   {
+    "name": "Nitrogen Fixation",
+    "value": "None"
+   },
+   {
+    "name": "Shape and Orientation",
+    "value": "Erect"
+   },
+   {
+    "name": "Anaerobic Tolerance",
+    "value": "High"
+   },
+   {
+    "name": "Drought Tolerance",
+    "value": "None"
+   },
+   {
+    "name": "Moisture Use",
+    "value": "High"
+   },
+   {
+    "name": "pH, Maximum",
+    "value": "7.3"
+   },
+   {
+    "name": "pH, Minimum",
+    "value": "4.8"
+   },
+   {
+    "name": "Shade Tolerance",
+    "value": "Low"
+   },
+   {
+    "name": "Bloom Period",
+    "value": "Spring"
+   },
+   {
+    "name": "Seed Spread Rate",
+    "value": "Slow"
+   },
+   {
+    "name": "Vegetative Spread Rate",
+    "value": "Moderate"
+   }
+  ],
+  "accessed": "2026-12-03"
+ },
+ "taxon:juncus-dudleyi": {
+  "scientificName": "Juncus dudleyi",
+  "symbol": "JUDU2",
+  "usdaId": 26646,
+  "usdaName": "Juncus dudleyi Wiegand",
+  "commonName": "Dudley's rush",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Graminoid"
+  ],
+  "characteristics": [],
+  "accessed": "2026-12-03"
+ },
+ "taxon:juncus-effusus": {
+  "scientificName": "Juncus effusus",
+  "symbol": "JUEF",
+  "usdaId": 26651,
+  "usdaName": "Juncus effusus L.",
+  "commonName": "common rush",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Graminoid"
+  ],
+  "characteristics": [
+   {
+    "name": "Active Growth Period",
+    "value": "Spring"
+   },
+   {
+    "name": "C:N Ratio",
+    "value": "Medium"
+   },
+   {
+    "name": "Fall Conspicuous",
+    "value": "No"
+   },
+   {
+    "name": "Flower Color",
+    "value": "Brown"
+   },
+   {
+    "name": "Flower Conspicuous",
+    "value": "No"
+   },
+   {
+    "name": "Foliage Porosity Summer",
+    "value": "Moderate"
+   },
+   {
+    "name": "Foliage Porosity Winter",
+    "value": "Porous"
+   },
+   {
+    "name": "Foliage Texture",
+    "value": "Coarse"
+   },
+   {
+    "name": "Growth Form",
+    "value": "Bunch"
+   },
+   {
+    "name": "Growth Rate",
+    "value": "Moderate"
+   },
+   {
+    "name": "Height, Mature (feet)",
+    "value": "6.6"
+   },
+   {
+    "name": "Leaf Retention",
+    "value": "No"
+   },
+   {
+    "name": "Lifespan",
+    "value": "Long"
+   },
+   {
+    "name": "Nitrogen Fixation",
+    "value": "None"
+   },
+   {
+    "name": "Shape and Orientation",
+    "value": "Erect"
+   },
+   {
+    "name": "Anaerobic Tolerance",
+    "value": "Medium"
+   },
+   {
+    "name": "Drought Tolerance",
+    "value": "Medium"
+   },
+   {
+    "name": "Moisture Use",
+    "value": "Medium"
+   },
+   {
+    "name": "pH, Maximum",
+    "value": "8.8"
+   },
+   {
+    "name": "pH, Minimum",
+    "value": "5.5"
+   },
+   {
+    "name": "Shade Tolerance",
+    "value": "High"
+   },
+   {
+    "name": "Bloom Period",
+    "value": "Summer"
+   },
+   {
+    "name": "Seed Spread Rate",
+    "value": "Slow"
+   },
+   {
+    "name": "Vegetative Spread Rate",
+    "value": "None"
+   }
+  ],
+  "accessed": "2026-12-03"
+ },
+ "taxon:juncus-tenuis": {
+  "scientificName": "Juncus tenuis",
+  "symbol": "JUTE",
+  "usdaId": 26799,
+  "usdaName": "Juncus tenuis Willd.",
+  "commonName": "poverty rush",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Graminoid"
+  ],
+  "characteristics": [
+   {
+    "name": "Active Growth Period",
+    "value": "Spring and Summer"
+   },
+   {
+    "name": "C:N Ratio",
+    "value": "Medium"
+   },
+   {
+    "name": "Fall Conspicuous",
+    "value": "No"
+   },
+   {
+    "name": "Flower Color",
+    "value": "Green"
+   },
+   {
+    "name": "Flower Conspicuous",
+    "value": "No"
+   },
+   {
+    "name": "Foliage Porosity Summer",
+    "value": "Porous"
+   },
+   {
+    "name": "Foliage Porosity Winter",
+    "value": "Porous"
+   },
+   {
+    "name": "Foliage Texture",
+    "value": "Fine"
+   },
+   {
+    "name": "Growth Form",
+    "value": "Bunch"
+   },
+   {
+    "name": "Growth Rate",
+    "value": "Slow"
+   },
+   {
+    "name": "Height, Mature (feet)",
+    "value": "1.5"
+   },
+   {
+    "name": "Leaf Retention",
+    "value": "No"
+   },
+   {
+    "name": "Lifespan",
+    "value": "Moderate"
+   },
+   {
+    "name": "Nitrogen Fixation",
+    "value": "None"
+   },
+   {
+    "name": "Shape and Orientation",
+    "value": "Erect"
+   },
+   {
+    "name": "Anaerobic Tolerance",
+    "value": "Low"
+   },
+   {
+    "name": "Drought Tolerance",
+    "value": "Low"
+   },
+   {
+    "name": "Moisture Use",
+    "value": "Medium"
+   },
+   {
+    "name": "pH, Maximum",
+    "value": "7.0"
+   },
+   {
+    "name": "pH, Minimum",
+    "value": "4.5"
+   },
+   {
+    "name": "Shade Tolerance",
+    "value": "Medium"
+   },
+   {
+    "name": "Bloom Period",
+    "value": "Late Spring"
+   },
+   {
+    "name": "Seed Spread Rate",
+    "value": "Slow"
+   },
+   {
+    "name": "Vegetative Spread Rate",
+    "value": "None"
+   }
+  ],
+  "accessed": "2026-12-03"
+ },
+ "taxon:juncus-torreyi": {
+  "scientificName": "Juncus torreyi",
+  "symbol": "JUTO",
+  "usdaId": 26806,
+  "usdaName": "Juncus torreyi Coville",
+  "commonName": "Torrey's rush",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Graminoid"
+  ],
+  "characteristics": [
+   {
+    "name": "Active Growth Period",
+    "value": "Summer"
+   },
+   {
+    "name": "C:N Ratio",
+    "value": "Medium"
+   },
+   {
+    "name": "Fall Conspicuous",
+    "value": "No"
+   },
+   {
+    "name": "Flower Color",
+    "value": "Green"
+   },
+   {
+    "name": "Flower Conspicuous",
+    "value": "No"
+   },
+   {
+    "name": "Foliage Porosity Summer",
+    "value": "Moderate"
+   },
+   {
+    "name": "Foliage Porosity Winter",
+    "value": "Porous"
+   },
+   {
+    "name": "Foliage Texture",
+    "value": "Coarse"
+   },
+   {
+    "name": "Growth Form",
+    "value": "Rhizomatous"
+   },
+   {
+    "name": "Growth Rate",
+    "value": "Moderate"
+   },
+   {
+    "name": "Height, Mature (feet)",
+    "value": "3.1"
+   },
+   {
+    "name": "Leaf Retention",
+    "value": "No"
+   },
+   {
+    "name": "Lifespan",
+    "value": "Long"
+   },
+   {
+    "name": "Nitrogen Fixation",
+    "value": "None"
+   },
+   {
+    "name": "Shape and Orientation",
+    "value": "Erect"
+   },
+   {
+    "name": "Anaerobic Tolerance",
+    "value": "Medium"
+   },
+   {
+    "name": "Drought Tolerance",
+    "value": "Low"
+   },
+   {
+    "name": "Moisture Use",
+    "value": "Medium"
+   },
+   {
+    "name": "pH, Maximum",
+    "value": "6.5"
+   },
+   {
+    "name": "pH, Minimum",
+    "value": "4.5"
+   },
+   {
+    "name": "Shade Tolerance",
+    "value": "High"
+   },
+   {
+    "name": "Bloom Period",
+    "value": "Mid Summer"
+   },
+   {
+    "name": "Seed Spread Rate",
+    "value": "Moderate"
+   },
+   {
+    "name": "Vegetative Spread Rate",
+    "value": "Moderate"
+   }
+  ],
+  "accessed": "2026-12-03"
+ },
+ "taxon:liatris-pycnostachya": {
+  "scientificName": "Liatris pycnostachya",
+  "symbol": "LIPY",
+  "usdaId": 37443,
+  "usdaName": "Liatris pycnostachya Michx.",
+  "commonName": "prairie blazing star",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Forb/herb"
+  ],
+  "characteristics": [
+   {
+    "name": "Active Growth Period",
+    "value": "Summer"
+   },
+   {
+    "name": "C:N Ratio",
+    "value": "Medium"
+   },
+   {
+    "name": "Fall Conspicuous",
+    "value": "No"
+   },
+   {
+    "name": "Flower Color",
+    "value": "Purple"
+   },
+   {
+    "name": "Flower Conspicuous",
+    "value": "Yes"
+   },
+   {
+    "name": "Foliage Porosity Summer",
+    "value": "Moderate"
+   },
+   {
+    "name": "Foliage Porosity Winter",
+    "value": "Porous"
+   },
+   {
+    "name": "Foliage Texture",
+    "value": "Coarse"
+   },
+   {
+    "name": "Growth Form",
+    "value": "Multiple Stem"
+   },
+   {
+    "name": "Growth Rate",
+    "value": "Moderate"
+   },
+   {
+    "name": "Height, Mature (feet)",
+    "value": "3.5"
+   },
+   {
+    "name": "Leaf Retention",
+    "value": "No"
+   },
+   {
+    "name": "Lifespan",
+    "value": "Moderate"
+   },
+   {
+    "name": "Nitrogen Fixation",
+    "value": "None"
+   },
+   {
+    "name": "Shape and Orientation",
+    "value": "Erect"
+   },
+   {
+    "name": "Anaerobic Tolerance",
+    "value": "None"
+   },
+   {
+    "name": "Drought Tolerance",
+    "value": "Medium"
+   },
+   {
+    "name": "Moisture Use",
+    "value": "Medium"
+   },
+   {
+    "name": "pH, Maximum",
+    "value": "8.5"
+   },
+   {
+    "name": "pH, Minimum",
+    "value": "6.0"
+   },
+   {
+    "name": "Shade Tolerance",
+    "value": "High"
+   },
+   {
+    "name": "Bloom Period",
+    "value": "Mid Summer"
+   },
+   {
+    "name": "Seed Spread Rate",
+    "value": "Slow"
+   },
+   {
+    "name": "Vegetative Spread Rate",
+    "value": "None"
+   }
+  ],
+  "accessed": "2026-12-03"
+ },
+ "taxon:liatris-spicata": {
+  "scientificName": "Liatris spicata",
+  "symbol": "LISP",
+  "usdaId": 37462,
+  "usdaName": "Liatris spicata (L.) Willd.",
+  "commonName": "dense blazing star",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Forb/herb"
+  ],
+  "characteristics": [
+   {
+    "name": "Active Growth Period",
+    "value": "Summer"
+   },
+   {
+    "name": "C:N Ratio",
+    "value": "High"
+   },
+   {
+    "name": "Fall Conspicuous",
+    "value": "No"
+   },
+   {
+    "name": "Flower Color",
+    "value": "Purple"
+   },
+   {
+    "name": "Flower Conspicuous",
+    "value": "Yes"
+   },
+   {
+    "name": "Foliage Porosity Summer",
+    "value": "Moderate"
+   },
+   {
+    "name": "Foliage Porosity Winter",
+    "value": "Porous"
+   },
+   {
+    "name": "Foliage Texture",
+    "value": "Coarse"
+   },
+   {
+    "name": "Growth Form",
+    "value": "Rhizomatous"
+   },
+   {
+    "name": "Growth Rate",
+    "value": "Slow"
+   },
+   {
+    "name": "Height, Mature (feet)",
+    "value": "4.5"
+   },
+   {
+    "name": "Leaf Retention",
+    "value": "No"
+   },
+   {
+    "name": "Lifespan",
+    "value": "Moderate"
+   },
+   {
+    "name": "Nitrogen Fixation",
+    "value": "None"
+   },
+   {
+    "name": "Shape and Orientation",
+    "value": "Erect"
+   },
+   {
+    "name": "Anaerobic Tolerance",
+    "value": "Medium"
+   },
+   {
+    "name": "Drought Tolerance",
+    "value": "Low"
+   },
+   {
+    "name": "Moisture Use",
+    "value": "Medium"
+   },
+   {
+    "name": "pH, Maximum",
+    "value": "7.5"
+   },
+   {
+    "name": "pH, Minimum",
+    "value": "5.6"
+   },
+   {
+    "name": "Shade Tolerance",
+    "value": "Medium"
+   },
+   {
+    "name": "Bloom Period",
+    "value": "Late Summer"
+   },
+   {
+    "name": "Seed Spread Rate",
+    "value": "Slow"
+   },
+   {
+    "name": "Vegetative Spread Rate",
+    "value": "Slow"
+   }
+  ],
+  "accessed": "2026-12-03"
+ },
+ "taxon:limonium-latifolium": {
+  "scientificName": "Limonium latifolium",
+  "symbol": null
+ },
+ "taxon:lindera-benzoin": {
+  "scientificName": "Lindera benzoin",
+  "symbol": "LIBE3",
+  "usdaId": 71391,
+  "usdaName": "Lindera benzoin (L.) Blume",
+  "commonName": "northern spicebush",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Shrub",
+   "Tree"
+  ],
+  "characteristics": [
+   {
+    "name": "Active Growth Period",
+    "value": "Spring and Summer"
+   },
+   {
+    "name": "C:N Ratio",
+    "value": "Medium"
+   },
+   {
+    "name": "Fall Conspicuous",
+    "value": "No"
+   },
+   {
+    "name": "Flower Color",
+    "value": "White"
+   },
+   {
+    "name": "Flower Conspicuous",
+    "value": "Yes"
+   },
+   {
+    "name": "Foliage Porosity Summer",
+    "value": "Moderate"
+   },
+   {
+    "name": "Foliage Porosity Winter",
+    "value": "Porous"
+   },
+   {
+    "name": "Foliage Texture",
+    "value": "Coarse"
+   },
+   {
+    "name": "Growth Form",
+    "value": "Multiple Stem"
+   },
+   {
+    "name": "Growth Rate",
+    "value": "Slow"
+   },
+   {
+    "name": "Height, Mature (feet)",
+    "value": "12.0"
+   },
+   {
+    "name": "Leaf Retention",
+    "value": "No"
+   },
+   {
+    "name": "Lifespan",
+    "value": "Long"
+   },
+   {
+    "name": "Nitrogen Fixation",
+    "value": "None"
+   },
+   {
+    "name": "Shape and Orientation",
+    "value": "Erect"
+   },
+   {
+    "name": "Anaerobic Tolerance",
+    "value": "Medium"
+   },
+   {
+    "name": "Drought Tolerance",
+    "value": "Low"
+   },
+   {
+    "name": "Moisture Use",
+    "value": "Medium"
+   },
+   {
+    "name": "pH, Maximum",
+    "value": "6.0"
+   },
+   {
+    "name": "pH, Minimum",
+    "value": "4.5"
+   },
+   {
+    "name": "Shade Tolerance",
+    "value": "Medium"
+   },
+   {
+    "name": "Bloom Period",
+    "value": "Mid Spring"
+   },
+   {
+    "name": "Seed Spread Rate",
+    "value": "Slow"
+   },
+   {
+    "name": "Vegetative Spread Rate",
+    "value": "None"
+   }
+  ],
+  "accessed": "2026-12-03"
+ },
+ "taxon:lobelia-cardinalis": {
+  "scientificName": "Lobelia cardinalis",
+  "symbol": "LOCA2",
+  "usdaId": 42478,
+  "usdaName": "Lobelia cardinalis L.",
+  "commonName": "cardinalflower",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Forb/herb"
+  ],
+  "characteristics": [
+   {
+    "name": "Active Growth Period",
+    "value": "Spring"
+   },
+   {
+    "name": "C:N Ratio",
+    "value": "Medium"
+   },
+   {
+    "name": "Fall Conspicuous",
+    "value": "No"
+   },
+   {
+    "name": "Flower Color",
+    "value": "Red"
+   },
+   {
+    "name": "Flower Conspicuous",
+    "value": "Yes"
+   },
+   {
+    "name": "Foliage Texture",
+    "value": "Medium"
+   },
+   {
+    "name": "Growth Form",
+    "value": "Single Stem"
+   },
+   {
+    "name": "Growth Rate",
+    "value": "Moderate"
+   },
+   {
+    "name": "Height, Mature (feet)",
+    "value": "5.9"
+   },
+   {
+    "name": "Leaf Retention",
+    "value": "No"
+   },
+   {
+    "name": "Lifespan",
+    "value": "Moderate"
+   },
+   {
+    "name": "Nitrogen Fixation",
+    "value": "None"
+   },
+   {
+    "name": "Shape and Orientation",
+    "value": "Erect"
+   },
+   {
+    "name": "Anaerobic Tolerance",
+    "value": "Low"
+   },
+   {
+    "name": "Drought Tolerance",
+    "value": "Medium"
+   },
+   {
+    "name": "Moisture Use",
+    "value": "Low"
+   },
+   {
+    "name": "pH, Maximum",
+    "value": "7.8"
+   },
+   {
+    "name": "pH, Minimum",
+    "value": "5.8"
+   },
+   {
+    "name": "Shade Tolerance",
+    "value": "Low"
+   },
+   {
+    "name": "Bloom Period",
+    "value": "Summer"
+   },
+   {
+    "name": "Seed Spread Rate",
+    "value": "Slow"
+   },
+   {
+    "name": "Vegetative Spread Rate",
+    "value": "None"
+   }
+  ],
+  "accessed": "2026-12-03"
+ },
+ "taxon:lobelia-siphilitica": {
+  "scientificName": "Lobelia siphilitica",
+  "symbol": "LOSI",
+  "usdaId": 42561,
+  "usdaName": "Lobelia siphilitica L.",
+  "commonName": "great blue lobelia",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Forb/herb"
+  ],
+  "characteristics": [],
+  "accessed": "2026-12-03"
+ },
+ "taxon:lobelia-spicata": {
+  "scientificName": "Lobelia spicata",
+  "symbol": "LOSP",
+  "usdaId": 42564,
+  "usdaName": "Lobelia spicata Lam.",
+  "commonName": "palespike lobelia",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Forb/herb"
+  ],
+  "characteristics": [],
+  "accessed": "2026-12-03"
+ },
+ "taxon:lysimachia-quadriflora": {
+  "scientificName": "Lysimachia quadriflora",
+  "symbol": "LYQU",
+  "usdaId": 67217,
+  "usdaName": "Lysimachia quadriflora Sims",
+  "commonName": "fourflower yellow loosestrife",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Forb/herb"
+  ],
+  "characteristics": [],
+  "accessed": "2026-12-03"
+ },
+ "taxon:lythrum-alatum": {
+  "scientificName": "Lythrum alatum",
+  "symbol": "LYAL4",
+  "usdaId": 84397,
+  "usdaName": "Lythrum alatum Pursh",
+  "commonName": "winged lythrum",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Forb/herb",
+   "Subshrub"
+  ],
+  "characteristics": [],
+  "accessed": "2026-12-03"
+ },
+ "taxon:mertensia-virginica": {
+  "scientificName": "Mertensia virginica",
+  "symbol": "MEVI3",
+  "usdaId": 45201,
+  "usdaName": "Mertensia virginica (L.) Pers. ex Link",
+  "commonName": "Virginia bluebells",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Forb/herb"
+  ],
+  "characteristics": [
+   {
+    "name": "Active Growth Period",
+    "value": "Spring"
+   },
+   {
+    "name": "Fall Conspicuous",
+    "value": "No"
+   },
+   {
+    "name": "Flower Color",
+    "value": "Blue"
+   },
+   {
+    "name": "Flower Conspicuous",
+    "value": "Yes"
+   },
+   {
+    "name": "Foliage Porosity Summer",
+    "value": "Moderate"
+   },
+   {
+    "name": "Foliage Porosity Winter",
+    "value": "Porous"
+   },
+   {
+    "name": "Foliage Texture",
+    "value": "Coarse"
+   },
+   {
+    "name": "Growth Form",
+    "value": "Single Stem"
+   },
+   {
+    "name": "Growth Rate",
+    "value": "Moderate"
+   },
+   {
+    "name": "Height, Mature (feet)",
+    "value": "2.3"
+   },
+   {
+    "name": "Leaf Retention",
+    "value": "No"
+   },
+   {
+    "name": "Lifespan",
+    "value": "Moderate"
+   },
+   {
+    "name": "Nitrogen Fixation",
+    "value": "None"
+   },
+   {
+    "name": "Shape and Orientation",
+    "value": "Erect"
+   },
+   {
+    "name": "Anaerobic Tolerance",
+    "value": "Low"
+   },
+   {
+    "name": "Drought Tolerance",
+    "value": "Low"
+   },
+   {
+    "name": "Moisture Use",
+    "value": "High"
+   },
+   {
+    "name": "pH, Maximum",
+    "value": "8.0"
+   },
+   {
+    "name": "pH, Minimum",
+    "value": "4.5"
+   },
+   {
+    "name": "Shade Tolerance",
+    "value": "Low"
+   },
+   {
+    "name": "Bloom Period",
+    "value": "Spring"
+   },
+   {
+    "name": "Seed Spread Rate",
+    "value": "Slow"
+   },
+   {
+    "name": "Vegetative Spread Rate",
+    "value": "None"
+   }
+  ],
+  "accessed": "2026-12-03"
+ },
+ "taxon:mimulus-ringens": {
+  "scientificName": "Mimulus ringens",
+  "symbol": "MIRI",
+  "usdaId": 51509,
+  "usdaName": "Mimulus ringens L.",
+  "commonName": "Allegheny monkeyflower",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Forb/herb"
+  ],
+  "characteristics": [],
+  "accessed": "2026-12-03"
+ },
+ "taxon:monarda-bradburiana": {
+  "scientificName": "Monarda bradburiana",
+  "symbol": "MOBR2",
+  "usdaId": 45935,
+  "usdaName": "Monarda bradburiana Beck",
+  "commonName": "eastern beebalm",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Forb/herb"
+  ],
+  "characteristics": [],
+  "accessed": "2026-12-03"
+ },
+ "taxon:monarda-fistulosa": {
+  "scientificName": "Monarda fistulosa",
+  "symbol": "MOFI",
+  "usdaId": 45955,
+  "usdaName": "Monarda fistulosa L.",
+  "commonName": "wild bergamot",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Forb/herb",
+   "Subshrub"
+  ],
+  "characteristics": [
+   {
+    "name": "Active Growth Period",
+    "value": "Spring"
+   },
+   {
+    "name": "Fall Conspicuous",
+    "value": "No"
+   },
+   {
+    "name": "Flower Color",
+    "value": "Red"
+   },
+   {
+    "name": "Flower Conspicuous",
+    "value": "Yes"
+   },
+   {
+    "name": "Foliage Porosity Summer",
+    "value": "Moderate"
+   },
+   {
+    "name": "Foliage Porosity Winter",
+    "value": "Porous"
+   },
+   {
+    "name": "Foliage Texture",
+    "value": "Medium"
+   },
+   {
+    "name": "Growth Form",
+    "value": "Single Stem"
+   },
+   {
+    "name": "Growth Rate",
+    "value": "Moderate"
+   },
+   {
+    "name": "Height, Mature (feet)",
+    "value": "4.9"
+   },
+   {
+    "name": "Leaf Retention",
+    "value": "No"
+   },
+   {
+    "name": "Lifespan",
+    "value": "Moderate"
+   },
+   {
+    "name": "Nitrogen Fixation",
+    "value": "None"
+   },
+   {
+    "name": "Shape and Orientation",
+    "value": "Erect"
+   },
+   {
+    "name": "Anaerobic Tolerance",
+    "value": "High"
+   },
+   {
+    "name": "Drought Tolerance",
+    "value": "None"
+   },
+   {
+    "name": "Moisture Use",
+    "value": "High"
+   },
+   {
+    "name": "pH, Maximum",
+    "value": "8.0"
+   },
+   {
+    "name": "pH, Minimum",
+    "value": "6.0"
+   },
+   {
+    "name": "Shade Tolerance",
+    "value": "Medium"
+   },
+   {
+    "name": "Bloom Period",
+    "value": "Summer"
+   },
+   {
+    "name": "Seed Spread Rate",
+    "value": "Slow"
+   },
+   {
+    "name": "Vegetative Spread Rate",
+    "value": "Slow"
+   }
+  ],
+  "accessed": "2026-12-03"
+ },
+ "taxon:myrica-gale": {
+  "scientificName": "Myrica gale",
+  "symbol": "MYGA",
+  "usdaId": 70740,
+  "usdaName": "Myrica gale L.",
+  "commonName": "sweetgale",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Shrub"
+  ],
+  "characteristics": [
+   {
+    "name": "Active Growth Period",
+    "value": "Summer"
+   },
+   {
+    "name": "Fall Conspicuous",
+    "value": "No"
+   },
+   {
+    "name": "Flower Color",
+    "value": "Blue"
+   },
+   {
+    "name": "Flower Conspicuous",
+    "value": "No"
+   },
+   {
+    "name": "Foliage Porosity Summer",
+    "value": "Moderate"
+   },
+   {
+    "name": "Foliage Porosity Winter",
+    "value": "Porous"
+   },
+   {
+    "name": "Foliage Texture",
+    "value": "Coarse"
+   },
+   {
+    "name": "Growth Form",
+    "value": "Multiple Stem"
+   },
+   {
+    "name": "Growth Rate",
+    "value": "Moderate"
+   },
+   {
+    "name": "Height, Mature (feet)",
+    "value": "6.0"
+   },
+   {
+    "name": "Leaf Retention",
+    "value": "No"
+   },
+   {
+    "name": "Lifespan",
+    "value": "Moderate"
+   },
+   {
+    "name": "Nitrogen Fixation",
+    "value": "Low"
+   },
+   {
+    "name": "Shape and Orientation",
+    "value": "Erect"
+   },
+   {
+    "name": "Anaerobic Tolerance",
+    "value": "Medium"
+   },
+   {
+    "name": "Drought Tolerance",
+    "value": "Medium"
+   },
+   {
+    "name": "Moisture Use",
+    "value": "Medium"
+   },
+   {
+    "name": "pH, Maximum",
+    "value": "7.8"
+   },
+   {
+    "name": "pH, Minimum",
+    "value": "5.0"
+   },
+   {
+    "name": "Shade Tolerance",
+    "value": "Low"
+   },
+   {
+    "name": "Bloom Period",
+    "value": "Spring"
+   },
+   {
+    "name": "Seed Spread Rate",
+    "value": "Slow"
+   },
+   {
+    "name": "Vegetative Spread Rate",
+    "value": "Slow"
+   }
+  ],
+  "accessed": "2026-12-03"
+ },
+ "taxon:nyssa-sylvatica": {
+  "scientificName": "Nyssa sylvatica",
+  "symbol": "NYSY",
+  "usdaId": 75248,
+  "usdaName": "Nyssa sylvatica Marshall",
+  "commonName": "blackgum",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Tree"
+  ],
+  "characteristics": [
+   {
+    "name": "Active Growth Period",
+    "value": "Spring and Summer"
+   },
+   {
+    "name": "C:N Ratio",
+    "value": "High"
+   },
+   {
+    "name": "Fall Conspicuous",
+    "value": "Yes"
+   },
+   {
+    "name": "Flower Color",
+    "value": "Green"
+   },
+   {
+    "name": "Flower Conspicuous",
+    "value": "No"
+   },
+   {
+    "name": "Foliage Porosity Summer",
+    "value": "Dense"
+   },
+   {
+    "name": "Foliage Porosity Winter",
+    "value": "Porous"
+   },
+   {
+    "name": "Foliage Texture",
+    "value": "Coarse"
+   },
+   {
+    "name": "Growth Form",
+    "value": "Single Stem"
+   },
+   {
+    "name": "Growth Rate",
+    "value": "Moderate"
+   },
+   {
+    "name": "Height, Mature (feet)",
+    "value": "95.0"
+   },
+   {
+    "name": "Leaf Retention",
+    "value": "No"
+   },
+   {
+    "name": "Lifespan",
+    "value": "Moderate"
+   },
+   {
+    "name": "Nitrogen Fixation",
+    "value": "None"
+   },
+   {
+    "name": "Shape and Orientation",
+    "value": "Erect"
+   },
+   {
+    "name": "Anaerobic Tolerance",
+    "value": "Low"
+   },
+   {
+    "name": "Drought Tolerance",
+    "value": "Low"
+   },
+   {
+    "name": "Moisture Use",
+    "value": "Medium"
+   },
+   {
+    "name": "pH, Maximum",
+    "value": "6.0"
+   },
+   {
+    "name": "pH, Minimum",
+    "value": "4.5"
+   },
+   {
+    "name": "Shade Tolerance",
+    "value": "Low"
+   },
+   {
+    "name": "Bloom Period",
+    "value": "Late Spring"
+   },
+   {
+    "name": "Seed Spread Rate",
+    "value": "Slow"
+   },
+   {
+    "name": "Vegetative Spread Rate",
+    "value": "None"
+   }
+  ],
+  "accessed": "2026-12-03"
+ },
+ "taxon:ornithogalum-nutans": {
+  "scientificName": "Ornithogalum nutans",
+  "symbol": "ORNU",
+  "usdaId": 29011,
+  "usdaName": "Ornithogalum nutans L.",
+  "commonName": "drooping star of Bethlehem",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Forb/herb"
+  ],
+  "characteristics": [],
+  "accessed": "2026-12-03"
+ },
+ "taxon:osmundastrum-cinnamomeum": {
+  "scientificName": "Osmundastrum cinnamomeum",
+  "symbol": null
+ },
+ "taxon:packera-aurea": {
+  "scientificName": "Packera aurea",
+  "symbol": "PAAU3",
+  "usdaId": 38305,
+  "usdaName": "Packera aurea (L.) \u00c1. L\u00f6ve & D. L\u00f6ve",
+  "commonName": "golden ragwort",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Forb/herb"
+  ],
+  "characteristics": [
+   {
+    "name": "Active Growth Period",
+    "value": "Spring"
+   },
+   {
+    "name": "Fall Conspicuous",
+    "value": "No"
+   },
+   {
+    "name": "Flower Color",
+    "value": "Yellow"
+   },
+   {
+    "name": "Flower Conspicuous",
+    "value": "Yes"
+   },
+   {
+    "name": "Foliage Porosity Summer",
+    "value": "Porous"
+   },
+   {
+    "name": "Foliage Texture",
+    "value": "Fine"
+   },
+   {
+    "name": "Growth Form",
+    "value": "Rhizomatous"
+   },
+   {
+    "name": "Growth Rate",
+    "value": "Moderate"
+   },
+   {
+    "name": "Height, Mature (feet)",
+    "value": "3.9"
+   },
+   {
+    "name": "Leaf Retention",
+    "value": "No"
+   },
+   {
+    "name": "Lifespan",
+    "value": "Short"
+   },
+   {
+    "name": "Nitrogen Fixation",
+    "value": "None"
+   },
+   {
+    "name": "Shape and Orientation",
+    "value": "Erect"
+   },
+   {
+    "name": "Anaerobic Tolerance",
+    "value": "Low"
+   },
+   {
+    "name": "Drought Tolerance",
+    "value": "Low"
+   },
+   {
+    "name": "Moisture Use",
+    "value": "High"
+   },
+   {
+    "name": "pH, Maximum",
+    "value": "8.5"
+   },
+   {
+    "name": "pH, Minimum",
+    "value": "4.5"
+   },
+   {
+    "name": "Shade Tolerance",
+    "value": "Low"
+   },
+   {
+    "name": "Bloom Period",
+    "value": "Early Spring"
+   },
+   {
+    "name": "Seed Spread Rate",
+    "value": "Slow"
+   },
+   {
+    "name": "Vegetative Spread Rate",
+    "value": "Moderate"
+   }
+  ],
+  "accessed": "2026-12-03"
+ },
+ "taxon:parthenium-integrifolium": {
+  "scientificName": "Parthenium integrifolium",
+  "symbol": "PAIN3",
+  "usdaId": 38610,
+  "usdaName": "Parthenium integrifolium L.",
+  "commonName": "wild quinine",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Forb/herb"
+  ],
+  "characteristics": [],
+  "accessed": "2026-12-03"
+ },
+ "taxon:penstemon-digitalis": {
+  "scientificName": "Penstemon digitalis",
+  "symbol": "PEDI",
+  "usdaId": 51926,
+  "usdaName": "Penstemon digitalis Nutt. ex Sims",
+  "commonName": "foxglove beardtongue",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Forb/herb"
+  ],
+  "characteristics": [
+   {
+    "name": "Active Growth Period",
+    "value": "Spring and Summer"
+   },
+   {
+    "name": "C:N Ratio",
+    "value": "High"
+   },
+   {
+    "name": "Fall Conspicuous",
+    "value": "No"
+   },
+   {
+    "name": "Flower Color",
+    "value": "Purple"
+   },
+   {
+    "name": "Flower Conspicuous",
+    "value": "Yes"
+   },
+   {
+    "name": "Foliage Porosity Summer",
+    "value": "Porous"
+   },
+   {
+    "name": "Foliage Porosity Winter",
+    "value": "Porous"
+   },
+   {
+    "name": "Foliage Texture",
+    "value": "Fine"
+   },
+   {
+    "name": "Growth Form",
+    "value": "Rhizomatous"
+   },
+   {
+    "name": "Growth Rate",
+    "value": "Moderate"
+   },
+   {
+    "name": "Height, Mature (feet)",
+    "value": "4.0"
+   },
+   {
+    "name": "Leaf Retention",
+    "value": "No"
+   },
+   {
+    "name": "Lifespan",
+    "value": "Moderate"
+   },
+   {
+    "name": "Nitrogen Fixation",
+    "value": "None"
+   },
+   {
+    "name": "Shape and Orientation",
+    "value": "Erect"
+   },
+   {
+    "name": "Anaerobic Tolerance",
+    "value": "Low"
+   },
+   {
+    "name": "Drought Tolerance",
+    "value": "High"
+   },
+   {
+    "name": "Moisture Use",
+    "value": "Low"
+   },
+   {
+    "name": "pH, Maximum",
+    "value": "7.0"
+   },
+   {
+    "name": "pH, Minimum",
+    "value": "5.5"
+   },
+   {
+    "name": "Shade Tolerance",
+    "value": "Low"
+   },
+   {
+    "name": "Bloom Period",
+    "value": "Late Spring"
+   },
+   {
+    "name": "Seed Spread Rate",
+    "value": "Slow"
+   },
+   {
+    "name": "Vegetative Spread Rate",
+    "value": "Moderate"
+   }
+  ],
+  "accessed": "2026-12-03"
+ },
+ "taxon:physostegia-virginiana": {
+  "scientificName": "Physostegia virginiana",
+  "symbol": "PHVI8",
+  "usdaId": 46245,
+  "usdaName": "Physostegia virginiana (L.) Benth.",
+  "commonName": "obedient plant",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Forb/herb"
+  ],
+  "characteristics": [],
+  "accessed": "2026-12-03"
+ },
+ "taxon:pycnanthemum-flexuosum": {
+  "scientificName": "Pycnanthemum flexuosum",
+  "symbol": "PYFL",
+  "usdaId": 46328,
+  "usdaName": "Pycnanthemum flexuosum (Walter) Britton, Sterns & Poggenb.",
+  "commonName": "Appalachian mountainmint",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Forb/herb"
+  ],
+  "characteristics": [],
+  "accessed": "2026-12-03"
+ },
+ "taxon:pycnanthemum-muticum": {
+  "scientificName": "Pycnanthemum muticum",
+  "symbol": "PYMU",
+  "usdaId": 46345,
+  "usdaName": "Pycnanthemum muticum (Michx.) Pers.",
+  "commonName": "clustered mountainmint",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Forb/herb"
+  ],
+  "characteristics": [],
+  "accessed": "2026-12-03"
+ },
+ "taxon:pycnanthemum-virginianum": {
+  "scientificName": "Pycnanthemum virginianum",
+  "symbol": "PYVI",
+  "usdaId": 46373,
+  "usdaName": "Pycnanthemum virginianum (L.) T. Dur. & B.D. Jacks. ex B.L. Rob. & Fernald",
+  "commonName": "Virginia mountainmint",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Forb/herb"
+  ],
+  "characteristics": [],
+  "accessed": "2026-12-03"
+ },
+ "taxon:rhododendron-viscosum": {
+  "scientificName": "Rhododendron viscosum",
+  "symbol": "RHVI2",
+  "usdaId": 65397,
+  "usdaName": "Rhododendron viscosum (L.) Torr.",
+  "commonName": "swamp azalea",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Shrub"
+  ],
+  "characteristics": [
+   {
+    "name": "Active Growth Period",
+    "value": "Spring"
+   },
+   {
+    "name": "Fall Conspicuous",
+    "value": "No"
+   },
+   {
+    "name": "Flower Color",
+    "value": "Red"
+   },
+   {
+    "name": "Flower Conspicuous",
+    "value": "Yes"
+   },
+   {
+    "name": "Foliage Porosity Summer",
+    "value": "Moderate"
+   },
+   {
+    "name": "Foliage Porosity Winter",
+    "value": "Porous"
+   },
+   {
+    "name": "Foliage Texture",
+    "value": "Medium"
+   },
+   {
+    "name": "Growth Form",
+    "value": "Multiple Stem"
+   },
+   {
+    "name": "Growth Rate",
+    "value": "Slow"
+   },
+   {
+    "name": "Height, Mature (feet)",
+    "value": "16.0"
+   },
+   {
+    "name": "Leaf Retention",
+    "value": "No"
+   },
+   {
+    "name": "Lifespan",
+    "value": "Moderate"
+   },
+   {
+    "name": "Nitrogen Fixation",
+    "value": "None"
+   },
+   {
+    "name": "Shape and Orientation",
+    "value": "Erect"
+   },
+   {
+    "name": "Anaerobic Tolerance",
+    "value": "Medium"
+   },
+   {
+    "name": "Drought Tolerance",
+    "value": "Medium"
+   },
+   {
+    "name": "Moisture Use",
+    "value": "High"
+   },
+   {
+    "name": "pH, Maximum",
+    "value": "7.0"
+   },
+   {
+    "name": "pH, Minimum",
+    "value": "4.0"
+   },
+   {
+    "name": "Shade Tolerance",
+    "value": "Low"
+   },
+   {
+    "name": "Bloom Period",
+    "value": "Indeterminate"
+   },
+   {
+    "name": "Seed Spread Rate",
+    "value": "Slow"
+   },
+   {
+    "name": "Vegetative Spread Rate",
+    "value": "None"
+   }
+  ],
+  "accessed": "2026-12-03"
+ },
+ "taxon:rhus-copallina": {
+  "scientificName": "Rhus copallina",
+  "symbol": null
+ },
+ "taxon:rosa-palustris": {
+  "scientificName": "Rosa palustris",
+  "symbol": "ROPA",
+  "usdaId": 90894,
+  "usdaName": "Rosa palustris Marshall",
+  "commonName": "swamp rose",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Subshrub"
+  ],
+  "characteristics": [
+   {
+    "name": "Active Growth Period",
+    "value": "Summer"
+   },
+   {
+    "name": "Fall Conspicuous",
+    "value": "No"
+   },
+   {
+    "name": "Flower Color",
+    "value": "Red"
+   },
+   {
+    "name": "Flower Conspicuous",
+    "value": "Yes"
+   },
+   {
+    "name": "Foliage Porosity Summer",
+    "value": "Moderate"
+   },
+   {
+    "name": "Foliage Porosity Winter",
+    "value": "Porous"
+   },
+   {
+    "name": "Foliage Texture",
+    "value": "Fine"
+   },
+   {
+    "name": "Growth Form",
+    "value": "Rhizomatous"
+   },
+   {
+    "name": "Growth Rate",
+    "value": "Moderate"
+   },
+   {
+    "name": "Height, Mature (feet)",
+    "value": "8.2"
+   },
+   {
+    "name": "Leaf Retention",
+    "value": "No"
+   },
+   {
+    "name": "Lifespan",
+    "value": "Long"
+   },
+   {
+    "name": "Nitrogen Fixation",
+    "value": "None"
+   },
+   {
+    "name": "Shape and Orientation",
+    "value": "Erect"
+   },
+   {
+    "name": "Anaerobic Tolerance",
+    "value": "Medium"
+   },
+   {
+    "name": "Drought Tolerance",
+    "value": "Low"
+   },
+   {
+    "name": "Moisture Use",
+    "value": "Medium"
+   },
+   {
+    "name": "pH, Maximum",
+    "value": "7.0"
+   },
+   {
+    "name": "pH, Minimum",
+    "value": "4.0"
+   },
+   {
+    "name": "Shade Tolerance",
+    "value": "Low"
+   },
+   {
+    "name": "Bloom Period",
+    "value": "Spring"
+   },
+   {
+    "name": "Seed Spread Rate",
+    "value": "Slow"
+   },
+   {
+    "name": "Vegetative Spread Rate",
+    "value": "Slow"
+   }
+  ],
+  "accessed": "2026-12-03"
+ },
+ "taxon:rosa-setigera": {
+  "scientificName": "Rosa setigera",
+  "symbol": "ROSE2",
+  "usdaId": 90920,
+  "usdaName": "Rosa setigera Michx.",
+  "commonName": "climbing rose",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Subshrub",
+   "Vine"
+  ],
+  "characteristics": [
+   {
+    "name": "Active Growth Period",
+    "value": "Spring"
+   },
+   {
+    "name": "Fall Conspicuous",
+    "value": "No"
+   },
+   {
+    "name": "Flower Color",
+    "value": "White"
+   },
+   {
+    "name": "Flower Conspicuous",
+    "value": "Yes"
+   },
+   {
+    "name": "Foliage Porosity Summer",
+    "value": "Moderate"
+   },
+   {
+    "name": "Foliage Porosity Winter",
+    "value": "Porous"
+   },
+   {
+    "name": "Foliage Texture",
+    "value": "Fine"
+   },
+   {
+    "name": "Growth Form",
+    "value": "Single Stem"
+   },
+   {
+    "name": "Growth Rate",
+    "value": "Rapid"
+   },
+   {
+    "name": "Height, Mature (feet)",
+    "value": "16.0"
+   },
+   {
+    "name": "Leaf Retention",
+    "value": "No"
+   },
+   {
+    "name": "Lifespan",
+    "value": "Moderate"
+   },
+   {
+    "name": "Nitrogen Fixation",
+    "value": "None"
+   },
+   {
+    "name": "Shape and Orientation",
+    "value": "Climbing"
+   },
+   {
+    "name": "Anaerobic Tolerance",
+    "value": "None"
+   },
+   {
+    "name": "Drought Tolerance",
+    "value": "High"
+   },
+   {
+    "name": "Moisture Use",
+    "value": "Low"
+   },
+   {
+    "name": "pH, Maximum",
+    "value": "7.5"
+   },
+   {
+    "name": "pH, Minimum",
+    "value": "5.0"
+   },
+   {
+    "name": "Shade Tolerance",
+    "value": "High"
+   },
+   {
+    "name": "Bloom Period",
+    "value": "Spring"
+   },
+   {
+    "name": "Seed Spread Rate",
+    "value": "Slow"
+   },
+   {
+    "name": "Vegetative Spread Rate",
+    "value": "None"
+   }
+  ],
+  "accessed": "2026-12-03"
+ },
+ "taxon:salix-rosmarinifolia": {
+  "scientificName": "Salix rosmarinifolia",
+  "symbol": "SARO12",
+  "usdaId": 68245,
+  "usdaName": "Salix rosmarinifolia L.",
+  "commonName": null,
+  "durations": [],
+  "growthHabits": [],
+  "characteristics": [],
+  "accessed": "2026-12-03"
+ },
+ "taxon:sambucus-canadensis": {
+  "scientificName": "Sambucus canadensis",
+  "symbol": null
+ },
+ "taxon:schizachyrium-scoparium": {
+  "scientificName": "Schizachyrium scoparium",
+  "symbol": "SCSC",
+  "usdaId": 25478,
+  "usdaName": "Schizachyrium scoparium (Michx.) Nash",
+  "commonName": "little bluestem",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Graminoid"
+  ],
+  "characteristics": [
+   {
+    "name": "Active Growth Period",
+    "value": "Summer and Fall"
+   },
+   {
+    "name": "C:N Ratio",
+    "value": "Medium"
+   },
+   {
+    "name": "Fall Conspicuous",
+    "value": "No"
+   },
+   {
+    "name": "Flower Color",
+    "value": "Yellow"
+   },
+   {
+    "name": "Flower Conspicuous",
+    "value": "No"
+   },
+   {
+    "name": "Foliage Porosity Summer",
+    "value": "Dense"
+   },
+   {
+    "name": "Foliage Porosity Winter",
+    "value": "Porous"
+   },
+   {
+    "name": "Foliage Texture",
+    "value": "Medium"
+   },
+   {
+    "name": "Growth Form",
+    "value": "Bunch"
+   },
+   {
+    "name": "Growth Rate",
+    "value": "Moderate"
+   },
+   {
+    "name": "Height, Mature (feet)",
+    "value": "3.0"
+   },
+   {
+    "name": "Leaf Retention",
+    "value": "No"
+   },
+   {
+    "name": "Lifespan",
+    "value": "Long"
+   },
+   {
+    "name": "Nitrogen Fixation",
+    "value": "None"
+   },
+   {
+    "name": "Shape and Orientation",
+    "value": "Erect"
+   },
+   {
+    "name": "Anaerobic Tolerance",
+    "value": "None"
+   },
+   {
+    "name": "Drought Tolerance",
+    "value": "High"
+   },
+   {
+    "name": "Moisture Use",
+    "value": "Low"
+   },
+   {
+    "name": "pH, Maximum",
+    "value": "8.4"
+   },
+   {
+    "name": "pH, Minimum",
+    "value": "5.0"
+   },
+   {
+    "name": "Shade Tolerance",
+    "value": "High"
+   },
+   {
+    "name": "Bloom Period",
+    "value": "Summer"
+   },
+   {
+    "name": "Seed Spread Rate",
+    "value": "Moderate"
+   },
+   {
+    "name": "Vegetative Spread Rate",
+    "value": "None"
+   }
+  ],
+  "accessed": "2026-12-03"
+ },
+ "taxon:schoenoplectus-pungens": {
+  "scientificName": "Schoenoplectus pungens",
+  "symbol": "SCPUP5",
+  "usdaId": 19652,
+  "usdaName": "Schoenoplectus pungens (Vahl) Palla var. pungens ",
+  "commonName": "common threesquare",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Graminoid"
+  ],
+  "characteristics": [
+   {
+    "name": "Active Growth Period",
+    "value": "Summer"
+   },
+   {
+    "name": "C:N Ratio",
+    "value": "Medium"
+   },
+   {
+    "name": "Fall Conspicuous",
+    "value": "No"
+   },
+   {
+    "name": "Flower Color",
+    "value": "Blue"
+   },
+   {
+    "name": "Flower Conspicuous",
+    "value": "No"
+   },
+   {
+    "name": "Foliage Porosity Summer",
+    "value": "Dense"
+   },
+   {
+    "name": "Foliage Porosity Winter",
+    "value": "Moderate"
+   },
+   {
+    "name": "Foliage Texture",
+    "value": "Coarse"
+   },
+   {
+    "name": "Growth Form",
+    "value": "Rhizomatous"
+   },
+   {
+    "name": "Growth Rate",
+    "value": "Moderate"
+   },
+   {
+    "name": "Height, Mature (feet)",
+    "value": "4.9"
+   },
+   {
+    "name": "Leaf Retention",
+    "value": "No"
+   },
+   {
+    "name": "Lifespan",
+    "value": "Long"
+   },
+   {
+    "name": "Nitrogen Fixation",
+    "value": "None"
+   },
+   {
+    "name": "Shape and Orientation",
+    "value": "Erect"
+   },
+   {
+    "name": "Anaerobic Tolerance",
+    "value": "High"
+   },
+   {
+    "name": "Drought Tolerance",
+    "value": "Low"
+   },
+   {
+    "name": "Moisture Use",
+    "value": "High"
+   },
+   {
+    "name": "pH, Maximum",
+    "value": "7.5"
+   },
+   {
+    "name": "pH, Minimum",
+    "value": "3.7"
+   },
+   {
+    "name": "Shade Tolerance",
+    "value": "High"
+   },
+   {
+    "name": "Bloom Period",
+    "value": "Late Spring"
+   },
+   {
+    "name": "Seed Spread Rate",
+    "value": "Moderate"
+   },
+   {
+    "name": "Vegetative Spread Rate",
+    "value": "Moderate"
+   }
+  ],
+  "accessed": "2026-12-03"
+ },
+ "taxon:schoenoplectus-tabernaemontani": {
+  "scientificName": "Schoenoplectus tabernaemontani",
+  "symbol": "SCTA2",
+  "usdaId": 19669,
+  "usdaName": "Schoenoplectus tabernaemontani (C.C. Gmel.) Palla",
+  "commonName": "softstem bulrush",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Graminoid"
+  ],
+  "characteristics": [
+   {
+    "name": "Active Growth Period",
+    "value": "Spring, Summer, Fall"
+   },
+   {
+    "name": "C:N Ratio",
+    "value": "High"
+   },
+   {
+    "name": "Fall Conspicuous",
+    "value": "No"
+   },
+   {
+    "name": "Flower Color",
+    "value": "Red"
+   },
+   {
+    "name": "Flower Conspicuous",
+    "value": "No"
+   },
+   {
+    "name": "Foliage Porosity Summer",
+    "value": "Dense"
+   },
+   {
+    "name": "Foliage Porosity Winter",
+    "value": "Porous"
+   },
+   {
+    "name": "Foliage Texture",
+    "value": "Coarse"
+   },
+   {
+    "name": "Growth Form",
+    "value": "Rhizomatous"
+   },
+   {
+    "name": "Growth Rate",
+    "value": "Rapid"
+   },
+   {
+    "name": "Height, Mature (feet)",
+    "value": "9.0"
+   },
+   {
+    "name": "Leaf Retention",
+    "value": "No"
+   },
+   {
+    "name": "Lifespan",
+    "value": "Long"
+   },
+   {
+    "name": "Nitrogen Fixation",
+    "value": "None"
+   },
+   {
+    "name": "Shape and Orientation",
+    "value": "Erect"
+   },
+   {
+    "name": "Anaerobic Tolerance",
+    "value": "High"
+   },
+   {
+    "name": "Drought Tolerance",
+    "value": "None"
+   },
+   {
+    "name": "Moisture Use",
+    "value": "High"
+   },
+   {
+    "name": "pH, Maximum",
+    "value": "7.5"
+   },
+   {
+    "name": "pH, Minimum",
+    "value": "5.4"
+   },
+   {
+    "name": "Shade Tolerance",
+    "value": "High"
+   },
+   {
+    "name": "Bloom Period",
+    "value": "Late Spring"
+   },
+   {
+    "name": "Seed Spread Rate",
+    "value": "Slow"
+   },
+   {
+    "name": "Vegetative Spread Rate",
+    "value": "Rapid"
+   }
+  ],
+  "accessed": "2026-12-03"
+ },
+ "taxon:scilla-mischtschenkoana": {
+  "scientificName": "Scilla mischtschenkoana",
+  "symbol": null
+ },
+ "taxon:scirpus-atrovirens": {
+  "scientificName": "Scirpus atrovirens",
+  "symbol": "SCAT2",
+  "usdaId": 19732,
+  "usdaName": "Scirpus atrovirens Willd.",
+  "commonName": "green bulrush",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Graminoid"
+  ],
+  "characteristics": [
+   {
+    "name": "Active Growth Period",
+    "value": "Spring"
+   },
+   {
+    "name": "Fall Conspicuous",
+    "value": "No"
+   },
+   {
+    "name": "Flower Color",
+    "value": "Brown"
+   },
+   {
+    "name": "Flower Conspicuous",
+    "value": "No"
+   },
+   {
+    "name": "Foliage Porosity Summer",
+    "value": "Moderate"
+   },
+   {
+    "name": "Foliage Porosity Winter",
+    "value": "Porous"
+   },
+   {
+    "name": "Foliage Texture",
+    "value": "Coarse"
+   },
+   {
+    "name": "Growth Form",
+    "value": "Bunch"
+   },
+   {
+    "name": "Growth Rate",
+    "value": "Moderate"
+   },
+   {
+    "name": "Height, Mature (feet)",
+    "value": "5.9"
+   },
+   {
+    "name": "Leaf Retention",
+    "value": "No"
+   },
+   {
+    "name": "Lifespan",
+    "value": "Long"
+   },
+   {
+    "name": "Nitrogen Fixation",
+    "value": "None"
+   },
+   {
+    "name": "Shape and Orientation",
+    "value": "Erect"
+   },
+   {
+    "name": "Anaerobic Tolerance",
+    "value": "Medium"
+   },
+   {
+    "name": "Drought Tolerance",
+    "value": "Low"
+   },
+   {
+    "name": "Moisture Use",
+    "value": "Medium"
+   },
+   {
+    "name": "pH, Maximum",
+    "value": "8.0"
+   },
+   {
+    "name": "pH, Minimum",
+    "value": "4.0"
+   },
+   {
+    "name": "Shade Tolerance",
+    "value": "High"
+   },
+   {
+    "name": "Bloom Period",
+    "value": "Summer"
+   },
+   {
+    "name": "Seed Spread Rate",
+    "value": "Moderate"
+   },
+   {
+    "name": "Vegetative Spread Rate",
+    "value": "None"
+   }
+  ],
+  "accessed": "2026-12-03"
+ },
+ "taxon:scirpus-pendulus": {
+  "scientificName": "Scirpus pendulus",
+  "symbol": "SCPE4",
+  "usdaId": 19768,
+  "usdaName": "Scirpus pendulus Muhl.",
+  "commonName": "rufous bulrush",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Graminoid"
+  ],
+  "characteristics": [
+   {
+    "name": "Active Growth Period",
+    "value": "Spring and Summer"
+   },
+   {
+    "name": "C:N Ratio",
+    "value": "High"
+   },
+   {
+    "name": "Fall Conspicuous",
+    "value": "No"
+   },
+   {
+    "name": "Flower Color",
+    "value": "Red"
+   },
+   {
+    "name": "Flower Conspicuous",
+    "value": "No"
+   },
+   {
+    "name": "Foliage Porosity Summer",
+    "value": "Moderate"
+   },
+   {
+    "name": "Foliage Porosity Winter",
+    "value": "Porous"
+   },
+   {
+    "name": "Foliage Texture",
+    "value": "Medium"
+   },
+   {
+    "name": "Growth Form",
+    "value": "Rhizomatous"
+   },
+   {
+    "name": "Growth Rate",
+    "value": "Moderate"
+   },
+   {
+    "name": "Height, Mature (feet)",
+    "value": "4.0"
+   },
+   {
+    "name": "Leaf Retention",
+    "value": "No"
+   },
+   {
+    "name": "Lifespan",
+    "value": "Long"
+   },
+   {
+    "name": "Nitrogen Fixation",
+    "value": "None"
+   },
+   {
+    "name": "Shape and Orientation",
+    "value": "Erect"
+   },
+   {
+    "name": "Anaerobic Tolerance",
+    "value": "High"
+   },
+   {
+    "name": "Drought Tolerance",
+    "value": "None"
+   },
+   {
+    "name": "Moisture Use",
+    "value": "Medium"
+   },
+   {
+    "name": "pH, Maximum",
+    "value": "7.0"
+   },
+   {
+    "name": "pH, Minimum",
+    "value": "4.9"
+   },
+   {
+    "name": "Shade Tolerance",
+    "value": "High"
+   },
+   {
+    "name": "Bloom Period",
+    "value": "Mid Spring"
+   },
+   {
+    "name": "Seed Spread Rate",
+    "value": "Slow"
+   },
+   {
+    "name": "Vegetative Spread Rate",
+    "value": "Slow"
+   }
+  ],
+  "accessed": "2026-12-03"
+ },
+ "taxon:scutellaria-incana": {
+  "scientificName": "Scutellaria incana",
+  "symbol": "SCIN",
+  "usdaId": 46581,
+  "usdaName": "Scutellaria incana Biehler",
+  "commonName": "hoary skullcap",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Forb/herb"
+  ],
+  "characteristics": [],
+  "accessed": "2026-12-03"
+ },
+ "taxon:scutellaria-lateriflora": {
+  "scientificName": "Scutellaria lateriflora",
+  "symbol": "SCLA2",
+  "usdaId": 46591,
+  "usdaName": "Scutellaria lateriflora L.",
+  "commonName": "blue skullcap",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Forb/herb"
+  ],
+  "characteristics": [],
+  "accessed": "2026-12-03"
+ },
+ "taxon:solidago-ohioensis": {
+  "scientificName": "Solidago ohioensis",
+  "symbol": null
+ },
+ "taxon:solidago-riddellii": {
+  "scientificName": "Solidago riddellii",
+  "symbol": null
+ },
+ "taxon:solidago-rigida": {
+  "scientificName": "Solidago rigida",
+  "symbol": null
+ },
+ "taxon:sorghastrum-nutans": {
+  "scientificName": "Sorghastrum nutans",
+  "symbol": "SONU2",
+  "usdaId": 25695,
+  "usdaName": "Sorghastrum nutans (L.) Nash",
+  "commonName": "Indiangrass",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Graminoid"
+  ],
+  "characteristics": [
+   {
+    "name": "Active Growth Period",
+    "value": "Summer and Fall"
+   },
+   {
+    "name": "C:N Ratio",
+    "value": "Medium"
+   },
+   {
+    "name": "Fall Conspicuous",
+    "value": "No"
+   },
+   {
+    "name": "Flower Color",
+    "value": "Yellow"
+   },
+   {
+    "name": "Flower Conspicuous",
+    "value": "No"
+   },
+   {
+    "name": "Foliage Porosity Summer",
+    "value": "Dense"
+   },
+   {
+    "name": "Foliage Porosity Winter",
+    "value": "Porous"
+   },
+   {
+    "name": "Foliage Texture",
+    "value": "Coarse"
+   },
+   {
+    "name": "Growth Form",
+    "value": "Bunch"
+   },
+   {
+    "name": "Growth Rate",
+    "value": "Moderate"
+   },
+   {
+    "name": "Height, Mature (feet)",
+    "value": "6.0"
+   },
+   {
+    "name": "Leaf Retention",
+    "value": "No"
+   },
+   {
+    "name": "Lifespan",
+    "value": "Long"
+   },
+   {
+    "name": "Nitrogen Fixation",
+    "value": "None"
+   },
+   {
+    "name": "Shape and Orientation",
+    "value": "Erect"
+   },
+   {
+    "name": "Anaerobic Tolerance",
+    "value": "Low"
+   },
+   {
+    "name": "Drought Tolerance",
+    "value": "Medium"
+   },
+   {
+    "name": "Moisture Use",
+    "value": "Medium"
+   },
+   {
+    "name": "pH, Maximum",
+    "value": "8.0"
+   },
+   {
+    "name": "pH, Minimum",
+    "value": "4.8"
+   },
+   {
+    "name": "Shade Tolerance",
+    "value": "High"
+   },
+   {
+    "name": "Bloom Period",
+    "value": "Late Spring"
+   },
+   {
+    "name": "Seed Spread Rate",
+    "value": "Slow"
+   },
+   {
+    "name": "Vegetative Spread Rate",
+    "value": "Moderate"
+   }
+  ],
+  "accessed": "2026-12-03"
+ },
+ "taxon:sparganium-eurycarpum": {
+  "scientificName": "Sparganium eurycarpum",
+  "symbol": "SPEU",
+  "usdaId": 26979,
+  "usdaName": "Sparganium eurycarpum Engelm.",
+  "commonName": "broadfruit bur-reed",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Forb/herb"
+  ],
+  "characteristics": [
+   {
+    "name": "Active Growth Period",
+    "value": "Spring"
+   },
+   {
+    "name": "Fall Conspicuous",
+    "value": "No"
+   },
+   {
+    "name": "Flower Color",
+    "value": "Green"
+   },
+   {
+    "name": "Flower Conspicuous",
+    "value": "No"
+   },
+   {
+    "name": "Foliage Porosity Summer",
+    "value": "Moderate"
+   },
+   {
+    "name": "Foliage Porosity Winter",
+    "value": "Porous"
+   },
+   {
+    "name": "Foliage Texture",
+    "value": "Medium"
+   },
+   {
+    "name": "Growth Form",
+    "value": "Colonizing"
+   },
+   {
+    "name": "Growth Rate",
+    "value": "Moderate"
+   },
+   {
+    "name": "Height, Mature (feet)",
+    "value": "4.9"
+   },
+   {
+    "name": "Leaf Retention",
+    "value": "No"
+   },
+   {
+    "name": "Lifespan",
+    "value": "Moderate"
+   },
+   {
+    "name": "Nitrogen Fixation",
+    "value": "None"
+   },
+   {
+    "name": "Shape and Orientation",
+    "value": "Erect"
+   },
+   {
+    "name": "Anaerobic Tolerance",
+    "value": "High"
+   },
+   {
+    "name": "Drought Tolerance",
+    "value": "None"
+   },
+   {
+    "name": "Moisture Use",
+    "value": "High"
+   },
+   {
+    "name": "pH, Maximum",
+    "value": "8.5"
+   },
+   {
+    "name": "pH, Minimum",
+    "value": "5.0"
+   },
+   {
+    "name": "Shade Tolerance",
+    "value": "Medium"
+   },
+   {
+    "name": "Bloom Period",
+    "value": "Indeterminate"
+   },
+   {
+    "name": "Seed Spread Rate",
+    "value": "Moderate"
+   },
+   {
+    "name": "Vegetative Spread Rate",
+    "value": "Rapid"
+   }
+  ],
+  "accessed": "2026-12-03"
+ },
+ "taxon:spiraea-tomentosa": {
+  "scientificName": "Spiraea tomentosa",
+  "symbol": "SPTO2",
+  "usdaId": 91846,
+  "usdaName": "Spiraea tomentosa L.",
+  "commonName": "steeplebush",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Shrub"
+  ],
+  "characteristics": [
+   {
+    "name": "Active Growth Period",
+    "value": "Spring and Summer"
+   },
+   {
+    "name": "C:N Ratio",
+    "value": "High"
+   },
+   {
+    "name": "Fall Conspicuous",
+    "value": "Yes"
+   },
+   {
+    "name": "Flower Color",
+    "value": "Purple"
+   },
+   {
+    "name": "Flower Conspicuous",
+    "value": "Yes"
+   },
+   {
+    "name": "Foliage Porosity Summer",
+    "value": "Dense"
+   },
+   {
+    "name": "Foliage Porosity Winter",
+    "value": "Moderate"
+   },
+   {
+    "name": "Foliage Texture",
+    "value": "Medium"
+   },
+   {
+    "name": "Growth Form",
+    "value": "Rhizomatous"
+   },
+   {
+    "name": "Growth Rate",
+    "value": "Moderate"
+   },
+   {
+    "name": "Height, Mature (feet)",
+    "value": "4.0"
+   },
+   {
+    "name": "Leaf Retention",
+    "value": "No"
+   },
+   {
+    "name": "Lifespan",
+    "value": "Moderate"
+   },
+   {
+    "name": "Nitrogen Fixation",
+    "value": "None"
+   },
+   {
+    "name": "Shape and Orientation",
+    "value": "Erect"
+   },
+   {
+    "name": "Anaerobic Tolerance",
+    "value": "Low"
+   },
+   {
+    "name": "Drought Tolerance",
+    "value": "Medium"
+   },
+   {
+    "name": "Moisture Use",
+    "value": "Low"
+   },
+   {
+    "name": "pH, Maximum",
+    "value": "7.0"
+   },
+   {
+    "name": "pH, Minimum",
+    "value": "4.5"
+   },
+   {
+    "name": "Shade Tolerance",
+    "value": "High"
+   },
+   {
+    "name": "Bloom Period",
+    "value": "Summer"
+   },
+   {
+    "name": "Seed Spread Rate",
+    "value": "Moderate"
+   },
+   {
+    "name": "Vegetative Spread Rate",
+    "value": "Slow"
+   }
+  ],
+  "accessed": "2026-12-03"
+ },
+ "taxon:sporobolus-heterolepis": {
+  "scientificName": "Sporobolus heterolepis",
+  "symbol": "SPHE",
+  "usdaId": 25851,
+  "usdaName": "Sporobolus heterolepis (A. Gray) A. Gray",
+  "commonName": "prairie dropseed",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Graminoid"
+  ],
+  "characteristics": [
+   {
+    "name": "Active Growth Period",
+    "value": "Spring and Summer"
+   },
+   {
+    "name": "C:N Ratio",
+    "value": "Medium"
+   },
+   {
+    "name": "Fall Conspicuous",
+    "value": "No"
+   },
+   {
+    "name": "Flower Color",
+    "value": "Yellow"
+   },
+   {
+    "name": "Flower Conspicuous",
+    "value": "No"
+   },
+   {
+    "name": "Foliage Porosity Summer",
+    "value": "Moderate"
+   },
+   {
+    "name": "Foliage Porosity Winter",
+    "value": "Porous"
+   },
+   {
+    "name": "Foliage Texture",
+    "value": "Medium"
+   },
+   {
+    "name": "Growth Form",
+    "value": "Bunch"
+   },
+   {
+    "name": "Growth Rate",
+    "value": "Moderate"
+   },
+   {
+    "name": "Height, Mature (feet)",
+    "value": "2.3"
+   },
+   {
+    "name": "Leaf Retention",
+    "value": "No"
+   },
+   {
+    "name": "Lifespan",
+    "value": "Moderate"
+   },
+   {
+    "name": "Nitrogen Fixation",
+    "value": "None"
+   },
+   {
+    "name": "Shape and Orientation",
+    "value": "Erect"
+   },
+   {
+    "name": "Anaerobic Tolerance",
+    "value": "None"
+   },
+   {
+    "name": "Drought Tolerance",
+    "value": "Medium"
+   },
+   {
+    "name": "Moisture Use",
+    "value": "Low"
+   },
+   {
+    "name": "pH, Maximum",
+    "value": "7.2"
+   },
+   {
+    "name": "pH, Minimum",
+    "value": "6.0"
+   },
+   {
+    "name": "Shade Tolerance",
+    "value": "Medium"
+   },
+   {
+    "name": "Bloom Period",
+    "value": "Summer"
+   },
+   {
+    "name": "Seed Spread Rate",
+    "value": "Slow"
+   },
+   {
+    "name": "Vegetative Spread Rate",
+    "value": "None"
+   }
+  ],
+  "accessed": "2026-12-03"
+ },
+ "taxon:stewartia-pseudocamellia": {
+  "scientificName": "Stewartia pseudocamellia",
+  "symbol": null
+ },
+ "taxon:styrax-americanus": {
+  "scientificName": "Styrax americanus",
+  "symbol": "STAM4",
+  "usdaId": 64742,
+  "usdaName": "Styrax americanus Lam.",
+  "commonName": "American snowbell",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Shrub",
+   "Tree"
+  ],
+  "characteristics": [
+   {
+    "name": "Fall Conspicuous",
+    "value": "Yes"
+   },
+   {
+    "name": "Flower Color",
+    "value": "White"
+   },
+   {
+    "name": "Flower Conspicuous",
+    "value": "No"
+   },
+   {
+    "name": "Foliage Porosity Summer",
+    "value": "Porous"
+   },
+   {
+    "name": "Foliage Texture",
+    "value": "Fine"
+   },
+   {
+    "name": "Height, Mature (feet)",
+    "value": "10.0"
+   },
+   {
+    "name": "Leaf Retention",
+    "value": "No"
+   },
+   {
+    "name": "Nitrogen Fixation",
+    "value": "None"
+   },
+   {
+    "name": "Anaerobic Tolerance",
+    "value": "Low"
+   },
+   {
+    "name": "Drought Tolerance",
+    "value": "Low"
+   },
+   {
+    "name": "pH, Maximum",
+    "value": "8.5"
+   },
+   {
+    "name": "pH, Minimum",
+    "value": "4.5"
+   },
+   {
+    "name": "Shade Tolerance",
+    "value": "Medium"
+   },
+   {
+    "name": "Bloom Period",
+    "value": "Spring"
+   }
+  ],
+  "accessed": "2026-12-03"
+ },
+ "taxon:symphyotrichum-novae-angliae": {
+  "scientificName": "Symphyotrichum novae-angliae",
+  "symbol": "SYNO2",
+  "usdaId": 40770,
+  "usdaName": "Symphyotrichum novae-angliae (L.) G.L. Nesom",
+  "commonName": "New England aster",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Forb/herb"
+  ],
+  "characteristics": [],
+  "accessed": "2026-12-03"
+ },
+ "taxon:symphyotrichum-oolentangiense": {
+  "scientificName": "Symphyotrichum oolentangiense",
+  "symbol": "SYOO",
+  "usdaId": 40820,
+  "usdaName": "Symphyotrichum oolentangiense (Riddell) G.L. Nesom",
+  "commonName": "skyblue aster",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Forb/herb",
+   "Subshrub"
+  ],
+  "characteristics": [],
+  "accessed": "2026-12-03"
+ },
+ "taxon:thalictrum-dasycarpum": {
+  "scientificName": "Thalictrum dasycarpum",
+  "symbol": "THDA",
+  "usdaId": 73605,
+  "usdaName": "Thalictrum dasycarpum Fisch. & Av\u00e9-Lall.",
+  "commonName": "purple meadow-rue",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Forb/herb"
+  ],
+  "characteristics": [],
+  "accessed": "2026-12-03"
+ },
+ "taxon:thelypteris-palustris": {
+  "scientificName": "Thelypteris palustris",
+  "symbol": "THPA",
+  "usdaId": 14854,
+  "usdaName": "Thelypteris palustris Schott",
+  "commonName": "eastern marsh fern",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Forb/herb"
+  ],
+  "characteristics": [],
+  "accessed": "2026-12-03"
+ },
+ "taxon:tradescantia-ohiensis": {
+  "scientificName": "Tradescantia ohiensis",
+  "symbol": "TROH",
+  "usdaId": 16996,
+  "usdaName": "Tradescantia ohiensis Raf.",
+  "commonName": "bluejacket",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Forb/herb"
+  ],
+  "characteristics": [],
+  "accessed": "2026-12-03"
+ },
+ "taxon:vaccinium-corymbosum": {
+  "scientificName": "Vaccinium corymbosum",
+  "symbol": "VACO",
+  "usdaId": 65446,
+  "usdaName": "Vaccinium corymbosum L.",
+  "commonName": "highbush blueberry",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Shrub"
+  ],
+  "characteristics": [
+   {
+    "name": "Active Growth Period",
+    "value": "Spring and Summer"
+   },
+   {
+    "name": "C:N Ratio",
+    "value": "Medium"
+   },
+   {
+    "name": "Fall Conspicuous",
+    "value": "Yes"
+   },
+   {
+    "name": "Flower Color",
+    "value": "White"
+   },
+   {
+    "name": "Flower Conspicuous",
+    "value": "No"
+   },
+   {
+    "name": "Foliage Porosity Summer",
+    "value": "Dense"
+   },
+   {
+    "name": "Foliage Porosity Winter",
+    "value": "Moderate"
+   },
+   {
+    "name": "Foliage Texture",
+    "value": "Medium"
+   },
+   {
+    "name": "Growth Form",
+    "value": "Multiple Stem"
+   },
+   {
+    "name": "Growth Rate",
+    "value": "Moderate"
+   },
+   {
+    "name": "Height, Mature (feet)",
+    "value": "12.0"
+   },
+   {
+    "name": "Leaf Retention",
+    "value": "No"
+   },
+   {
+    "name": "Lifespan",
+    "value": "Moderate"
+   },
+   {
+    "name": "Nitrogen Fixation",
+    "value": "None"
+   },
+   {
+    "name": "Shape and Orientation",
+    "value": "Erect"
+   },
+   {
+    "name": "Anaerobic Tolerance",
+    "value": "Medium"
+   },
+   {
+    "name": "Drought Tolerance",
+    "value": "Low"
+   },
+   {
+    "name": "Moisture Use",
+    "value": "Medium"
+   },
+   {
+    "name": "pH, Maximum",
+    "value": "7.5"
+   },
+   {
+    "name": "pH, Minimum",
+    "value": "4.7"
+   },
+   {
+    "name": "Shade Tolerance",
+    "value": "Low"
+   },
+   {
+    "name": "Bloom Period",
+    "value": "Early Summer"
+   },
+   {
+    "name": "Seed Spread Rate",
+    "value": "Slow"
+   },
+   {
+    "name": "Vegetative Spread Rate",
+    "value": "None"
+   }
+  ],
+  "accessed": "2026-12-03"
+ },
+ "taxon:verbena-hastata": {
+  "scientificName": "Verbena hastata",
+  "symbol": "VEHA2",
+  "usdaId": 47330,
+  "usdaName": "Verbena hastata L.",
+  "commonName": "swamp verbena",
+  "durations": [
+   "Biennial",
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Forb/herb"
+  ],
+  "characteristics": [],
+  "accessed": "2026-12-03"
+ },
+ "taxon:verbesina-alternifolia": {
+  "scientificName": "Verbesina alternifolia",
+  "symbol": "VEAL",
+  "usdaId": 41601,
+  "usdaName": "Verbesina alternifolia (L.) Britton ex Kearney",
+  "commonName": "wingstem",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Forb/herb"
+  ],
+  "characteristics": [],
+  "accessed": "2026-12-03"
+ },
+ "taxon:vernonia-missurica": {
+  "scientificName": "Vernonia missurica",
+  "symbol": "VEMI2",
+  "usdaId": 41715,
+  "usdaName": "Vernonia missurica Raf.",
+  "commonName": "Missouri ironweed",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Forb/herb"
+  ],
+  "characteristics": [
+   {
+    "name": "Active Growth Period",
+    "value": "Spring and Summer"
+   },
+   {
+    "name": "C:N Ratio",
+    "value": "High"
+   },
+   {
+    "name": "Fall Conspicuous",
+    "value": "Yes"
+   },
+   {
+    "name": "Flower Color",
+    "value": "Purple"
+   },
+   {
+    "name": "Flower Conspicuous",
+    "value": "Yes"
+   },
+   {
+    "name": "Foliage Porosity Summer",
+    "value": "Moderate"
+   },
+   {
+    "name": "Foliage Porosity Winter",
+    "value": "Porous"
+   },
+   {
+    "name": "Foliage Texture",
+    "value": "Coarse"
+   },
+   {
+    "name": "Growth Form",
+    "value": "Single Crown"
+   },
+   {
+    "name": "Growth Rate",
+    "value": "Moderate"
+   },
+   {
+    "name": "Height, Mature (feet)",
+    "value": "6.0"
+   },
+   {
+    "name": "Leaf Retention",
+    "value": "No"
+   },
+   {
+    "name": "Lifespan",
+    "value": "Moderate"
+   },
+   {
+    "name": "Nitrogen Fixation",
+    "value": "None"
+   },
+   {
+    "name": "Shape and Orientation",
+    "value": "Erect"
+   },
+   {
+    "name": "Anaerobic Tolerance",
+    "value": "Medium"
+   },
+   {
+    "name": "Drought Tolerance",
+    "value": "Low"
+   },
+   {
+    "name": "Moisture Use",
+    "value": "Medium"
+   },
+   {
+    "name": "pH, Maximum",
+    "value": "7.0"
+   },
+   {
+    "name": "pH, Minimum",
+    "value": "5.0"
+   },
+   {
+    "name": "Shade Tolerance",
+    "value": "High"
+   },
+   {
+    "name": "Bloom Period",
+    "value": "Late Summer"
+   },
+   {
+    "name": "Seed Spread Rate",
+    "value": "Slow"
+   },
+   {
+    "name": "Vegetative Spread Rate",
+    "value": "None"
+   }
+  ],
+  "accessed": "2026-12-03"
+ },
+ "taxon:veronicastrum-virginicum": {
+  "scientificName": "Veronicastrum virginicum",
+  "symbol": "VEVI4",
+  "usdaId": 52676,
+  "usdaName": "Veronicastrum virginicum (L.) Farw.",
+  "commonName": "Culver's root",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Forb/herb"
+  ],
+  "characteristics": [],
+  "accessed": "2026-12-03"
+ },
+ "taxon:viburnum-cassinoides": {
+  "scientificName": "Viburnum cassinoides",
+  "symbol": null
+ },
+ "taxon:viburnum-dentatum": {
+  "scientificName": "Viburnum dentatum",
+  "symbol": "VIDE",
+  "usdaId": 42949,
+  "usdaName": "Viburnum dentatum L.",
+  "commonName": "southern arrowwood",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Shrub",
+   "Tree"
+  ],
+  "characteristics": [],
+  "accessed": "2026-12-03"
+ },
+ "taxon:viburnum-lentago": {
+  "scientificName": "Viburnum lentago",
+  "symbol": "VILE",
+  "usdaId": 42983,
+  "usdaName": "Viburnum lentago L.",
+  "commonName": "nannyberry",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Shrub",
+   "Tree"
+  ],
+  "characteristics": [
+   {
+    "name": "Active Growth Period",
+    "value": "Spring and Summer"
+   },
+   {
+    "name": "Fall Conspicuous",
+    "value": "Yes"
+   },
+   {
+    "name": "Flower Color",
+    "value": "White"
+   },
+   {
+    "name": "Flower Conspicuous",
+    "value": "Yes"
+   },
+   {
+    "name": "Foliage Porosity Summer",
+    "value": "Dense"
+   },
+   {
+    "name": "Foliage Porosity Winter",
+    "value": "Porous"
+   },
+   {
+    "name": "Foliage Texture",
+    "value": "Coarse"
+   },
+   {
+    "name": "Growth Form",
+    "value": "Multiple Stem"
+   },
+   {
+    "name": "Growth Rate",
+    "value": "Slow"
+   },
+   {
+    "name": "Height, Mature (feet)",
+    "value": "28.0"
+   },
+   {
+    "name": "Leaf Retention",
+    "value": "No"
+   },
+   {
+    "name": "Lifespan",
+    "value": "Long"
+   },
+   {
+    "name": "Nitrogen Fixation",
+    "value": "None"
+   },
+   {
+    "name": "Shape and Orientation",
+    "value": "Erect"
+   },
+   {
+    "name": "Anaerobic Tolerance",
+    "value": "Medium"
+   },
+   {
+    "name": "Drought Tolerance",
+    "value": "Low"
+   },
+   {
+    "name": "Moisture Use",
+    "value": "Medium"
+   },
+   {
+    "name": "pH, Maximum",
+    "value": "7.0"
+   },
+   {
+    "name": "pH, Minimum",
+    "value": "5.0"
+   },
+   {
+    "name": "Shade Tolerance",
+    "value": "Low"
+   },
+   {
+    "name": "Bloom Period",
+    "value": "Late Spring"
+   },
+   {
+    "name": "Seed Spread Rate",
+    "value": "Slow"
+   },
+   {
+    "name": "Vegetative Spread Rate",
+    "value": "None"
+   }
+  ],
+  "accessed": "2026-12-03"
+ },
+ "taxon:viburnum-nudum": {
+  "scientificName": "Viburnum nudum",
+  "symbol": "VINU",
+  "usdaId": 42987,
+  "usdaName": "Viburnum nudum L.",
+  "commonName": "possumhaw",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Shrub",
+   "Tree"
+  ],
+  "characteristics": [],
+  "accessed": "2026-12-03"
+ },
+ "taxon:viburnum-trilobum": {
+  "scientificName": "Viburnum trilobum",
+  "symbol": null
+ },
+ "taxon:zizia-aurea": {
+  "scientificName": "Zizia aurea",
+  "symbol": "ZIAU",
+  "usdaId": 74665,
+  "usdaName": "Zizia aurea (L.) W.D.J. Koch",
+  "commonName": "golden zizia",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Forb/herb"
+  ],
+  "characteristics": [],
+  "accessed": "2026-12-03"
+ },
+ "vaccinium-ovatum": {
+  "scientificName": "Vaccinium ovatum",
+  "symbol": "VAOV2",
+  "usdaId": 65502,
+  "usdaName": "Vaccinium ovatum Pursh",
+  "commonName": "California huckleberry",
+  "durations": [
+   "Perennial"
+  ],
+  "growthHabits": [
+   "Shrub",
+   "Subshrub"
+  ],
+  "characteristics": [
+   {
+    "name": "Active Growth Period",
+    "value": "Spring and Summer"
+   },
+   {
+    "name": "C:N Ratio",
+    "value": "Medium"
+   },
+   {
+    "name": "Fall Conspicuous",
+    "value": "No"
+   },
+   {
+    "name": "Flower Color",
+    "value": "White"
+   },
+   {
+    "name": "Flower Conspicuous",
+    "value": "No"
+   },
+   {
+    "name": "Foliage Porosity Summer",
+    "value": "Moderate"
+   },
+   {
+    "name": "Foliage Porosity Winter",
+    "value": "Porous"
+   },
+   {
+    "name": "Foliage Texture",
+    "value": "Coarse"
+   },
+   {
+    "name": "Growth Form",
+    "value": "Multiple Stem"
+   },
+   {
+    "name": "Growth Rate",
+    "value": "Slow"
+   },
+   {
+    "name": "Height, Mature (feet)",
+    "value": "8.0"
+   },
+   {
+    "name": "Leaf Retention",
+    "value": "Yes"
+   },
+   {
+    "name": "Lifespan",
+    "value": "Long"
+   },
+   {
+    "name": "Nitrogen Fixation",
+    "value": "None"
+   },
+   {
+    "name": "Shape and Orientation",
+    "value": "Erect"
+   },
+   {
+    "name": "Anaerobic Tolerance",
+    "value": "None"
+   },
+   {
+    "name": "Drought Tolerance",
+    "value": "Medium"
+   },
+   {
+    "name": "Moisture Use",
+    "value": "Low"
+   },
+   {
+    "name": "pH, Maximum",
+    "value": "7.5"
+   },
+   {
+    "name": "pH, Minimum",
+    "value": "5.5"
+   },
+   {
+    "name": "Shade Tolerance",
+    "value": "Low"
+   },
+   {
+    "name": "Bloom Period",
+    "value": "Late Spring"
+   },
+   {
+    "name": "Seed Spread Rate",
+    "value": "Slow"
+   },
+   {
+    "name": "Vegetative Spread Rate",
+    "value": "Moderate"
+   }
+  ],
+  "accessed": "2026-12-03"
+ }
+}

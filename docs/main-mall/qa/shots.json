@@ -1,0 +1,488 @@
+{
+ "taken": "2026-11-28 23:08:55",
+ "browser": "headless Chrome, ANGLE metal",
+ "deviceScaleFactor": 2,
+ "shots": [
+  {
+   "name": "axo-default",
+   "query": "",
+   "size": [
+    1440,
+    900
+   ],
+   "note": "Default view: axonometric, existing site",
+   "file": "docs/main-mall/qa/axo-default.png",
+   "stats": {
+    "frames": 3,
+    "calls": 27,
+    "triangles": 385946,
+    "lines": 16,
+    "geometries": 23,
+    "textures": 1,
+    "zoom": 4.070150554256327
+   },
+   "seconds": 1.8
+  },
+  {
+   "name": "axo-detail",
+   "query": "az=292&el=38&zoom=11&cx=20&cy=-28&cz=90",
+   "size": [
+    1440,
+    900
+   ],
+   "note": "Local detail: lawn panels, diagonal paths, oak rows",
+   "file": "docs/main-mall/qa/axo-detail.png",
+   "stats": {
+    "frames": 3,
+    "calls": 26,
+    "triangles": 385946,
+    "lines": 16,
+    "geometries": 22,
+    "textures": 1,
+    "zoom": 11
+   },
+   "seconds": 1.3
+  },
+  {
+   "name": "axo-rotated",
+   "query": "az=22&el=32&zoom=5.2&cx=4&cy=2&cz=90",
+   "size": [
+    1440,
+    900
+   ],
+   "note": "Rotated 90 degrees from the default",
+   "file": "docs/main-mall/qa/axo-rotated.png",
+   "stats": {
+    "frames": 3,
+    "calls": 27,
+    "triangles": 385946,
+    "lines": 16,
+    "geometries": 23,
+    "textures": 1,
+    "zoom": 5.2
+   },
+   "seconds": 1.3
+  },
+  {
+   "name": "axo-outline-trees",
+   "query": "trees=outline",
+   "size": [
+    1440,
+    900
+   ],
+   "note": "Crowns as outlines: the ground reads through",
+   "file": "docs/main-mall/qa/axo-outline-trees.png",
+   "stats": {
+    "frames": 3,
+    "calls": 25,
+    "triangles": 288502,
+    "lines": 16,
+    "geometries": 23,
+    "textures": 1,
+    "zoom": 4.070150554256327
+   },
+   "seconds": 1.2
+  },
+  {
+   "name": "plan",
+   "query": "view=plan",
+   "size": [
+    1440,
+    900
+   ],
+   "note": "Plan, grid north up",
+   "file": "docs/main-mall/qa/plan.png",
+   "stats": {
+    "frames": 3,
+    "calls": 27,
+    "triangles": 385946,
+    "lines": 16,
+    "geometries": 23,
+    "textures": 1,
+    "zoom": 4.184900055540109
+   },
+   "seconds": 1.3
+  },
+  {
+   "name": "plan-detail",
+   "query": "view=plan&az=0&el=90&zoom=9&cx=6&cy=4",
+   "size": [
+    1440,
+    900
+   ],
+   "note": "Plan detail",
+   "file": "docs/main-mall/qa/plan-detail.png",
+   "stats": {
+    "frames": 3,
+    "calls": 27,
+    "triangles": 385946,
+    "lines": 16,
+    "geometries": 23,
+    "textures": 1,
+    "zoom": 9
+   },
+   "seconds": 1.2
+  },
+  {
+   "name": "section-cross",
+   "query": "view=section&cut=cross-4",
+   "size": [
+    1440,
+    900
+   ],
+   "note": "Section across Section 4, 1:1",
+   "file": "docs/main-mall/qa/section-cross.png",
+   "stats": {
+    "frames": 3,
+    "calls": 27,
+    "triangles": 377054,
+    "lines": 17,
+    "geometries": 23,
+    "textures": 1,
+    "zoom": 1.9537240590781173
+   },
+   "seconds": 1.4
+  },
+  {
+   "name": "section-long",
+   "query": "view=section&cut=long",
+   "size": [
+    1440,
+    900
+   ],
+   "note": "Section along the mall, 1:1",
+   "file": "docs/main-mall/qa/section-long.png",
+   "stats": {
+    "frames": 3,
+    "calls": 27,
+    "triangles": 377366,
+    "lines": 17,
+    "geometries": 23,
+    "textures": 1,
+    "zoom": 1.9537240590781173
+   },
+   "seconds": 1.3
+  },
+  {
+   "name": "section-long-ve5",
+   "query": "view=section&cut=long&ve=5",
+   "size": [
+    1440,
+    900
+   ],
+   "note": "Same cut, vertical 5x (display only)",
+   "file": "docs/main-mall/qa/section-long-ve5.png",
+   "stats": {
+    "frames": 3,
+    "calls": 27,
+    "triangles": 377366,
+    "lines": 17,
+    "geometries": 23,
+    "textures": 1,
+    "zoom": 1.9537240590781173
+   },
+   "seconds": 1.4
+  },
+  {
+   "name": "terrain-alone",
+   "query": "env=elevation:1&solo=elevation&base=contours,sections",
+   "size": [
+    1440,
+    900
+   ],
+   "note": "Terrain alone: elevation and contours",
+   "file": "docs/main-mall/qa/terrain-alone.png",
+   "stats": {
+    "frames": 3,
+    "calls": 10,
+    "triangles": 65194,
+    "lines": 18,
+    "geometries": 8,
+    "textures": 2,
+    "zoom": 4.1487773768210126
+   },
+   "seconds": 1.8
+  },
+  {
+   "name": "env-sun-summer",
+   "query": "view=plan&env=sunExposure:0.9&day=summer-solstice&variant=seasonal&trees=outline",
+   "size": [
+    1440,
+    900
+   ],
+   "note": "Sun exposure, 21 June, seasonal canopy",
+   "file": "docs/main-mall/qa/env-sun-summer.png",
+   "stats": {
+    "frames": 3,
+    "calls": 27,
+    "triangles": 327862,
+    "lines": 16,
+    "geometries": 23,
+    "textures": 2,
+    "zoom": 4.184900055540109
+   },
+   "seconds": 1.4
+  },
+  {
+   "name": "env-sun-winter",
+   "query": "view=plan&env=sunExposure:0.9&day=winter-solstice&variant=seasonal&trees=outline",
+   "size": [
+    1440,
+    900
+   ],
+   "note": "Sun exposure, 21 December",
+   "file": "docs/main-mall/qa/env-sun-winter.png",
+   "stats": {
+    "frames": 3,
+    "calls": 27,
+    "triangles": 327862,
+    "lines": 16,
+    "geometries": 23,
+    "textures": 2,
+    "zoom": 4.184900055540109
+   },
+   "seconds": 1.4
+  },
+  {
+   "name": "env-sun-axo",
+   "query": "env=sunExposure:0.9&day=autumn-equinox&variant=seasonal&trees=outline",
+   "size": [
+    1440,
+    900
+   ],
+   "note": "Sun exposure on the model, 22 September",
+   "file": "docs/main-mall/qa/env-sun-axo.png",
+   "stats": {
+    "frames": 3,
+    "calls": 27,
+    "triangles": 327862,
+    "lines": 16,
+    "geometries": 23,
+    "textures": 2,
+    "zoom": 4.070150554256327
+   },
+   "seconds": 1.4
+  },
+  {
+   "name": "env-slope",
+   "query": "view=plan&env=slope:0.9&trees=outline",
+   "size": [
+    1440,
+    900
+   ],
+   "note": "Slope",
+   "file": "docs/main-mall/qa/env-slope.png",
+   "stats": {
+    "frames": 3,
+    "calls": 27,
+    "triangles": 327862,
+    "lines": 16,
+    "geometries": 23,
+    "textures": 2,
+    "zoom": 4.184900055540109
+   },
+   "seconds": 1.4
+  },
+  {
+   "name": "env-proximity-path",
+   "query": "view=plan&env=proximity:0.9&target=path&trees=outline",
+   "size": [
+    1440,
+    900
+   ],
+   "note": "Distance to paths",
+   "file": "docs/main-mall/qa/env-proximity-path.png",
+   "stats": {
+    "frames": 3,
+    "calls": 29,
+    "triangles": 352432,
+    "lines": 18,
+    "geometries": 25,
+    "textures": 2,
+    "zoom": 4.184900055540109
+   },
+   "seconds": 1.8
+  },
+  {
+   "name": "env-proximity-crown",
+   "query": "view=plan&env=proximity:0.9&target=treeCrown&trees=outline",
+   "size": [
+    1440,
+    900
+   ],
+   "note": "Distance to tree crowns",
+   "file": "docs/main-mall/qa/env-proximity-crown.png",
+   "stats": {
+    "frames": 3,
+    "calls": 29,
+    "triangles": 364636,
+    "lines": 18,
+    "geometries": 25,
+    "textures": 2,
+    "zoom": 4.184900055540109
+   },
+   "seconds": 1.7
+  },
+  {
+   "name": "env-soil-unknown",
+   "query": "view=plan&env=soilPH:1&trees=outline&layers=1",
+   "size": [
+    1440,
+    900
+   ],
+   "note": "Soil pH: unknown (display state without evidence)",
+   "file": "docs/main-mall/qa/env-soil-unknown.png",
+   "stats": {
+    "frames": 3,
+    "calls": 27,
+    "triangles": 327862,
+    "lines": 16,
+    "geometries": 23,
+    "textures": 2,
+    "zoom": 4.184900055540109
+   },
+   "seconds": 1.3
+  },
+  {
+   "name": "env-multi",
+   "query": "view=plan&env=slope:0.6,soilMoisture:0.8&trees=outline&layers=1",
+   "size": [
+    1440,
+    900
+   ],
+   "note": "Two layers at once, separate legends",
+   "file": "docs/main-mall/qa/env-multi.png",
+   "stats": {
+    "frames": 3,
+    "calls": 27,
+    "triangles": 327862,
+    "lines": 16,
+    "geometries": 23,
+    "textures": 2,
+    "zoom": 4.184900055540109
+   },
+   "seconds": 1.5
+  },
+  {
+   "name": "extent-one",
+   "query": "sel=cp.mm.04&at=14.9,-0.6",
+   "size": [
+    1440,
+    900
+   ],
+   "note": "One lawn piece selected, point inspected",
+   "file": "docs/main-mall/qa/extent-one.png",
+   "stats": {
+    "frames": 3,
+    "calls": 30,
+    "triangles": 425654,
+    "lines": 17,
+    "geometries": 24,
+    "textures": 2,
+    "zoom": 4.070150554256327
+   },
+   "seconds": 1.4
+  },
+  {
+   "name": "extent-multi",
+   "query": "view=plan&sel=cp.mm.02,cp.mm.03a,cp.mm.05",
+   "size": [
+    1440,
+    900
+   ],
+   "note": "Several pieces selected, extent summary",
+   "file": "docs/main-mall/qa/extent-multi.png",
+   "stats": {
+    "frames": 3,
+    "calls": 30,
+    "triangles": 425912,
+    "lines": 17,
+    "geometries": 24,
+    "textures": 2,
+    "zoom": 4.184900055540109
+   },
+   "seconds": 1.7
+  },
+  {
+   "name": "extent-all",
+   "query": "sel=all",
+   "size": [
+    1440,
+    900
+   ],
+   "note": "All candidate lawn selected",
+   "file": "docs/main-mall/qa/extent-all.png",
+   "stats": {
+    "frames": 3,
+    "calls": 30,
+    "triangles": 426926,
+    "lines": 17,
+    "geometries": 24,
+    "textures": 2,
+    "zoom": 4.070150554256327
+   },
+   "seconds": 1.6
+  },
+  {
+   "name": "inspect-tree",
+   "query": "obj=tree.2017",
+   "size": [
+    1440,
+    900
+   ],
+   "note": "Tree record in the inspector",
+   "file": "docs/main-mall/qa/inspect-tree.png",
+   "stats": {
+    "frames": 3,
+    "calls": 28,
+    "triangles": 386240,
+    "lines": 17,
+    "geometries": 24,
+    "textures": 1,
+    "zoom": 4.070150554256327
+   },
+   "seconds": 1.3
+  },
+  {
+   "name": "narrow",
+   "query": "",
+   "size": [
+    390,
+    780
+   ],
+   "note": "Narrow screen",
+   "file": "docs/main-mall/qa/narrow.png",
+   "stats": {
+    "frames": 3,
+    "calls": 26,
+    "triangles": 376682,
+    "lines": 16,
+    "geometries": 22,
+    "textures": 1,
+    "zoom": 1.274350562466618
+   },
+   "seconds": 1.1
+  },
+  {
+   "name": "narrow-section",
+   "query": "view=section&cut=cross-4",
+   "size": [
+    390,
+    780
+   ],
+   "note": "Narrow screen, section",
+   "file": "docs/main-mall/qa/narrow-section.png",
+   "stats": {
+    "frames": 3,
+    "calls": 27,
+    "triangles": 377054,
+    "lines": 17,
+    "geometries": 23,
+    "textures": 1,
+    "zoom": 1.4970844121338236
+   },
+   "seconds": 1.1
+  }
+ ],
+ "consoleErrors": []
+}

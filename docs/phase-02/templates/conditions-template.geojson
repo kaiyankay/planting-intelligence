@@ -1,0 +1,12 @@
+{
+  "type": "FeatureCollection",
+  "crs": { "type": "name", "properties": { "name": "UBC-MM-LOCAL-2026" } },
+  "_readme": "Condition areas for UBC Main Mall Sections 3-5 (Phase 02). The crs member is required: UBC-MM-LOCAL-2026 (local metres), EPSG:26910 or EPSG:4326. Properties: soil_moisture (dry|moist|wet), soil_ph (0-14), texture, drainage (poor|imperfect|moderate|well|rapid), soil_depth_m, compaction, organic_matter_pct, kind (observation|measurement|assumption), date (YYYY-MM-DD), method, source, observed_period, note. The feature below is an example of the format, not data about the site.",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": { "name": "example low spot", "soil_moisture": "wet", "kind": "observation", "date": "2026-11-20", "method": "standing water seen after rain", "observed_period": "after two days of rain", "note": "example only" },
+      "geometry": { "type": "Polygon", "coordinates": [[[6.0, -20.0], [15.0, -15.5], [11.0, -8.0], [2.5, -12.5], [6.0, -20.0]]] }
+    }
+  ]
+}

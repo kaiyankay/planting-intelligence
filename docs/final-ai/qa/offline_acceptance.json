@@ -1,0 +1,726 @@
+{
+ "ran": "2026-12-01 15:44:51",
+ "seconds": 90.5,
+ "runner": "headless Chrome over CDP, 127.0.0.1 only, served by tools/serve.py (no AI endpoint)",
+ "knowledge": "tracked public seed alone (?layers=public)",
+ "passed": 14,
+ "total": 14,
+ "consoleErrors": 0,
+ "label": "OFFLINE. Every reply that stands for a model in this run is a scripted test fixture written by hand: not model output, not a recommendation. The page, the engine, the knowledge store, the site data and every validation result are real. No request left this computer.",
+ "results": [
+  {
+   "journey": "1",
+   "id": "F01",
+   "title": "A plant the knowledge base does not hold, in a FIRST proposal: held whole, plants + statements + mixes reviewed in one place, confirmed as one step, undone and redone",
+   "ok": true,
+   "evidence": {
+    "ok": true,
+    "turn": {
+     "rounds": 4,
+     "held": true,
+     "taken": false,
+     "resolveNew": "unknown",
+     "resolveKnown": [
+      "known",
+      "arctostaphylos-uva-ursi"
+     ],
+     "retrieveHasFacts": true,
+     "subAnswer": {
+      "taken": false,
+      "held": true,
+      "newPlants": [
+       {
+        "name": "Hakonechloa macra",
+        "plantId": "my:hakonechloa-macra"
+       }
+      ],
+      "before": [
+       [
+        "concept",
+        "provisional_concept"
+       ]
+      ]
+     },
+     "knAnswer": {
+      "held": true,
+      "statements": 4,
+      "after": [
+       [
+        "provisional",
+        0.3
+       ]
+      ]
+     },
+     "page": {
+      "held": {
+       "id": "held.1",
+       "newPlants": [
+        {
+         "name": "Hakonechloa macra",
+         "plantId": "my:hakonechloa-macra"
+        }
+       ],
+       "mixes": [
+        "Shade grass and fern"
+       ]
+      },
+      "proposals": 0,
+      "plantInStore": false,
+      "events": 0,
+      "panel": true,
+      "from": "fixture",
+      "newPlants": 1,
+      "boxes": 4,
+      "mixesShown": 1,
+      "label": "Test fixture · not AI",
+      "msg": "[test fixture, not AI] [fixture, not model output] One mix with a grass that is new to the knowledge base. The proposal uses a plant the knowledge base does not hold. It waits for you under “To confirm”."
+     }
+    },
+    "confirmed": {
+     "plant": [
+      "provisional",
+      "personal"
+     ],
+     "claims": 4,
+     "accepted": 3,
+     "pending": [
+      "mature_height"
+     ],
+     "statuses": [
+      "model_unsourced"
+     ],
+     "proposals": 1,
+     "method": "test_fixture",
+     "memberRadius": 0.3,
+     "memberHeight": null,
+     "state": "provisional",
+     "view": "board",
+     "palette": 0,
+     "held": null,
+     "undoLabel": 1
+    },
+    "undone": {
+     "plant": false,
+     "events": 0,
+     "held": true,
+     "proposals": 0,
+     "panel": true
+    },
+    "redone": {
+     "plant": true,
+     "held": false,
+     "proposals": 1
+    },
+    "note": "scripted fixture; the statements about the grass are test text, not knowledge"
+   },
+   "consoleErrors": []
+  },
+  {
+   "journey": "2",
+   "id": "F02",
+   "title": "Several edits in one turn: all shown together as one change, none dropped, none applied; a model cannot confirm; applied whole as one revision, recorded as proposed by the model; undo",
+   "ok": true,
+   "evidence": {
+    "ok": true,
+    "turn": {
+     "rounds": 3,
+     "previews": 4,
+     "refusedConfirm": [
+      false,
+      "NOT_YOURS"
+     ],
+     "parts": [
+      [
+       "mix",
+       3
+      ],
+      [
+       "preference",
+       0
+      ]
+     ],
+     "lines": 3,
+     "pref": 1,
+     "unchanged": true,
+     "msg": "[test fixture, not AI] [fixture, not model output] Three changes and a note. 2 sets of changes were prepared; all are shown together for you to confirm. 1 tool call(s) were refused (NOT_YOURS).",
+     "panel": true
+    },
+    "applied": {
+     "revision": 1,
+     "name": "Dry carpet A",
+     "share": 0.4,
+     "shareBy": "model",
+     "shareConfirmed": false,
+     "spacing": {
+      "kind": "edge_gap_m",
+      "valueM": 0.05
+     },
+     "spacingBasis": "model_proposed",
+     "prefs": 0,
+     "reviewLeft": [
+      "preference"
+     ]
+    },
+    "undone": {
+     "same": true,
+     "review": 0,
+     "prefs": 0
+    }
+   },
+   "consoleErrors": []
+  },
+  {
+   "journey": "2",
+   "id": "F03",
+   "title": "A follow-up: the conversation, the draft board and the designer's notes travel with the next request; a turn without a new proposal keeps the board",
+   "ok": true,
+   "evidence": {
+    "ok": true,
+    "keys": [
+     "conversation",
+     "designerNotes",
+     "limits",
+     "palette",
+     "proposalsNote",
+     "proposalsShown",
+     "schema",
+     "scope",
+     "step",
+     "target",
+     "version"
+    ],
+    "schema": [
+     "planting-intelligence/mix-turn-context",
+     "1.1"
+    ],
+    "conv": [
+     [
+      "user",
+      "more yarrow, tighter, and call it Dry ca",
+      null
+     ],
+     [
+      "assistant",
+      "[fixture, not model output] Three change",
+      "prepared for confirmation: 3 changes to Low dry carpet; a preference to remember"
+     ],
+     [
+      "event",
+      "the designer confirmed: 3 changes to Low",
+      null
+     ],
+     [
+      "event",
+      "the designer discarded: a preference to ",
+      null
+     ],
+     [
+      "user",
+      "An evergreen floor",
+      null
+     ],
+     [
+      "assistant",
+      "[fixture, not model output] One fern mix",
+      "draft proposals on the board: Fern floor"
+     ],
+     [
+      "user",
+      "Make it a little richer",
+      null
+     ]
+    ],
+    "shown": [
+     [
+      "Fern floor",
+      "provisional",
+      "provisional_concept"
+     ]
+    ],
+    "notes": [
+     "note",
+     "observations",
+     "preferences"
+    ],
+    "limits": {
+     "requestsThisTurn": 6,
+     "note": "tool calls of one reply are answered together; the last request should be your short final text"
+    },
+    "kept": true,
+    "restored": false,
+    "msg": "[test fixture, not AI] [fixture, not model output] Read your notes; nothing to change."
+   },
+   "consoleErrors": []
+  },
+  {
+   "journey": "2",
+   "id": "F04",
+   "title": "Placement readiness: a size the sources disagree on is settled as a design parameter with its basis, the designer confirms, Composition's reader takes it; the site reading does not move",
+   "ok": true,
+   "evidence": {
+    "ok": true,
+    "before": {
+     "state": "concept",
+     "site": "partial_mismatch",
+     "radius": null,
+     "options": [
+      {
+       "claimId": "arctostaphylos-uva-ursi:mature_spread:mobot01",
+       "claimIds": [
+        "arctostaphylos-uva-ursi:mature_spread:mobot01"
+       ],
+       "sourceId": "mobot",
+       "place": "place:st_louis",
+       "tier": "elsewhere",
+       "min": 0.91,
+       "max": 1.83,
+       "measure": null,
+       "radiusM": 0.685
+      },
+      {
+       "claimId": "arctostaphylos-uva-ursi:mature_spread:rhs01",
+       "claimIds": [
+        "arctostaphylos-uva-ursi:mature_spread:rhs01"
+       ],
+       "sourceId": "rhs",
+       "place": "place:uk",
+       "tier": "elsewhere",
+       "min": 0.1,
+       "max": 0.5,
+       "measure": null,
+       "radiusM": 0.15
+      }
+     ],
+     "reader": "concept"
+    },
+    "turn": {
+     "rounds": 3,
+     "apart": [
+      [
+       "arctostaphylos-uva-ursi",
+       2
+      ]
+     ],
+     "answerOk": true,
+     "answerState": [
+      "provisional",
+      "partial_mismatch"
+     ],
+     "parts": [
+      [
+       "mix",
+       3
+      ]
+     ],
+     "afterLine": "After this:  Sizes provisional Known not to fit on part of the scope"
+    },
+    "applied": {
+     "state": "provisional",
+     "site": "partial_mismatch",
+     "radius": 0.685,
+     "radiusBasis": "model_proposed",
+     "options": null,
+     "reader": "provisional",
+     "unconfirmed": 5
+    },
+    "confirmed": {
+     "state": "validated_input",
+     "site": "partial_mismatch",
+     "radiusBasis": "user_selected",
+     "reader": "validated_input",
+     "ready": true
+    },
+    "note": "placement readiness moved from concept to validated input; the site reading stayed what it was"
+   },
+   "consoleErrors": []
+  },
+  {
+   "journey": "2",
+   "id": "F05",
+   "title": "A draft with proposed parameters: one press adds it to the palette and confirms them; ready for Composition; site fit said apart",
+   "ok": true,
+   "evidence": {
+    "ok": true,
+    "turn": {
+     "answer": [
+      true,
+      "provisional",
+      "partial_mismatch"
+     ],
+     "card": "provisional",
+     "button": true,
+     "site0": "partial_mismatch",
+     "palette0": 2
+    },
+    "kept": {
+     "inPalette": true,
+     "state": "validated_input",
+     "site": "partial_mismatch",
+     "reader": "validated_input",
+     "ready": true,
+     "note": "Added to My Palette; 4 proposed values are now your choice. Its rules are complete: it can be placed in Composition. Whether the plants fit the site is a separate reading: known not to fit on part of the scope."
+    }
+   },
+   "consoleErrors": []
+  },
+  {
+   "journey": "2",
+   "id": "F12",
+   "title": "Statements about a plant the base holds but knows little of: accepted (still unverified), the draft is rebuilt and validated again, undo takes both back",
+   "ok": true,
+   "evidence": {
+    "ok": true,
+    "turn": {
+     "before": [
+      "concept",
+      null
+     ],
+     "ifAccepted": [
+      [
+       "provisional",
+       0.275
+      ]
+     ],
+     "parts": [
+      "knowledge"
+     ],
+     "boxes": 2,
+     "events": 0
+    },
+    "applied": {
+     "sameId": true,
+     "state": "provisional",
+     "radius": 0.275,
+     "basis": "claim_derived",
+     "claims": 2,
+     "accepted": 2,
+     "status": [
+      "model_unsourced"
+     ],
+     "palette": 3
+    },
+    "undone": {
+     "radius": null,
+     "state": "concept",
+     "claims": 0
+    },
+    "note": "accepted is not verified: the claims keep the status model_unsourced"
+   },
+   "consoleErrors": []
+  },
+  {
+   "journey": "2",
+   "id": "F13",
+   "title": "Found with the real model: a plant added to a palette mix comes with its spacing; a value set twice in one turn is one change; plain closing note; a held proposal and statements about recorded plants are confirmed in one press",
+   "ok": true,
+   "evidence": {
+    "ok": true,
+    "addWithSpacing": {
+     "parts": 0,
+     "fernSpacingLines": 1,
+     "lines": [
+      "Gaultheria shallon · spacing: not set → 0 m between plants",
+      "Vaccinium ovatum · spacing: not set → 0 m between plants",
+      "Adds the role “Weaving grass” (optional)",
+      "Adds Hakonechloa macra",
+      "Polystichum munitum · spacing: not set → 0.2 m between plants"
+     ],
+     "plain": true,
+     "hak": [
+      0.1,
+      "model_proposed",
+      true,
+      "claim_derived"
+     ],
+     "fern": 0.2,
+     "state": "provisional",
+     "blockers": []
+    },
+    "onePress": {
+     "held": false,
+     "parts": [
+      "knowledge"
+     ],
+     "button": "Confirm all and show the mixes",
+     "proposals": 1,
+     "radii": [
+      true,
+      true
+     ],
+     "state": "provisional",
+     "review": 0,
+     "accepted": 5,
+     "heldBefore": true
+    }
+   },
+   "consoleErrors": []
+  },
+  {
+   "journey": "3",
+   "id": "F06",
+   "title": "The designer's experience and a preference: recorded as theirs (not a species fact), each confirmed on its own, present in the next request",
+   "ok": true,
+   "evidence": {
+    "ok": true,
+    "turn": {
+     "resolve": "unknown",
+     "against": {
+      "plantId": "my:miscanthus",
+      "name": "Miscanthus",
+      "note": "a name the base does not hold: kept as the designer gave it, as a provisional name. The observation is about what they saw, not about every plant of that name."
+     },
+     "parts": [
+      "observation",
+      "preference"
+     ],
+     "nothingYet": true,
+     "statusShown": [
+      "user_reported"
+     ]
+    },
+    "recorded": {
+     "observations": [
+      [
+       "my:miscanthus",
+       "observation",
+       "user_reported",
+       "personal",
+       "user"
+      ]
+     ],
+     "prefs": [
+      [
+       "exclude",
+       "personal",
+       true,
+       "user"
+      ]
+     ],
+     "speciesFactsUnchanged": true,
+     "genericPlant": [
+      "provisional",
+      "genus_or_unresolved"
+     ]
+    },
+    "nextRequest": {
+     "ctxPrefs": [
+      "avoid plants that flop after heavy rain"
+     ],
+     "ctxObs": [
+      [
+       "Miscanthus",
+       "personal"
+      ]
+     ],
+     "toolPrefs": 1,
+     "toolObs": 1
+    },
+    "note": "the observation is kept against the name the designer used; no fact of any species changed"
+   },
+   "consoleErrors": []
+  },
+  {
+   "journey": "4",
+   "id": "F07a",
+   "title": "Visit 1: a draft on the board and a submission waiting with its statements",
+   "ok": true,
+   "evidence": {
+    "ok": true,
+    "ids": [
+     "mix.001"
+    ],
+    "held": {
+     "id": "held.1",
+     "newPlants": [
+      {
+       "name": "Hakonechloa macra",
+       "plantId": "my:hakonechloa-macra"
+      }
+     ],
+     "mixes": [
+      "Shade grass and fern"
+     ]
+    },
+    "convo": 4
+   },
+   "consoleErrors": []
+  },
+  {
+   "journey": "4",
+   "id": "F07b",
+   "title": "Visit 2 (reload): the draft, the waiting submission and the conversation are put back, validated again, labelled; the palette is untouched",
+   "ok": true,
+   "evidence": {
+    "ok": true,
+    "ids": [
+     "mix.001"
+    ],
+    "names": [
+     "Draft to restore"
+    ],
+    "validated": true,
+    "method": [
+     "test_fixture"
+    ],
+    "restored": {
+     "what": "held and proposals",
+     "at": "2026-12-01T22:44:19.685Z",
+     "count": 1
+    },
+    "held": {
+     "id": "held.1",
+     "newPlants": [
+      {
+       "name": "Hakonechloa macra",
+       "plantId": "my:hakonechloa-macra"
+      }
+     ],
+     "mixes": [
+      "Shade grass and fern"
+     ]
+    },
+    "heldStatements": 2,
+    "panel": true,
+    "noteOnBoard": true,
+    "palette": 0,
+    "convo": 4,
+    "plantInStore": false,
+    "label": "AI not enabled"
+   },
+   "consoleErrors": []
+  },
+  {
+   "journey": "5",
+   "id": "F08",
+   "title": "Failures and interruptions: provider error, cut-off answer, refusal, Stop, a selection that changed. The board is kept, nothing is applied, the reason is said",
+   "ok": true,
+   "evidence": {
+    "ok": true,
+    "providerError": {
+     "error": "PROVIDER_ERROR",
+     "board": true,
+     "msg": "[test fixture, not AI] The provider answered with HTTP 529 (overloaded_error). Nothing was retried. Nothing in your palette was changed.",
+     "draft": "second"
+    },
+    "truncated": {
+     "error": "TRUNCATED",
+     "board": true
+    },
+    "refused": {
+     "error": "REFUSED",
+     "board": true
+    },
+    "stopped": {
+     "error": "STOPPED",
+     "board": true,
+     "stopShown": true,
+     "working": "Thinking · request 1 of 6",
+     "stopHidden": true,
+     "msg": "[test fixture, not AI] Stopped. Its answer was dropped; nothing was applied. Nothing in your palette was changed."
+    },
+    "targetChanged": {
+     "error": "TARGET_CHANGED",
+     "names": [
+      "Board to keep"
+     ]
+    }
+   },
+   "consoleErrors": []
+  },
+  {
+   "journey": "5",
+   "id": "F09",
+   "title": "Permissions: tools of other steps, the offline composer, editing a draft, a bad submission, an invented source. An unticked statement stays pending and changes no computed fact",
+   "ok": true,
+   "evidence": {
+    "ok": true,
+    "turn": {
+     "codes": [
+      "NO_TOOL",
+      "NO_TOOL",
+      "KEEP_FIRST",
+      "BAD_PROPOSAL",
+      "UNKNOWN_PLANT"
+     ],
+     "badErrors": [
+      "UNEXPECTED_KEY"
+     ],
+     "sourceNote": "the source(s) you named (An Invented Handbook) are not records of the knowledge base and were not given by the designer in this conversation: the statements are kept as unsourced",
+     "review": [
+      "knowledge"
+     ],
+     "statusShown": [
+      "model_unsourced"
+     ],
+     "sources": false,
+     "nothing": true,
+     "draftSame": true
+    },
+    "pendingStatement": {
+     "kept": 1,
+     "pending": true,
+     "status": [
+      "model_unsourced"
+     ],
+     "factsSame": true,
+     "noSource": true
+    }
+   },
+   "consoleErrors": []
+  },
+  {
+   "journey": "5",
+   "id": "F10",
+   "title": "Limits: the rounds of a turn end it safely with what was prepared; an exhausted budget and a paused server close sending; round limits come from the server",
+   "ok": true,
+   "evidence": {
+    "ok": true,
+    "roundLimit": {
+     "stop": "round_limit",
+     "error": null,
+     "sends": 6,
+     "msg": "[test fixture, not AI] The turn used all its requests; what was prepared so far is shown.",
+     "palette": true
+    },
+    "server": {
+     "exhausted": [
+      true,
+      true,
+      "AI budget used up",
+      "BUDGET_EXHAUSTED"
+     ],
+     "paused": [
+      false,
+      true,
+      "AI paused",
+      "AI_DISABLED"
+     ],
+     "postsWhenPaused": true,
+     "limits": [
+      6,
+      true,
+      3
+     ],
+     "fallback": 6
+    }
+   },
+   "consoleErrors": []
+  },
+  {
+   "journey": "6",
+   "id": "F11",
+   "title": "Without a server and without a fixture nothing changed: nothing is sent, the label says AI is not enabled, the hand-authored examples work",
+   "ok": true,
+   "evidence": {
+    "ok": true,
+    "label": "AI not enabled",
+    "proposals": 3,
+    "hosts": [
+     "127.0.0.1:8866"
+    ],
+    "posts": 0
+   },
+   "consoleErrors": []
+  }
+ ]
+}

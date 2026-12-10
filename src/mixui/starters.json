@@ -1,0 +1,801 @@
+{
+ "format": "gp-starter-mixes",
+ "version": "0.3.0",
+ "label": "Example · hand-authored, not AI-generated",
+ "note": "Starting points for the stage Intention & Mix while no model is connected. Each has a sentence, a hand-written reading of it, and whole mixes written offline by the development agent from plants the public knowledge seed already holds. They go through the same engine path as any proposal (interpretation, submitProposals, validation), so everything shown about them is computed, and they are labelled as examples everywhere. They add no plant and no record to the knowledge. R2: the arrangement of every example follows its sentence. The meadow, woodland and carpet examples are area fills; one sentence asks for an even rhythm (a point pattern) and one for a line (a row). No example was given an arrangement to show that it exists.",
+ "fixtures": [
+  {
+   "id": "S1-meadow",
+   "title": "Naturalistic meadow",
+   "hint": "Grasses · seasonal flowers",
+   "text": "A naturalistic meadow with grasses, long flowering, and structure that stands into winter.",
+   "interpretation": {
+    "requests": [
+     {
+      "text": "naturalistic meadow with grasses",
+      "kind": "prefer",
+      "facet": "style / form",
+      "query": {
+       "forms": [
+        "grass",
+        "sedge"
+       ]
+      }
+     },
+     {
+      "text": "long flowering",
+      "kind": "prefer",
+      "facet": "season",
+      "query": {
+       "flowering": {
+        "minMonths": 3,
+        "display": "flower"
+       }
+      }
+     },
+     {
+      "text": "structure that stands into winter",
+      "kind": "open",
+      "facet": "season"
+     }
+    ]
+   },
+   "submission": {
+    "proposals": [
+     {
+      "name": "Grass matrix",
+      "rationale": "A continuous fine-grass layer with scattered flowering accents.",
+      "roles": [
+       {
+        "id": "matrix",
+        "name": "Grass matrix",
+        "required": true
+       },
+       {
+        "id": "drift",
+        "name": "Flowering drifts",
+        "required": true
+       },
+       {
+        "id": "note",
+        "name": "Early note",
+        "required": false
+       }
+      ],
+      "members": [
+       {
+        "ref": "A",
+        "plantId": "taxon:sporobolus-heterolepis",
+        "role": "matrix",
+        "proportion": {
+         "share": 0.5,
+         "of": "cover"
+        }
+       },
+       {
+        "ref": "B",
+        "plantId": "taxon:echinacea-purpurea",
+        "role": "drift",
+        "proportion": {
+         "share": 0.18,
+         "of": "cover"
+        }
+       },
+       {
+        "ref": "C",
+        "plantId": "achillea-millefolium",
+        "role": "drift",
+        "proportion": {
+         "share": 0.17,
+         "of": "cover"
+        }
+       },
+       {
+        "ref": "D",
+        "plantId": "taxon:liatris-spicata",
+        "role": "drift",
+        "proportion": {
+         "share": 0.1,
+         "of": "cover"
+        }
+       },
+       {
+        "ref": "E",
+        "plantId": "taxon:allium-christophii",
+        "role": "note",
+        "proportion": {
+         "share": 0.05,
+         "of": "cover"
+        }
+       }
+      ],
+      "placement": {
+       "pattern": "area_fill"
+      },
+      "intendedFor": [
+       {
+        "field": "sunHours",
+        "min": 6,
+        "label": "six hours of direct sun or more"
+       }
+      ]
+     },
+     {
+      "name": "Flowering drifts",
+      "rationale": "Broad flowering groups woven through a taller grass framework.",
+      "roles": [
+       {
+        "id": "field",
+        "name": "Grass field",
+        "required": true
+       },
+       {
+        "id": "weave",
+        "name": "Flowering weave",
+        "required": true
+       },
+       {
+        "id": "mark",
+        "name": "Upright marks",
+        "required": false
+       }
+      ],
+      "members": [
+       {
+        "ref": "A",
+        "plantId": "taxon:schizachyrium-scoparium",
+        "role": "field",
+        "proportion": {
+         "share": 0.3,
+         "of": "cover"
+        }
+       },
+       {
+        "ref": "B",
+        "plantId": "achillea-millefolium",
+        "role": "weave",
+        "proportion": {
+         "share": 0.35,
+         "of": "cover"
+        }
+       },
+       {
+        "ref": "C",
+        "plantId": "gaillardia-aristata",
+        "role": "weave",
+        "proportion": {
+         "share": 0.25,
+         "of": "cover"
+        }
+       },
+       {
+        "ref": "D",
+        "plantId": "taxon:eryngium-yuccifolium",
+        "role": "mark",
+        "proportion": {
+         "share": 0.1,
+         "of": "cover"
+        }
+       }
+      ],
+      "placement": {
+       "pattern": "area_fill"
+      },
+      "intendedFor": [
+       {
+        "field": "sunHours",
+        "min": 6,
+        "label": "six hours of direct sun or more"
+       }
+      ]
+     },
+     {
+      "name": "Airy grass veil",
+      "rationale": "A loose, tall grass canopy with flowers emerging through it.",
+      "roles": [
+       {
+        "id": "veil",
+        "name": "Grass veil",
+        "required": true
+       },
+       {
+        "id": "show",
+        "name": "Flowers in the veil",
+        "required": true
+       }
+      ],
+      "members": [
+       {
+        "ref": "A",
+        "plantId": "taxon:molinia-caerulea-whirlwind",
+        "role": "veil",
+        "proportion": {
+         "share": 0.35,
+         "of": "cover"
+        }
+       },
+       {
+        "ref": "B",
+        "plantId": "taxon:deschampsia-cespitosa-goldtau",
+        "role": "veil",
+        "proportion": {
+         "share": 0.35,
+         "of": "cover"
+        }
+       },
+       {
+        "ref": "C",
+        "plantId": "taxon:echinacea-pallida-hula-dancer",
+        "role": "show",
+        "proportion": {
+         "share": 0.15,
+         "of": "cover"
+        }
+       },
+       {
+        "ref": "D",
+        "plantId": "taxon:persicaria-amplexicaulis-firetail",
+        "role": "show",
+        "proportion": {
+         "share": 0.15,
+         "of": "cover"
+        }
+       }
+      ],
+      "placement": {
+       "pattern": "area_fill"
+      },
+      "intendedFor": [
+       {
+        "field": "sunHours",
+        "min": 3,
+        "max": 6,
+        "label": "three to six hours of direct sun"
+       }
+      ]
+     }
+    ]
+   },
+   "heading": "Naturalistic planting with grasses and seasonal flowers",
+   "form": "Grass"
+  },
+  {
+   "id": "S2-woodland",
+   "title": "Woodland floor",
+   "hint": "Fern · evergreen layers",
+   "text": "An evergreen shade planting under the trees.",
+   "interpretation": {
+    "requests": [
+     {
+      "text": "shade planting under the trees",
+      "kind": "prefer",
+      "facet": "place",
+      "query": {
+       "traits": [
+        {
+         "fact": "light",
+         "anyOf": [
+          "shade"
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "text": "evergreen",
+      "kind": "prefer",
+      "facet": "season",
+      "query": {
+       "traits": [
+        {
+         "fact": "evergreen",
+         "equals": true
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "submission": {
+    "proposals": [
+     {
+      "name": "Woodland floor",
+      "rationale": "A layered fern and evergreen shrub composition.",
+      "roles": [
+       {
+        "id": "clump",
+        "name": "Fern clumps",
+        "required": true
+       },
+       {
+        "id": "run",
+        "name": "Running evergreen",
+        "required": true
+       },
+       {
+        "id": "edge",
+        "name": "Evergreen edge",
+        "required": false
+       }
+      ],
+      "members": [
+       {
+        "ref": "A",
+        "plantId": "polystichum-munitum",
+        "role": "clump",
+        "proportion": {
+         "share": 0.5,
+         "of": "cover"
+        }
+       },
+       {
+        "ref": "B",
+        "plantId": "gaultheria-shallon",
+        "role": "run",
+        "proportion": {
+         "share": 0.3,
+         "of": "cover"
+        }
+       },
+       {
+        "ref": "C",
+        "plantId": "vaccinium-ovatum",
+        "role": "edge",
+        "proportion": {
+         "share": 0.2,
+         "of": "cover"
+        }
+       }
+      ],
+      "placement": {
+       "pattern": "area_fill"
+      },
+      "intendedFor": [
+       {
+        "field": "underCrown",
+        "value": "under"
+       }
+      ]
+     },
+     {
+      "name": "Dogwood grove",
+      "rationale": "A light dogwood canopy over evergreen huckleberry and sword fern.",
+      "roles": [
+       {
+        "id": "canopy",
+        "name": "Light canopy",
+        "required": true
+       },
+       {
+        "id": "mid",
+        "name": "Evergreen middle",
+        "required": true
+       },
+       {
+        "id": "floor",
+        "name": "Fern floor",
+        "required": true
+       }
+      ],
+      "members": [
+       {
+        "ref": "A",
+        "plantId": "cornus-nuttallii",
+        "role": "canopy",
+        "proportion": {
+         "share": 0.2,
+         "of": "cover"
+        }
+       },
+       {
+        "ref": "B",
+        "plantId": "vaccinium-ovatum",
+        "role": "mid",
+        "proportion": {
+         "share": 0.3,
+         "of": "cover"
+        }
+       },
+       {
+        "ref": "C",
+        "plantId": "polystichum-munitum",
+        "role": "floor",
+        "proportion": {
+         "share": 0.5,
+         "of": "cover"
+        }
+       }
+      ],
+      "placement": {
+       "pattern": "area_fill"
+      },
+      "intendedFor": [
+       {
+        "field": "sunHours",
+        "min": 3,
+        "max": 6,
+        "label": "three to six hours of direct sun"
+       }
+      ]
+     },
+     {
+      "name": "Maple over fern",
+      "rationale": "A small maple canopy over sword fern, with a spring layer of geranium and bluebells.",
+      "roles": [
+       {
+        "id": "canopy",
+        "name": "Small canopy",
+        "required": true
+       },
+       {
+        "id": "floor",
+        "name": "Fern floor",
+        "required": true
+       },
+       {
+        "id": "spring",
+        "name": "Spring layer",
+        "required": false
+       }
+      ],
+      "members": [
+       {
+        "ref": "A",
+        "plantId": "acer-palmatum",
+        "role": "canopy",
+        "proportion": {
+         "share": 0.2,
+         "of": "cover"
+        }
+       },
+       {
+        "ref": "B",
+        "plantId": "polystichum-munitum",
+        "role": "floor",
+        "proportion": {
+         "share": 0.45,
+         "of": "cover"
+        }
+       },
+       {
+        "ref": "C",
+        "plantId": "taxon:geranium-maculatum",
+        "role": "spring",
+        "proportion": {
+         "share": 0.25,
+         "of": "cover"
+        }
+       },
+       {
+        "ref": "D",
+        "plantId": "taxon:mertensia-virginica",
+        "role": "spring",
+        "proportion": {
+         "share": 0.1,
+         "of": "cover"
+        }
+       }
+      ],
+      "placement": {
+       "pattern": "area_fill"
+      },
+      "intendedFor": [
+       {
+        "field": "sunHours",
+        "min": 3,
+        "max": 6,
+        "label": "three to six hours of direct sun"
+       }
+      ]
+     }
+    ]
+   },
+   "heading": "A layered evergreen understory",
+   "form": "Fern"
+  },
+  {
+   "id": "S3-carpet",
+   "title": "Low dry carpet",
+   "hint": "Groundcover · accents",
+   "text": "A low, dry, sunny carpet with flowering accents.",
+   "interpretation": {
+    "requests": [
+     {
+      "text": "a low carpet",
+      "kind": "prefer",
+      "facet": "structure",
+      "compose": {
+       "structure": {
+        "name": "Carpet and accents",
+        "pattern": "area_fill",
+        "roles": [
+         {
+          "id": "carpet",
+          "name": "Evergreen carpet",
+          "emphasis": "base",
+          "fill": {
+           "evergreen": true,
+           "maxHeightM": 0.7
+          }
+         },
+         {
+          "id": "accent",
+          "name": "Flowering accents",
+          "emphasis": "accent",
+          "fill": {
+           "flowering": true
+          }
+         }
+        ]
+       }
+      }
+     },
+     {
+      "text": "dry and sunny",
+      "kind": "open",
+      "facet": "place"
+     }
+    ]
+   },
+   "submission": {
+    "proposals": [
+     {
+      "name": "Low dry carpet",
+      "rationale": "A low spreading base with flowering accents.",
+      "roles": [
+       {
+        "id": "carpet",
+        "name": "Evergreen carpet",
+        "required": true
+       },
+       {
+        "id": "accent",
+        "name": "Flowering accents",
+        "required": true
+       }
+      ],
+      "members": [
+       {
+        "ref": "A",
+        "plantId": "arctostaphylos-uva-ursi",
+        "role": "carpet",
+        "proportion": {
+         "share": 0.7,
+         "of": "cover"
+        }
+       },
+       {
+        "ref": "B",
+        "plantId": "achillea-millefolium",
+        "role": "accent",
+        "proportion": {
+         "share": 0.3,
+         "of": "cover"
+        }
+       }
+      ],
+      "placement": {
+       "pattern": "area_fill"
+      },
+      "intendedFor": [
+       {
+        "field": "sunHours",
+        "min": 6,
+        "label": "six hours of direct sun or more"
+       }
+      ]
+     },
+     {
+      "name": "Carpet with grass tufts",
+      "rationale": "The same evergreen mat, broken by tufts of fine grass and a few allium globes.",
+      "roles": [
+       {
+        "id": "carpet",
+        "name": "Evergreen carpet",
+        "required": true
+       },
+       {
+        "id": "tuft",
+        "name": "Grass tufts",
+        "required": true
+       },
+       {
+        "id": "globe",
+        "name": "Globes",
+        "required": false
+       }
+      ],
+      "members": [
+       {
+        "ref": "A",
+        "plantId": "arctostaphylos-uva-ursi",
+        "role": "carpet",
+        "proportion": {
+         "share": 0.55,
+         "of": "cover"
+        }
+       },
+       {
+        "ref": "B",
+        "plantId": "taxon:sporobolus-heterolepis",
+        "role": "tuft",
+        "proportion": {
+         "share": 0.35,
+         "of": "cover"
+        }
+       },
+       {
+        "ref": "C",
+        "plantId": "taxon:allium-christophii",
+        "role": "globe",
+        "proportion": {
+         "share": 0.1,
+         "of": "cover"
+        }
+       }
+      ],
+      "placement": {
+       "pattern": "area_fill"
+      },
+      "intendedFor": [
+       {
+        "field": "sunHours",
+        "min": 6,
+        "label": "six hours of direct sun or more"
+       }
+      ]
+     }
+    ]
+   },
+   "heading": "Low, spreading planting with seasonal accents",
+   "form": "Groundcover"
+  },
+  {
+   "id": "S4-rhythm",
+   "title": "Flowering rhythm",
+   "hint": "Perennials · even beat",
+   "form": "Perennial",
+   "text": "An even, repeating rhythm of two flowering perennials in full sun.",
+   "heading": "A regular rhythm of flowering perennials",
+   "interpretation": {
+    "requests": [
+     {
+      "text": "an even, repeating rhythm",
+      "kind": "prefer",
+      "facet": "arrangement",
+      "compose": {
+       "pattern": "points"
+      }
+     },
+     {
+      "text": "flowering perennials",
+      "kind": "prefer",
+      "facet": "style / form",
+      "query": {
+       "forms": [
+        "forb"
+       ]
+      }
+     },
+     {
+      "text": "full sun",
+      "kind": "open",
+      "facet": "place"
+     }
+    ]
+   },
+   "submission": {
+    "proposals": [
+     {
+      "name": "Flowering rhythm",
+      "rationale": "Two perennials set on a regular pattern, one after the other.",
+      "roles": [
+       {
+        "id": "beat",
+        "name": "Repeating plants",
+        "required": true
+       }
+      ],
+      "members": [
+       {
+        "ref": "A",
+        "plantId": "achillea-millefolium",
+        "role": "beat",
+        "proportion": {
+         "share": 0.5,
+         "of": "count"
+        }
+       },
+       {
+        "ref": "B",
+        "plantId": "gaillardia-aristata",
+        "role": "beat",
+        "proportion": {
+         "share": 0.5,
+         "of": "count"
+        }
+       }
+      ],
+      "placement": {
+       "pattern": "points",
+       "memberOrder": {
+        "kind": "proportional_sequence"
+       },
+       "note": "A point pattern, because the sentence asks for an even rhythm. No grid is set: it is proposed or chosen in Customize, or the points are supplied in Composition."
+      },
+      "intendedFor": [
+       {
+        "field": "sunHours",
+        "min": 6,
+        "label": "six hours of direct sun or more"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "S5-line",
+   "title": "Dogwood line",
+   "hint": "One shrub · along a line",
+   "form": "Shrub",
+   "text": "A single line of red-osier dogwood following the edge of the path.",
+   "heading": "A line of dogwood along a centreline",
+   "interpretation": {
+    "requests": [
+     {
+      "text": "a single line following the edge of the path",
+      "kind": "prefer",
+      "facet": "arrangement",
+      "compose": {
+       "pattern": "row"
+      }
+     },
+     {
+      "text": "red-osier dogwood",
+      "kind": "require",
+      "facet": "plant",
+      "query": {
+       "plants": [
+        {
+         "name": "Cornus sericea"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "submission": {
+    "proposals": [
+     {
+      "name": "Dogwood row",
+      "rationale": "One shrub repeated along a planting centreline.",
+      "roles": [
+       {
+        "id": "row",
+        "name": "Row",
+        "required": true
+       }
+      ],
+      "members": [
+       {
+        "ref": "A",
+        "plantId": "cornus-sericea",
+        "role": "row",
+        "proportion": {
+         "share": 1,
+         "of": "count"
+        },
+        "requestedByUser": true
+       }
+      ],
+      "placement": {
+       "pattern": "row",
+       "note": "A row, because the sentence asks for a line. Its centreline is drawn in Composition."
+      }
+     }
+    ]
+   }
+  }
+ ]
+}

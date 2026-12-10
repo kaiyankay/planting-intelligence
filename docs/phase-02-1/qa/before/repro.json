@@ -1,0 +1,62 @@
+{
+ "baseline": "c75b87c (feature/phase-02-spatial-overlay)",
+ "viewport": [
+  1440,
+  900
+ ],
+ "steps": [
+  {
+   "step": "fit the selected lawn (F)",
+   "panelRightEdgePx": 302,
+   "lawnScreenXRange": [
+    413.047753132024,
+    1312.9522468679656
+   ],
+   "lawnHiddenUnderPanelPx": 0
+  },
+  {
+   "step": "Load editable sample",
+   "beds": [
+    [
+     "bed.001",
+     "Sample bands \u00b7 S3",
+     76.0324
+    ]
+   ]
+  },
+  {
+   "step": "Freehand, Add to bed",
+   "mode": "add",
+   "selBed": "bed.001"
+  },
+  {
+   "step": "wheel out, right-drag so the neighbouring lawn is in view",
+   "neighbourCentrePx": [
+    899.9999431088396,
+    469.9999819447757
+   ],
+   "zoomPxPerM": 29.047771069214186
+  },
+  {
+   "step": "freehand loop on the neighbouring lawn",
+   "strokeCentreOn": "cp.mm.02",
+   "proposalBarText": "Sample bands \u00b7 S3 \u00b7 76.0 m\u00b2 \u00b7 31.6 m\u00b2 lies off the plantable area and is cut off (hatched)\nKeep 76.0 m\u00b2\nCancel",
+   "panelMessage": null,
+   "proposal": {
+    "op": "union",
+    "bedId": "bed.001",
+    "areaM2": 76.0324
+   },
+   "cutOffM2": 31.616,
+   "bedsAfter": [
+    [
+     "bed.001",
+     "Sample bands \u00b7 S3",
+     76.0324
+    ]
+   ],
+   "observed": "the stroke lies on a valid lawn, yet all of it is reported as off the plantable area and the bar offers to keep the bed at its old area: nothing would change, and no new bed appears"
+  }
+ ],
+ "reproduced": true
+}

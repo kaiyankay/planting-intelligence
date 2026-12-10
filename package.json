@@ -1,7 +1,7 @@
 {
-  "name": "planting-intelligence-site",
+  "name": "planting-intelligence",
   "private": true,
-  "version": "4.3.0",
-  "description": "Published static build of Planting Intelligence V4.3 (sources in kaiyankay/planting-db)",
-  "scripts": { "build": "node tools/copy-to-dist.mjs" }
+  "version": "1.0.0",
+  "description": "Planting Intelligence: the Tool (/) and the UBC Main Mall Example (/example/), one application. The Pages workflow runs `npm run build` and publishes dist/.",
+  "scripts": { "build": "node tools/release/build_site.mjs" }
 }

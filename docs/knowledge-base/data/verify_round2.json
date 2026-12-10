@@ -1,0 +1,355 @@
+{
+ "ok": true,
+ "value": {
+  "revision": "kb-7a960ebedad7+usda-f23daa8e47+core-d98dd92107b0+res-87ecd28e8c74",
+  "established": 397,
+  "plants": 413,
+  "withOperationalSpread": 340,
+  "spreadSourcesApart": 35,
+  "methods": {
+   "struct:matrix-based": {
+    "matrix": {
+     "yes": 38,
+     "yesRegional": 1,
+     "unknown": 5,
+     "no": 354,
+     "regionalIds": [
+      "sesleria-autumnalis"
+     ]
+    },
+    "emergent": {
+     "yes": 157,
+     "yesRegional": 17,
+     "unknown": 7,
+     "no": 233,
+     "regionalIds": [
+      "achillea-millefolium",
+      "asarum-caudatum",
+      "astrantia-major",
+      "erigeron-glaucus",
+      "gaillardia-aristata",
+      "heuchera-micrantha",
+      "iris-tenax",
+      "oxalis-oregana",
+      "taxon:achillea-moonshine",
+      "taxon:amsonia-hubrichtii",
+      "taxon:baptisia-australis",
+      "taxon:baptisia-carolina-moonlight",
+      "taxon:echinops-ritro-veitch-s-blue",
+      "taxon:perovskia-atriplicifolia-little-spire",
+      "taxon:persicaria-amplexicaulis-firetail",
+      "tellima-grandiflora",
+      "vancouveria-hexandra"
+     ]
+    },
+    "groundcover": {
+     "yes": 52,
+     "yesRegional": 7,
+     "unknown": 93,
+     "no": 252,
+     "regionalIds": [
+      "arctostaphylos-uva-ursi",
+      "asarum-caudatum",
+      "erigeron-glaucus",
+      "heuchera-micrantha",
+      "oxalis-oregana",
+      "sesleria-autumnalis",
+      "vancouveria-hexandra"
+     ]
+    },
+    "filler": {
+     "yes": 9,
+     "yesRegional": 0,
+     "unknown": 150,
+     "no": 238,
+     "regionalIds": []
+    }
+   },
+   "struct:true-meadow": {
+    "cool-season": {
+     "yes": 22,
+     "yesRegional": 2,
+     "unknown": 150,
+     "no": 225,
+     "regionalIds": [
+      "achillea-millefolium",
+      "gaillardia-aristata"
+     ]
+    },
+    "warm-season": {
+     "yes": 17,
+     "yesRegional": 0,
+     "unknown": 150,
+     "no": 230,
+     "regionalIds": []
+    },
+    "n-fixer": {
+     "yes": 6,
+     "yesRegional": 1,
+     "unknown": 242,
+     "no": 149,
+     "regionalIds": [
+      "alnus-rubra"
+     ]
+    },
+    "filler": {
+     "yes": 9,
+     "yesRegional": 0,
+     "unknown": 150,
+     "no": 238,
+     "regionalIds": []
+    }
+   },
+   "struct:maximal-color": {
+    "base-block": {
+     "yes": 152,
+     "yesRegional": 19,
+     "unknown": 35,
+     "no": 210,
+     "regionalIds": [
+      "achillea-millefolium",
+      "arctostaphylos-uva-ursi",
+      "asarum-caudatum",
+      "astrantia-major",
+      "berberis-nervosa",
+      "erigeron-glaucus",
+      "gaillardia-aristata",
+      "heuchera-micrantha",
+      "iris-tenax",
+      "oxalis-oregana",
+      "taxon:achillea-moonshine",
+      "taxon:amsonia-hubrichtii",
+      "taxon:baptisia-australis",
+      "taxon:baptisia-carolina-moonlight",
+      "taxon:echinops-ritro-veitch-s-blue",
+      "taxon:perovskia-atriplicifolia-little-spire",
+      "taxon:persicaria-amplexicaulis-firetail",
+      "tellima-grandiflora",
+      "vancouveria-hexandra"
+     ]
+    },
+    "emergent": {
+     "yes": 218,
+     "yesRegional": 18,
+     "unknown": 0,
+     "no": 179,
+     "regionalIds": [
+      "achillea-millefolium",
+      "asarum-caudatum",
+      "astrantia-major",
+      "erigeron-glaucus",
+      "gaillardia-aristata",
+      "heuchera-micrantha",
+      "iris-tenax",
+      "oxalis-oregana",
+      "sesleria-autumnalis",
+      "taxon:achillea-moonshine",
+      "taxon:amsonia-hubrichtii",
+      "taxon:baptisia-australis",
+      "taxon:baptisia-carolina-moonlight",
+      "taxon:echinops-ritro-veitch-s-blue",
+      "taxon:perovskia-atriplicifolia-little-spire",
+      "taxon:persicaria-amplexicaulis-firetail",
+      "tellima-grandiflora",
+      "vancouveria-hexandra"
+     ]
+    },
+    "ephemeral": {
+     "yes": 32,
+     "yesRegional": 1,
+     "unknown": 0,
+     "no": 365,
+     "regionalIds": [
+      "camassia-quamash"
+     ]
+    },
+    "filler": {
+     "yes": 9,
+     "yesRegional": 0,
+     "unknown": 150,
+     "no": 238,
+     "regionalIds": []
+    }
+   },
+   "struct:under-trees": {
+    "clumping": {
+     "yes": 105,
+     "yesRegional": 8,
+     "unknown": 10,
+     "no": 282,
+     "regionalIds": [
+      "adiantum-aleuticum",
+      "erigeron-glaucus",
+      "heuchera-micrantha",
+      "iris-tenax",
+      "polystichum-munitum",
+      "sesleria-autumnalis",
+      "taxon:achillea-moonshine",
+      "taxon:persicaria-amplexicaulis-firetail"
+     ]
+    },
+    "clonal": {
+     "yes": 56,
+     "yesRegional": 9,
+     "unknown": 32,
+     "no": 309,
+     "regionalIds": [
+      "achillea-millefolium",
+      "arctostaphylos-uva-ursi",
+      "asarum-caudatum",
+      "astrantia-major",
+      "berberis-nervosa",
+      "gaultheria-shallon",
+      "taxus-canadensis",
+      "tellima-grandiflora",
+      "vancouveria-hexandra"
+     ]
+    },
+    "winter": {
+     "yes": 20,
+     "yesRegional": 9,
+     "unknown": 120,
+     "no": 257,
+     "regionalIds": [
+      "arctostaphylos-uva-ursi",
+      "asarum-caudatum",
+      "berberis-nervosa",
+      "gaultheria-shallon",
+      "iris-tenax",
+      "polystichum-munitum",
+      "sesleria-autumnalis",
+      "taxon:achillea-moonshine",
+      "taxus-canadensis"
+     ]
+    },
+    "color": {
+     "yes": 142,
+     "yesRegional": 14,
+     "unknown": 44,
+     "no": 211,
+     "regionalIds": [
+      "achillea-millefolium",
+      "arctostaphylos-uva-ursi",
+      "asarum-caudatum",
+      "astrantia-major",
+      "berberis-nervosa",
+      "erigeron-glaucus",
+      "gaultheria-shallon",
+      "heuchera-micrantha",
+      "iris-tenax",
+      "taxon:achillea-moonshine",
+      "taxon:persicaria-amplexicaulis-firetail",
+      "taxus-canadensis",
+      "tellima-grandiflora",
+      "vancouveria-hexandra"
+     ]
+    },
+    "ephemeral": {
+     "yes": 16,
+     "yesRegional": 0,
+     "unknown": 2,
+     "no": 379,
+     "regionalIds": []
+    }
+   }
+  },
+  "recipes": [
+   {
+    "id": "system:mix.A-block",
+    "members": 53,
+    "plants": 52,
+    "plantsWithRadius": 38,
+    "membersWithRadius": 38,
+    "membersSizesApart": 8,
+    "membersNeedProposal": 15,
+    "height": 47,
+    "light": 49,
+    "water": 48
+   },
+   {
+    "id": "system:mix.B-matrix",
+    "members": 42,
+    "plants": 42,
+    "plantsWithRadius": 34,
+    "membersWithRadius": 34,
+    "membersSizesApart": 6,
+    "membersNeedProposal": 8,
+    "height": 41,
+    "light": 40,
+    "water": 36
+   },
+   {
+    "id": "system:mix.BIRD",
+    "members": 9,
+    "plants": 9,
+    "plantsWithRadius": 9,
+    "membersWithRadius": 9,
+    "membersSizesApart": 0,
+    "membersNeedProposal": 0,
+    "height": 7,
+    "light": 9,
+    "water": 9
+   },
+   {
+    "id": "system:mix.C-grouping",
+    "members": 34,
+    "plants": 34,
+    "plantsWithRadius": 28,
+    "membersWithRadius": 28,
+    "membersSizesApart": 6,
+    "membersNeedProposal": 6,
+    "height": 32,
+    "light": 34,
+    "water": 31
+   },
+   {
+    "id": "system:mix.ME",
+    "members": 75,
+    "plants": 75,
+    "plantsWithRadius": 60,
+    "membersWithRadius": 60,
+    "membersSizesApart": 7,
+    "membersNeedProposal": 15,
+    "height": 64,
+    "light": 75,
+    "water": 75
+   },
+   {
+    "id": "system:mix.MW",
+    "members": 56,
+    "plants": 56,
+    "plantsWithRadius": 43,
+    "membersWithRadius": 43,
+    "membersSizesApart": 5,
+    "membersNeedProposal": 13,
+    "height": 48,
+    "light": 56,
+    "water": 56
+   },
+   {
+    "id": "system:mix.RG",
+    "members": 29,
+    "plants": 29,
+    "plantsWithRadius": 25,
+    "membersWithRadius": 25,
+    "membersSizesApart": 2,
+    "membersNeedProposal": 4,
+    "height": 24,
+    "light": 29,
+    "water": 29
+   },
+   {
+    "id": "system:mix.T-triangles",
+    "members": 0,
+    "plants": 0,
+    "plantsWithRadius": 0,
+    "membersWithRadius": 0,
+    "membersSizesApart": 0,
+    "membersNeedProposal": 0,
+    "height": 0,
+    "light": 0,
+    "water": 0
+   }
+  ]
+ }
+}

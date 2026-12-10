@@ -1,0 +1,23 @@
+ ],
+ "errors": []
+}
+20/20 passed in 18.1 s; by gate {'X1': '2/2', 'X10': '1/1', 'X11': '1/1', 'X2': '1/1', 'X3': '1/1', 'X4': '2/2', 'X5': '7/7', 'X6': '1/1', 'X7': '1/1', 'X8': '2/2', 'X9': '1/1'}; console errors: []
+Ran 46 tests in 3.022s
+
+OK
+wrote docs/phase-02-2/qa/backend_tests.json
+tool_schemas.json matches the page
+23/23 passed in 22.4 s; by gate {'W2': '5/5', 'W3': '2/2', 'W4': '1/1', 'W5': '2/2', 'W6': '3/3', 'W7': '3/3', 'W8': '4/4', 'W9': '3/3'}; console errors: []
+Updated 1 path from the index
+42/42 passed in 11.5 s; by gate {'A': '17/17', 'B': '11/11', 'C': '8/8', 'D': '6/6'}; console errors: []
+Updated 1 path from the index
+Ran 13 tests in 1.580s
+
+OK
+Ran 23 tests in 0.716s
+
+OK
+45/45 passed in 7.9 s; console errors: []
+28/28 steps passed; console errors: []
+24/28 steps passed; console errors: []
+docs/phase-02-1/demo/main-mall-demo-context.json  33/33

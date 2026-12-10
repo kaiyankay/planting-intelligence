@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plant forms · Planting Intelligence</title>
+<style>
+  body { margin: 0; padding: 30px 42px 60px; background: #fff; color: #28342c; font: 14px/1.45 'Helvetica Neue', Arial, sans-serif; }
+  h1 { font-size: 29px; font-weight: 500; letter-spacing: -.9px; margin: 5px 0 6px; } p { margin: 0 0 18px; color: #6c766b; max-width: 78ch; font-size: 13px; }
+  h2 { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 600; color: #798775; margin: 30px 0 12px; }
+  .row { display: flex; gap: 14px; flex-wrap: wrap; } figure { margin: 0; text-align: center; border: 1px solid #dce1d8; border-radius: 6px; padding: 9px; width: 150px; } figure svg { width: 100%; height: 90px; } figcaption { font-size: 11px; }
+  .mix { border: 1px solid #dce1d8; border-radius: 9px; padding: 15px; width: 420px; } .mix svg { display: block; width: 100%; } .mix b { display: block; font-weight: 550; margin-top: 8px; } .mix small { color: #6c766b; }
+</style></head><body>
+<div style="font-size:10px;letter-spacing:1.5px;color:#798775;font-weight:600;text-transform:uppercase">Planting Intelligence · stage 03</div>
+<h1>Six plant forms</h1>
+<p>Tree, Shrub, Grass, Groundcover, Perennial, Fern: reusable thin-line forms on a transparent ground (the drawing code of the confirmed visual prototype). In the stage, growth form picks the form; height, share and a recorded flower colour come from the mix. Not species portraits. The mixes below are samples for this sheet only.</p>
+<h2>Forms</h2><div class="row" id="forms"></div>
+<h2>Section study and plan swatch</h2><div class="row" id="scenes"></div>
+<script type="module">
+import { FORMS, specimenOfForm, sceneModel, section, plan, MODE_WORD } from '../src/mixui/forms.js';
+for (const f of FORMS) { const fig = document.createElement('figure'); fig.innerHTML = specimenOfForm(f) + `<figcaption>${f}</figcaption>`; document.querySelector('#forms').append(fig); }
+const mk = (id, name, gf, h, share, extra = {}) => ({ id, name, plantId: name, growthForm: gf, heightM: h, share, ...extra });
+const MIXES = { 'One plant carries the mix': [mk('a', 'grass', 'grass', 0.8, 0.5), mk('b', 'perennial one', 'forb', 1, 0.2), mk('c', 'perennial two', 'forb', 0.7, 0.2), mk('d', 'perennial three', 'forb', 1.1, 0.1)],
+  'Layers under a tree': [mk('a', 'tree', 'tree', 6, 0.15), mk('b', 'shrub', 'shrub', 1.5, 0.3), mk('c', 'fern', 'fern', 0.9, 0.55)],
+  'A low carpet with accents': [mk('a', 'groundcover', 'shrub', 0.15, 0.7), mk('b', 'perennial', 'forb', 0.7, 0.3)] };
+for (const [name, ms] of Object.entries(MIXES)) { const M = sceneModel(ms), d = document.createElement('div'); d.className = 'mix'; d.innerHTML = section(M) + plan(M) + `<b>${name}</b><small>${MODE_WORD[M.mode]}</small>`; document.querySelector('#scenes').append(d); }
+document.body.dataset.ready = '1';
+</script></body></html>

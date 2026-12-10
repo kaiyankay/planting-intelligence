@@ -1,0 +1,308 @@
+/* Phase 03 · the shared PLANT DATABASE (src/mixui/database.js). Everything is scoped under .pdb.
+   Layout, measures and density are those of the confirmed page (Phase03_Dynamic_Database_Refined.html); colours and type are
+   the product's own tokens (:root of src/site/app.css; the greens of .mx in mixui.css). No new font. */
+.pdb { --line: #e0e5dc; --wash: #f7f9f5; --green: #344b36; --soft: #eaf0e4; --amber: #9c6744; --mut: var(--muted);
+  position: fixed; inset: 0; z-index: 80; display: flex; flex-direction: column; background: var(--paper); color: var(--ink); font-size: 13px; line-height: 1.45; overflow: hidden; }
+.pdb *, .pdb *::before, .pdb *::after { box-sizing: border-box; }
+.pdb [hidden] { display: none !important; }
+.pdb button, .pdb input, .pdb select, .pdb textarea { font: inherit; color: inherit; }
+.pdb button, .pdb select { cursor: pointer; }
+.pdb button { background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; }
+.pdb button:hover { background: var(--wash); border-color: #9dab96; }
+.pdb button:disabled { opacity: .4; cursor: default; }
+.pdb button.primary { background: var(--green); color: #fff; border-color: var(--green); }
+.pdb button.primary:hover { background: #4a624b; }
+.pdb button.on { background: var(--soft); border-color: #a8bba0; color: #354b32; }
+.pdb button.text { border: 0; background: none; padding: 4px; color: var(--mut); }
+.pdb button.text:hover { color: var(--ink); }
+.pdb input, .pdb select, .pdb textarea { border: 1px solid var(--line); border-radius: 6px; background: #fff; padding: 8px 10px; }
+.pdb input[type=checkbox], .pdb input[type=radio] { accent-color: var(--green); width: 14px; height: 14px; cursor: pointer; margin: 0; padding: 0; }
+.pdb input:disabled { cursor: default; opacity: .45; }
+.pdb h1, .pdb h2, .pdb h3, .pdb p { margin: 0; }
+.pdb h1 { font-size: 24px; font-weight: 500; letter-spacing: -.6px; line-height: 1.2; }
+.pdb h2 { display: block; font-size: 19px; font-weight: 550; letter-spacing: -.4px; text-transform: none; color: var(--ink); line-height: 1.25; }
+.pdb h3 { font-size: 12px; font-weight: 600; }
+.pdb small, .pdb .muted { color: var(--mut); }
+.pdb .tiny { font-size: 11px; }
+.pdb .row, .pdb .heading { display: flex; align-items: center; gap: 10px; }
+.pdb .between { justify-content: space-between; }
+.pdb a { color: inherit; }
+
+/* the header row of the overlay: title, what it is opened for, close */
+.pdb .pdbhead { flex: none; display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; padding: 18px 32px 0; }
+.pdb .pdbhead .titles { min-width: 0; }
+.pdb .pdbhead .titles p { margin-top: 3px; font-size: 12px; }
+.pdb .pdbhead .row { flex: none; }
+.pdb .pdbhead .closex { font-size: 24px; line-height: 1; padding: 2px 8px; }
+.pdb .ctxline { margin-top: 7px; padding: 7px 11px; border-left: 2px solid #a6b79b; background: #eff4eb; font-size: 12px; color: #4f5d49; display: flex; flex-wrap: wrap; gap: 3px 14px; align-items: baseline; max-width: 1100px; }
+.pdb .ctxline b { font-weight: 600; color: var(--ink); }
+.pdb .ctxline i { color: var(--mut); }
+.pdb .ctxline button.text { padding: 0 2px; text-decoration: underline; font-size: 12px; }
+
+.pdb .workspace { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr); }
+.pdb .workspace.has-detail { grid-template-columns: minmax(0, 1fr) 330px; }
+.pdb .main { padding: 14px 32px 13px; min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 12px; overflow: hidden; }
+.pdb .pills { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.pdb .pills button { font-size: 12px; padding: 6px 13px; border-radius: 20px; }
+.pdb .savedname { font-size: 12px; color: var(--mut); padding-left: 6px; }
+.pdb .toolbar { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.pdb .toolbar input[type=search] { flex: 1; min-width: 145px; max-width: 370px; }
+.pdb .toolbar select, .pdb .toolbar button { font-size: 12px; padding: 7px 10px; }
+.pdb .hint-toggle { display: flex; gap: 7px; align-items: center; color: #788371; font-size: 11px; white-space: nowrap; margin-left: auto; cursor: pointer; }
+.pdb .hint-toggle input { width: 12px; height: 12px; }
+/* All plants | Related: which plants the table shows. Part of the toolbar, there only while plants are in hand */
+.pdb .scopeseg { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: #fff; flex: none; }
+.pdb .scopeseg[hidden] { display: none; }
+.pdb .toolbar .scopeseg button { border: 0; border-radius: 0; padding: 7px 12px; font-size: 12px; background: none; color: var(--ink); white-space: nowrap; }
+.pdb .toolbar .scopeseg button + button { border-left: 1px solid var(--line); }
+.pdb .toolbar .scopeseg button span { color: #4f6a49; font-weight: 600; font-variant-numeric: tabular-nums; }
+.pdb .toolbar .scopeseg button.on { background: var(--soft); color: #2f4a2c; font-weight: 600; }
+.pdb .toolbar .scopeseg button.on span { color: #2f4a2c; }
+.pdb .toolbar .scopeseg button:not(.on):hover { background: #f6f9f3; }
+.pdb .toolbar .scopeseg button.zero:not(.on) span { color: #9aa394; font-weight: 500; }
+.pdb .conn { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 7px; align-items: baseline; text-align: left; border: 0; background: none; padding: 2px 0; min-width: 200px; max-width: 280px; font-size: 12px; line-height: 1.25; color: var(--ink); border-radius: 3px; }
+.pdb button.conn:hover .cw { text-decoration: underline; text-underline-offset: 3px; }
+.pdb .conn .cw { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pdb .conn small { grid-column: 1 / -1; color: #7b8675; font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pdb .conn .ck { font-size: 10px; letter-spacing: .02em; padding: 0 6px; border-radius: 9px; border: 1px solid #c9d4c2; color: #4f6348; background: #f4f7f1; white-space: nowrap; }
+.pdb .conn .ck.relation { border-color: #9fb394; background: #e8f0e2; color: #35502f; }
+.pdb .conn .ck.own { border-color: #d9cdb9; background: #faf6ee; color: #7a6233; }
+.pdb .conn.none { color: #9aa394; display: inline; }
+.pdb .empty button.text { text-decoration: underline; padding: 0 2px; font-size: inherit; }
+
+/* the table: scrolls inside its frame; the selection and the plant name stay in place */
+.pdb .tablewrap { border: 1px solid var(--line); border-radius: 5px; overflow: auto; flex: 1; min-height: 150px; position: relative; background: #fff; }
+.pdb table { border-collapse: separate; border-spacing: 0; width: 100%; font-size: 13px; text-align: left; white-space: nowrap; }
+.pdb th { position: sticky; top: 0; z-index: 2; background: #f2f5ef; font-weight: 500; color: #64735e; border-bottom: 1px solid var(--line); padding: 10px 14px; }
+.pdb td { border-bottom: 1px solid #e9ede5; padding: 6px 14px; height: 49px; background: #fff; transition: background-color .24s ease; }
+.pdb tr:last-child td { border-bottom: none; }
+.pdb .selcol { position: sticky; left: 0; width: 38px; min-width: 38px; max-width: 38px; padding-right: 0; }
+.pdb .namecol { position: sticky; left: 38px; border-right: 1px solid var(--line); }
+.pdb td.selcol, .pdb td.namecol { z-index: 1; }
+.pdb th.selcol, .pdb th.namecol { z-index: 3; }
+.pdb tbody tr:hover td { background: #f8faf6; }
+.pdb tbody tr.related-1 td { background: #f0f5eb; }
+.pdb tbody tr.related-2 td { background: #e6efdf; }
+.pdb tbody tr.related-1:hover td { background: #eaf2e4; }
+.pdb tbody tr.related-2:hover td { background: #e1ecd9; }
+.pdb tbody tr.chosen td { background: #e2eadc; }
+.pdb tbody tr.chosen:hover td { background: #dce6d5; }
+.pdb tbody tr.focus td { box-shadow: inset 0 1px #aebda5, inset 0 -1px #aebda5; }
+.pdb tbody tr.focus td:first-child { box-shadow: inset 1px 0 #aebda5, inset 0 1px #aebda5, inset 0 -1px #aebda5; }
+.pdb .plantname { display: flex; align-items: center; gap: 10px; cursor: pointer; min-width: 240px; max-width: 340px; }
+.pdb .plantname .pn-sci { font-size: 13px; }
+.pdb .plantname .pn-com { font-size: 11.5px; }
+.pdb .plantname:hover .pn-sci { text-decoration: underline; text-underline-offset: 3px; }
+.pdb .pn-tags { display: block; margin-top: 2px; }
+.pdb .pn-tags .tag { margin-left: 0; margin-right: 5px; }
+.pdb .pn-head h2 { margin: 0; }
+.pdb .pn-head h2 .pn-sci { font-size: 16px; }
+.pdb .pn-head h2 .pn-com { font-size: 12.5px; margin-top: 2px; }
+.pdb .pn-basis { margin: 4px 0 0; }
+.pdb .plantphoto { margin: 10px 0 4px; }
+.pdb .plantname > div:last-child { min-width: 0; }
+.pdb .plantname strong { display: block; font-weight: 550; font-size: 13px; overflow: hidden; text-overflow: ellipsis; }
+.pdb .plantname strong.sci { font-style: italic; font-weight: 500; }
+.pdb .plantname:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+.pdb .latin { display: block; color: var(--mut); font-size: 11px; font-style: italic; overflow: hidden; text-overflow: ellipsis; }
+.pdb .latin.upright { font-style: normal; }
+.pdb .tag { display: inline-block; font-size: 10px; font-style: normal; font-weight: 500; letter-spacing: .02em; padding: 0 6px; border-radius: 9px; border: 1px solid #c9d4c2; color: #4f6348; background: #f4f7f1; margin-left: 5px; vertical-align: 1px; }
+.pdb .tag.warn { border-color: #e3d2c2; color: var(--amber); background: #fbf8f4; }
+.pdb .thumb { width: 37px; height: 37px; flex: none; }
+.pdb .thumb svg, .pdb .spec svg { width: 100%; height: 100%; display: block; }
+.pdb .value { border: 0; background: none; padding: 2px 0; text-align: left; border-radius: 0; cursor: pointer; min-width: 13ch; max-width: 230px; white-space: normal; overflow-wrap: break-word; line-height: 1.35; }
+.pdb .value:hover { text-decoration: underline; background: none; }
+.pdb .unknown { color: #9a9f96; }
+.pdb .heart { border: 0; background: none; padding: 3px 8px; font-size: 18px; line-height: 1; color: #9ca79a; }
+.pdb .heart:hover { background: none; color: #a16b78; }
+.pdb .heart.liked { color: #a16b78; }
+.pdb .status { max-width: 124px; font-size: 11px; padding: 5px 6px; background: transparent; border: 1px solid transparent; }
+.pdb .status:hover { border-color: var(--line); }
+.pdb .status.required { color: #35502f; font-weight: 600; }
+.pdb .status.excluded { color: var(--amber); }
+.pdb .sort { background: none; border: 0; font-size: 12px; padding: 0; white-space: nowrap; color: inherit; }
+.pdb .sort:hover { background: none; color: var(--ink); }
+.pdb .fitdot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; margin-right: 5px; background: #b7bdb1; vertical-align: 1px; }
+.pdb .match .fitdot { background: #7d9b72; }
+.pdb .conflict { color: var(--amber); }
+.pdb .conflict .fitdot { background: #b9845f; }
+.pdb .empty { padding: 24px; text-align: center; color: var(--mut); white-space: normal; }
+.pdb .pager { flex: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 11px; color: var(--mut); }
+.pdb .pager button { padding: 4px 9px; font-size: 11px; }
+.pdb .pager select { padding: 4px; font-size: 11px; }
+
+/* Plant knowledge: closed until a name, a value or a relation is asked for */
+.pdb .side { position: static; background: #fbfcfa; border: 0; border-left: 1px solid var(--line); border-radius: 0; padding: 0; min-width: 0; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
+.pdb .sidetabs { flex: none; display: flex; align-items: center; justify-content: space-between; height: 49px; padding: 0 20px; border-bottom: 1px solid var(--line); background: #fff; }
+.pdb .sidetabs strong { font-weight: 550; }
+.pdb .sidetabs .text { font-size: 23px; line-height: 1; padding: 1px 7px; }
+.pdb .sidebody { padding: 18px 20px; overflow: auto; flex: 1; }
+.pdb .spec { height: 122px; display: flex; justify-content: center; margin: 0 0 10px; }
+.pdb .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 13px 10px; margin-top: 14px; }
+.pdb .fact label { display: block; color: var(--mut); font-size: 10.5px; margin-bottom: 2px; }
+.pdb .fact .value { font-size: 12px; font-weight: 500; white-space: normal; max-width: 100%; }
+.pdb .line { border-top: 1px solid var(--line); margin: 15px 0; }
+.pdb .pref { display: flex; align-items: center; justify-content: space-between; gap: 7px; margin: 8px 0; }
+.pdb .pref label { display: flex; align-items: center; gap: 7px; cursor: pointer; }
+.pdb .side h3 { margin-bottom: 7px; }
+.pdb .months { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; margin-top: 7px; }
+.pdb .month { text-align: center; font-size: 9px; color: #889183; }
+.pdb .month i { height: 12px; display: block; border-radius: 2px; background: #e8ede4; margin-top: 3px; }
+.pdb .month i.bloom { background: #bfadbb; }
+.pdb .month i.part { background: repeating-linear-gradient(135deg, #bfadbb 0 2px, #e8ede4 2px 4px); }
+.pdb .notice { border: 1px solid #e3d9cd; background: #fbf8f4; border-radius: 6px; padding: 10px 11px; font-size: 11px; line-height: 1.5; }
+.pdb .notice button.text { padding-left: 0; text-decoration: underline; color: var(--amber); }
+.pdb .evidence { padding: 10px; border: 1px solid var(--line); border-radius: 6px; margin: 12px 0 0; background: #fff; font-size: 11px; }
+.pdb .evidence .ev { margin: 6px 0; font-size: 12px; }
+.pdb .evidence ul { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; }
+.pdb .evidence li { border-top: 1px solid #edf0ea; padding-top: 7px; }
+.pdb .evidence li q { quotes: none; display: block; color: var(--ink); }
+.pdb .evidence li small { display: block; margin-top: 2px; }
+.pdb .association { padding: 10px 12px; border-left: 2px solid #a6b79b; background: #eff4eb; font-size: 11px; margin-top: 14px; }
+.pdb .association h3 { margin: 0 0 4px; }
+.pdb .association p { color: #67765f; }
+.pdb .association ul { margin: 0 0 6px; padding: 0; list-style: none; display: grid; gap: 5px; }
+.pdb .association li b { font-weight: 600; color: #4b5c44; }
+.pdb .fitlines { margin: 7px 0 0; padding: 0; list-style: none; font-size: 11px; color: var(--mut); display: grid; gap: 3px; }
+.pdb .fitlines b { font-weight: 550; color: var(--ink); }
+.pdb .obslist { margin: 4px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: 12px; }
+.pdb .obslist li { padding: 7px 9px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+.pdb .sidebody .wide { width: 100%; }
+
+/* the footer: what is selected, what stands against it, and the one action of this opening */
+.pdb .foot { flex: none; position: relative; min-height: 68px; border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; padding: 10px 32px; gap: 18px; background: #fff; }
+.pdb .foot .left { position: relative; flex: 1; min-width: 0; }
+.pdb .foot .left p { font-size: 11px; color: var(--mut); margin-top: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+.pdb .foot .left p.warn { color: var(--amber); }
+.pdb .foot .row { flex-shrink: 0; }
+.pdb .foot button { padding: 10px 16px; }
+.pdb .foot button.text { padding: 4px; }
+.pdb .selectiontoggle { border: 0; padding: 2px 0; background: none; display: flex; gap: 9px; align-items: center; }
+.pdb .selectiontoggle:hover { background: none; color: #56744b; }
+.pdb .selectiontoggle strong { font-weight: 600; }
+.pdb .selectiontray { position: absolute; bottom: calc(100% + 12px); left: 0; width: 340px; max-height: 45vh; overflow: auto; background: #fff; box-shadow: 0 6px 25px #23362016; border: 1px solid var(--line); border-radius: 8px; padding: 14px; z-index: 12; }
+.pdb .selectionitem { display: flex; align-items: center; gap: 9px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.pdb .selectionitem > div { flex: 1; min-width: 0; cursor: pointer; }
+.pdb .selectionitem strong { font-weight: 550; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pdb .selectionitem button { padding: 4px 8px; font-size: 16px; line-height: 1; }
+.pdb .selectiontray .selectionitem:last-child { border: 0; }
+
+/* one Filter panel */
+.pdb .filterwrap { position: relative; flex: none; }
+.pdb .filterpanel { position: absolute; left: 0; top: calc(100% + 7px); width: min(460px, calc(100vw - 32px)); background: #fff; border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 10px 30px #263a261c; z-index: 12; padding: 15px; }
+.pdb .filtertitle { padding-bottom: 9px; border-bottom: 1px solid var(--line); }
+.pdb .filtertitle strong { font-weight: 600; }
+.pdb .filtergroups { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; padding: 13px 0; }
+.pdb .filtergroups section:first-child { grid-row: span 2; }
+.pdb .filtergroups h3 { margin: 0 0 8px; font-size: 12px; }
+.pdb .filteropts { display: grid; gap: 7px; }
+.pdb .filteropts label, .pdb .onlyselected { display: flex; align-items: center; gap: 8px; white-space: nowrap; font-size: 12px; cursor: pointer; }
+.pdb .filteropts label small { margin-left: auto; padding-left: 10px; font-size: 11px; }
+.pdb .onlyselected { grid-column: 1 / -1; padding-top: 11px; border-top: 1px solid var(--line); }
+.pdb .filterfoot { border-top: 1px solid var(--line); padding-top: 10px; }
+.pdb .filterchips { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; min-width: 0; }
+.pdb .filterchips:empty { display: none; }
+.pdb .toolbar .filterchips button { border-radius: 20px; padding: 4px 8px; font-size: 11px; background: #f4f7f1; }
+.pdb .filterchips button span { margin-left: 5px; color: var(--mut); }
+.pdb .toolbar .filterchips .text { background: none; }
+
+/* dialogs: Customize view, Review options, Add plant */
+.pdb .modal { position: absolute; inset: 0; background: #202a2055; display: grid; place-items: center; z-index: 20; padding: 20px; }
+.pdb .dialog { width: min(510px, 100%); max-height: 85vh; overflow: auto; border-radius: 10px; background: #fff; padding: 23px; box-shadow: 0 14px 55px #263a2630; }
+.pdb .dialog p { margin: 10px 0; }
+.pdb .dialog .field { display: block; margin: 12px 0; }
+.pdb .field input, .pdb .field select { display: block; width: 100%; margin-top: 4px; }
+.pdb .dialog .options button { display: block; width: 100%; margin: 7px 0; text-align: left; }
+.pdb .dialog .options small { display: block; }
+.pdb .dialog .closex { font-size: 20px; line-height: 1; padding: 2px 6px; }
+.pdb .dialog.customdialog { width: min(760px, 96vw); max-height: 90dvh; padding: 22px 24px; }
+.pdb .customhead { display: flex; justify-content: space-between; align-items: end; gap: 12px; margin: 14px 0 18px; }
+.pdb .customhead > div { flex: 1; max-width: 340px; }
+.pdb .customdialog label { display: block; margin: 0 0 5px; }
+.pdb .customdialog select, .pdb .customdialog input:not([type=checkbox]) { width: 100%; }
+.pdb .customcolumns { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.pdb .customcolumns section { min-width: 0; }
+.pdb .customcolumns p { margin: 4px 0 10px; }
+.pdb .fieldlist { display: flex; flex-direction: column; gap: 4px; max-height: 300px; overflow: auto; padding: 2px; }
+.pdb .fieldrow { display: grid; grid-template-columns: 18px minmax(0, 1fr) 25px 25px 25px; gap: 3px; align-items: center; border: 1px solid var(--line); border-radius: 5px; min-height: 34px; padding: 3px 5px; font-size: 12px; background: #fff; }
+.pdb .fieldrow > span:nth-child(2) { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pdb .fieldrow button { border: 0; background: transparent; padding: 3px; font-size: 15px; line-height: 1; color: var(--mut); }
+.pdb .fieldrow .grip { cursor: grab; color: #8c9b83; font-size: 17px; }
+.pdb .fixedfield { grid-template-columns: 18px 1fr auto; background: var(--wash); border-color: transparent; }
+.pdb .fixedfield strong { font-weight: 500; }
+.pdb .dragtarget { border-color: #78946b; background: var(--soft); }
+.pdb .availablefields button { display: flex; align-items: center; justify-content: space-between; text-align: left; gap: 8px; padding: 7px 9px; font-size: 12px; min-height: 34px; }
+.pdb .availablefields button span:last-child { color: #708b64; }
+.pdb .customsort, .pdb .customsave { display: flex; align-items: end; gap: 12px; border-top: 1px solid var(--line); padding-top: 14px; margin-top: 15px; }
+.pdb .customsort > div { flex: 1; }
+.pdb .customsave > div { flex: 1; min-width: 0; }
+.pdb .customsave button { white-space: nowrap; }
+.pdb .customdialog .custommsg { margin-bottom: 0; }
+.pdb .formmsg { color: var(--amber); }
+
+@media (max-width: 1100px) {
+  .pdb .pdbhead { padding: 14px 16px 0; }
+  .pdb .main { padding: 12px 16px; }
+  .pdb .foot { padding: 10px 16px; }
+  .pdb .workspace.has-detail { grid-template-columns: minmax(0, 1fr) 300px; }
+  .pdb td, .pdb th { padding-left: 10px; padding-right: 10px; }
+}
+.pdb .workspace.has-detail .plantname { min-width: 190px; max-width: 240px; }
+.pdb .workspace.has-detail td, .pdb .workspace.has-detail th { padding-left: 9px; padding-right: 9px; }
+@media (max-height: 800px) {
+  .pdb h1 { font-size: 21px; }
+  .pdb .pdbhead { padding-top: 12px; }
+  .pdb .main { gap: 10px; padding-top: 11px; padding-bottom: 10px; }
+  .pdb .foot { min-height: 60px; padding-top: 8px; padding-bottom: 8px; }
+}
+@media (max-width: 700px) {
+  .pdb .customcolumns { gap: 10px; }
+  .pdb .customdialog .fieldrow { grid-template-columns: 12px minmax(0, 1fr) 20px 20px 20px; padding: 2px; }
+  .pdb .customdialog .fixedfield { grid-template-columns: 12px 1fr auto; }
+  .pdb .customsave, .pdb .customhead { flex-wrap: wrap; }
+  .pdb .filterpanel { left: auto; right: 0; }
+}
+/* long names wrap inside the name column (the table itself keeps its cells on one line) */
+.pdb .plantname .pn { white-space: normal; flex: 1 1 auto; }
+.pdb td.namecol { max-width: 340px; }
+
+/* FINAL REFINEMENT · site compatibility as ground, not as one word: known to fit (green) · fits what is known (pale green, hatched)
+   · known not to fit (clay) · nothing known (the empty rest). The words beside it say the same in figures. */
+.pdb .fitbar { display: inline-flex; flex: none; width: 46px; height: 6px; margin-right: 7px; border-radius: 3px; overflow: hidden; background: #e9ece5; vertical-align: 1px; }
+.pdb .fitbar i { display: block; height: 100%; flex: none; }
+.pdb .fitbar .s { background: #6f8f60; }
+.pdb .fitbar .p { background: repeating-linear-gradient(135deg, #a9c19b 0 2px, #cfdcc6 2px 4px); }
+.pdb .fitbar .n { background: #b9845f; }
+.pdb button.value[data-evidence="fit"] { display: inline-flex; align-items: center; text-align: left; white-space: nowrap; }
+.pdb .known, .pdb .partial { color: var(--ink); }
+.pdb .known .fitdot { background: #a9c19b; } .pdb .partial .fitdot { background: #c9a787; }
+.pdb table.fitbeds { width: 100%; border-collapse: collapse; margin: 10px 0 4px; font-size: 11.5px; }
+.pdb table.fitbeds caption { text-align: left; font-weight: 600; color: var(--muted); padding-bottom: 4px; }
+.pdb table.fitbeds th, .pdb table.fitbeds td { text-align: left; font-weight: 400; padding: 5px 6px 5px 0; border-top: 1px solid #edf0ea; vertical-align: middle; }
+.pdb table.fitbeds th small { display: block; color: var(--muted); font-size: 10.5px; }
+.pdb table.fitbeds th button { font-weight: 600; text-align: left; }
+.pdb table.fitbeds td:last-child { color: var(--muted); padding-right: 0; }
+/* attribute views: text tabs on a hairline (navigation between readings of the same table), not a row of pills */
+.pdb .pills[data-pdb="presets"] { display: flex; gap: 22px; border-bottom: 1px solid var(--line); padding: 0; margin-top: 10px; }
+.pdb .pills[data-pdb="presets"] button { border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: none; padding: 7px 1px 8px; margin-bottom: -1px; font-size: 13px; font-weight: 500; color: var(--muted); }
+.pdb .pills[data-pdb="presets"] button:hover { color: var(--ink); background: none; }
+.pdb .pills[data-pdb="presets"] button.on { color: var(--ink); font-weight: 600; border-bottom-color: #ad8464; background: none; }
+.pdb .ctxline { background: none; border-left: 0; padding: 4px 0 0; color: var(--muted); gap: 3px 18px; }
+
+/* FINAL IMPLEMENTATION · the Database inside 03: it opens under the stage's row (the header and the five tabs stay visible), Back names
+   where it came from, Add plant is the one primary action of its header, its panel switches AI assisted | Manual */
+.pdb.in03 { top: 106px; }
+.pdb .pdbhead { align-items: center; }
+.pdb .pdbhead .backto { display: block; margin: 0 0 6px; padding: 2px 0; border: 0; background: none; font-size: 13px; color: var(--mut); cursor: pointer; }
+.pdb .pdbhead .backto:hover { color: var(--green); }
+.pdb .pdbhead button.primary[data-pdb="add"] { background: var(--green); border-color: var(--green); color: #fff; }
+.pdb .adddialog { width: min(480px, calc(100vw - 32px)); }
+.pdb .addseg { display: inline-flex; gap: 4px; margin: 0 0 14px; }
+.pdb .addseg button { border: 0; background: none; border-radius: 4px; padding: 5px 11px; min-height: 30px; font-size: 13px; color: var(--mut); cursor: pointer; }
+.pdb .addseg button.on { background: var(--soft); color: var(--green); font-weight: 600; }
+.pdb .adddialog textarea { width: 100%; resize: vertical; border: 1px solid var(--line); border-radius: 6px; padding: 8px; font-size: 13px; line-height: 1.45; }
+.pdb .adddialog .formmsg.offline { color: #7a5a2e; }
+.pdb .adddialog .addfoot { display: flex; justify-content: flex-end; align-items: center; gap: 10px; margin-top: 12px; }
+.pdb .adddialog .addfoot .primary:disabled { opacity: .45; cursor: not-allowed; }
+/* GATE B · F04: the ground the compatibility is read on, said by its column */
+.thscope { font-weight: 400; color: var(--muted, #8a8f86); }

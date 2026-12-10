@@ -1,0 +1,209 @@
+{
+ "ran": "2026-11-30 20:50:26",
+ "seconds": 156.5,
+ "runner": "headless Chrome over CDP, 127.0.0.1 only",
+ "knowledge": "public seed + the local knowledge layers of this machine",
+ "passed": 28,
+ "total": 28,
+ "consoleErrors": 0,
+ "label": "Real page, real engine, real Main Mall data with the three sample beds. Proposals come from listed offline demo inputs (test input, NOT a live model). No model was called; no ecological performance was validated.",
+ "results": [
+  {
+   "journey": "1",
+   "id": "A01",
+   "variant": null,
+   "title": "No beds: the stage opens on the same site, generates nothing, and leads back to Spatial Design",
+   "ok": true
+  },
+  {
+   "journey": "2",
+   "id": "A02",
+   "variant": null,
+   "title": "Real Main Mall with three beds across classes: the selected bed is carried over as the scope, all beds otherwise; region from the site; camera kept",
+   "ok": true
+  },
+  {
+   "journey": "2",
+   "id": "A03",
+   "variant": null,
+   "title": "Stage change: the bar's question, chip and draft belong to the stage; nothing is sent; the drawing's undo and the camera are intact",
+   "ok": true
+  },
+  {
+   "journey": "2",
+   "id": "B01",
+   "variant": null,
+   "title": "No preference yet: free text stays a draft (AI not enabled, 0 requests); a listed demo input gives mixes from the engine; the manual route works",
+   "ok": true
+  },
+  {
+   "journey": "2",
+   "id": "B02",
+   "variant": null,
+   "title": "Two different inputs on the same scope give different structures, members and shares; nothing is ranked; nothing is called AI",
+   "ok": true
+  },
+  {
+   "journey": "2",
+   "id": "B03",
+   "variant": null,
+   "title": "Known mismatch (assumed soil) and unknown soil (as documented) are shown as what they are",
+   "ok": true
+  },
+  {
+   "journey": "2",
+   "id": "C01",
+   "variant": null,
+   "title": "Share, role, add, remove: preview, apply, discard, undo; the drawing follows; no plant fact is written",
+   "ok": true
+  },
+  {
+   "journey": "2",
+   "id": "C02",
+   "variant": null,
+   "title": "Replace by Hakonechloa macra (not in the base): provisional name, gaps listed, knowledge previewed and confirmed, member read again",
+   "ok": true
+  },
+  {
+   "journey": "2",
+   "id": "C03",
+   "variant": null,
+   "title": "An observation is saved as the user's; a preference only when asked; a discard writes nothing; undo takes it back",
+   "ok": true
+  },
+  {
+   "journey": "2",
+   "id": "C04",
+   "variant": null,
+   "title": "Relationships, Season, Conditions, Sources: three kinds of relation, no month from season words, unknown not zero, records open",
+   "ok": true
+  },
+  {
+   "journey": "2",
+   "id": "C05",
+   "variant": null,
+   "title": "A change made for an older revision, a bad value and a duplicate are refused whole; a draft stays with what it was written about",
+   "ok": true
+  },
+  {
+   "journey": "2",
+   "id": "D01",
+   "variant": null,
+   "title": "Sizes that are apart stay side by side until one is chosen; provisional spacing; one confirmation; fit stays a separate statement",
+   "ok": true
+  },
+  {
+   "journey": "2",
+   "id": "D02",
+   "variant": null,
+   "title": "A row needs a line: the reader says so and produces no count and no position",
+   "ok": true
+  },
+  {
+   "journey": "2",
+   "id": "E01page",
+   "variant": null,
+   "title": "The page contacted only this machine; request counters are 0; the bar says AI not enabled",
+   "ok": true
+  },
+  {
+   "journey": "3",
+   "id": "B04",
+   "variant": "visit1",
+   "title": "Selecting is not saving; keep, duplicate, remove; export and import; a reload brings everything back; contract 0.3.0, 0.1.0 still read",
+   "ok": true
+  },
+  {
+   "journey": "3",
+   "id": "B04",
+   "variant": "visit2",
+   "title": "Selecting is not saving; keep, duplicate, remove; export and import; a reload brings everything back; contract 0.3.0, 0.1.0 still read",
+   "ok": true
+  },
+  {
+   "journey": "3",
+   "id": "C06",
+   "variant": "visit2",
+   "title": "Back in Spatial Design: a selection change makes nothing stale; a bed edit makes the mix stale, keeps it, and it can be re-checked",
+   "ok": true
+  },
+  {
+   "journey": "5",
+   "id": "E02fix",
+   "variant": null,
+   "title": "Prepared model loop with a SCRIPTED TEST FIXTURE (not AI): mixes handed in become labelled proposals, an edit becomes a preview, wrong tools and a stale revision are refused, the rounds are capped",
+   "ok": true
+  },
+  {
+   "journey": "6",
+   "id": "B05",
+   "variant": null,
+   "title": "A bed with ground under tree crowns next to an open one: the area is shown; a mix meant for under trees says how much of the scope is such a place, and on the open bed says that there is none",
+   "ok": true
+  },
+  {
+   "journey": "7",
+   "id": "R01",
+   "variant": null,
+   "title": "Arrangement follows the intention: the meadow example is three area fills and its palette offers Area fill only; a rhythm is a point pattern, a line is a row; neither is given an area fit",
+   "ok": true
+  },
+  {
+   "journey": "7",
+   "id": "R02",
+   "variant": null,
+   "title": "Customize: a proposal is not changed before it is kept; the arrangement is previewed, discarded, applied and undone; plants and proportions stay; the drawing changes in kind",
+   "ok": true
+  },
+  {
+   "journey": "7",
+   "id": "R03",
+   "variant": null,
+   "title": "Rules apart from geometry: a row lists what the mix lacks, not the missing line; provisional spacing completes its rules; the reader is ready only with the line of an application, and the mix is not changed by it; Site fit is context only",
+   "ok": true
+  },
+  {
+   "journey": "7",
+   "id": "R04",
+   "variant": null,
+   "title": "My Palette shows each arrangement and offers Composition only what the palette uses; the page scrolls; looking saves nothing; contract 0.3.0 export, import, export is unchanged",
+   "ok": true
+  },
+  {
+   "journey": "4",
+   "id": "D03",
+   "variant": "1440x900",
+   "title": "Window sizes: the board and the bar stay inside the window, typing does not trigger drawing keys, back to site keeps the camera",
+   "ok": true
+  },
+  {
+   "journey": "4",
+   "id": "D03",
+   "variant": "1280x800",
+   "title": "Window sizes: the board and the bar stay inside the window, typing does not trigger drawing keys, back to site keeps the camera",
+   "ok": true
+  },
+  {
+   "journey": "4",
+   "id": "D03",
+   "variant": "1024x768",
+   "title": "Window sizes: the board and the bar stay inside the window, typing does not trigger drawing keys, back to site keeps the camera",
+   "ok": true
+  },
+  {
+   "journey": "4",
+   "id": "D03",
+   "variant": "760x900",
+   "title": "Window sizes: the board and the bar stay inside the window, typing does not trigger drawing keys, back to site keeps the camera",
+   "ok": true
+  },
+  {
+   "journey": "4",
+   "id": "D03",
+   "variant": "390x844",
+   "title": "Window sizes: the board and the bar stay inside the window, typing does not trigger drawing keys, back to site keeps the camera",
+   "ok": true
+  }
+ ],
+ "note": "Pass / fail only. The evidence and the pictures are in docs/phase-03-2/qa-local/ (local, git-ignored), because they show values of the private knowledge layers."
+}

@@ -1,0 +1,435 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "proposals"
+ ],
+ "properties": {
+  "note": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 600,
+   "description": "a remark on the whole submission; kept, not checked"
+  },
+  "proposals": {
+   "type": "array",
+   "minItems": 1,
+   "maxItems": 6,
+   "description": "one or several INDEPENDENT mixes; alternatives side by side, never ranked",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "name",
+     "rationale",
+     "roles",
+     "members"
+    ],
+    "properties": {
+     "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+     },
+     "rationale": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1200,
+      "description": "why this composition, in your own words. Design reasoning: it is shown as yours and is not checked. Do not state site areas, fit or readiness here; the engine computes them."
+     },
+     "intendedFor": {
+      "type": "array",
+      "maxItems": 6,
+      "description": "where the mix is meant for, as conditions of the scope; compared with the real fragments",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "field"
+       ],
+       "properties": {
+        "field": {
+         "enum": [
+          "underCrown",
+          "sunHours",
+          "soilMoisture",
+          "drainage",
+          "soilPH",
+          "slopePct"
+         ]
+        },
+        "value": {},
+        "in": {
+         "type": "array"
+        },
+        "min": {
+         "type": "number"
+        },
+        "max": {
+         "type": "number"
+        },
+        "label": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 80
+        }
+       }
+      }
+     },
+     "knowledgeRefs": {
+      "type": "array",
+      "maxItems": 40,
+      "items": {
+       "type": "string",
+       "minLength": 1
+      },
+      "description": "ids of records in the knowledge base (claims, relations, recipes, structures, roles such as \"struct:matrix-based#matrix\"). Every id must exist."
+     },
+     "roles": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 12,
+      "description": "the functional roles of THIS mix. Yours to define. `required: false` marks a role the mix can do without.",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "id",
+        "name",
+        "required"
+       ],
+       "properties": {
+        "id": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 40
+        },
+        "name": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 60
+        },
+        "required": {
+         "type": "boolean"
+        },
+        "description": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 300
+        },
+        "knowledgeRefs": {
+         "type": "array",
+         "maxItems": 40,
+         "items": {
+          "type": "string",
+          "minLength": 1
+         },
+         "description": "ids of records in the knowledge base (claims, relations, recipes, structures, roles such as \"struct:matrix-based#matrix\"). Every id must exist."
+        }
+       }
+      }
+     },
+     "members": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 24,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "ref",
+        "role",
+        "proportion"
+       ],
+       "properties": {
+        "ref": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 20,
+         "description": "your own short handle for this member inside the proposal (A, B, ...)"
+        },
+        "plantId": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 120,
+         "description": "the stable id from the knowledge base"
+        },
+        "plantName": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 120,
+         "description": "only for a plant the knowledge base does not hold: it becomes a provisional name with nothing known"
+        },
+        "role": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 40,
+         "description": "the id of one of the roles above"
+        },
+        "proportion": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "share",
+          "of"
+         ],
+         "properties": {
+          "share": {
+           "type": "number",
+           "minimum": 0
+          },
+          "of": {
+           "enum": [
+            "count",
+            "cover"
+           ],
+           "description": "count: a share of the number of plants. cover: a share of the ground; the engine derives the count from the radius"
+          },
+          "basis": {
+           "type": "string",
+           "minLength": 1,
+           "maxLength": 300,
+           "description": "why this share"
+          }
+         }
+        },
+        "requestedByUser": {
+         "type": "boolean",
+         "description": "true only for a plant the user asked for by name in this intent; the engine checks it"
+        },
+        "knowledgeRefs": {
+         "type": "array",
+         "maxItems": 40,
+         "items": {
+          "type": "string",
+          "minLength": 1
+         },
+         "description": "ids of records in the knowledge base (claims, relations, recipes, structures, roles such as \"struct:matrix-based#matrix\"). Every id must exist."
+        },
+        "note": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 400
+        }
+       }
+      }
+     },
+     "relationships": {
+      "type": "array",
+      "maxItems": 40,
+      "description": "relations you INTEND between members. Always recorded as a design proposal.",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "kind",
+        "between"
+       ],
+       "properties": {
+        "kind": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 40
+        },
+        "between": {
+         "type": "array",
+         "minItems": 2,
+         "maxItems": 2,
+         "items": {
+          "type": "string"
+         }
+        },
+        "note": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 300
+        },
+        "knowledgeRefs": {
+         "type": "array",
+         "maxItems": 40,
+         "items": {
+          "type": "string",
+          "minLength": 1
+         },
+         "description": "ids of records in the knowledge base (claims, relations, recipes, structures, roles such as \"struct:matrix-based#matrix\"). Every id must exist."
+        }
+       }
+      }
+     },
+     "placement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "pattern"
+      ],
+      "properties": {
+       "pattern": {
+        "enum": [
+         "area_fill",
+         "row",
+         "points"
+        ],
+        "description": "how THIS mix is set out, read from the intention: area_fill over an area, points on a regular pattern, row along a line. Mixes of one answer may all use the same arrangement; do not vary it for its own sake"
+       },
+       "packingRatio": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "bufferM": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "layerSequence": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "note": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 400
+       },
+       "memberOrder": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "kind"
+        ],
+        "description": "for a row or a point pattern with several members: their order. proportional_sequence = each member as often as its share, spread evenly; explicit = a repeating unit of member refs",
+        "properties": {
+         "kind": {
+          "enum": [
+           "proportional_sequence",
+           "explicit"
+          ]
+         },
+         "refs": {
+          "type": "array",
+          "maxItems": 48,
+          "items": {
+           "type": "string"
+          }
+         }
+        }
+       },
+       "pointPattern": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "layout",
+         "spacingM"
+        ],
+        "description": "for a point pattern: the grid. Its direction and position are chosen where the mix is applied",
+        "properties": {
+         "layout": {
+          "enum": [
+           "square",
+           "triangular"
+          ]
+         },
+         "spacingM": {
+          "type": "number",
+          "exclusiveMinimum": 0
+         }
+        }
+       },
+       "members": {
+        "type": "array",
+        "maxItems": 24,
+        "items": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "ref"
+         ],
+         "properties": {
+          "ref": {
+           "type": "string"
+          },
+          "spacing": {
+           "type": "object",
+           "additionalProperties": false,
+           "required": [
+            "kind",
+            "valueM"
+           ],
+           "properties": {
+            "kind": {
+             "enum": [
+              "center_to_center_m",
+              "edge_gap_m"
+             ]
+            },
+            "valueM": {
+             "type": "number",
+             "minimum": 0
+            }
+           }
+          },
+          "clusterRadiusM": {
+           "type": "number",
+           "minimum": 0
+          },
+          "radiusM": {
+           "type": "number"
+          },
+          "heightM": {
+           "type": "number"
+          },
+          "note": {
+           "type": "string",
+           "minLength": 1,
+           "maxLength": 300
+          },
+          "knowledgeRefs": {
+           "type": "array",
+           "maxItems": 40,
+           "items": {
+            "type": "string",
+            "minLength": 1
+           },
+           "description": "ids of records in the knowledge base (claims, relations, recipes, structures, roles such as \"struct:matrix-based#matrix\"). Every id must exist."
+          }
+         }
+        }
+       }
+      }
+     },
+     "knowledgeNeeds": {
+      "type": "array",
+      "maxItems": 24,
+      "description": "what you would want to know to do this better; a request for knowledge, not knowledge",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "plant",
+        "what"
+       ],
+       "properties": {
+        "plant": {
+         "type": "string"
+        },
+        "what": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 120
+        },
+        "why": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 300
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

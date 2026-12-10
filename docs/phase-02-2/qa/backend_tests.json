@@ -1,0 +1,361 @@
+{
+ "suite": "tools/ai_backend/tests",
+ "command": "python tools/ai_backend/run_tests.py",
+ "generatedAt": "2026-12-08T03:57:52Z",
+ "python": "3.13.5",
+ "ran": 85,
+ "failures": 0,
+ "errors": 0,
+ "skipped": 0,
+ "passed": true,
+ "externalNetworkAttempts": 0,
+ "vendorRequests": 0,
+ "realEnvOpens": 0,
+ "realUsageFolderUntouched": true,
+ "guardSelfTest": "5 deliberate attempts to reserved test addresses (192.0.2.1, example.invalid) were blocked by the guard before anything was sent; they are not counted above",
+ "transport": "replies came from tools/ai_backend/tests/fake_transport.py: fixtures, not model output",
+ "liveRequests": "none: no request was made to any model provider, and no real key was read",
+ "isolation": "every test used a temporary .env path, ledger and trace; the repository's own .env was never opened and .ai-usage/ was neither created nor changed",
+ "tests": [
+  {
+   "name": "test_backend.BoundedLoopWithFixtureTransport.test_a_disallowed_tool_call_is_reported_and_never_forwarded",
+   "outcome": "passed"
+  },
+  {
+   "name": "test_backend.BoundedLoopWithFixtureTransport.test_a_provider_error_is_reported_once_and_not_retried",
+   "outcome": "passed"
+  },
+  {
+   "name": "test_backend.BoundedLoopWithFixtureTransport.test_an_injected_transport_does_not_open_the_gate",
+   "outcome": "passed"
+  },
+  {
+   "name": "test_backend.BoundedLoopWithFixtureTransport.test_mix_step_declares_mix_tools_only_and_keeps_the_turn_in_its_step",
+   "outcome": "passed"
+  },
+  {
+   "name": "test_backend.BoundedLoopWithFixtureTransport.test_read_then_write_then_end",
+   "outcome": "passed"
+  },
+  {
+   "name": "test_backend.BoundedLoopWithFixtureTransport.test_refusal_and_max_tokens_are_passed_through_as_such",
+   "outcome": "passed"
+  },
+  {
+   "name": "test_backend.BoundedLoopWithFixtureTransport.test_round_limit",
+   "outcome": "passed"
+  },
+  {
+   "name": "test_backend.BoundedLoopWithFixtureTransport.test_session_and_total_caps",
+   "outcome": "passed"
+  },
+  {
+   "name": "test_backend.BoundedLoopWithFixtureTransport.test_site_step_declares_and_accepts_reading_tools_only",
+   "outcome": "passed"
+  },
+  {
+   "name": "test_backend.BoundedLoopWithFixtureTransport.test_the_page_cannot_choose_the_model_or_the_tools",
+   "outcome": "passed"
+  },
+  {
+   "name": "test_backend.BoundedLoopWithFixtureTransport.test_turn_bookkeeping",
+   "outcome": "passed"
+  },
+  {
+   "name": "test_backend.ConfigurationAndGate.test_01_no_env_and_no_key_is_offline",
+   "outcome": "passed"
+  },
+  {
+   "name": "test_backend.ConfigurationAndGate.test_02_a_key_never_overrides_a_false_flag",
+   "outcome": "passed"
+  },
+  {
+   "name": "test_backend.ConfigurationAndGate.test_02b_only_the_word_true_enables",
+   "outcome": "passed"
+  },
+  {
+   "name": "test_backend.ConfigurationAndGate.test_03_live_flag_without_key_is_misconfigured",
+   "outcome": "passed"
+  },
+  {
+   "name": "test_backend.ConfigurationAndGate.test_03b_invalid_numbers_fail_closed",
+   "outcome": "passed"
+  },
+  {
+   "name": "test_backend.ConfigurationAndGate.test_03c_only_a_sonnet_model_can_be_configured",
+   "outcome": "passed"
+  },
+  {
+   "name": "test_backend.ConfigurationAndGate.test_03d_environment_wins_over_the_file_and_comments_are_ignored",
+   "outcome": "passed"
+  },
+  {
+   "name": "test_backend.ConfigurationAndGate.test_08_no_background_activity",
+   "outcome": "passed"
+  },
+  {
+   "name": "test_backend.GuardSelfTest.test_the_guard_blocks_and_records",
+   "outcome": "passed"
+  },
+  {
+   "name": "test_backend.RepositoryChecks.test_env_example_is_safe_and_complete",
+   "outcome": "passed"
+  },
+  {
+   "name": "test_backend.RepositoryChecks.test_gitignore_keeps_secrets_out_and_the_example_in",
+   "outcome": "passed"
+  },
+  {
+   "name": "test_backend.RepositoryChecks.test_no_key_like_string_in_the_files_of_this_change",
+   "outcome": "passed"
+  },
+  {
+   "name": "test_backend.RepositoryChecks.test_the_deploy_script_refuses_secrets",
+   "outcome": "passed"
+  },
+  {
+   "name": "test_backend.RepositoryChecks.test_the_vendor_address_lives_only_in_the_provider_module",
+   "outcome": "passed"
+  },
+  {
+   "name": "test_backend.RequestValidation.test_bad_json",
+   "outcome": "passed"
+  },
+  {
+   "name": "test_backend.RequestValidation.test_body_too_large",
+   "outcome": "passed"
+  },
+  {
+   "name": "test_backend.RequestValidation.test_content_type",
+   "outcome": "passed"
+  },
+  {
+   "name": "test_backend.RequestValidation.test_ids_and_step",
+   "outcome": "passed"
+  },
+  {
+   "name": "test_backend.RequestValidation.test_origin_and_host",
+   "outcome": "passed"
+  },
+  {
+   "name": "test_backend.RequestValidation.test_other_api_paths_and_methods",
+   "outcome": "passed"
+  },
+  {
+   "name": "test_backend.RequestValidation.test_text_and_context",
+   "outcome": "passed"
+  },
+  {
+   "name": "test_backend.RequestValidation.test_the_announced_length_is_not_trusted",
+   "outcome": "passed"
+  },
+  {
+   "name": "test_backend.RequestValidation.test_the_log_has_codes_and_nothing_else",
+   "outcome": "passed"
+  },
+  {
+   "name": "test_backend.RequestValidation.test_tool_results_shape",
+   "outcome": "passed"
+  },
+  {
+   "name": "test_backend.RequestValidation.test_unknown_and_forbidden_fields",
+   "outcome": "passed"
+  },
+  {
+   "name": "test_backend.StaticSafety.test_dotfiles_are_never_served",
+   "outcome": "passed"
+  },
+  {
+   "name": "test_backend.StaticSafety.test_static_headers_match_tools_serve",
+   "outcome": "passed"
+  },
+  {
+   "name": "test_backend.StaticSafety.test_the_repository_itself",
+   "outcome": "passed"
+  },
+  {
+   "name": "test_backend.ToolAllowlist.test_a_schema_file_that_breaks_the_rules_is_refused",
+   "outcome": "passed"
+  },
+  {
+   "name": "test_backend.ToolAllowlist.test_site_offers_reading_tools_only",
+   "outcome": "passed"
+  },
+  {
+   "name": "test_backend.ToolAllowlist.test_steps_do_not_mix",
+   "outcome": "passed"
+  },
+  {
+   "name": "test_backend.ToolAllowlist.test_the_mix_step_has_its_own_tools_and_no_spatial_tool",
+   "outcome": "passed"
+  },
+  {
+   "name": "test_backend.ToolAllowlist.test_the_real_schema_file_loads_and_obeys_the_step_rules",
+   "outcome": "passed"
+  },
+  {
+   "name": "test_backend.ToolAllowlist.test_untrusted_arguments",
+   "outcome": "passed"
+  },
+  {
+   "name": "test_backend.VendorTransportGate.test_send_is_refused_before_the_network_while_the_gate_is_closed",
+   "outcome": "passed"
+  },
+  {
+   "name": "test_backend.VendorTransportGate.test_the_request_is_built_from_server_configuration_only",
+   "outcome": "passed"
+  },
+  {
+   "name": "test_backend.VendorTransportGate.test_the_server_binds_to_loopback_only",
+   "outcome": "passed"
+  },
+  {
+   "name": "test_live_controls.AuditTrace.test_a_tool_name_or_key_that_is_free_text_is_not_written",
+   "outcome": "passed"
+  },
+  {
+   "name": "test_live_controls.AuditTrace.test_a_trace_that_cannot_be_written_does_not_break_the_turn",
+   "outcome": "passed"
+  },
+  {
+   "name": "test_live_controls.AuditTrace.test_content_is_recorded_only_with_the_flag_and_never_the_key_or_the_prompt",
+   "outcome": "passed"
+  },
+  {
+   "name": "test_live_controls.AuditTrace.test_the_export_never_emits_content",
+   "outcome": "passed"
+  },
+  {
+   "name": "test_live_controls.AuditTrace.test_the_trace_holds_names_and_numbers_and_no_content",
+   "outcome": "passed"
+  },
+  {
+   "name": "test_live_controls.OffSwitch.test_pause_stops_everything_before_the_ledger_and_resume_gives_it_back",
+   "outcome": "passed"
+  },
+  {
+   "name": "test_live_controls.OffSwitch.test_resume_can_never_turn_live_mode_on",
+   "outcome": "passed"
+  },
+  {
+   "name": "test_live_controls.OffSwitch.test_the_control_endpoint_is_guarded_like_the_turn_endpoint",
+   "outcome": "passed"
+  },
+  {
+   "name": "test_live_controls.PersistentBudget.test_a_budget_refusal_in_a_later_round_closes_the_turn",
+   "outcome": "passed"
+  },
+  {
+   "name": "test_live_controls.PersistentBudget.test_a_damaged_ledger_closes_the_gate_and_is_never_replaced",
+   "outcome": "passed"
+  },
+  {
+   "name": "test_live_controls.PersistentBudget.test_a_ledger_that_cannot_be_written_closes_the_gate",
+   "outcome": "passed"
+  },
+  {
+   "name": "test_live_controls.PersistentBudget.test_a_request_is_on_disk_before_it_is_sent",
+   "outcome": "passed"
+  },
+  {
+   "name": "test_live_controls.PersistentBudget.test_budget_exhausted_by_cost_when_the_next_request_could_exceed_it",
+   "outcome": "passed"
+  },
+  {
+   "name": "test_live_controls.PersistentBudget.test_budget_exhausted_by_the_number_of_requests",
+   "outcome": "passed"
+  },
+  {
+   "name": "test_live_controls.PersistentBudget.test_failed_and_timed_out_requests_are_counted_and_charged_their_worst_case",
+   "outcome": "passed"
+  },
+  {
+   "name": "test_live_controls.PersistentBudget.test_only_the_owners_command_resets",
+   "outcome": "passed"
+  },
+  {
+   "name": "test_live_controls.PersistentBudget.test_the_count_survives_a_restart",
+   "outcome": "passed"
+  },
+  {
+   "name": "test_live_controls.PersistentBudget.test_the_run_limits_stay_and_no_longer_promise_a_reset",
+   "outcome": "passed"
+  },
+  {
+   "name": "test_live_controls.PersistentBudget.test_the_worst_case_and_the_cost_arithmetic",
+   "outcome": "passed"
+  },
+  {
+   "name": "test_live_controls.PersistentBudget.test_two_writers_over_one_file_do_not_lose_a_request",
+   "outcome": "passed"
+  },
+  {
+   "name": "test_live_controls.RequestProfiles.test_a_missing_or_damaged_mix_prompt_closes_only_the_mix_step",
+   "outcome": "passed"
+  },
+  {
+   "name": "test_live_controls.RequestProfiles.test_a_mix_turn_uses_the_mix_profile_and_a_beds_turn_the_default_one",
+   "outcome": "passed"
+  },
+  {
+   "name": "test_live_controls.RequestProfiles.test_body_and_context_caps_come_from_the_step",
+   "outcome": "passed"
+  },
+  {
+   "name": "test_live_controls.RequestProfiles.test_health_reports_profiles_prompts_budget_and_pause",
+   "outcome": "passed"
+  },
+  {
+   "name": "test_live_controls.RequestProfiles.test_invalid_values_of_the_new_keys_fail_closed",
+   "outcome": "passed"
+  },
+  {
+   "name": "test_live_controls.RequestProfiles.test_round_limits_per_step",
+   "outcome": "passed"
+  },
+  {
+   "name": "test_live_controls.RequestProfiles.test_the_generated_mix_prompt_file_is_usable_and_matches_the_page",
+   "outcome": "passed"
+  },
+  {
+   "name": "test_live_controls.RequestProfiles.test_the_request_body_of_each_step",
+   "outcome": "passed"
+  },
+  {
+   "name": "test_live_controls.RequestProfiles.test_the_two_profiles_are_separate",
+   "outcome": "passed"
+  },
+  {
+   "name": "test_live_controls.SecretsAndIsolation.test_an_http_error_that_echoes_the_key_is_cleaned_by_the_adapter",
+   "outcome": "passed"
+  },
+  {
+   "name": "test_live_controls.SecretsAndIsolation.test_no_test_can_reach_the_real_env_file_or_the_real_usage_folder",
+   "outcome": "passed"
+  },
+  {
+   "name": "test_live_controls.SecretsAndIsolation.test_the_key_never_reaches_ledger_trace_health_logs_or_errors",
+   "outcome": "passed"
+  },
+  {
+   "name": "test_live_controls.SecretsAndIsolation.test_the_usage_folder_is_ignored_by_git_and_never_served",
+   "outcome": "passed"
+  },
+  {
+   "name": "test_live_controls.TurnAdditions.test_a_reply_that_arrives_after_a_cancel_is_discarded_but_counted",
+   "outcome": "passed"
+  },
+  {
+   "name": "test_live_controls.TurnAdditions.test_cancel_drops_an_open_turn_and_never_sends",
+   "outcome": "passed"
+  },
+  {
+   "name": "test_live_controls.TurnAdditions.test_cancel_is_answered_while_the_gate_is_closed",
+   "outcome": "passed"
+  },
+  {
+   "name": "test_live_controls.TurnAdditions.test_every_round_reports_model_budget_and_truncated",
+   "outcome": "passed"
+  }
+ ]
+}

@@ -1,0 +1,118 @@
+{
+ "url": "https://kaiyankay.github.io/Generative-Planting-Dev/",
+ "expectedCommit": "06eafcc",
+ "checked": "2026-12-01 16:04:57",
+ "checks": [
+  {
+   "name": "preview.json names the commit",
+   "ok": true,
+   "detail": {
+    "preview": "development preview, not a release",
+    "sourceBranch": "release/phase-04-engine-public",
+    "sourceCommit": "06eafcc07046806eaaedc213f559e451f2bbd67f",
+    "deployed": "2026-12-01T23:04:22Z"
+   }
+  },
+  {
+   "name": "the Phase 02.2 interface is there (stages, modes, tools, inspector, command bar)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "display name",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "the bar says AI is not enabled, with no backend",
+   "ok": true,
+   "detail": {
+    "state": "offline",
+    "live": false,
+    "backend": "none",
+    "label": "AI not enabled",
+    "short": "Offline setup",
+    "detail": "This preview has no AI backend. Nothing is sent anywhere and nothing is generated. Everything on this page works by hand; what you type here stays a local draft.",
+    "model": null,
+    "modelVerified": false,
+    "keyPresent": null,
+    "fixture": null,
+    "paused": false,
+    "budget": null,
+    "exhausted": false
+   }
+  },
+  {
+   "name": "no AI request and no probe from the public page",
+   "ok": true,
+   "detail": {
+    "requests": 0,
+    "probes": 0
+   }
+  },
+  {
+   "name": "send is disabled",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "Enter keeps the draft and sends nothing",
+   "ok": true,
+   "detail": {
+    "note": "Not sent: AI is not enabled. Your draft stays here."
+   }
+  },
+  {
+   "name": "the fixture hook is refused on the public page",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "every request of the page is a GET to the preview's own host; no API path",
+   "ok": true,
+   "detail": {
+    "requests": 9,
+    "unexpected": []
+   }
+  },
+  {
+   "name": "the earlier Overlay address opens Beds with the Zones view",
+   "ok": true,
+   "detail": {
+    "step": "beds",
+    "zones": true
+   }
+  },
+  {
+   "name": "the demo design loads and its Spatial Design output passes its own check",
+   "ok": true,
+   "detail": {
+    "ok": true,
+    "errors": [],
+    "beds": 3,
+    "zones": 10,
+    "fragments": 302,
+    "closed": true,
+    "schema": "planting-intelligence/spatial-design-output@1.0.0"
+   }
+  },
+  {
+   "name": "no .env is served",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "no console error",
+   "ok": true,
+   "detail": []
+  }
+ ],
+ "preview": {
+  "preview": "development preview, not a release",
+  "sourceBranch": "release/phase-04-engine-public",
+  "sourceCommit": "06eafcc07046806eaaedc213f559e451f2bbd67f",
+  "deployed": "2026-12-01T23:04:22Z"
+ },
+ "passed": 13,
+ "total": 13
+}

@@ -1,0 +1,355 @@
+{
+  "format": "planting-intelligence/composition-structures",
+  "version": "1.1.0",
+  "note": "Role structures of a planting mix, as COMPOSITION KNOWLEDGE: something to retrieve, quote and recombine, not a menu of templates and not a definition of what a complete mix is. The role NAMES are short paraphrases of the course deck cited in `source` (page numbers are PDF pages; no slide text beyond role terms, no image, no table is reproduced). Everything under `fill`, `emphasis`, `required` and `context` is THIS PROJECT'S operational reading, written so that an offline prototype can test whether the knowledge base holds a plant for a role. It is an inference, not something the deck prescribes. A role in a mix is a design proposal, never a fact about a species. No structure carries proportions: the deck gives none, and R1 removed the 3 : 2 : 1 placeholder that R0 derived from `emphasis`. `required` says which roles the offline prototype treats as necessary when IT builds a mix from this structure; a mix proposed by a person or a model defines its own required and optional roles.",
+  "sources": [
+    {
+      "id": "course-gpas-2024",
+      "title": "Generative Planting at Scale (course lecture deck, 2024-10-07)",
+      "type": "course_material",
+      "access": "private copy supplied by the user; not redistributed",
+      "pages": {
+        "28": "plant functions operationalised by spatial layers, time and curated databases",
+        "32-34": "substitute species while keeping functional layers and roles; four example role structures",
+        "35-36": "a matrix-based mix starts from base species, then long-lived stable perennials, read against season of bloom",
+        "71-72": "each analysis layer (water, shade, pH, slope, sun, elevation, proximity) constrains placement",
+        "135": "rule-based generative design and generative AI contrasted"
+      }
+    },
+    {
+      "id": "landkit-docs",
+      "title": "Land Kit public component documentation (Layout Plant Row; Fill Area with Plants / Pattern)",
+      "type": "software_documentation",
+      "url": "https://www.landkit.design/landkit-components/fill-area-with-pattern-constrained-7djcd-dydlg-d8zj8",
+      "accessed": "2026-11-29",
+      "note": "public inputs and outputs only; no plugin code or behaviour is used or claimed"
+    }
+  ],
+  "fillVocabulary": {
+    "anyForm": "botanical growth form of the plant entity is one of these",
+    "evergreen": "a claim states evergreen foliage (true) or not (false)",
+    "flowering": "a claim records flowering (months or season words) and the plant has a flower display (a grass or sedge inflorescence does not count)",
+    "spreading": "a claim states a spreading / mat-forming / rhizomatous habit",
+    "notSpreading": "no claim states a spreading habit AND a habit claim exists (unknown habit does not qualify)",
+    "maxHeightM / minHeightM": "against the operational height (see ENGINE_METHOD)",
+    "tallerThanRole": "operational height above the tallest member chosen for the named role",
+    "use": "a claim lists this landscape use",
+    "lightAny": "the recorded light tolerance includes one of these (full_sun, part_shade, filtered_shade, deep_shade)",
+    "allRoles": "criteria of a structure that every one of its roles inherits",
+    "anyOf": "one of several alternative sets of criteria",
+    "needs": "a kind of knowledge the base does not hold in structured form; the role stays open and is reported as a gap",
+    "required": "the offline prototype does not propose the structure without this role; a reading of this project",
+    "context": "where the structure is meant for, as conditions of the scope (for example: under a recorded tree crown). Compared with the real fragments; a plant's shade tolerance alone does not make a place 'under trees'"
+  },
+  "structures": [
+    {
+      "id": "struct:matrix-based",
+      "name": "Matrix based",
+      "source": {
+        "id": "course-gpas-2024",
+        "locator": "p. 34; pp. 35-36 for the order of building it"
+      },
+      "pattern": "area_fill",
+      "roles": [
+        {
+          "id": "matrix",
+          "name": "Long-lived matrix",
+          "emphasis": "base",
+          "fill": {
+            "anyForm": [
+              "grass",
+              "sedge"
+            ],
+            "maxHeightM": 1.0
+          },
+          "basis": "pp. 35-36 name grasses and sedges as the base species of a matrix-based mix; the 1 m limit is this project's reading of 'base' (a taller grass reads as an emergent)",
+          "required": true
+        },
+        {
+          "id": "emergent",
+          "name": "Emergent forbs",
+          "emphasis": "companion",
+          "fill": {
+            "anyForm": [
+              "forb"
+            ],
+            "flowering": true,
+            "tallerThanRole": "matrix"
+          },
+          "basis": "p. 34 role name; 'emergent' read here as taller than the base",
+          "required": false
+        },
+        {
+          "id": "groundcover",
+          "name": "Groundcovers",
+          "emphasis": "companion",
+          "fill": {
+            "anyOf": [
+              {
+                "maxHeightM": 0.3
+              },
+              {
+                "spreading": true,
+                "maxHeightM": 0.6
+              },
+              {
+                "use": "ground_cover",
+                "maxHeightM": 0.6
+              }
+            ]
+          },
+          "basis": "p. 34 role name; height limits are this project's reading",
+          "required": false
+        },
+        {
+          "id": "filler",
+          "name": "Dynamic fillers",
+          "emphasis": "accent",
+          "fill": {
+            "needs": "lifespan or self-seeding behaviour as a structured claim"
+          },
+          "basis": "p. 34 role name; p. 32 lists self-seeders among functional layers",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "struct:true-meadow",
+      "name": "True meadow",
+      "source": {
+        "id": "course-gpas-2024",
+        "locator": "p. 34"
+      },
+      "pattern": "area_fill",
+      "roles": [
+        {
+          "id": "cool-season",
+          "name": "Cool season growers",
+          "emphasis": "base",
+          "fill": {
+            "needs": "season of active growth (cool / warm season) as a structured claim"
+          },
+          "basis": "p. 34 role name",
+          "required": true
+        },
+        {
+          "id": "warm-season",
+          "name": "Warm season growers",
+          "emphasis": "base",
+          "fill": {
+            "needs": "season of active growth (cool / warm season) as a structured claim"
+          },
+          "basis": "p. 34 role name",
+          "required": true
+        },
+        {
+          "id": "n-fixer",
+          "name": "Nitrogen fixers",
+          "emphasis": "companion",
+          "fill": {
+            "needs": "nitrogen fixation as a structured claim"
+          },
+          "basis": "p. 34 role name",
+          "required": false
+        },
+        {
+          "id": "filler",
+          "name": "Dynamic fillers",
+          "emphasis": "accent",
+          "fill": {
+            "needs": "lifespan or self-seeding behaviour as a structured claim"
+          },
+          "basis": "p. 34 role name",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "struct:maximal-color",
+      "name": "Maximal color",
+      "source": {
+        "id": "course-gpas-2024",
+        "locator": "p. 34"
+      },
+      "pattern": "area_fill",
+      "roles": [
+        {
+          "id": "base-block",
+          "name": "Base blocks",
+          "emphasis": "base",
+          "fill": {
+            "anyForm": [
+              "forb",
+              "shrub"
+            ],
+            "flowering": true,
+            "maxHeightM": 1.5
+          },
+          "basis": "p. 34 role name; 'base' read here as the flowering plants that hold most of the ground",
+          "required": true
+        },
+        {
+          "id": "emergent",
+          "name": "Emergents",
+          "emphasis": "companion",
+          "fill": {
+            "anyForm": [
+              "forb",
+              "grass"
+            ],
+            "tallerThanRole": "base-block"
+          },
+          "basis": "p. 34 role name",
+          "required": false
+        },
+        {
+          "id": "ephemeral",
+          "name": "Ephemerals",
+          "emphasis": "accent",
+          "fill": {
+            "anyForm": [
+              "bulb"
+            ]
+          },
+          "basis": "p. 34 role name; read here as bulbs",
+          "required": false
+        },
+        {
+          "id": "filler",
+          "name": "Dynamic fillers",
+          "emphasis": "accent",
+          "fill": {
+            "needs": "lifespan or self-seeding behaviour as a structured claim"
+          },
+          "basis": "p. 34 role name",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "struct:under-trees",
+      "name": "Under trees",
+      "source": {
+        "id": "course-gpas-2024",
+        "locator": "p. 34; p. 32 for winter-green and clonal spreading groundcovers"
+      },
+      "pattern": "area_fill",
+      "allRoles": {
+        "lightAny": [
+          "part_shade",
+          "filtered_shade",
+          "deep_shade"
+        ],
+        "maxHeightM": 2.0
+      },
+      "allRolesBasis": "a mix under trees is read here as plants recorded for shade or part shade and below 2 m; this project's reading of the structure's name",
+      "roles": [
+        {
+          "id": "clumping",
+          "name": "Clumping species",
+          "emphasis": "base",
+          "fill": {
+            "anyForm": [
+              "fern",
+              "grass",
+              "sedge",
+              "forb"
+            ],
+            "notSpreading": true
+          },
+          "basis": "p. 34 role name",
+          "required": false
+        },
+        {
+          "id": "clonal",
+          "name": "Clonal spreading species",
+          "emphasis": "base",
+          "fill": {
+            "spreading": true
+          },
+          "basis": "p. 34 role name",
+          "required": false
+        },
+        {
+          "id": "winter",
+          "name": "Winter present species",
+          "emphasis": "companion",
+          "fill": {
+            "evergreen": true
+          },
+          "basis": "p. 34 role name; read here as evergreen foliage",
+          "required": false
+        },
+        {
+          "id": "color",
+          "name": "Color theme plants",
+          "emphasis": "accent",
+          "fill": {
+            "flowering": true
+          },
+          "basis": "p. 34 role name",
+          "required": false
+        },
+        {
+          "id": "ephemeral",
+          "name": "Ephemerals",
+          "emphasis": "accent",
+          "fill": {
+            "anyForm": [
+              "bulb"
+            ]
+          },
+          "basis": "p. 34 role name; read here as bulbs",
+          "required": false
+        }
+      ],
+      "context": [
+        {
+          "field": "underCrown",
+          "value": "under",
+          "label": "under a recorded tree crown"
+        }
+      ],
+      "contextBasis": "the structure is named for a place, so it is tested against the place: the scope must hold area under a recorded tree crown (Phase 02 underCrownOf). R1, finding A3.",
+      "requiredAnyOf": [
+        [
+          "clumping",
+          "clonal"
+        ]
+      ],
+      "requiredNote": "the prototype needs at least one of the two ground-holding roles (clumping, clonal spreading); neither alone is required"
+    },
+    {
+      "id": "struct:single-species-row",
+      "name": "Single-species row",
+      "source": {
+        "id": "landkit-docs",
+        "locator": "Layout Plant Row: a curve, radii and spacing"
+      },
+      "pattern": "row",
+      "note": "Not one of the deck's four examples. A row of one species has no functional layers; it is here so that the engine is not a matrix machine.",
+      "roles": [
+        {
+          "id": "row",
+          "name": "Row plant",
+          "emphasis": "base",
+          "fill": {
+            "anyForm": [
+              "tree",
+              "shrub",
+              "grass",
+              "sedge",
+              "forb",
+              "fern",
+              "bulb"
+            ]
+          },
+          "single": true,
+          "basis": "one species repeated along a line; any recorded growth form (R1, finding A6: sedge and bulb were missing from this list by oversight)",
+          "required": true
+        }
+      ],
+      "spatialInput": "line"
+    }
+  ]
+}

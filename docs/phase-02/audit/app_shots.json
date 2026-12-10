@@ -1,0 +1,271 @@
+{
+ "runner": "headless Chrome over CDP, ANGLE Metal, 1440 x 900, device scale 1",
+ "taken": "2026-11-29 12:58:11",
+ "shots": [
+  {
+   "file": "app-S4S5-conditions-data-1.0.png",
+   "seam": "S4S5",
+   "step": "conditions",
+   "data": "1.0.0",
+   "plantableM2": 1827.099,
+   "cells": 2010,
+   "beds": [],
+   "overlayClosed": []
+  },
+  {
+   "file": "app-S4S5-beds-data-1.0.png",
+   "seam": "S4S5",
+   "step": "beds",
+   "data": "1.0.0",
+   "plantableM2": 1827.099,
+   "cells": 2010,
+   "beds": [
+    [
+     "bed.001",
+     136.327,
+     [
+      "cp.mm.05"
+     ]
+    ],
+    [
+     "bed.002",
+     296.9164,
+     [
+      "cp.mm.06"
+     ]
+    ]
+   ],
+   "overlayClosed": [
+    true,
+    true
+   ]
+  },
+  {
+   "file": "app-S4S5-overlay-data-1.0.png",
+   "seam": "S4S5",
+   "step": "overlay",
+   "data": "1.0.0",
+   "plantableM2": 1827.099,
+   "cells": 2010,
+   "beds": [
+    [
+     "bed.001",
+     136.327,
+     [
+      "cp.mm.05"
+     ]
+    ],
+    [
+     "bed.002",
+     296.9164,
+     [
+      "cp.mm.06"
+     ]
+    ]
+   ],
+   "overlayClosed": [
+    true,
+    true
+   ]
+  },
+  {
+   "file": "app-S3S4-conditions-data-1.0.png",
+   "seam": "S3S4",
+   "step": "conditions",
+   "data": "1.0.0",
+   "plantableM2": 1827.099,
+   "cells": 2010,
+   "beds": [],
+   "overlayClosed": []
+  },
+  {
+   "file": "app-S3S4-beds-data-1.0.png",
+   "seam": "S3S4",
+   "step": "beds",
+   "data": "1.0.0",
+   "plantableM2": 1827.099,
+   "cells": 2010,
+   "beds": [
+    [
+     "bed.001",
+     309.9868,
+     [
+      "cp.mm.03a"
+     ]
+    ],
+    [
+     "bed.002",
+     214.2605,
+     [
+      "cp.mm.03b"
+     ]
+    ]
+   ],
+   "overlayClosed": [
+    true,
+    true
+   ]
+  },
+  {
+   "file": "app-S3S4-overlay-data-1.0.png",
+   "seam": "S3S4",
+   "step": "overlay",
+   "data": "1.0.0",
+   "plantableM2": 1827.099,
+   "cells": 2010,
+   "beds": [
+    [
+     "bed.001",
+     309.9868,
+     [
+      "cp.mm.03a"
+     ]
+    ],
+    [
+     "bed.002",
+     214.2605,
+     [
+      "cp.mm.03b"
+     ]
+    ]
+   ],
+   "overlayClosed": [
+    true,
+    true
+   ]
+  },
+  {
+   "file": "app-S4S5-conditions-data-1.1.png",
+   "seam": "S4S5",
+   "step": "conditions",
+   "data": "1.1.0",
+   "plantableM2": 1870.857,
+   "cells": 2054,
+   "beds": [],
+   "overlayClosed": []
+  },
+  {
+   "file": "app-S4S5-beds-data-1.1.png",
+   "seam": "S4S5",
+   "step": "beds",
+   "data": "1.1.0",
+   "plantableM2": 1870.857,
+   "cells": 2054,
+   "beds": [
+    [
+     "bed.001",
+     154.9174,
+     [
+      "cp.mm.05"
+     ]
+    ],
+    [
+     "bed.002",
+     315.124,
+     [
+      "cp.mm.06"
+     ]
+    ]
+   ],
+   "overlayClosed": [
+    true,
+    true
+   ]
+  },
+  {
+   "file": "app-S4S5-overlay-data-1.1.png",
+   "seam": "S4S5",
+   "step": "overlay",
+   "data": "1.1.0",
+   "plantableM2": 1870.857,
+   "cells": 2054,
+   "beds": [
+    [
+     "bed.001",
+     154.9174,
+     [
+      "cp.mm.05"
+     ]
+    ],
+    [
+     "bed.002",
+     315.124,
+     [
+      "cp.mm.06"
+     ]
+    ]
+   ],
+   "overlayClosed": [
+    true,
+    true
+   ]
+  },
+  {
+   "file": "app-S3S4-conditions-data-1.1.png",
+   "seam": "S3S4",
+   "step": "conditions",
+   "data": "1.1.0",
+   "plantableM2": 1870.857,
+   "cells": 2054,
+   "beds": [],
+   "overlayClosed": []
+  },
+  {
+   "file": "app-S3S4-beds-data-1.1.png",
+   "seam": "S3S4",
+   "step": "beds",
+   "data": "1.1.0",
+   "plantableM2": 1870.857,
+   "cells": 2054,
+   "beds": [
+    [
+     "bed.001",
+     313.4685,
+     [
+      "cp.mm.03a"
+     ]
+    ],
+    [
+     "bed.002",
+     217.7389,
+     [
+      "cp.mm.03b"
+     ]
+    ]
+   ],
+   "overlayClosed": [
+    true,
+    true
+   ]
+  },
+  {
+   "file": "app-S3S4-overlay-data-1.1.png",
+   "seam": "S3S4",
+   "step": "overlay",
+   "data": "1.1.0",
+   "plantableM2": 1870.857,
+   "cells": 2054,
+   "beds": [
+    [
+     "bed.001",
+     313.4685,
+     [
+      "cp.mm.03a"
+     ]
+    ],
+    [
+     "bed.002",
+     217.7389,
+     [
+      "cp.mm.03b"
+     ]
+    ]
+   ],
+   "overlayClosed": [
+    true,
+    true
+   ]
+  }
+ ],
+ "consoleErrors": []
+}

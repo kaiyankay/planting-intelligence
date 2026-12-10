@@ -1,0 +1,29 @@
+private-inputs/
+.venv/
+__pycache__/
+.DS_Store
+*.log
+tools/.cache/
+.claude/settings.local.json
+# local secrets: .env, .env.local, .env.production, .env.backup ... are never tracked, at any depth
+.env*
+*.env
+# the one exception: the example file, which holds no secret
+!.env.example
+
+# Phase 03.1 R1: knowledge whose licence is not settled stays local (see docs/phase-03-1/r1/DATA_LICENSING.md)
+data/knowledge/private/
+
+# Phase 03.2: local QA output (pictures and run records can show values of the private knowledge layers)
+docs/phase-03-2/qa-local/
+
+# Phase 04: pictures of the acceptance run (the public-release check accepts no picture it cannot read)
+docs/phase-04/qa-local/
+
+# Local AI backend: the usage ledger and the audit trace (tools/ai_backend/ledger.py, trace.py). Never tracked, never served.
+.ai-usage/
+
+# Final AI Integration: pictures of the offline acceptance run
+docs/final-ai/qa-local/
+dist/
+node_modules/

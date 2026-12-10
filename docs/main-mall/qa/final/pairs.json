@@ -1,0 +1,225 @@
+{
+ "viewport": [
+  1440,
+  900
+ ],
+ "sheet": "before (left) and after (right), each 1200 px wide",
+ "dataVersions": {
+  "before": [
+   "{\"g\": \"3f2da5c947636b55\", \"s\": \"b253bc0c5f3af340\", \"t\": \"3702ed8c22c27abe\"}"
+  ],
+  "after": [
+   "{\"g\": \"3f2da5c947636b55\", \"s\": \"b253bc0c5f3af340\", \"t\": \"3702ed8c22c27abe\"}"
+  ]
+ },
+ "sameDataBeforeAndAfter": true,
+ "taken": {
+  "before": "2026-11-28 22:40:15",
+  "after": "2026-11-28 23:00:15"
+ },
+ "pairs": [
+  {
+   "name": "plan",
+   "query": "view=plan",
+   "note": "Plan, default orientation",
+   "before": true,
+   "file": "plan.png"
+  },
+  {
+   "name": "axo",
+   "query": "",
+   "note": "Axo, default",
+   "before": true,
+   "file": "axo.png"
+  },
+  {
+   "name": "axo-selected",
+   "query": "sel=section.4",
+   "note": "Axo, Section 4 selected",
+   "before": true,
+   "file": "axo-selected.png"
+  },
+  {
+   "name": "elevation",
+   "query": "view=plan&env=elevation:0.85",
+   "note": "Elevation with the site",
+   "before": true,
+   "file": "elevation.png"
+  },
+  {
+   "name": "slope",
+   "query": "view=plan&env=slope:0.85",
+   "note": "Slope with the site",
+   "before": true,
+   "file": "slope.png"
+  },
+  {
+   "name": "sun",
+   "query": "view=plan&env=sunExposure:0.85&day=summer-solstice&variant=seasonal",
+   "note": "Sun exposure, 21 June, seasonal canopy",
+   "before": true,
+   "file": "sun.png"
+  },
+  {
+   "name": "sun-winter",
+   "query": "view=plan&env=sunExposure:0.85&day=winter-solstice&variant=seasonal",
+   "note": "Sun exposure, 21 December",
+   "before": true,
+   "file": "sun-winter.png"
+  },
+  {
+   "name": "prox-path",
+   "query": "view=plan&env=proximity:0.85&target=path",
+   "note": "Distance to paths",
+   "before": true,
+   "file": "prox-path.png"
+  },
+  {
+   "name": "prox-building",
+   "query": "view=plan&env=proximity:0.85&target=building",
+   "note": "Distance to buildings",
+   "before": true,
+   "file": "prox-building.png"
+  },
+  {
+   "name": "prox-treeCrown",
+   "query": "view=plan&env=proximity:0.85&target=treeCrown",
+   "note": "Distance to tree crowns",
+   "before": true,
+   "file": "prox-treeCrown.png"
+  },
+  {
+   "name": "prox-treeTrunk",
+   "query": "view=plan&env=proximity:0.85&target=treeTrunk",
+   "note": "Distance to tree trunks",
+   "before": true,
+   "file": "prox-treeTrunk.png"
+  },
+  {
+   "name": "prox-fixed",
+   "query": "view=plan&env=proximity:0.85&target=fixed",
+   "note": "Distance to fixed elements",
+   "before": true,
+   "file": "prox-fixed.png"
+  },
+  {
+   "name": "prox-water",
+   "query": "view=plan&env=proximity:0.85&target=water",
+   "note": "Distance to water features",
+   "before": false,
+   "file": "prox-water.png"
+  },
+  {
+   "name": "soil-moisture",
+   "query": "view=plan&env=soilMoisture:1",
+   "note": "Soil moisture: unknown",
+   "before": true,
+   "file": "soil-moisture.png"
+  },
+  {
+   "name": "soil-ph",
+   "query": "view=plan&env=soilPH:1",
+   "note": "Soil pH: unknown",
+   "before": true,
+   "file": "soil-ph.png"
+  },
+  {
+   "name": "soil-characteristics",
+   "query": "view=plan&env=soilCharacteristics:1",
+   "note": "Soil characteristics: unknown",
+   "before": true,
+   "file": "soil-characteristics.png"
+  },
+  {
+   "name": "alone-elevation",
+   "query": "view=plan&base=&env=elevation:0.85",
+   "note": "Elevation, data only",
+   "before": true,
+   "file": "alone-elevation.png"
+  },
+  {
+   "name": "alone-slope",
+   "query": "view=plan&base=&env=slope:0.85",
+   "note": "Slope, data only",
+   "before": true,
+   "file": "alone-slope.png"
+  },
+  {
+   "name": "alone-sun",
+   "query": "view=plan&base=&env=sunExposure:0.85&day=summer-solstice&variant=seasonal",
+   "note": "Sun exposure, data only",
+   "before": true,
+   "file": "alone-sun.png"
+  },
+  {
+   "name": "alone-prox-path",
+   "query": "view=plan&base=&env=proximity:0.85&target=path",
+   "note": "Distance to paths, data only",
+   "before": true,
+   "file": "alone-prox-path.png"
+  },
+  {
+   "name": "scope-site",
+   "query": "view=plan&env=slope:0.85&scope=site&sel=section.4",
+   "note": "Analysis scope: entire site",
+   "before": true,
+   "file": "scope-site.png"
+  },
+  {
+   "name": "scope-plantable",
+   "query": "view=plan&env=slope:0.85&scope=plantable&sel=section.4",
+   "note": "Analysis scope: plantable areas",
+   "before": false,
+   "file": "scope-plantable.png"
+  },
+  {
+   "name": "scope-selected",
+   "query": "view=plan&env=slope:0.85&scope=selected&sel=section.4",
+   "note": "Analysis scope: selected area",
+   "before": false,
+   "file": "scope-selected.png"
+  },
+  {
+   "name": "scope-selected-empty",
+   "query": "view=plan&env=slope:0.85&scope=selected",
+   "note": "Analysis scope: selected, nothing selected",
+   "before": false,
+   "file": "scope-selected-empty.png"
+  },
+  {
+   "name": "multi",
+   "query": "view=plan&env=elevation:0.85,sunExposure:0.85&day=summer-solstice&variant=seasonal",
+   "note": "Two layers at once",
+   "before": true,
+   "file": "multi.png"
+  },
+  {
+   "name": "axo-sun",
+   "query": "env=sunExposure:0.85&day=summer-solstice&variant=seasonal",
+   "note": "Sun exposure in the axonometric view",
+   "before": true,
+   "file": "axo-sun.png"
+  },
+  {
+   "name": "axo-elevation",
+   "query": "env=elevation:0.85",
+   "note": "Elevation in the axonometric view",
+   "before": true,
+   "file": "axo-elevation.png"
+  },
+  {
+   "name": "plan-north-up",
+   "query": "view=plan&north=up",
+   "note": "Plan, grid north up",
+   "before": true,
+   "file": "plan-north-up.png"
+  },
+  {
+   "name": "layers-open",
+   "query": "view=plan&env=slope:0.85&layers=1",
+   "note": "Layers panel open",
+   "before": true,
+   "file": "layers-open.png"
+  }
+ ]
+}

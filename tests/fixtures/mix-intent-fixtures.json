@@ -1,0 +1,65 @@
+{
+  "format": "planting-intelligence/intent-fixtures",
+  "label": "TEST FIXTURES · interpretations written by hand · NOT AI and not model output",
+  "note": "Each entry pairs an utterance with the structured interpretation a person wrote for it, to exercise the engine offline. The utterances are paraphrases of the kinds of things survey respondents said they look for; none is a respondent's sentence. A fixture is looked up by its exact text: nothing here understands language, and an utterance that is not listed stays uninterpreted.",
+  "fixtures": [
+    {
+      "id": "F1-grasses", "paraphraseOf": "survey themes: naturalistic planting, grasses, long season, winter presence",
+      "text": "I'd like naturalistic grasses, something that flowers for a long time, and structure that still stands in winter.",
+      "interpretation": { "requests": [
+        { "text": "naturalistic grasses", "kind": "prefer", "facet": "style / form", "query": { "forms": ["grass", "sedge"] } },
+        { "text": "flowers for a long time", "kind": "prefer", "facet": "season", "query": { "flowering": { "minMonths": 3, "display": "flower" } } },
+        { "text": "structure that still stands in winter", "kind": "prefer", "facet": "season", "query": { "traits": [{ "fact": "winterPresence" }] } }
+      ] }
+    },
+    {
+      "id": "F2-pollinators", "paraphraseOf": "survey themes: ecological value, pollinators, naturalistic look, restrained colour",
+      "text": "Good for pollinators, naturalistic, and calm colours please.",
+      "interpretation": { "requests": [
+        { "text": "good for pollinators", "kind": "prefer", "facet": "function", "query": { "traits": [{ "fact": "ecology", "anyOf": ["pollinator"] }] } },
+        { "text": "naturalistic", "kind": "open", "facet": "style" },
+        { "text": "calm colours", "kind": "prefer", "facet": "colour", "query": { "colors": { "anyOf": ["white", "purple", "lavender", "blue", "pink"], "avoid": ["red", "orange", "yellow"] } } }
+      ], "note": "'naturalistic' is left open on purpose: the author of this fixture saw no checkable reading of it. 'calm colours' as written here is the fixture author's reading, not a definition." }
+    },
+    {
+      "id": "F3-tree-line", "paraphraseOf": "survey themes: trees named most often; a formal line along a path",
+      "text": "A line of trees along the path.",
+      "interpretation": { "requests": [
+        { "text": "a line of trees", "kind": "require", "facet": "form / pattern", "query": { "forms": ["tree"] }, "compose": { "pattern": "row" } }
+      ] }
+    },
+    {
+      "id": "F4-shade", "paraphraseOf": "survey themes: native understorey, evergreen ground layer under trees",
+      "text": "A shade mix under the trees that stays green in winter.",
+      "interpretation": { "requests": [
+        { "text": "a shade mix under the trees", "kind": "prefer", "facet": "place", "query": { "traits": [{ "fact": "light", "anyOf": ["shade"] }] }, "compose": { "structure": "struct:under-trees" } },
+        { "text": "stays green in winter", "kind": "prefer", "facet": "season", "query": { "traits": [{ "fact": "evergreen", "equals": true }] } }
+      ] }
+    },
+    {
+      "id": "F5-names", "paraphraseOf": "a user who names plants: include one, leave one out",
+      "text": "Use salal, and no yarrow.",
+      "interpretation": { "requests": [
+        { "text": "use salal", "kind": "require", "facet": "plant", "query": { "plants": [{ "name": "Salal" }] } },
+        { "text": "no yarrow", "kind": "exclude", "facet": "plant", "query": { "plants": [{ "name": "Yarrow" }] } }
+      ] }
+    },
+    {
+      "id": "F6-own-structure", "paraphraseOf": "a user who proposes their own layering, not one of the deck's four",
+      "text": "Two layers only: a low evergreen carpet and tall flowering accents.",
+      "interpretation": { "requests": [
+        { "text": "a low evergreen carpet and tall flowering accents", "kind": "prefer", "facet": "structure", "compose": { "structure": { "name": "Carpet and accents", "pattern": "area_fill", "roles": [
+          { "id": "carpet", "name": "Evergreen carpet", "emphasis": "base", "fill": { "evergreen": true, "maxHeightM": 0.7 } },
+          { "id": "accent", "name": "Tall flowering accents", "emphasis": "accent", "fill": { "flowering": true, "minHeightM": 0.7 } } ] } } }
+      ] }
+    },
+    {
+      "id": "F7-not-held", "paraphraseOf": "a request the knowledge base cannot answer",
+      "text": "Spring bulbs and nitrogen fixers.",
+      "interpretation": { "requests": [
+        { "text": "spring bulbs", "kind": "require", "facet": "form", "query": { "forms": ["bulb"] } },
+        { "text": "nitrogen fixers", "kind": "prefer", "facet": "function", "query": { "traits": [{ "fact": "ecology", "anyOf": ["nitrogen_fixer"] }] } }
+      ] }
+    }
+  ]
+}

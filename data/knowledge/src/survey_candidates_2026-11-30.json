@@ -1,0 +1,551 @@
+{
+ "format": "planting-intelligence/survey-candidates",
+ "version": "1.0.0",
+ "export": "2026-11-30 (UTC)",
+ "responses": 16,
+ "candidateKeys": 54,
+ "mentions": 58,
+ "note": "Names as typed by anonymous respondents, with counts only. Not reviewed botanically, not co-planting evidence, not anyone's stored preference. Reasons, notes, response ids and dates stay in the private export.",
+ "candidates": [
+  {
+   "key": "acer circinatum",
+   "slug": "acer-circinatum",
+   "displayName": "Acer circinatum",
+   "mentions": 1,
+   "roles": {
+    "tree": 1
+   },
+   "reviewStatus": "candidate"
+  },
+  {
+   "key": "acer palmatum",
+   "slug": "acer-palmatum",
+   "displayName": "acer palmatum",
+   "mentions": 1,
+   "roles": {
+    "tree": 1
+   },
+   "reviewStatus": "candidate"
+  },
+  {
+   "key": "achillea millefolium",
+   "slug": "achillea-millefolium",
+   "displayName": "Achillea millefolium",
+   "mentions": 1,
+   "roles": {
+    "groundcover": 1
+   },
+   "reviewStatus": "candidate"
+  },
+  {
+   "key": "amelanchier alnifolia 'autumn brilliance",
+   "slug": "amelanchier-alnifolia-autumn-brilliance",
+   "displayName": "Amelanchier alnifolia 'Autumn Brilliance'",
+   "mentions": 1,
+   "roles": {
+    "tree": 1
+   },
+   "reviewStatus": "candidate"
+  },
+  {
+   "key": "arbitus menzesii",
+   "slug": "arbitus-menzesii",
+   "displayName": "Arbitus menzesii",
+   "mentions": 1,
+   "roles": {
+    "tree": 1
+   },
+   "reviewStatus": "candidate"
+  },
+  {
+   "key": "aster subspicata",
+   "slug": "aster-subspicata",
+   "displayName": "Aster subspicata",
+   "mentions": 1,
+   "roles": {
+    "perennial_grass": 1
+   },
+   "reviewStatus": "candidate"
+  },
+  {
+   "key": "calimagrastis spp",
+   "slug": "calimagrastis-spp",
+   "displayName": "Calimagrastis spp.",
+   "mentions": 1,
+   "roles": {
+    "perennial_grass": 1
+   },
+   "reviewStatus": "candidate"
+  },
+  {
+   "key": "campanula rotundifolia",
+   "slug": "campanula-rotundifolia",
+   "displayName": "Campanula rotundifolia",
+   "mentions": 1,
+   "roles": {
+    "perennial_grass": 1
+   },
+   "reviewStatus": "candidate"
+  },
+  {
+   "key": "catgrass",
+   "slug": "catgrass",
+   "displayName": "Catgrass",
+   "mentions": 1,
+   "roles": {
+    "perennial_grass": 1
+   },
+   "reviewStatus": "candidate"
+  },
+  {
+   "key": "cercidiphyllum japonicum",
+   "slug": "cercidiphyllum-japonicum",
+   "displayName": "Cercidiphyllum japonicum",
+   "mentions": 1,
+   "roles": {
+    "tree": 1
+   },
+   "reviewStatus": "candidate"
+  },
+  {
+   "key": "cherry blossom",
+   "slug": "cherry-blossom",
+   "displayName": "Cherry blossom",
+   "mentions": 1,
+   "roles": {
+    "tree": 1
+   },
+   "reviewStatus": "candidate"
+  },
+  {
+   "key": "cornus sericea",
+   "slug": "cornus-sericea",
+   "displayName": "Cornus sericea",
+   "mentions": 1,
+   "roles": {
+    "shrub": 1
+   },
+   "reviewStatus": "candidate"
+  },
+  {
+   "key": "cyclamen",
+   "slug": "cyclamen",
+   "displayName": "Cyclamen",
+   "mentions": 1,
+   "roles": {
+    "perennial_grass": 1
+   },
+   "reviewStatus": "candidate"
+  },
+  {
+   "key": "deer fern",
+   "slug": "deer-fern",
+   "displayName": "Deer fern",
+   "mentions": 1,
+   "roles": {
+    "perennial_grass": 1
+   },
+   "reviewStatus": "candidate"
+  },
+  {
+   "key": "douglas fir",
+   "slug": "douglas-fir",
+   "displayName": "Douglas fir",
+   "mentions": 1,
+   "roles": {
+    "tree": 1
+   },
+   "reviewStatus": "candidate"
+  },
+  {
+   "key": "dryopteris fern",
+   "slug": "dryopteris-fern",
+   "displayName": "Dryopteris Fern",
+   "mentions": 1,
+   "roles": {
+    "groundcover": 1
+   },
+   "reviewStatus": "candidate"
+  },
+  {
+   "key": "eriophyllum lanatum",
+   "slug": "eriophyllum-lanatum",
+   "displayName": "Eriophyllum lanatum",
+   "mentions": 1,
+   "roles": {
+    "perennial_grass": 1
+   },
+   "reviewStatus": "candidate"
+  },
+  {
+   "key": "fuchsia magellanica",
+   "slug": "fuchsia-magellanica",
+   "displayName": "Fuchsia magellanica",
+   "mentions": 1,
+   "roles": {
+    "shrub": 1
+   },
+   "reviewStatus": "candidate"
+  },
+  {
+   "key": "gaillardia aristata",
+   "slug": "gaillardia-aristata",
+   "displayName": "Gaillardia aristata",
+   "mentions": 1,
+   "roles": {
+    "perennial_grass": 1
+   },
+   "reviewStatus": "candidate"
+  },
+  {
+   "key": "gaultheria shallon",
+   "slug": "gaultheria-shallon",
+   "displayName": "Gaultheria shallon",
+   "mentions": 1,
+   "roles": {
+    "shrub": 1
+   },
+   "reviewStatus": "candidate"
+  },
+  {
+   "key": "ginko biloba",
+   "slug": "ginko-biloba",
+   "displayName": "Ginko biloba",
+   "mentions": 1,
+   "roles": {
+    "tree": 1
+   },
+   "reviewStatus": "candidate"
+  },
+  {
+   "key": "hardy geranium",
+   "slug": "hardy-geranium",
+   "displayName": "Hardy geranium",
+   "mentions": 1,
+   "roles": {
+    "perennial_grass": 1
+   },
+   "reviewStatus": "candidate"
+  },
+  {
+   "key": "helleborus",
+   "slug": "helleborus",
+   "displayName": "Helleborus",
+   "mentions": 1,
+   "roles": {
+    "perennial_grass": 1
+   },
+   "reviewStatus": "candidate"
+  },
+  {
+   "key": "honey locust tree",
+   "slug": "honey-locust-tree",
+   "displayName": "Honey locust tree",
+   "mentions": 1,
+   "roles": {
+    "tree": 1
+   },
+   "reviewStatus": "candidate"
+  },
+  {
+   "key": "japanese maple",
+   "slug": "japanese-maple",
+   "displayName": "Japanese maple",
+   "mentions": 2,
+   "roles": {
+    "tree": 2
+   },
+   "reviewStatus": "candidate"
+  },
+  {
+   "key": "katsura",
+   "slug": "katsura",
+   "displayName": "Katsura",
+   "mentions": 2,
+   "roles": {
+    "tree": 2
+   },
+   "reviewStatus": "candidate"
+  },
+  {
+   "key": "kinnikinnick",
+   "slug": "kinnikinnick",
+   "displayName": "Kinnikinnick",
+   "mentions": 1,
+   "roles": {
+    "groundcover": 1
+   },
+   "reviewStatus": "candidate"
+  },
+  {
+   "key": "kinnikinnicks",
+   "slug": "kinnikinnicks",
+   "displayName": "Kinnikinnicks",
+   "mentions": 1,
+   "roles": {
+    "groundcover": 1
+   },
+   "reviewStatus": "candidate"
+  },
+  {
+   "key": "lavandula angustifolia hidcote",
+   "slug": "lavandula-angustifolia-hidcote",
+   "displayName": "lavandula angustifolia hidcote",
+   "mentions": 1,
+   "roles": {
+    "perennial_grass": 1
+   },
+   "reviewStatus": "candidate"
+  },
+  {
+   "key": "malus fusca",
+   "slug": "malus-fusca",
+   "displayName": "Malus fusca",
+   "mentions": 1,
+   "roles": {
+    "tree": 1
+   },
+   "reviewStatus": "candidate"
+  },
+  {
+   "key": "metasequoia glyptostroibodes",
+   "slug": "metasequoia-glyptostroibodes",
+   "displayName": "Metasequoia glyptostroibodes",
+   "mentions": 1,
+   "roles": {
+    "tree": 1
+   },
+   "reviewStatus": "candidate"
+  },
+  {
+   "key": "miscanthus sinensis 'gracillimus",
+   "slug": "miscanthus-sinensis-gracillimus",
+   "displayName": "Miscanthus sinensis 'Gracillimus'",
+   "mentions": 1,
+   "roles": {
+    "perennial_grass": 1
+   },
+   "reviewStatus": "candidate"
+  },
+  {
+   "key": "mountain ash",
+   "slug": "mountain-ash",
+   "displayName": "Mountain ash",
+   "mentions": 1,
+   "roles": {
+    "tree": 1
+   },
+   "reviewStatus": "candidate"
+  },
+  {
+   "key": "nootka rose",
+   "slug": "nootka-rose",
+   "displayName": "Nootka rose",
+   "mentions": 1,
+   "roles": {
+    "shrub": 1
+   },
+   "reviewStatus": "candidate"
+  },
+  {
+   "key": "pacific dogwood",
+   "slug": "pacific-dogwood",
+   "displayName": "Pacific dogwood",
+   "mentions": 2,
+   "roles": {
+    "tree": 2
+   },
+   "reviewStatus": "candidate"
+  },
+  {
+   "key": "parrotia persica",
+   "slug": "parrotia-persica",
+   "displayName": "parrotia persica",
+   "mentions": 1,
+   "roles": {
+    "tree": 1
+   },
+   "reviewStatus": "candidate"
+  },
+  {
+   "key": "polystichum munitum",
+   "slug": "polystichum-munitum",
+   "displayName": "Polystichum munitum",
+   "mentions": 1,
+   "roles": {
+    "perennial_grass": 1
+   },
+   "reviewStatus": "candidate"
+  },
+  {
+   "key": "quercus garyanna",
+   "slug": "quercus-garyanna",
+   "displayName": "Quercus garyanna",
+   "mentions": 1,
+   "roles": {
+    "tree": 1
+   },
+   "reviewStatus": "candidate"
+  },
+  {
+   "key": "ribes sanguinem",
+   "slug": "ribes-sanguinem",
+   "displayName": "Ribes sanguinem",
+   "mentions": 1,
+   "roles": {
+    "shrub": 1
+   },
+   "reviewStatus": "candidate"
+  },
+  {
+   "key": "ribes sanguineum",
+   "slug": "ribes-sanguineum",
+   "displayName": "Ribes sanguineum",
+   "mentions": 1,
+   "roles": {
+    "shrub": 1
+   },
+   "reviewStatus": "candidate"
+  },
+  {
+   "key": "salal",
+   "slug": "salal",
+   "displayName": "Salal",
+   "mentions": 1,
+   "roles": {
+    "shrub": 1
+   },
+   "reviewStatus": "candidate"
+  },
+  {
+   "key": "salmon berry",
+   "slug": "salmon-berry",
+   "displayName": "Salmon berry",
+   "mentions": 1,
+   "roles": {
+    "shrub": 1
+   },
+   "reviewStatus": "candidate"
+  },
+  {
+   "key": "sedum autumn joy",
+   "slug": "sedum-autumn-joy",
+   "displayName": "sedum autumn joy",
+   "mentions": 1,
+   "roles": {
+    "perennial_grass": 1
+   },
+   "reviewStatus": "candidate"
+  },
+  {
+   "key": "stewart's pseudocamelia",
+   "slug": "stewart-s-pseudocamelia",
+   "displayName": "Stewart’s pseudocamelia",
+   "mentions": 1,
+   "roles": {
+    "tree": 1
+   },
+   "reviewStatus": "candidate"
+  },
+  {
+   "key": "stewartia pseudocamellia",
+   "slug": "stewartia-pseudocamellia",
+   "displayName": "Stewartia pseudocamellia",
+   "mentions": 1,
+   "roles": {
+    "tree": 1
+   },
+   "reviewStatus": "candidate"
+  },
+  {
+   "key": "strawberry",
+   "slug": "strawberry",
+   "displayName": "Strawberry",
+   "mentions": 1,
+   "roles": {
+    "groundcover": 1
+   },
+   "reviewStatus": "candidate"
+  },
+  {
+   "key": "sword fern",
+   "slug": "sword-fern",
+   "displayName": "Sword fern",
+   "mentions": 1,
+   "roles": {
+    "groundcover": 1
+   },
+   "reviewStatus": "candidate"
+  },
+  {
+   "key": "taxus canadensis",
+   "slug": "taxus-canadensis",
+   "displayName": "taxus canadensis",
+   "mentions": 1,
+   "roles": {
+    "shrub": 1
+   },
+   "reviewStatus": "candidate"
+  },
+  {
+   "key": "拉布拉多tee",
+   "slug": "tee",
+   "displayName": "拉布拉多tee",
+   "mentions": 1,
+   "roles": {
+    "shrub": 1
+   },
+   "reviewStatus": "candidate"
+  },
+  {
+   "key": "trifolium repens",
+   "slug": "trifolium-repens",
+   "displayName": "Trifolium repens",
+   "mentions": 1,
+   "roles": {
+    "groundcover": 1
+   },
+   "reviewStatus": "candidate"
+  },
+  {
+   "key": "typha latifolia",
+   "slug": "typha-latifolia",
+   "displayName": "Typha latifolia",
+   "mentions": 1,
+   "roles": {
+    "perennial_grass": 1
+   },
+   "reviewStatus": "candidate"
+  },
+  {
+   "key": "vaccinium ovatum",
+   "slug": "vaccinium-ovatum",
+   "displayName": "Vaccinium ovatum",
+   "mentions": 2,
+   "roles": {
+    "shrub": 2
+   },
+   "reviewStatus": "candidate"
+  },
+  {
+   "key": "western sword fern",
+   "slug": "western-sword-fern",
+   "displayName": "Western Sword Fern",
+   "mentions": 1,
+   "roles": {
+    "shrub": 1
+   },
+   "reviewStatus": "candidate"
+  },
+  {
+   "key": "yarrow",
+   "slug": "yarrow",
+   "displayName": "Yarrow",
+   "mentions": 1,
+   "roles": {
+    "groundcover": 1
+   },
+   "reviewStatus": "candidate"
+  }
+ ]
+}

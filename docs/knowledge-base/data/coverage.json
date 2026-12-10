@@ -1,0 +1,295 @@
+{
+ "all": [
+  {
+   "attrs": {
+    "Total plants": 287,
+    "Scientific identity": 274,
+    "Common name": 10,
+    "Family": 10,
+    "Growth form": 242,
+    "Mature height": 70,
+    "Mature height (sources agree)": 66,
+    "Mature spread": 10,
+    "Mature spread (sources agree)": 8,
+    "Light": 10,
+    "Moisture": 10,
+    "Soil / Drainage": 10,
+    "pH": 7,
+    "Flowering period (months or seasons)": 67,
+    "Flowering period (months)": 9,
+    "Flower colour": 9,
+    "Evergreen / Deciduous": 70,
+    "Growth habit": 68,
+    "Hardiness zone (USDA)": 10,
+    "Regional evidence (any)": 45,
+    "Regional evidence (supports)": 10,
+    "Landscape use": 10,
+    "Source-linked claims (plants with \u22651)": 131,
+    "Pollinator records (Robertson)": 38,
+    "Plant relations on record": 10,
+    "Plant community records (recipe member)": 217
+   },
+   "coreComplete": 10,
+   "coreMissing": {
+    "identity": 13,
+    "form": 45,
+    "height": 217,
+    "spread": 277,
+    "light": 277,
+    "moisture": 277,
+    "season": 219,
+    "traceable": 277,
+    "regional": 242
+   },
+   "missingSizeOrEnv": 277,
+   "byForm": {
+    "tree": 9,
+    "forb": 127,
+    "unknown": 45,
+    "shrub": 32,
+    "fern": 2,
+    "bulb": 30,
+    "grass": 39,
+    "sedge": 3
+   },
+   "completeByForm": {
+    "tree": 3,
+    "forb": 2,
+    "shrub": 4,
+    "fern": 1
+   },
+   "byRank": {
+    "species": 171,
+    "genus_or_unresolved": 10,
+    "unreviewed": 3,
+    "cultivar": 103
+   },
+   "completeByRank": {
+    "species": 10
+   },
+   "claims": 1272
+  },
+  {
+   "attrs": {
+    "Total plants": 413,
+    "Scientific identity": 403,
+    "Common name": 277,
+    "Family": 377,
+    "Growth form": 400,
+    "Mature height": 237,
+    "Mature height (sources agree)": 220,
+    "Mature spread": 59,
+    "Mature spread (sources agree)": 56,
+    "Light": 205,
+    "Moisture": 221,
+    "Soil / Drainage": 204,
+    "pH": 160,
+    "Flowering period (months or seasons)": 222,
+    "Flowering period (months)": 66,
+    "Flower colour": 178,
+    "Evergreen / Deciduous": 180,
+    "Growth habit": 190,
+    "Hardiness zone (USDA)": 48,
+    "Regional evidence (any)": 240,
+    "Regional evidence (supports)": 58,
+    "Landscape use": 55,
+    "Source-linked claims (plants with \u22651)": 333,
+    "Pollinator records (Robertson)": 38,
+    "Plant relations on record": 10,
+    "Plant community records (recipe member)": 217
+   },
+   "coreComplete": 39,
+   "coreMissing": {
+    "spread": 354,
+    "moisture": 192,
+    "traceable": 371,
+    "light": 208,
+    "season": 187,
+    "height": 176,
+    "identity": 10,
+    "form": 13,
+    "regional": 173
+   },
+   "missingSizeOrEnv": 371,
+   "byForm": {
+    "tree": 52,
+    "forb": 165,
+    "fern": 10,
+    "bulb": 32,
+    "shrub": 78,
+    "unknown": 13,
+    "grass": 55,
+    "sedge": 8
+   },
+   "completeByForm": {
+    "tree": 20,
+    "forb": 6,
+    "shrub": 10,
+    "grass": 2,
+    "fern": 1
+   },
+   "byRank": {
+    "species": 300,
+    "genus_or_unresolved": 10,
+    "cultivar": 103
+   },
+   "completeByRank": {
+    "species": 39
+   },
+   "claims": 4472
+  }
+ ],
+ "core": [
+  {
+   "attrs": {
+    "Total plants": 260,
+    "Scientific identity": 247,
+    "Common name": 10,
+    "Family": 10,
+    "Growth form": 224,
+    "Mature height": 67,
+    "Mature height (sources agree)": 63,
+    "Mature spread": 10,
+    "Mature spread (sources agree)": 8,
+    "Light": 10,
+    "Moisture": 10,
+    "Soil / Drainage": 10,
+    "pH": 7,
+    "Flowering period (months or seasons)": 64,
+    "Flowering period (months)": 9,
+    "Flower colour": 9,
+    "Evergreen / Deciduous": 67,
+    "Growth habit": 65,
+    "Hardiness zone (USDA)": 10,
+    "Regional evidence (any)": 45,
+    "Regional evidence (supports)": 10,
+    "Landscape use": 10,
+    "Source-linked claims (plants with \u22651)": 127,
+    "Pollinator records (Robertson)": 35,
+    "Plant relations on record": 10,
+    "Plant community records (recipe member)": 217
+   },
+   "coreComplete": 10,
+   "coreMissing": {
+    "identity": 13,
+    "form": 36,
+    "height": 193,
+    "spread": 250,
+    "light": 250,
+    "moisture": 250,
+    "season": 195,
+    "traceable": 250,
+    "regional": 215
+   },
+   "missingSizeOrEnv": 250,
+   "byForm": {
+    "tree": 8,
+    "forb": 116,
+    "unknown": 36,
+    "shrub": 30,
+    "fern": 2,
+    "bulb": 29,
+    "grass": 36,
+    "sedge": 3
+   },
+   "completeByForm": {
+    "tree": 3,
+    "forb": 2,
+    "shrub": 4,
+    "fern": 1
+   },
+   "byRank": {
+    "species": 162,
+    "genus_or_unresolved": 10,
+    "unreviewed": 3,
+    "cultivar": 85
+   },
+   "completeByRank": {
+    "species": 10
+   },
+   "claims": 1245
+  },
+  {
+   "attrs": {
+    "Total plants": 260,
+    "Scientific identity": 250,
+    "Common name": 155,
+    "Family": 229,
+    "Growth form": 249,
+    "Mature height": 134,
+    "Mature height (sources agree)": 127,
+    "Mature spread": 27,
+    "Mature spread (sources agree)": 25,
+    "Light": 108,
+    "Moisture": 131,
+    "Soil / Drainage": 112,
+    "pH": 90,
+    "Flowering period (months or seasons)": 125,
+    "Flowering period (months)": 44,
+    "Flower colour": 98,
+    "Evergreen / Deciduous": 97,
+    "Growth habit": 100,
+    "Hardiness zone (USDA)": 29,
+    "Regional evidence (any)": 114,
+    "Regional evidence (supports)": 25,
+    "Landscape use": 20,
+    "Source-linked claims (plants with \u22651)": 187,
+    "Pollinator records (Robertson)": 35,
+    "Plant relations on record": 10,
+    "Plant community records (recipe member)": 217
+   },
+   "coreComplete": 19,
+   "coreMissing": {
+    "identity": 10,
+    "form": 11,
+    "height": 126,
+    "spread": 233,
+    "light": 152,
+    "moisture": 129,
+    "season": 133,
+    "traceable": 239,
+    "regional": 146
+   },
+   "missingSizeOrEnv": 239,
+   "byForm": {
+    "tree": 17,
+    "forb": 119,
+    "unknown": 11,
+    "shrub": 38,
+    "grass": 38,
+    "fern": 4,
+    "bulb": 29,
+    "sedge": 4
+   },
+   "completeByForm": {
+    "tree": 6,
+    "forb": 4,
+    "shrub": 7,
+    "fern": 1,
+    "grass": 1
+   },
+   "byRank": {
+    "species": 165,
+    "genus_or_unresolved": 10,
+    "cultivar": 85
+   },
+   "completeByRank": {
+    "species": 19
+   },
+   "claims": 2692
+  }
+ ],
+ "coreSetSize": 260,
+ "revisions": [
+  "kb-7a960ebedad7+usda-f23daa8e47",
+  "kb-7a960ebedad7+usda-f23daa8e47+core-36eddb7e9be6"
+ ],
+ "claims": [
+  1290,
+  4490
+ ],
+ "sources": [
+  58,
+  64
+ ]
+}

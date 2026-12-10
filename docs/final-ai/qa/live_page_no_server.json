@@ -1,0 +1,29 @@
+{
+ "ran": "2026-12-01 16:05:15",
+ "seconds": 7.0,
+ "runner": "headless Chrome over CDP against the deployed page",
+ "knowledge": "tracked public seed alone (?layers=public)",
+ "passed": 1,
+ "total": 1,
+ "consoleErrors": 0,
+ "label": "OFFLINE. Every reply that stands for a model in this run is a scripted test fixture written by hand: not model output, not a recommendation. The page, the engine, the knowledge store, the site data and every validation result are real. No request left this computer.",
+ "results": [
+  {
+   "journey": "6",
+   "id": "F11",
+   "title": "Without a server and without a fixture nothing changed: nothing is sent, the label says AI is not enabled, the hand-authored examples work",
+   "ok": true,
+   "evidence": {
+    "ok": true,
+    "label": "AI not enabled",
+    "proposals": 3,
+    "hosts": [
+     "kaiyankay.github.io"
+    ],
+    "posts": 0
+   },
+   "consoleErrors": []
+  }
+ ],
+ "url": "https://kaiyankay.github.io/Generative-Planting-Dev/"
+}

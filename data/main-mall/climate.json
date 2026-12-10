@@ -1,0 +1,165 @@
+{
+ "scale": "regional",
+ "appliesTo": "the whole project, as background; it is not a per-cell value and no micro-climate is derived from it",
+ "station": {
+  "name": "VANCOUVER INT'L A",
+  "climateIdentifier": "1108447",
+  "lonLat": [
+   -123.18194444444444,
+   49.195
+  ],
+  "elevationM": 4.3,
+  "distanceFromSiteKm": 9.4,
+  "note": "sea-level airport station about 9 km south-east; the site is at about 90 m on the Point Grey upland, so local values differ (not quantified here)"
+ },
+ "period": "1981-2010",
+ "normalCode": "A",
+ "values": {
+  "meanDailyTemperatureC": {
+   "unit": "deg C",
+   "monthly": [
+    4.13,
+    4.9,
+    6.88,
+    9.39,
+    12.8,
+    15.66,
+    17.96,
+    18,
+    14.89,
+    10.29,
+    6.33,
+    3.57
+   ],
+   "annual": 10.4
+  },
+  "meanDailyMaxTemperatureC": {
+   "unit": "deg C",
+   "monthly": [
+    6.87,
+    8.19,
+    10.34,
+    13.15,
+    16.72,
+    19.59,
+    22.15,
+    22.18,
+    18.9,
+    13.54,
+    9.15,
+    6.28
+   ],
+   "annual": 13.92
+  },
+  "meanDailyMinTemperatureC": {
+   "unit": "deg C",
+   "monthly": [
+    1.36,
+    1.58,
+    3.38,
+    5.57,
+    8.84,
+    11.67,
+    13.71,
+    13.77,
+    10.82,
+    7,
+    3.48,
+    0.83
+   ],
+   "annual": 6.83
+  },
+  "degreeDaysAbove5C": {
+   "unit": "degree-days",
+   "monthly": [
+    30.71,
+    31.95,
+    67.18,
+    132.64,
+    242.99,
+    319.79,
+    401.7,
+    402.83,
+    296.63,
+    165.34,
+    63.47,
+    21.58
+   ],
+   "annual": 2176.81
+  },
+  "totalRainfallMm": {
+   "unit": "mm",
+   "monthly": [
+    157.45,
+    98.86,
+    111.78,
+    88.05,
+    65.03,
+    53.8,
+    35.58,
+    36.73,
+    50.89,
+    120.66,
+    185.75,
+    148.26
+   ],
+   "annual": 1152.84
+  },
+  "totalSnowfallCm": {
+   "unit": "cm",
+   "monthly": [
+    11.05,
+    6.31,
+    2.31,
+    0.33,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0.07,
+    3.18,
+    14.81
+   ],
+   "annual": 38.06
+  },
+  "totalPrecipitationMm": {
+   "unit": "mm",
+   "monthly": [
+    168.44,
+    104.57,
+    113.86,
+    88.53,
+    65.03,
+    53.8,
+    35.58,
+    36.73,
+    50.89,
+    120.76,
+    188.89,
+    161.93
+   ],
+   "annual": 1189.01
+  }
+ },
+ "evidence": {
+  "status": "source",
+  "sourceId": "eccc-normals-1981-2010",
+  "date": "2012-10-10",
+  "method": "Canadian Climate Normals, station values as published",
+  "uncertainty": "regional; not measured on site"
+ },
+ "source": {
+  "id": "eccc-normals-1981-2010",
+  "title": "Canadian Climate Normals 1981-2010, VANCOUVER INT'L A",
+  "publisher": "Environment and Climate Change Canada",
+  "url": "https://api.weather.gc.ca/collections/climate-normals/items?CLIMATE_IDENTIFIER=1108447",
+  "accessed": "2026-11-28",
+  "license": "Open Government Licence - Canada"
+ },
+ "notProvided": [
+  "plant hardiness zone (not fetched from a source in this phase)",
+  "wind",
+  "on-site temperature or rainfall"
+ ]
+}

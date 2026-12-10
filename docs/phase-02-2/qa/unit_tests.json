@@ -1,0 +1,203 @@
+{
+ "ok": 20,
+ "total": 20,
+ "results": [
+  {
+   "gate": "X1",
+   "name": "the target names step, scope and what was clicked in stable references; the selection is a focus and grants no write",
+   "ok": true,
+   "detail": "",
+   "ms": 976
+  },
+  {
+   "gate": "X1",
+   "name": "identity and staleness: the key ignores versions; a bed edit, a new record, a rule change and a deleted bed are each told",
+   "ok": true,
+   "detail": "",
+   "ms": 998
+  },
+  {
+   "gate": "X2",
+   "name": "guidance follows the target and offers only what the tools of the step can do; \"I don't know\" is an action, not a draft",
+   "ok": true,
+   "detail": "",
+   "ms": 699
+  },
+  {
+   "gate": "X3",
+   "name": "state table: typing stays local; sending and refining need a live connection; a proposal ends applied or discarded; context change drops it",
+   "ok": true,
+   "detail": "",
+   "ms": 0
+  },
+  {
+   "gate": "X4",
+   "name": "offline: send is refused before any I/O, on a static host and with a local server that is switched off, a key present or not; health is the only thing ever asked",
+   "ok": true,
+   "detail": "",
+   "ms": 2
+  },
+  {
+   "gate": "X4",
+   "name": "a session with the provider offline refuses to send: no request, no history entry, no proposal, the workspace untouched",
+   "ok": true,
+   "detail": "",
+   "ms": 660
+  },
+  {
+   "gate": "X5",
+   "name": "conditions: a read round, then a record proposal. The preview writes nothing; Apply is one undo step; Undo takes it back",
+   "ok": true,
+   "detail": "",
+   "ms": 1012
+  },
+  {
+   "gate": "X5",
+   "name": "beds: several operations are one proposal, applied whole as one undo step; the dry run does not consume ids",
+   "ok": true,
+   "detail": "",
+   "ms": 941
+  },
+  {
+   "gate": "X5",
+   "name": "atomic: when one operation of several is invalid nothing is proposed as applicable and nothing is written; overlap and too many operations likewise",
+   "ok": true,
+   "detail": "",
+   "ms": 909
+  },
+  {
+   "gate": "X5",
+   "name": "stale and re-aimed proposals are dropped, never redirected: a hand edit, a new record, a changed selection; a used proposal cannot be applied twice",
+   "ok": true,
+   "detail": "",
+   "ms": 1269
+  },
+  {
+   "gate": "X5",
+   "name": "scope: a proposal that reaches outside the lawns in focus, or changes a bed that was not the subject, needs the user's explicit word",
+   "ok": true,
+   "detail": "",
+   "ms": 1084
+  },
+  {
+   "gate": "X5",
+   "name": "permissions and untrusted input: Site Setup writes nothing; a tool of another step, an unknown tool and bad arguments are refused; a pH of 19 is an error, not a guess",
+   "ok": true,
+   "detail": "",
+   "ms": 938
+  },
+  {
+   "gate": "X5",
+   "name": "bounded loop and honest endings: the round limit, a refusal, a truncated answer and a transport failure each end in an error with nothing changed; a refine replaces the proposal",
+   "ok": true,
+   "detail": "",
+   "ms": 843
+  },
+  {
+   "gate": "X6",
+   "name": "readLawn, readBed and readClassRegion return the real outlines and areas; they write nothing and are offered in every step",
+   "ok": true,
+   "detail": "",
+   "ms": 762
+  },
+  {
+   "gate": "X7",
+   "name": "a transaction is all or nothing: a dry run and a failure restore state, counters, histories and classification exactly; a commit is one undo entry; listeners and storage wait",
+   "ok": true,
+   "detail": "",
+   "ms": 1287
+  },
+  {
+   "gate": "X8",
+   "name": "the output is a versioned view of the real design: references resolve, zones and fragments close on the beds, unknowns are stated, nothing about plants",
+   "ok": true,
+   "detail": "",
+   "ms": 948
+  },
+  {
+   "gate": "X8",
+   "name": "summaries by bed, by zone and by class group come from the exact fragments; a design change shows in the fingerprint; the Phase 02 export is unchanged and imports back",
+   "ok": true,
+   "detail": "",
+   "ms": 1932
+  },
+  {
+   "gate": "X9",
+   "name": "zones follow a bed edit, a new record and a rule change without any step; a bed in like conditions has one class; class numbers do not depend on the selection",
+   "ok": true,
+   "detail": "",
+   "ms": 1348
+  },
+  {
+   "gate": "X10",
+   "name": "tools/ai_backend/tool_schemas.json holds exactly the tools of the page, with the same step rules; Site Setup has no writing tool",
+   "ok": true,
+   "detail": "",
+   "ms": 788
+  },
+  {
+   "gate": "X11",
+   "name": "no provider address, key or key header in the page sources; this test page fetched only this server's own files and sent nothing",
+   "ok": true,
+   "detail": "",
+   "ms": 40
+  }
+ ],
+ "record": {
+  "guidance": {
+   "field": "How wet is the ground here, and does it change through the year?",
+   "bed": "What should change about Bed A?"
+  },
+  "contract": {
+   "bytes": 3448814,
+   "beds": 3,
+   "zones": 10,
+   "fragments": 302,
+   "cells": 2054
+  },
+  "zones": {
+   "classes": [
+    [
+     "03",
+     76.7765
+    ]
+   ]
+  },
+  "tools": {
+   "version": "02.2-2913b7e66516",
+   "counts": {
+    "site": 5,
+    "conditions": 9,
+    "beds": 18
+   }
+  },
+  "network": {
+   "requests": 22,
+   "methods": [
+    "GET"
+   ],
+   "origins": [
+    "http://127.0.0.1:8854"
+   ]
+  }
+ },
+ "siteData": "1.1.0",
+ "offline": true,
+ "wallSeconds": 18.1,
+ "consoleErrors": [],
+ "byGate": {
+  "X1": "2/2",
+  "X10": "1/1",
+  "X11": "1/1",
+  "X2": "1/1",
+  "X3": "1/1",
+  "X4": "2/2",
+  "X5": "7/7",
+  "X6": "1/1",
+  "X7": "1/1",
+  "X8": "2/2",
+  "X9": "1/1"
+ },
+ "runner": "headless Chrome over CDP",
+ "ran": "2026-11-29 21:14:12"
+}

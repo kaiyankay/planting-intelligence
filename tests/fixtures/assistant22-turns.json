@@ -1,0 +1,31 @@
+{
+ "about": "TEST FIXTURE. Scripted replies in the shape the project's local server returns them, written by hand for the offline tests and for the labelled fixture demo. This is NOT model output and was not produced by any model: no request to any model has been made by this project in Phase 02.2. Strings starting with $ are replaced by real values of the site (ids, outlines) when a test loads the script.",
+ "conditionsRecord": {
+  "request": "Soil moisture on Lawn 06: wet in winter, seen after rain on 20 November.",
+  "replies": [
+   { "stop": "tool_use", "message": null, "toolCalls": [ { "id": "fx.1", "name": "readConditions", "arguments": { "extentIds": ["$LAWN06"] } } ] },
+   { "stop": "tool_use", "message": "Fixture: one observation for the whole of Lawn 06.", "toolCalls": [ { "id": "fx.2", "name": "proposeConditionRecord", "arguments": { "values": { "soilMoisture": "wet" }, "evidence": { "kind": "observation", "date": "2026-11-20", "observedPeriod": "after rain, late November" }, "extentIds": ["$LAWN06"], "note": "fixture record, not an observation of the site" } } ] }
+  ]
+ },
+ "bedsTwoOps": {
+  "request": "Planting along both long edges of Lawn 06 and one bed in the middle of Lawn 04.",
+  "replies": [
+   { "stop": "tool_use", "message": "Fixture: two operations, applied together or not at all.", "toolCalls": [
+     { "id": "fx.1", "name": "edgeBand", "arguments": { "frameworkId": "cp.mm.06", "sides": "both", "widthM": 2, "name": "Edge bands (fixture)" } },
+     { "id": "fx.2", "name": "createBed", "arguments": { "geometry": "$GEOM_L04", "name": "Middle bed (fixture)" } } ] }
+  ]
+ },
+ "widenBed": {
+  "request": "Widen this bed by 0.5 m",
+  "replies": [
+   { "stop": "tool_use", "message": null, "toolCalls": [ { "id": "fx.1", "name": "readBed", "arguments": { "bedId": "$BED" } } ] },
+   { "stop": "tool_use", "message": "Fixture: the outline offset by 0.5 m.", "toolCalls": [ { "id": "fx.2", "name": "buffer", "arguments": { "bedId": "$BED", "distanceM": 0.5 } } ] }
+  ]
+ },
+ "widenMore": {
+  "request": "Make it 1 m instead",
+  "replies": [
+   { "stop": "tool_use", "message": "Fixture: the outline offset by 1 m.", "toolCalls": [ { "id": "fx.3", "name": "buffer", "arguments": { "bedId": "$BED", "distanceM": 1 } } ] }
+  ]
+ }
+}

@@ -1,0 +1,5 @@
+{
+ "_readme": "Example only. No credential belongs in this file or anywhere in this repository. The key lives in the environment of the project's own server (for example ANTHROPIC_API_KEY in a secret store). The browser is given only the address of that server.",
+ "browser": { "gp-assistant-endpoint": "https://<your-server>/assistant", "gp-assistant-model": "" },
+ "server": { "apiKeyFrom": "environment variable ANTHROPIC_API_KEY (never committed, never sent to the browser)", "model": "<a Claude Sonnet model id confirmed with GET /v1/models for this account>", "toolChoice": "auto", "maxTokens": 16000, "rateLimitPerUserPerHour": 30 }
+}

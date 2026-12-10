@@ -1,0 +1,321 @@
+{
+ "ok": 23,
+ "total": 23,
+ "results": [
+  {
+   "gate": "W2",
+   "name": "schemes on the real cells: Light 3 classes, Habitat (soil unknown) 6, Spatial 4; each closes on the framework; a new workspace keeps the Phase 02 rule unless told otherwise",
+   "ok": true,
+   "detail": "",
+   "ms": 1240
+  },
+  {
+   "gate": "W2",
+   "name": "class numbers are names: the same in every extent, after switching schemes and back, and across rule versions kept in the registry",
+   "ok": true,
+   "detail": "",
+   "ms": 637
+  },
+  {
+   "gate": "W2",
+   "name": "Habitat follows what is known: a stated moisture adds the axis (unknown elsewhere), removing it returns the earlier rule; a uniform demo adds no class",
+   "ok": true,
+   "detail": "",
+   "ms": 945
+  },
+  {
+   "gate": "W2",
+   "name": "previewRule answers without changing the rule, the numbers or the overlay",
+   "ok": true,
+   "detail": "",
+   "ms": 664
+  },
+  {
+   "gate": "W2",
+   "name": "k-means (study instrument): deterministic for a seed, stable across seeds, scale-free; adjusted Rand and patch counting are right on hand-made cases",
+   "ok": true,
+   "detail": "",
+   "ms": 119
+  },
+  {
+   "gate": "W3",
+   "name": "physical lawns: six lawns from seven framework pieces; the lawn cut by a section line is one lawn; names and ids are stable",
+   "ok": true,
+   "detail": "",
+   "ms": 4
+  },
+  {
+   "gate": "W3",
+   "name": "the working area is an explicit limit: it clips new shapes, says why when nothing is left, leaves existing beds alone, and can be lifted and undone",
+   "ok": true,
+   "detail": "",
+   "ms": 766
+  },
+  {
+   "gate": "W4",
+   "name": "free rectangle: the whole window when nothing is in the way; beside a left panel; proportions decide between gaps; roomier wins among near-equal scales",
+   "ok": true,
+   "detail": "",
+   "ms": 1
+  },
+  {
+   "gate": "W5",
+   "name": "bed modes: every mode has a way out, a mode that acts on a bed never exists without one, ordinary drawing ends in the new bed, an unknown event changes nothing",
+   "ok": true,
+   "detail": "",
+   "ms": 0
+  },
+  {
+   "gate": "W5",
+   "name": "commit policy: errors write nothing; an overlap always asks; a large loss asks (not for a brush); a small loss and a clean shape commit at once",
+   "ok": true,
+   "detail": "",
+   "ms": 0
+  },
+  {
+   "gate": "W6",
+   "name": "the reported case in the engine: a shape on a neighbouring lawn is a new bed of its own; added to another bed it is one bed in two parts; nothing is clipped by a selection",
+   "ok": true,
+   "detail": "",
+   "ms": 621
+  },
+  {
+   "gate": "W6",
+   "name": "no change, no commit: adding what is already there, adding off the lawn, cutting beside the bed and an unchanged outline are refused with a reason and leave no history",
+   "ok": true,
+   "detail": "",
+   "ms": 616
+  },
+  {
+   "gate": "W6",
+   "name": "a proposal is tied to what it was computed from: a changed bed, a removed bed or a new overlapping bed makes it stale; the eraser touches only the named bed",
+   "ok": true,
+   "detail": "",
+   "ms": 689
+  },
+  {
+   "gate": "W7",
+   "name": "field definitions: stable id, typed, validated; duplicates (any case), built-in names, a number without unit, a one-value category and \"unknown\" as a value are refused",
+   "ok": true,
+   "detail": "",
+   "ms": 1
+  },
+  {
+   "gate": "W7",
+   "name": "a value of a field needs a scope and evidence; elsewhere it stays null (never 0 or false); it changes no class until the user chooses the field; undo restores",
+   "ok": true,
+   "detail": "",
+   "ms": 1214
+  },
+  {
+   "gate": "W7",
+   "name": "a number field sorts cells only with stated limits; a yes / no field reads \"no\" as a value and missing as unknown; a later record wins where two overlap",
+   "ok": true,
+   "detail": "",
+   "ms": 1044
+  },
+  {
+   "gate": "W8",
+   "name": "provider: not configured without an endpoint and refuses to send; with an endpoint but no model it refuses; a failing server shows as error; no key is ever read",
+   "ok": true,
+   "detail": "",
+   "ms": 1
+  },
+  {
+   "gate": "W8",
+   "name": "tools by step: Conditions offers no bed tool and Beds no condition tool; every schema states its arguments; the context is small and holds no geometry, file or secret",
+   "ok": true,
+   "detail": "",
+   "ms": 614
+  },
+  {
+   "gate": "W8",
+   "name": "fixture (recorded calls, not a model): bed tools preview and write nothing; Apply is one undoable step; a used or stale proposal, an unknown tool, an unknown argument and a tool of another step are refused",
+   "ok": true,
+   "detail": "",
+   "ms": 753
+  },
+  {
+   "gate": "W8",
+   "name": "fixture: condition tools read, propose a field and a record, preview classes; Apply writes; a record proposed before the conditions changed is stale; a bad value is an error, not a guess",
+   "ok": true,
+   "detail": "",
+   "ms": 906
+  },
+  {
+   "gate": "W9",
+   "name": "design context: the 0.1.0 contract plus the named Phase 02.1 blocks; export, import, export is the same document; the earlier interface calls still answer",
+   "ok": true,
+   "detail": "",
+   "ms": 3040
+  },
+  {
+   "gate": "W9",
+   "name": "a design written by Phase 02 (site data 1.0, no Phase 02.1 block) opens: every bed and record as drawn, its own rule kept, nothing dropped, and said",
+   "ok": true,
+   "detail": "",
+   "ms": 1329
+  },
+  {
+   "gate": "W9",
+   "name": "browser storage: fields, records, the working area and the scheme come back; a design saved before schemes existed is upgraded only if its rule was never touched",
+   "ok": true,
+   "detail": "",
+   "ms": 3084
+  }
+ ],
+ "record": {
+  "schemes": {
+   "light": {
+    "n": 3,
+    "axes": [
+     "sunExposure"
+    ],
+    "partial": true,
+    "shares": [
+     [
+      "01",
+      "Sun < 3 h",
+      0.0856
+     ],
+     [
+      "02",
+      "Sun 3 \u2013 < 6 h",
+      0.5684
+     ],
+     [
+      "03",
+      "Sun \u2265 6 h",
+      0.346
+     ]
+    ]
+   },
+   "habitat": {
+    "n": 6,
+    "axes": [
+     "sunExposure",
+     "underCrown"
+    ],
+    "partial": true,
+    "shares": [
+     [
+      "01",
+      "Sun < 3 h \u00b7 Open sky",
+      0.0627
+     ],
+     [
+      "02",
+      "Sun 3 \u2013 < 6 h \u00b7 Open sky",
+      0.4784
+     ],
+     [
+      "03",
+      "Sun \u2265 6 h \u00b7 Open sky",
+      0.3386
+     ],
+     [
+      "04",
+      "Sun < 3 h \u00b7 Under crown",
+      0.0229
+     ],
+     [
+      "05",
+      "Sun 3 \u2013 < 6 h \u00b7 Under crown",
+      0.09
+     ],
+     [
+      "06",
+      "Sun \u2265 6 h \u00b7 Under crown",
+      0.0074
+     ]
+    ]
+   },
+   "spatial": {
+    "n": 4,
+    "axes": [
+     "proximity.path",
+     "underCrown"
+    ],
+    "partial": true,
+    "shares": [
+     [
+      "01",
+      "Path < 1 m \u00b7 Open sky",
+      0.187
+     ],
+     [
+      "02",
+      "Path \u2265 1 m \u00b7 Open sky",
+      0.6927
+     ],
+     [
+      "03",
+      "Path < 1 m \u00b7 Under crown",
+      0.0455
+     ],
+     [
+      "04",
+      "Path \u2265 1 m \u00b7 Under crown",
+      0.0748
+     ]
+    ]
+   }
+  },
+  "kmeans3": {
+   "sizes": [
+    987,
+    633,
+    434
+   ],
+   "centres": [
+    [
+     3.863,
+     3.005,
+     3.361
+    ],
+    [
+     6.559,
+     2.808,
+     3.496
+    ],
+    [
+     6.916,
+     5.682,
+     4.764
+    ]
+   ],
+   "otherSeedARI": 0.9934279656197776
+  },
+  "contextChars": 3496,
+  "oldFile": {
+   "beds": 3,
+   "scheme": "custom",
+   "rule": [
+    {
+     "field": "sunExposure",
+     "breaks": [
+      6
+     ]
+    },
+    {
+     "field": "soilMoisture"
+    }
+   ]
+  }
+ },
+ "siteData": "1.1.0",
+ "wallSeconds": 19.5,
+ "consoleErrors": [],
+ "byGate": {
+  "W2": "5/5",
+  "W3": "2/2",
+  "W4": "1/1",
+  "W5": "2/2",
+  "W6": "3/3",
+  "W7": "3/3",
+  "W8": "4/4",
+  "W9": "3/3"
+ },
+ "runner": "headless Chrome over CDP",
+ "ran": "2026-11-29 14:32:22"
+}

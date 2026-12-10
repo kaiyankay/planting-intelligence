@@ -1,0 +1,120 @@
+{
+ "dropped_sizes": [
+  {
+   "plantId": "gaillardia-aristata",
+   "field": "mature_height",
+   "value": {
+    "min": 0.01,
+    "max": 0.02,
+    "raw": "10 to 20 mm (0.39 to 0.79 in) tall, is much",
+    "measure": "stated"
+   },
+   "form": "forb",
+   "limit": 3.5,
+   "sentence": "The involucre of Gaillardia aristata, which ranges from 10 to 20 mm (0.39 to 0.79 in) tall, is much larger than that of other species in the genus."
+  },
+  {
+   "plantId": "taxon:monarda-bradburiana",
+   "field": "mature_spread",
+   "value": {
+    "min": 0.038,
+    "max": 0.038,
+    "raw": "about 1.5 in (4 cm) wide, cone-sh",
+    "measure": "stated"
+   },
+   "form": "forb",
+   "limit": 3,
+   "sentence": "The flowerheads are about 1.5 in (4 cm) wide, cone-shaped at first and flattening out later, with the central florets opening first."
+  },
+  {
+   "plantId": "quercus-rubra",
+   "field": "mature_spread",
+   "value": {
+    "min": 0.02,
+    "max": 0.02,
+    "raw": "2 cm (3⁄4 in) wide, usually",
+    "measure": "stated"
+   },
+   "form": "tree",
+   "limit": 40,
+   "sentence": "The acorns mature in about 18 months after pollination; solitary or in pairs, sessile or stalked; nut oblong-ovoid with broad flat base, full, with acute apex, one half to one and one-fourth of an inc"
+  },
+  {
+   "plantId": "skimmia-japonica",
+   "field": "mature_spread",
+   "value": {
+    "min": 0.005,
+    "max": 0.006,
+    "raw": "5–6 mm across, with",
+    "measure": "stated"
+   },
+   "form": "shrub",
+   "limit": 15,
+   "sentence": "The blossoms are usually four-parted, 5–6 mm across, with tiny triangular sepals and bracts edged with minute hairs."
+  },
+  {
+   "plantId": "camassia-quamash",
+   "field": "mature_spread",
+   "value": {
+    "min": 0.004,
+    "max": 0.02,
+    "raw": "4 to 20 millimetres (0.16 to 0.79 in) in width.",
+    "measure": "stated"
+   },
+   "form": "bulb",
+   "limit": 1,
+   "sentence": "In comparison to their length they are quite narrow, 4 to 20 millimetres (0.16 to 0.79 in) in width."
+  },
+  {
+   "plantId": "pseudotsuga-menziesii",
+   "field": "mature_spread",
+   "value": {
+    "min": 4.4,
+    "max": 4.4,
+    "raw": "4.4 m wide.",
+    "measure": "stated"
+   },
+   "why": "a tree width under a tenth of its height reads as a trunk",
+   "sentence": "It reaches up to 67 m tall and 4.4 m wide."
+  },
+  {
+   "plantId": "pseudotsuga-menziesii",
+   "field": "mature_spread",
+   "value": {
+    "min": 4.4,
+    "max": 4.4,
+    "raw": "4.4 m wide.",
+    "measure": "stated"
+   },
+   "why": "a tree width under a tenth of its height reads as a trunk",
+   "sentence": "It reaches up to 67 m tall and 4.4 m wide."
+  },
+  {
+   "plantId": "taxon:schoenoplectus-pungens",
+   "field": "mature_spread",
+   "value": {
+    "min": 0.002,
+    "max": 0.006,
+    "raw": "2-6 mm wide in the m",
+    "measure": "stated"
+   },
+   "form": "grass",
+   "limit": 3,
+   "sentence": "The stems are erect to strongly arched and 1.5-10 dm in height and 2-6 mm wide in the middle."
+  },
+  {
+   "plantId": "taxon:schoenoplectus-pungens",
+   "field": "mature_spread",
+   "value": {
+    "min": 0.002,
+    "max": 0.006,
+    "raw": "2-6 mm wide in the m",
+    "measure": "stated"
+   },
+   "form": "grass",
+   "limit": 3,
+   "sentence": "The stems are erect to strongly arched and 1.5-10 dm in height and 2-6 mm wide in the middle."
+  }
+ ],
+ "notes": []
+}

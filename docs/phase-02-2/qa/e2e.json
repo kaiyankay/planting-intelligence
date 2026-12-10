@@ -1,0 +1,2946 @@
+{
+ "runner": "headless Chrome over CDP (ANGLE Metal); real mouse, wheel and keyboard events; one browser profile; static server tools/serve.py on 127.0.0.1 (no AI backend)",
+ "offline": "No request to any model or vendor is made. Every request of every page is recorded (CDP Network domain) and checked in step 5.6.",
+ "fixtureNote": "Journey 6 uses hand-written FIXTURES (tests/fixtures/assistant22-turns.json and four more written in this harness), attached through the test-only hook GP.design.ai.attachFixture on a page opened with ?harness=fixture. They are scripted replies, not AI output; no model is involved and nothing leaves the page. Its pictures are named fixture-*.png and its recording 6-fixture-proposal.webp; each carries the bar's own label 'Test fixture \u00b7 not AI' and a strip added below the picture.",
+ "started": "2026-11-29 21:10:06",
+ "viewport": [
+  1440,
+  900
+ ],
+ "journeys": {
+  "1": {
+   "title": "Workflow: project stages, Conditions and Beds in either order, the earlier Overlay routes",
+   "recording": "recordings/1-workflow.webp",
+   "frames": 18,
+   "seconds": 19.3,
+   "steps": [
+    {
+     "id": "1.1",
+     "journey": "1",
+     "action": "open the page with nothing stored",
+     "expected": "Site Setup; the stage navigation names four stages; 03 and 04 are plain text marked aria-disabled (no button, no link, not in the tab order); no mode tabs in Site Setup",
+     "observed": {
+      "step": "site",
+      "stages": [
+       {
+        "tag": "BUTTON",
+        "stage": "site",
+        "ariaDisabled": null,
+        "tabIndex": 0,
+        "current": "step",
+        "text": "01 Site Setup"
+       },
+       {
+        "tag": "BUTTON",
+        "stage": "spatial",
+        "ariaDisabled": null,
+        "tabIndex": 0,
+        "current": null,
+        "text": "02 Spatial Design"
+       },
+       {
+        "tag": "SPAN",
+        "stage": "knowledge",
+        "ariaDisabled": "true",
+        "tabIndex": -1,
+        "current": null,
+        "text": "03 Intention & Knowledge planned"
+       },
+       {
+        "tag": "SPAN",
+        "stage": "mix",
+        "ariaDisabled": "true",
+        "tabIndex": -1,
+        "current": null,
+        "text": "04 Planting Mix planned"
+       }
+      ],
+      "modeTabsShown": false,
+      "picture": "e2e/1-01-site-setup.png"
+     },
+     "ok": true,
+     "seconds": 0.29
+    },
+    {
+     "id": "1.2",
+     "journey": "1",
+     "action": "press Tab 70 times from the top of the page",
+     "expected": "the keyboard reaches Site Setup and Spatial Design and never the two planned stages",
+     "observed": {
+      "stagesFocused": [
+       "stage:site",
+       "stage:spatial"
+      ],
+      "distinctStops": 9
+     },
+     "ok": true,
+     "seconds": 0.22
+    },
+    {
+     "id": "1.3",
+     "journey": "1",
+     "action": "click 03 Intention & Knowledge, then 04 Planting Mix",
+     "expected": "nothing changes: same step, same view, nothing opens, the focus does not move to them",
+     "observed": {
+      "before": [
+       "site",
+       "axo",
+       11,
+       0
+      ],
+      "after": [
+       "site",
+       "axo",
+       11,
+       0
+      ],
+      "focusAfterEachClick": [
+       null,
+       null
+      ]
+     },
+     "ok": true,
+     "seconds": 0.77
+    },
+    {
+     "id": "1.4",
+     "journey": "1",
+     "action": "click 02 Spatial Design",
+     "expected": "Conditions opens in plan view; the whole plantable framework is fitted into the part of the window that no panel covers; the two mode tabs appear, Conditions selected",
+     "observed": {
+      "step": "conditions",
+      "view": "plan",
+      "fit": {
+       "target": {
+        "kind": "site"
+       },
+       "screenBox": [
+        44.9,
+        530.4,
+        1089.1,
+        623.9
+       ],
+       "safeRect": [
+        0,
+        418,
+        1134,
+        736
+       ],
+       "inside": true,
+       "coveredBy": [],
+       "zoomPxPerM": 6.73
+      },
+      "tabs": [
+       [
+        "conditions",
+        "true"
+       ],
+       [
+        "beds",
+        "false"
+       ]
+      ],
+      "picture": "e2e/1-02-conditions.png"
+     },
+     "ok": true,
+     "seconds": 1.42
+    },
+    {
+     "id": "1.5",
+     "journey": "1",
+     "action": "zoom with the wheel and pan with the right button, then click Beds, Conditions, Beds",
+     "expected": "each mode opens from the other; the position, the scale and the view the user set stay exactly as they are",
+     "observed": {
+      "sequence": [
+       [
+        "beds",
+        "plan",
+        "true"
+       ],
+       [
+        "conditions",
+        "plan",
+        "true"
+       ],
+       [
+        "beds",
+        "plan",
+        "true"
+       ]
+      ],
+      "cameraSet": {
+       "x": 32.0278,
+       "y": -12.2819,
+       "zoom": 8.4743
+      },
+      "cameraUnchanged": [
+       true,
+       true,
+       true
+      ],
+      "picture": "e2e/1-03-beds-same-place.png"
+     },
+     "ok": true,
+     "seconds": 2.62
+    },
+    {
+     "id": "1.6",
+     "journey": "1",
+     "action": "click 01 Site Setup, then 02 Spatial Design; then Conditions, Site Setup, Spatial Design again",
+     "expected": "Site Setup hides the mode tabs and both panels; coming back opens the mode that was open last (Beds, then Conditions)",
+     "observed": {
+      "inSiteSetup": {
+       "step": "site",
+       "modeTabs": false,
+       "tools": false,
+       "inspector": false
+      },
+      "backFirst": "beds",
+      "backSecond": "conditions"
+     },
+     "ok": true,
+     "seconds": 3.14
+    },
+    {
+     "id": "1.7",
+     "journey": "1",
+     "action": "open an address of the earlier Overlay step (?step=overlay)",
+     "expected": "Beds opens with the Zones view on; the address is rewritten to step=beds&zones=1",
+     "observed": {
+      "step": "beds",
+      "zones": true,
+      "address": "?view=plan&step=beds&zones=1&motion=0&store=0",
+      "picture": "e2e/1-04-legacy-address.png"
+     },
+     "ok": true,
+     "seconds": 2.82
+    },
+    {
+     "id": "1.8",
+     "journey": "1",
+     "action": "Files \u203a Import\u2026: choose the design file exported by Phase 02.1 (docs/phase-02-1/demo/main-mall-demo-context.json)",
+     "expected": "the design loads: its beds are there and each is divided into planting zones that close on its area; the Spatial Design output made from it (read through GP.design.contract) passes its own check",
+     "observed": {
+      "spatialDesignOutputOfTheImportedDesign": {
+       "valid": true,
+       "beds": 3,
+       "zones": 10,
+       "fragments": 302,
+       "allClosed": true
+      },
+      "file": "docs/phase-02-1/demo/main-mall-demo-context.json",
+      "bedsInFile": 3,
+      "beds": [
+       [
+        "Sample bands \u00b7 Lawn 03",
+        68.9606
+       ],
+       [
+        "Sample island",
+        75.3441
+       ],
+       [
+        "Sample across the path",
+        69.5769
+       ]
+      ],
+      "zones": [
+       [
+        4,
+        true
+       ],
+       [
+        4,
+        true
+       ],
+       [
+        2,
+        true
+       ]
+      ],
+      "zonesViewOn": true,
+      "message": "Design loaded: 3 beds, 1 condition record, 1 field.",
+      "picture": "e2e/1-05-phase-02-1-file-imported.png"
+     },
+     "ok": true,
+     "seconds": 1.98
+    },
+    {
+     "id": "1.9",
+     "journey": "1",
+     "action": "switch the view to Beds, go to Conditions, then call GP.design.ui.setStep('overlay') (the earlier programmatic route; a hook call, it is the thing tested)",
+     "expected": "the call opens Beds with the Zones view on, as the address does",
+     "observed": {
+      "zonesBefore": false,
+      "stepBefore": "conditions",
+      "after": [
+       "beds",
+       true
+      ]
+     },
+     "ok": true,
+     "seconds": 1.64
+    },
+    {
+     "id": "1.10",
+     "journey": "1",
+     "action": "look for an Overlay step anywhere in the workflow",
+     "expected": "there is none: no stage, no tab and no button of the workflow is called Overlay; the modes are Conditions and Beds",
+     "observed": {
+      "overlayControls": 0,
+      "workflowElementsNamingOverlay": 0,
+      "modes": [
+       "conditions",
+       "beds"
+      ],
+      "tabs": [
+       "conditions",
+       "beds"
+      ]
+     },
+     "ok": true,
+     "seconds": 0.0
+    }
+   ],
+   "passed": 10,
+   "total": 10
+  },
+  "2": {
+   "title": "Conditions context: point at a missing value, draft locally, keep, re-aim, dismiss; no request",
+   "recording": "recordings/2-conditions-context.webp",
+   "frames": 17,
+   "seconds": 11.5,
+   "steps": [
+    {
+     "id": "2.1",
+     "journey": "2",
+     "action": "click Lawn 06 on the drawing",
+     "expected": "Lawn 06 is selected; the Inspector is titled Lawn 06; the five soil rows read Unknown",
+     "observed": {
+      "selection": [
+       "cp.mm.06"
+      ],
+      "title": "Lawn 06",
+      "area": "315 m\u00b2",
+      "soilRows": {
+       "soilMoisture": "unknown",
+       "soilPH": "unknown",
+       "soilCharacteristics.texture": "unknown",
+       "soilCharacteristics.drainage": "unknown",
+       "soilCharacteristics.effectiveDepthM": "unknown"
+      },
+      "picture": "e2e/2-01-lawn-06.png"
+     },
+     "ok": true,
+     "seconds": 0.69
+    },
+    {
+     "id": "2.2",
+     "journey": "2",
+     "action": "click + Add on the Soil moisture row",
+     "expected": "the command bar shows Conditions, Lawn 06 and Soil moisture as chips, asks one question and offers suggestions; the cursor is in its text box; nothing is sent",
+     "observed": {
+      "chips": [
+       [
+        "step",
+        "Conditions"
+       ],
+       [
+        "scope",
+        "Lawn 06"
+       ],
+       [
+        "field",
+        "Soil moisture"
+       ]
+      ],
+      "question": "How wet is the ground here, and does it change through the year?",
+      "suggestions": [
+       [
+        "Describe seasonal moisture",
+        "draft"
+       ],
+       [
+        "Note what you observed",
+        "draft"
+       ],
+       [
+        "I don\u2019t know",
+        "dismiss"
+       ]
+      ],
+      "manualRoutes": [
+       "manualField"
+      ],
+      "textBoxFocused": true,
+      "requests": 0,
+      "picture": "e2e/2-02-field-in-the-bar.png"
+     },
+     "ok": true,
+     "seconds": 0.54
+    },
+    {
+     "id": "2.3",
+     "journey": "2",
+     "action": "click the first suggestion",
+     "expected": "its sentence is put into the text box as an editable draft; nothing is sent and nothing is written (no record, Undo disabled)",
+     "observed": {
+      "draft": "Soil moisture on Lawn 06: in summer it is \u2026, in winter it is \u2026. I know this from \u2026",
+      "requests": 0,
+      "records": 0,
+      "undoDisabled": true,
+      "barState": "composing"
+     },
+     "ok": true,
+     "seconds": 0.45
+    },
+    {
+     "id": "2.4",
+     "journey": "2",
+     "action": "type \"dpbexwac[\" with real keys (letters that are drawing shortcuts in Beds, and [ )",
+     "expected": "the letters arrive in the draft; no tool starts, the step and the mode stay as they are",
+     "observed": {
+      "draft": "Soil moisture on Lawn 06: in summer it is dpbexwac[, in winter it is \u2026. I know this from \u2026",
+      "before": [
+       "conditions",
+       "idle",
+       false,
+       1
+      ],
+      "after": [
+       "conditions",
+       "idle",
+       false,
+       1
+      ]
+     },
+     "ok": true,
+     "seconds": 0.32
+    },
+    {
+     "id": "2.5",
+     "journey": "2",
+     "action": "press Enter",
+     "expected": "the bar says it was not sent; the request count stays 0; the draft is still there; Send is disabled",
+     "observed": {
+      "note": "Not sent: AI is not enabled. Your draft stays here.",
+      "requests": 0,
+      "draftKept": true,
+      "sendDisabled": true,
+      "picture": "e2e/2-03-not-sent.png"
+     },
+     "ok": true,
+     "seconds": 0.52
+    },
+    {
+     "id": "2.6",
+     "journey": "2",
+     "action": "edit the draft: select all (Cmd+A), type a new sentence",
+     "expected": "the draft is the new sentence, exactly",
+     "observed": {
+      "draft": "Moist in summer, wet in winter"
+     },
+     "ok": true,
+     "seconds": 0.39
+    },
+    {
+     "id": "2.7",
+     "journey": "2",
+     "action": "click Keep note, then open the session notes",
+     "expected": "the draft is listed in the notes with what it was about; the text box is empty; nothing was sent",
+     "observed": {
+      "clicksNeededToOpenTheNotes": 1,
+      "notes": [
+       [
+        "draft",
+        "DRAFT KEPTSoil moisture \u00b7 Lawn 06 Moist in summer, wet in winter"
+       ]
+      ],
+      "draft": "",
+      "note": "Kept in the session notes. Nothing was sent.",
+      "picture": "e2e/2-04-kept-in-notes.png"
+     },
+     "ok": true,
+     "seconds": 1.4
+    },
+    {
+     "id": "2.8",
+     "journey": "2",
+     "action": "start a new draft, then click Lawn 04 on the drawing",
+     "expected": "the draft is not re-aimed: a notice says what it is about and where you are now; the chips still show Lawn 06 and Soil moisture",
+     "observed": {
+      "selectionNow": [
+       "cp.mm.04"
+      ],
+      "notice": "Draft is for Soil moisture \u00b7 Lawn 06. Now selected: Soil moisture \u00b7 Lawn 04.",
+      "chips": [
+       [
+        "step",
+        "Conditions"
+       ],
+       [
+        "scope",
+        "Lawn 06"
+       ],
+       [
+        "field",
+        "Soil moisture"
+       ]
+      ],
+      "draftAbout": "conditions|cp.mm.06|field:soilMoisture",
+      "pointerNowAt": "conditions|cp.mm.04|field:soilMoisture",
+      "picture": "e2e/2-05-draft-keeps-its-subject.png"
+     },
+     "ok": true,
+     "seconds": 1.37
+    },
+    {
+     "id": "2.9",
+     "journey": "2",
+     "action": "click Use the current selection; click Lawn 06 again; click Clear draft",
+     "expected": "the first makes the draft about Lawn 04 (the user said so); after the next move the notice is back; Clear draft empties the box and the notice goes",
+     "observed": {
+      "clicksNeeded": {
+       "useTheCurrentSelection": 1,
+       "clearDraft": 1
+      },
+      "afterUseCurrent": {
+       "draftAbout": "conditions|cp.mm.04|field:soilMoisture",
+       "chips": [
+        [
+         "step",
+         "Conditions"
+        ],
+        [
+         "scope",
+         "Lawn 04"
+        ],
+        [
+         "field",
+         "Soil moisture"
+        ]
+       ],
+       "noticeGone": true
+      },
+      "noticeAfterMovingAgain": true,
+      "afterClear": {
+       "draft": "",
+       "draftAbout": null
+      }
+     },
+     "ok": true,
+     "seconds": 1.46
+    },
+    {
+     "id": "2.10",
+     "journey": "2",
+     "action": "click the suggestion I don't know",
+     "expected": "the field is let go: no field chip, the row is not pressed; soil moisture stays unknown; no record",
+     "observed": {
+      "clicksNeeded": 1,
+      "fieldBefore": "soilMoisture",
+      "fieldAfter": null,
+      "chips": [
+       [
+        "step",
+        "Conditions"
+       ],
+       [
+        "scope",
+        "Lawn 06"
+       ]
+      ],
+      "moistureKnownFraction": 0,
+      "records": 0,
+      "note": "Left unknown. Nothing was written.",
+      "picture": "e2e/2-06-left-unknown.png"
+     },
+     "ok": true,
+     "seconds": 0.56
+    },
+    {
+     "id": "2.11",
+     "journey": "2",
+     "action": "click the \u00d7 of the Lawn 06 chip",
+     "expected": "the selection is cleared: the whole site again, in the bar and in the Inspector",
+     "observed": {
+      "clicksNeeded": 1,
+      "selection": [],
+      "title": "Whole site",
+      "chips": [
+       [
+        "step",
+        "Conditions"
+       ],
+       [
+        "scope",
+        "Whole site"
+       ]
+      ],
+      "requestsInThisJourney": 0,
+      "probes": 1
+     },
+     "ok": true,
+     "seconds": 0.57
+    }
+   ],
+   "passed": 11,
+   "total": 11
+  },
+  "3": {
+   "title": "Manual input, undo, and planting zones that follow without a step of their own",
+   "recording": "recordings/3-manual-input-zones.webp",
+   "frames": 19,
+   "seconds": 13.6,
+   "steps": [
+    {
+     "id": "3.1",
+     "journey": "3",
+     "action": "Beds: Freehand, draw a loop on Lawn 06",
+     "expected": "one bed on Lawn 06, selected; the Inspector reads its planting zones, which close on its area",
+     "observed": {
+      "bed": [
+       {
+        "id": "bed.001",
+        "name": "Bed A",
+        "area": 31.744,
+        "rev": 1,
+        "parts": 1,
+        "lawns": [
+         "cp.mm.06"
+        ]
+       }
+      ],
+      "zones": [
+       [
+        "03",
+        "Sun \u2265 6 h \u00b7 Open sky",
+        31.744
+       ]
+      ],
+      "picture": "e2e/3-01-bed-on-lawn-06.png"
+     },
+     "ok": true,
+     "seconds": 2.75
+    },
+    {
+     "id": "3.2",
+     "journey": "3",
+     "action": "click Conditions, click Lawn 06, click + Add on Soil moisture, then Enter by hand in the command bar",
+     "expected": "the bed stays; the Manual input form opens on the left for Lawn 06 with the cursor in the moisture control; nothing else is asked",
+     "observed": {
+      "beds": 1,
+      "title": "Lawn 06",
+      "manualRoutes": [
+       "manualField"
+      ],
+      "moistureControlFocused": true,
+      "appliesToSelection": true,
+      "toolsHeader": "Manual input",
+      "picture": "e2e/3-02-manual-input-open.png"
+     },
+     "ok": true,
+     "seconds": 2.25
+    },
+    {
+     "id": "3.3",
+     "journey": "3",
+     "action": "moisture = wet (the <select> is set through the DOM with a change event), Preview, Apply",
+     "expected": "the preview lists the cells of Lawn 06; after Apply the moisture row is known, the classes carry moisture (Wet), and pH, texture, drainage and depth are still unknown",
+     "observed": {
+      "preview": {
+       "ok": true,
+       "cells": 341,
+       "conflicts": 0
+      },
+      "rows": {
+       "sunExposure": "known",
+       "underCrown": "known",
+       "slope": "known",
+       "elevation": "known",
+       "soilMoisture": "known",
+       "soilPH": "unknown",
+       "soilCharacteristics.texture": "unknown",
+       "soilCharacteristics.drainage": "unknown",
+       "soilCharacteristics.effectiveDepthM": "unknown",
+       "proximity.path": "known",
+       "proximity.treeCrown": "known"
+      },
+      "classTitle": [
+       "Habitat \u00b7 Light + canopy\nSoil unknown",
+       "Habitat \u00b7 Light + canopy + moisture\nSoil partly known"
+      ],
+      "classesBefore": [
+       "Sun 3 \u2013 < 6 h \u00b7 Open sky",
+       "Sun \u2265 6 h \u00b7 Open sky"
+      ],
+      "classesAfter": [
+       "Sun 3 \u2013 < 6 h \u00b7 Open sky \u00b7 Wet",
+       "Sun \u2265 6 h \u00b7 Open sky \u00b7 Wet"
+      ],
+      "records": 1,
+      "otherSoilKnownFractions": {
+       "soilPH": 0,
+       "soilCharacteristics.texture": 0,
+       "soilCharacteristics.drainage": 0,
+       "soilCharacteristics.effectiveDepthM": 0
+      },
+      "picture": "e2e/3-04-moisture-known.png"
+     },
+     "ok": true,
+     "seconds": 1.96
+    },
+    {
+     "id": "3.4",
+     "journey": "3",
+     "action": "click Beds",
+     "expected": "the bed's planting zones already differ from before (they now carry Wet) and close on the bed; nothing had to be run, and no control to run an overlay exists",
+     "observed": {
+      "zonesBefore": [
+       [
+        "03",
+        "Sun \u2265 6 h \u00b7 Open sky",
+        31.744
+       ]
+      ],
+      "zonesNow": [
+       [
+        "02",
+        "Sun \u2265 6 h \u00b7 Open sky \u00b7 Wet",
+        31.744
+       ]
+      ],
+      "closed": true,
+      "bedAreaUnchanged": true,
+      "controlsNamedRunOrOverlay": [],
+      "picture": "e2e/3-05-zones-followed.png"
+     },
+     "ok": true,
+     "seconds": 0.68
+    },
+    {
+     "id": "3.5",
+     "journey": "3",
+     "action": "click Undo in the tools header",
+     "expected": "the record is gone: moisture unknown again and the bed's zones are back to the first values, exactly",
+     "observed": {
+      "undid": "Undo: condition (\u2318Z)",
+      "zones": [
+       [
+        "03",
+        "Sun \u2265 6 h \u00b7 Open sky",
+        31.744
+       ]
+      ],
+      "sameAsFirst": true,
+      "moistureKnownFraction": 0,
+      "records": 0
+     },
+     "ok": true,
+     "seconds": 0.86
+    },
+    {
+     "id": "3.6",
+     "journey": "3",
+     "action": "Shift+Cmd+Z, then Cmd+Z (keyboard), then click Conditions",
+     "expected": "redo brings the wet zones back, undo takes them away again; in Conditions the moisture row reads Unknown; pH, texture, drainage and depth were unknown the whole time",
+     "observed": {
+      "afterRedo": [
+       [
+        "02",
+        "Sun \u2265 6 h \u00b7 Open sky \u00b7 Wet",
+        31.744
+       ]
+      ],
+      "afterUndo": [
+       [
+        "03",
+        "Sun \u2265 6 h \u00b7 Open sky",
+        31.744
+       ]
+      ],
+      "rows": {
+       "sunExposure": "known",
+       "underCrown": "known",
+       "slope": "known",
+       "elevation": "known",
+       "soilMoisture": "unknown",
+       "soilPH": "unknown",
+       "soilCharacteristics.texture": "unknown",
+       "soilCharacteristics.drainage": "unknown",
+       "soilCharacteristics.effectiveDepthM": "unknown",
+       "proximity.path": "known",
+       "proximity.treeCrown": "known"
+      },
+      "otherSoilKnownFractionsAtFourMoments": [
+       {
+        "soilPH": 0,
+        "soilCharacteristics.texture": 0,
+        "soilCharacteristics.drainage": 0,
+        "soilCharacteristics.effectiveDepthM": 0
+       },
+       {
+        "soilPH": 0,
+        "soilCharacteristics.texture": 0,
+        "soilCharacteristics.drainage": 0,
+        "soilCharacteristics.effectiveDepthM": 0
+       },
+       {
+        "soilPH": 0,
+        "soilCharacteristics.texture": 0,
+        "soilCharacteristics.drainage": 0,
+        "soilCharacteristics.effectiveDepthM": 0
+       },
+       {
+        "soilPH": 0,
+        "soilCharacteristics.texture": 0,
+        "soilCharacteristics.drainage": 0,
+        "soilCharacteristics.effectiveDepthM": 0
+       }
+      ],
+      "picture": "e2e/3-06-unknown-again.png"
+     },
+     "ok": true,
+     "seconds": 2.0
+    }
+   ],
+   "passed": 6,
+   "total": 6
+  },
+  "4": {
+   "title": "Beds, planting zones and the working-area limit",
+   "recording": "recordings/4-beds-zones-limit.webp",
+   "frames": 57,
+   "seconds": 36.1,
+   "steps": [
+    {
+     "id": "4.1",
+     "journey": "4",
+     "action": "Polygon: four corners on Lawn 04, Enter (nothing is selected)",
+     "expected": "a bed of the drawn rectangle (8 m by 4 m) on Lawn 04, selected",
+     "observed": {
+      "bed": [
+       {
+        "id": "bed.001",
+        "name": "Bed A",
+        "area": 32,
+        "rev": 1,
+        "parts": 1,
+        "lawns": [
+         "cp.mm.04"
+        ]
+       }
+      ],
+      "mode": "bed"
+     },
+     "ok": true,
+     "seconds": 1.73
+    },
+    {
+     "id": "4.2",
+     "journey": "4",
+     "action": "click Lawn 04 beside the bed (it becomes the selection), then Freehand and a loop on the neighbouring Lawn 03",
+     "expected": "a second bed, on Lawn 03 only, with the area that was drawn: the selection of Lawn 04 clipped nothing and nothing was added to the first bed; no question is asked",
+     "observed": {
+      "selectionWhileDrawing": [
+       "cp.mm.04"
+      ],
+      "beds": [
+       {
+        "id": "bed.001",
+        "name": "Bed A",
+        "area": 32,
+        "rev": 1,
+        "parts": 1,
+        "lawns": [
+         "cp.mm.04"
+        ]
+       },
+       {
+        "id": "bed.002",
+        "name": "Bed B",
+        "area": 20.8774,
+        "rev": 1,
+        "parts": 1,
+        "lawns": [
+         "cp.mm.03b"
+        ]
+       }
+      ],
+      "drawnM2": 21.24,
+      "secondBedM2": 20.8774,
+      "firstBedUntouched": true,
+      "decision": {
+       "op": "createBed",
+       "action": "commit",
+       "why": null,
+       "areaM2": 20.8774433741565,
+       "lossShare": 0
+      },
+      "workArea": null,
+      "picture": "e2e/4-01-two-beds-two-lawns.png"
+     },
+     "ok": true,
+     "seconds": 3.03
+    },
+    {
+     "id": "4.3",
+     "journey": "4",
+     "action": "Brush: one stroke on Lawn 06 (the camera is still the automatic fit of the page; it was not moved by hand)",
+     "expected": "a third bed is painted; the camera is the same before the stroke, at its end and after the release",
+     "observed": {
+      "bed": {
+       "id": "bed.003",
+       "name": "Bed C",
+       "area": 19.2344,
+       "rev": 1,
+       "parts": 1,
+       "lawns": [
+        "cp.mm.06"
+       ]
+      },
+      "cameraUnchangedDuringStroke": true,
+      "cameraUnchangedAfterRelease": true,
+      "cameraChange": {
+       "zoom": [
+        6.9553,
+        6.9553
+       ],
+       "groundPointMovedByPx": 0.0
+      },
+      "cameraMovedByHandBefore": false,
+      "fitTarget": {
+       "kind": "site"
+      },
+      "panelBoxesBefore[w,h,left,top]": {
+       "#work": [
+        252,
+        222,
+        18,
+        96
+       ],
+       "#dinspect": [
+        288,
+        324,
+        1134,
+        96
+       ],
+       "#aibar": [
+        700,
+        148,
+        370,
+        738
+       ]
+      },
+      "panelBoxesAfter": {
+       "#work": [
+        252,
+        252,
+        18,
+        96
+       ],
+       "#dinspect": [
+        288,
+        284,
+        1134,
+        96
+       ],
+       "#aibar": [
+        700,
+        148,
+        370,
+        738
+       ]
+      },
+      "brushSessionStillOpen": {
+       "bedId": "bed.003",
+       "strokes": 1
+      },
+      "modeAfterStroke": "draw"
+     },
+     "ok": true,
+     "seconds": 1.09
+    },
+    {
+     "id": "4.3b",
+     "journey": "4",
+     "action": "zoom one notch with the wheel (the camera is now the user's), paint a second stroke beside the first, Done",
+     "expected": "the second stroke joins the same bed; the camera the user set is the same before the stroke, at its end, after the release and after Done; Done ends the brush session",
+     "observed": {
+      "areaM2": [
+       19.2344,
+       31.8424
+      ],
+      "cameraUnchanged": {
+       "duringStroke": true,
+       "afterRelease": true,
+       "afterDone": true
+      },
+      "cameraMovedByHand": true,
+      "modeAfterDone": "bed"
+     },
+     "ok": true,
+     "seconds": 1.4
+    },
+    {
+     "id": "4.4",
+     "journey": "4",
+     "action": "click the first bed on the drawing, Edit boundary, drag one corner with the mouse, Done; then Undo, then Redo",
+     "expected": "the corner moves and the area changes (one revision); the camera stays; Undo restores the area exactly, Redo brings the edit back",
+     "observed": {
+      "corners": 4,
+      "areaM2": {
+       "before": 32,
+       "edited": 24.7998,
+       "afterUndo": 32,
+       "afterRedo": 24.7998
+      },
+      "cameraUnchanged": true,
+      "picture": "e2e/4-02-corner-dragged.png"
+     },
+     "ok": true,
+     "seconds": 3.96
+    },
+    {
+     "id": "4.5",
+     "journey": "4",
+     "action": "with the bed selected, read the Inspector and the drawing",
+     "expected": "one to three class rows, the bed's area and that the zones cover it; the drawing shows clean bed geometry (no zones drawn)",
+     "observed": {
+      "classRows": [
+       [
+        "01",
+        "01 Sun < 3 h \u00b7 Open sky 16.1 m\u00b2 65 %"
+       ],
+       [
+        "02",
+        "02 Sun 3 \u2013 < 6 h \u00b7 Open sky 8.7 m\u00b2 35 %"
+       ]
+      ],
+      "area": "24.8 m\u00b2",
+      "zoneCount": "2 classes in this bed",
+      "coverage": "Zones cover the whole bed.\nSoil unknown",
+      "overlayDrawn": false,
+      "picture": "e2e/4-03-bed-clean-geometry.png"
+     },
+     "ok": true,
+     "seconds": 0.11
+    },
+    {
+     "id": "4.6",
+     "journey": "4",
+     "action": "switch the view to Zones (the Beds / Zones switch of the Inspector); click the first class row; click it again; switch back to Beds",
+     "expected": "zones are drawn in the same place and scale; the row highlights that class in the bed and the bar shows a Class NN zone chip; the second click clears it; Beds is clean geometry again",
+     "observed": {
+      "zonesOn": true,
+      "cameraUnchanged": true,
+      "zoneOutlines": {
+       "edges": true,
+       "shown": true
+      },
+      "classPicked": "01",
+      "classOutlineDrawn": true,
+      "rowPressed": "true",
+      "chips": [
+       [
+        "step",
+        "Beds"
+       ],
+       [
+        "scope",
+        "Lawn 04"
+       ],
+       [
+        "bed",
+        "Bed A"
+       ],
+       [
+        "zone",
+        "Class 01 zone"
+       ]
+      ],
+      "afterSecondClick": null,
+      "backToBeds": [
+       false,
+       false
+      ],
+      "labelsWithZones": [
+       "02",
+       "01",
+       "02",
+       "03"
+      ],
+      "picture": "e2e/4-05-class-in-bed.png"
+     },
+     "ok": true,
+     "seconds": 2.2
+    },
+    {
+     "id": "4.7",
+     "journey": "4",
+     "action": "switch to Zones, then click all beds (no bed selected)",
+     "expected": "the Inspector shows the classes inside all beds together and says that this is the scope",
+     "observed": {
+      "scope": "all beds \u00b7 78 m\u00b2",
+      "classRows": [
+       "01",
+       "02",
+       "03"
+      ],
+      "bedsAreaM2": 77.52,
+      "picture": "e2e/4-06-all-beds-zones.png"
+     },
+     "ok": true,
+     "seconds": 1.04
+    },
+    {
+     "id": "4.8",
+     "journey": "4",
+     "action": "compare the zone areas of every bed with the bed's area",
+     "expected": "for each bed the zones add up to the bed within 0.002 m\u00b2",
+     "observed": {
+      "beds": [
+       {
+        "bed": "Bed A",
+        "areaM2": 24.7998,
+        "zonesM2": 24.7999,
+        "differenceM2": 0.0001,
+        "classes": 2
+       },
+       {
+        "bed": "Bed B",
+        "areaM2": 20.8774,
+        "zonesM2": 20.8775,
+        "differenceM2": 0.0001,
+        "classes": 2
+       },
+       {
+        "bed": "Bed C",
+        "areaM2": 31.8424,
+        "zonesM2": 31.8424,
+        "differenceM2": 0.0,
+        "classes": 1
+       }
+      ]
+     },
+     "ok": true,
+     "seconds": 0.0
+    },
+    {
+     "id": "4.9",
+     "journey": "4",
+     "action": "Esc (the selection is let go), Fit, zoom in with the wheel; Polygon: a small bed (1.2 m by 1.2 m) where the cells around are of one class",
+     "expected": "a bed with exactly one class: one row in the Inspector, zones cover the bed, said in words",
+     "observed": {
+      "bed": {
+       "id": "bed.004",
+       "name": "Bed D",
+       "area": 1.44,
+       "rev": 1,
+       "parts": 1,
+       "lawns": [
+        "cp.mm.01"
+       ]
+      },
+      "class": [
+       [
+        "02",
+        "Sun 3 \u2013 < 6 h \u00b7 Open sky",
+        1.44
+       ]
+      ],
+      "rows": [
+       "02"
+      ],
+      "zoneCount": "1 class in this bed",
+      "uniformCellsAround": 37,
+      "zoomPxPerM": 12.0,
+      "picture": "e2e/4-07-single-class-bed.png"
+     },
+     "ok": true,
+     "seconds": 3.36
+    },
+    {
+     "id": "4.10",
+     "journey": "4",
+     "action": "Fit, click Lawn 01, Shift-click Lawn 02, zoom in and out with the wheel",
+     "expected": "the class numbers and their keys are the same before and after: selecting and zooming renumber nothing",
+     "observed": {
+      "selection": [
+       "cp.mm.01",
+       "cp.mm.02"
+      ],
+      "legendAtStart": [
+       [
+        "01",
+        "sunExposure:b0|underCrown:open@rule.f7f6997f"
+       ],
+       [
+        "02",
+        "sunExposure:b1|underCrown:open@rule.f7f6997f"
+       ],
+       [
+        "03",
+        "sunExposure:b2|underCrown:open@rule.f7f6997f"
+       ],
+       [
+        "04",
+        "sunExposure:b0|underCrown:under@rule.f7f6997f"
+       ],
+       [
+        "05",
+        "sunExposure:b1|underCrown:under@rule.f7f6997f"
+       ],
+       [
+        "06",
+        "sunExposure:b2|underCrown:under@rule.f7f6997f"
+       ]
+      ],
+      "sameAfterSelecting": true,
+      "sameAfterZooming": true,
+      "selectionLegendUsesTheSameIds": true
+     },
+     "ok": true,
+     "seconds": 2.9
+    },
+    {
+     "id": "4.11",
+     "journey": "4",
+     "action": "click Lawn 05, click Limit work here; then make the window 1440x900, 1024x768, 760x900 and 390x844",
+     "expected": "the limit is said in the bar with its Lift control, and at every size that control is in the window with nothing over it",
+     "observed": {
+      "clicksNeededOnLimitWorkHere": 1,
+      "limitedTo": [
+       "cp.mm.05"
+      ],
+      "chip": "Limit: Lawn 05\nLift",
+      "hintLine": "New shapes are now limited to Lawn 05. Lift the limit in the bar below at any time.\n\u00d7",
+      "sizes": [
+       {
+        "window": [
+         1440,
+         900
+        ],
+        "reachable": true,
+        "why": null,
+        "box": [
+         980,
+         808,
+         1006,
+         832
+        ],
+        "chipShown": true,
+        "picture": "e2e/4-08-limit-1440x900.png"
+       },
+       {
+        "window": [
+         1024,
+         768
+        ],
+        "reachable": true,
+        "why": null,
+        "box": [
+         886,
+         676,
+         912,
+         700
+        ],
+        "chipShown": true,
+        "picture": "e2e/4-08-limit-1024x768.png"
+       },
+       {
+        "window": [
+         760,
+         900
+        ],
+        "reachable": true,
+        "why": null,
+        "box": [
+         335,
+         812,
+         360,
+         836
+        ],
+        "chipShown": true,
+        "picture": "e2e/4-08-limit-760x900.png"
+       },
+       {
+        "window": [
+         390,
+         844
+        ],
+        "reachable": true,
+        "why": null,
+        "box": [
+         211,
+         759,
+         237,
+         783
+        ],
+        "chipShown": true,
+        "picture": "e2e/4-08-limit-390x844.png"
+       }
+      ]
+     },
+     "ok": true,
+     "seconds": 4.77
+    },
+    {
+     "id": "4.12",
+     "journey": "4",
+     "action": "Esc (the selection is let go; the limit stays), Fit; Freehand: a loop on Lawn 01 (outside the limit); then click Lift in the bar and draw the same loop again",
+     "expected": "the limit does not depend on the selection; outside the limit nothing is drawn and the reason is said, with a way to lift it; after Lift the same loop is a bed",
+     "observed": {
+      "clicksNeededOnLift": 1,
+      "selectionCleared": [],
+      "limitStill": [
+       "cp.mm.05"
+      ],
+      "refused": {
+       "text": "That lawn is outside the working area (Lawn 05). Nothing was drawn.",
+       "kind": "warn",
+       "action": "Lift the limit"
+      },
+      "bedsAfterRefusal": [
+       4,
+       4
+      ],
+      "limitAfterLift": null,
+      "bedAfterLift": {
+       "id": "bed.005",
+       "name": "Bed E",
+       "area": 7.7885,
+       "rev": 1,
+       "parts": 1,
+       "lawns": [
+        "cp.mm.01"
+       ]
+      },
+      "requests": 0,
+      "picture": "e2e/4-09-refused-outside-the-limit.png"
+     },
+     "ok": true,
+     "seconds": 5.73
+    }
+   ],
+   "passed": 13,
+   "total": 13
+  },
+  "5": {
+   "title": "Offline AI and the static page",
+   "seconds": 7.0,
+   "steps": [
+    {
+     "id": "5.1",
+     "journey": "5",
+     "action": "open the page on the static server (no AI backend, no key anywhere); click the status of the command bar once; press Esc",
+     "expected": "the bar says AI not enabled, is not live and has no backend; one click opens the detail, which says that nothing is sent anywhere; Esc closes it",
+     "observed": {
+      "clicksNeededOnTheStatus": 1,
+      "closedByEscape": true,
+      "label": "AI not enabled",
+      "detail": "No local AI server is running. Nothing is sent anywhere. What you type here stays a local draft.",
+      "more": "No local AI server is running. Nothing is sent anywhere. What you type here stays a local draft.\n\nSelecting, clicking a suggestion and typing never send anything.\n\nHow the AI connection is prepared and switched on",
+      "live": false,
+      "backend": "none",
+      "healthProbes": 1,
+      "picture": "e2e/5-01-ai-not-enabled.png"
+     },
+     "ok": true,
+     "seconds": 0.72
+    },
+    {
+     "id": "5.2",
+     "journey": "5",
+     "action": "in Site Setup, Conditions and Beds: type a sentence, press Enter, click Send",
+     "expected": "Send is disabled in every step; nothing is sent (request count 0); each step keeps its own draft",
+     "observed": {
+      "steps": [
+       {
+        "step": "site",
+        "sendDisabled": true,
+        "note": "Not sent: AI is not enabled. Your draft stays here.",
+        "requests": 0,
+        "draft": "note in site",
+        "live": "false",
+        "label": "AI not enabled",
+        "state": "composing"
+       },
+       {
+        "step": "conditions",
+        "sendDisabled": true,
+        "note": "Not sent: AI is not enabled. Your draft stays here.",
+        "requests": 0,
+        "draft": "note in conditions",
+        "live": "false",
+        "label": "AI not enabled",
+        "state": "composing"
+       },
+       {
+        "step": "beds",
+        "sendDisabled": true,
+        "note": "Not sent: AI is not enabled. Your draft stays here.",
+        "requests": 0,
+        "draft": "note in beds",
+        "live": "false",
+        "label": "AI not enabled",
+        "state": "composing"
+       }
+      ],
+      "draftsKeptPerStep": {
+       "site": "note in site",
+       "conditions": "note in conditions",
+       "beds": "note in beds"
+      },
+      "picture": "e2e/5-02-send-disabled.png"
+     },
+     "ok": true,
+     "seconds": 4.41
+    },
+    {
+     "id": "5.3",
+     "journey": "5",
+     "action": "call GP.design.ai.attachFixture on this page (opened without ?harness=fixture)",
+     "expected": "refused with FIXTURE_NOT_ALLOWED; the bar stays offline",
+     "observed": {
+      "result": "FIXTURE_NOT_ALLOWED",
+      "live": false,
+      "label": "AI not enabled"
+     },
+     "ok": true,
+     "seconds": 0.0
+    },
+    {
+     "id": "5.4",
+     "journey": "5",
+     "action": "call GP.design.ai.send() directly with a draft present (a hook call: the page's own gate is the thing tested)",
+     "expected": "refused before anything leaves the page: no proposal, request count still 0",
+     "observed": {
+      "result": "null",
+      "requests": 0,
+      "phase": "composing"
+     },
+     "ok": true,
+     "seconds": 0.01
+    },
+    {
+     "id": "5.5",
+     "journey": "5",
+     "action": "add up what every page of this run counted (GP.design.ai.state() read before each page was left)",
+     "expected": "0 turns sent by any page that was not the fixture harness; every such page was offline with no backend",
+     "observed": {
+      "pages": 13,
+      "pagesWithoutHarness": 12,
+      "turnsSent": 0,
+      "healthProbes": 13,
+      "harnessPages": [
+       {
+        "query": "harness=fixture&store=0&step=beds",
+        "fixtureFunctionCalls": 16,
+        "backend": "fixture"
+       }
+      ]
+     },
+     "ok": true,
+     "seconds": 0.0
+    },
+    {
+     "id": "5.6",
+     "journey": "5",
+     "action": "read the network record of the whole run (all seven journeys)",
+     "expected": "every request went to 127.0.0.1; none was anything but a GET; none had /turn in its address; under /api/ at most GET /api/ai/health, which this static server answers with 404; no WebSocket",
+     "observed": {
+      "requests": 573,
+      "hosts": {
+       "127.0.0.1": 573
+      },
+      "nonGet": [],
+      "turnRequests": [],
+      "apiPaths": {
+       "GET /api/ai/health": {
+        "count": 13,
+        "status": [
+         404
+        ]
+       }
+      },
+      "webSockets": [],
+      "perJourney": {
+       "1": 89,
+       "2": 44,
+       "3": 45,
+       "4": 44,
+       "5": 44,
+       "6": 44,
+       "7": 264
+      }
+     },
+     "ok": true,
+     "seconds": 0.0
+    }
+   ],
+   "passed": 6,
+   "total": 6
+  },
+  "6": {
+   "title": "TEST HARNESS, labelled fixtures (not AI): proposal preview, refine, apply, discard, stale, scope, atomic",
+   "harness": true,
+   "fixtures": [
+    "widenBed",
+    "widenMore",
+    "bedsTwoOps",
+    "conditionsRecord",
+    "scopeMismatch (harness-written)",
+    "invalidSecondOperation (harness-written)",
+    "placeholder"
+   ],
+   "recording": "recordings/6-fixture-proposal.webp",
+   "frames": 61,
+   "seconds": 34.6,
+   "steps": [
+    {
+     "id": "6.1",
+     "journey": "6",
+     "action": "open the page as a harness (?harness=fixture); Polygon: a bed on Lawn 04; attach the widenBed fixture",
+     "expected": "the bar says Test fixture \u00b7 not AI for as long as a fixture is attached; Send becomes possible; the bed is an ordinary bed",
+     "observed": {
+      "bed": [
+       {
+        "id": "bed.001",
+        "name": "Bed A",
+        "area": 32,
+        "rev": 1,
+        "parts": 1,
+        "lawns": [
+         "cp.mm.04"
+        ]
+       }
+      ],
+      "label": "Test fixture \u00b7 not AI",
+      "backend": "fixture",
+      "detail": "Scripted replies from a test fixture (widenBed). No model is involved and nothing leaves this computer.",
+      "picture": "e2e/fixture-6-01-fixture-attached.png"
+     },
+     "ok": true,
+     "seconds": 2.28
+    },
+    {
+     "id": "6.2",
+     "journey": "6",
+     "action": "type \"Widen this bed by 0.5 m\" with real keys and press Enter",
+     "expected": "typing starts no tool (the letters are shortcuts in Beds); one read round, then a proposal marked as a test fixture; existing and proposed outlines are drawn; nothing is written yet",
+     "observed": {
+      "modeWhileTyping": "bed",
+      "card": {
+       "id": "px.3",
+       "ok": "true",
+       "scopeOk": "true",
+       "fixture": "test fixture \u00b7 not AI",
+       "summary": "Bed A +12.78 m\u00b2",
+       "apply": true,
+       "applyScope": false,
+       "discard": true,
+       "mismatch": null,
+       "error": null,
+       "operations": [
+        "buffer"
+       ],
+       "areaDeltaM2": 12.78,
+       "records": [],
+       "rounds": 2,
+       "drawn": {
+        "existing": 1,
+        "proposed": 1,
+        "added": 1,
+        "removed": 0,
+        "records": 0
+       }
+      },
+      "fixtureRounds": [
+       {
+        "text": "Widen this bed by 0.5 m",
+        "toolResults": null,
+        "keys": [
+         "sessionId",
+         "turnId",
+         "step",
+         "text",
+         "context"
+        ]
+       },
+       {
+        "text": null,
+        "toolResults": [
+         [
+          "readBed",
+          true
+         ]
+        ],
+        "keys": [
+         "sessionId",
+         "turnId",
+         "step",
+         "toolResults"
+        ]
+       }
+      ],
+      "bedUnchanged": true,
+      "undoEntries": [
+       1,
+       1
+      ],
+      "notes": [
+       "user",
+       "tool",
+       "proposal"
+      ],
+      "picture": "e2e/fixture-6-02-fixture-proposal.png"
+     },
+     "ok": true,
+     "seconds": 1.52
+    },
+    {
+     "id": "6.3",
+     "journey": "6",
+     "action": "attach the widenMore fixture; type \"Make it 1 m instead\" and press Enter (refine)",
+     "expected": "the proposal is replaced by the wider one; still nothing is written",
+     "observed": {
+      "first": {
+       "id": "px.3",
+       "areaDeltaM2": 12.78
+      },
+      "now": {
+       "id": "px.6",
+       "areaDeltaM2": 27.11,
+       "summary": "Bed A +27.11 m\u00b2"
+      },
+      "sendButtonReads": "Refine",
+      "bedUnchanged": true,
+      "picture": "e2e/fixture-6-03-fixture-refined.png"
+     },
+     "ok": true,
+     "seconds": 1.84
+    },
+    {
+     "id": "6.4",
+     "journey": "6",
+     "action": "click Apply; then Undo",
+     "expected": "the bed grows by the previewed amount as ONE undo entry named as a fixture proposal; Undo restores the area exactly",
+     "observed": {
+      "areaM2": {
+       "before": 32,
+       "applied": 59.1058,
+       "previewedDelta": 27.11,
+       "afterUndo": 32
+      },
+      "undoEntries": [
+       1,
+       2
+      ],
+      "undoLabel": "Undo: fixture proposal: Bed A +27.11 m\u00b2 (\u2318Z)",
+      "barState": "applied",
+      "picture": "e2e/fixture-6-04-fixture-applied.png"
+     },
+     "ok": true,
+     "seconds": 1.47
+    },
+    {
+     "id": "6.5",
+     "journey": "6",
+     "action": "preview again, click Discard",
+     "expected": "nothing changes: same bed, same undo history; the bar says discarded",
+     "observed": {
+      "proposalWas": "Bed A +12.78 m\u00b2",
+      "barState": "discarded",
+      "bedUnchanged": true
+     },
+     "ok": true,
+     "seconds": 1.76
+    },
+    {
+     "id": "6.6",
+     "journey": "6",
+     "action": "preview again, then try to change the bed by hand while the proposal waits: click Offset +0.5 in the tools; then Discard",
+     "expected": "one decision at a time: the hand edit is refused with a reason, the bed is unchanged and the proposal is still there to apply or discard; Discard needs one click",
+     "observed": {
+      "clicksNeededOnDiscard": 1,
+      "proposalWas": "Bed A +12.78 m\u00b2",
+      "bedAreaM2": [
+       32,
+       32
+      ],
+      "handEditWritten": false,
+      "proposalStillOpen": true,
+      "applyStillOffered": false,
+      "barNote": "",
+      "hintLine": "Apply or discard the proposal in the bar below first.",
+      "barState": "discarded",
+      "picture": "e2e/fixture-6-05-hand-edit-while-proposal.png"
+     },
+     "ok": true,
+     "seconds": 2.5
+    },
+    {
+     "id": "6.7",
+     "journey": "6",
+     "action": "the same by another hand route: Offset +0.25 first, preview, then click Undo in the tools (the bed goes back one revision under the proposal)",
+     "expected": "the proposal is dropped with a note; Apply is no longer possible; nothing of the proposal was written",
+     "observed": {
+      "bedRevision": [
+       2,
+       1
+      ],
+      "barNote": "Proposal dropped: Bed A was changed. Nothing was changed.",
+      "lastSessionNote": {
+       "kind": "discarded",
+       "text": "Proposal dropped: Bed A was changed. Nothing was changed."
+      },
+      "barState": "discarded",
+      "picture": "e2e/fixture-6-06-fixture-stale.png"
+     },
+     "ok": true,
+     "seconds": 2.8
+    },
+    {
+     "id": "6.8",
+     "journey": "6",
+     "action": "preview again, then click Lawn 06 on the drawing",
+     "expected": "the proposal is dropped because the selection changed; the bed is unchanged",
+     "observed": {
+      "barNote": "Proposal dropped: the selection changed. Nothing was changed.",
+      "selection": [
+       "cp.mm.06"
+      ],
+      "bedUnchanged": true,
+      "picture": "e2e/fixture-6-07-fixture-selection-changed.png"
+     },
+     "ok": true,
+     "seconds": 2.12
+    },
+    {
+     "id": "6.9",
+     "journey": "6",
+     "action": "with Lawn 06 selected and no bed selected: a fixture (written in this harness) that widens the bed on Lawn 04",
+     "expected": "the card says it goes beyond what was selected; there is no plain Apply, only Apply to that scope too; that button applies it as one undo step",
+     "observed": {
+      "clicksNeededOnApplyToThatScopeToo": 1,
+      "card": {
+       "id": "px.30",
+       "ok": "true",
+       "scopeOk": "false",
+       "fixture": "test fixture \u00b7 not AI",
+       "summary": "Bed A +6.19 m\u00b2",
+       "apply": false,
+       "applyScope": true,
+       "discard": true,
+       "mismatch": "Beyond what was selected: it reaches Lawn 04, outside Lawn 06.",
+       "error": null,
+       "operations": [
+        "buffer"
+       ],
+       "areaDeltaM2": 6.19,
+       "records": [],
+       "rounds": 1,
+       "drawn": {
+        "existing": 1,
+        "proposed": 1,
+        "added": 1,
+        "removed": 0,
+        "records": 0
+       }
+      },
+      "areaM2": {
+       "before": 32,
+       "appliedToThatScope": 38.1941,
+       "afterUndo": 32
+      },
+      "picture": "e2e/fixture-6-08-fixture-scope-mismatch.png"
+     },
+     "ok": true,
+     "seconds": 2.85
+    },
+    {
+     "id": "6.10",
+     "journey": "6",
+     "action": "clear the selection (\u00d7 of the Lawn 06 chip); the bedsTwoOps fixture: edge bands on Lawn 06 and a bed on Lawn 04",
+     "expected": "ONE proposal of two operations; Apply writes both beds as one undo entry; Undo removes both",
+     "observed": {
+      "clicksNeeded": {
+       "chipX": 1,
+       "apply": 1
+      },
+      "card": {
+       "id": "px.34",
+       "ok": "true",
+       "scopeOk": "true",
+       "fixture": "test fixture \u00b7 not AI",
+       "summary": "2 new beds \u00b7 109.27 m\u00b2",
+       "apply": true,
+       "applyScope": false,
+       "discard": true,
+       "mismatch": null,
+       "error": null,
+       "operations": [
+        "edgeBand",
+        "createBed"
+       ],
+       "areaDeltaM2": 109.27,
+       "records": [],
+       "rounds": 1,
+       "drawn": {
+        "existing": 0,
+        "proposed": 3,
+        "added": 3,
+        "removed": 0,
+        "records": 0
+       }
+      },
+      "beds": {
+       "before": 1,
+       "whileProposed": 1,
+       "applied": 3,
+       "afterUndo": 1
+      },
+      "newBeds": [
+       [
+        "Edge bands (fixture)",
+        91.2689,
+        [
+         "cp.mm.06"
+        ]
+       ],
+       [
+        "Middle bed (fixture)",
+        18,
+        [
+         "cp.mm.04"
+        ]
+       ]
+      ],
+      "undoEntries": [
+       1,
+       2
+      ],
+      "picture": "e2e/fixture-6-09-fixture-two-operations.png"
+     },
+     "ok": true,
+     "seconds": 3.5
+    },
+    {
+     "id": "6.11",
+     "journey": "6",
+     "action": "a fixture (written in this harness) of two operations whose second is not valid: a bed on Lawn 04, then buffer of bed.999",
+     "expected": "the whole proposal is not valid: the card says which operation failed, offers no Apply, and nothing is written (not even the first operation)",
+     "observed": {
+      "card": {
+       "id": "px.38",
+       "ok": "false",
+       "scopeOk": "true",
+       "fixture": "test fixture \u00b7 not AI",
+       "summary": "Not valid: Operation 2 of 2 (buffer): no bed bed.999",
+       "apply": false,
+       "applyScope": false,
+       "discard": true,
+       "mismatch": null,
+       "error": [
+        "NO_BED",
+        "Operation 2 of 2 (buffer): no bed bed.999"
+       ],
+       "operations": [
+        "createBed",
+        "buffer"
+       ],
+       "areaDeltaM2": null,
+       "records": null,
+       "rounds": 1,
+       "drawn": null
+      },
+      "beds": [
+       1,
+       1
+      ],
+      "undoEntries": [
+       1,
+       1
+      ],
+      "picture": "e2e/fixture-6-11-fixture-invalid-operation.png"
+     },
+     "ok": true,
+     "seconds": 2.03
+    },
+    {
+     "id": "6.12",
+     "journey": "6",
+     "action": "Conditions, click Lawn 06; the conditionsRecord fixture: soil moisture wet on Lawn 06",
+     "expected": "a read round, then a proposal that names the affected cells and is marked as a fixture; Apply makes the moisture row known as one undo step; Undo makes it unknown again",
+     "observed": {
+      "card": {
+       "id": "px.43",
+       "ok": "true",
+       "scopeOk": "true",
+       "fixture": "test fixture \u00b7 not AI",
+       "summary": "moisture wet on 341 cells",
+       "apply": true,
+       "applyScope": false,
+       "discard": true,
+       "mismatch": null,
+       "error": null,
+       "operations": [
+        "proposeConditionRecord"
+       ],
+       "areaDeltaM2": 0,
+       "records": [
+        {
+         "values": {
+          "soilMoisture": "wet"
+         },
+         "cells": 341
+        }
+       ],
+       "rounds": 2,
+       "drawn": {
+        "existing": 0,
+        "proposed": 0,
+        "added": 0,
+        "removed": 0,
+        "records": 1
+       }
+      },
+      "affectedCells": 341,
+      "moistureRow": {
+       "proposed": "unknown",
+       "applied": "known",
+       "afterUndo": "unknown"
+      },
+      "undoEntries": [
+       1,
+       2
+      ],
+      "picture": "e2e/fixture-6-12-fixture-condition-proposal.png"
+     },
+     "ok": true,
+     "seconds": 4.77
+    },
+    {
+     "id": "6.13",
+     "journey": "6",
+     "action": "read what the fixtures were given, and the bar's label, at the end of the journey",
+     "expected": "every fixture call stayed inside the page (a function call, no network); no request body carries a model, a key, a system prompt or a tool list; the label still says fixture",
+     "observed": {
+      "fixtureCalls": 16,
+      "bodyKeysSeen": [
+       "context",
+       "sessionId",
+       "step",
+       "text",
+       "toolResults",
+       "turnId"
+      ],
+      "forbiddenKeys": [],
+      "label": "Test fixture \u00b7 not AI",
+      "note": "provider.requests counts calls of the attached fixture function on this harness page; none of them is a network request (see step 5.6)"
+     },
+     "ok": true,
+     "seconds": 0.0
+    }
+   ],
+   "passed": 13,
+   "total": 13
+  },
+  "7": {
+   "title": "Window sizes",
+   "recording": "recordings/7-window-sizes.webp",
+   "frames": 46,
+   "seconds": 42.4,
+   "steps": [
+    {
+     "id": "7.1",
+     "journey": "7",
+     "action": "1440x900, Beds: Polygon, a bed on Lawn 06; switch the view to Zones (this browser profile keeps the design for the next loads)",
+     "expected": "one bed on Lawn 06, saved in this browser; zones on",
+     "observed": {
+      "bed": [
+       {
+        "id": "bed.001",
+        "name": "Bed A",
+        "area": 24,
+        "rev": 1,
+        "parts": 1,
+        "lawns": [
+         "cp.mm.06"
+        ]
+       }
+      ],
+      "zones": true,
+      "storedKeys": 1
+     },
+     "ok": true,
+     "seconds": 2.45
+    },
+    {
+     "id": "7.2a",
+     "journey": "7",
+     "action": "1440x900: open Beds with zones, select the bed in the Inspector, click Fit; click Axo, then Plan",
+     "expected": "no two of the panels (tools, inspector, command bar, mode tabs, stages, view switch, tool buttons, title) overlap; the fitted target is inside the free rectangle and under no panel; the view switch and Fit can be clicked",
+     "observed": {
+      "window": [
+       1440,
+       900
+      ],
+      "overlapping": [],
+      "panels": [
+       [
+        "#work",
+        18,
+        96,
+        270,
+        693
+       ],
+       [
+        "#dinspect",
+        1134,
+        96,
+        1422,
+        369
+       ],
+       [
+        "#aibar",
+        370,
+        738,
+        1070,
+        886
+       ],
+       [
+        "#modes",
+        623,
+        56,
+        817,
+        89
+       ],
+       [
+        "#flow",
+        282,
+        14,
+        917,
+        45
+       ],
+       [
+        "#views",
+        1244,
+        56,
+        1422,
+        90
+       ],
+       [
+        "#tools",
+        1243,
+        16,
+        1422,
+        46
+       ],
+       [
+        "#title",
+        14,
+        14,
+        255,
+        56
+       ]
+      ],
+      "fit": {
+       "target": {
+        "kind": "site"
+       },
+       "screenBox": [
+        315.8,
+        504.4,
+        1394.2,
+        601
+       ],
+       "safeRect": [
+        270,
+        369,
+        1440,
+        736
+       ],
+       "inside": true,
+       "coveredBy": [],
+       "zoomPxPerM": 6.96
+      },
+      "viewSwitch": [
+       "axo",
+       "plan"
+      ],
+      "picture": "e2e/7-beds-zones-1440x900.png"
+     },
+     "ok": true,
+     "seconds": 4.69
+    },
+    {
+     "id": "7.2b",
+     "journey": "7",
+     "action": "1440x900: Conditions, click Lawn 06, click Fit",
+     "expected": "the same: nothing overlaps, Lawn 06 is inside the free rectangle and under no panel, the view switch and Fit can be clicked",
+     "observed": {
+      "window": [
+       1440,
+       900
+      ],
+      "overlapping": [],
+      "panels": [
+       [
+        "#work",
+        18,
+        96,
+        270,
+        418
+       ],
+       [
+        "#dinspect",
+        1134,
+        96,
+        1422,
+        829
+       ],
+       [
+        "#aibar",
+        370,
+        794,
+        1070,
+        886
+       ],
+       [
+        "#modes",
+        623,
+        56,
+        817,
+        89
+       ],
+       [
+        "#flow",
+        282,
+        14,
+        917,
+        45
+       ],
+       [
+        "#views",
+        1244,
+        56,
+        1422,
+        90
+       ],
+       [
+        "#tools",
+        1243,
+        16,
+        1422,
+        46
+       ],
+       [
+        "#title",
+        14,
+        14,
+        255,
+        56
+       ]
+      ],
+      "fit": {
+       "target": {
+        "kind": "ids",
+        "ids": [
+         "cp.mm.06"
+        ]
+       },
+       "screenBox": [
+        288,
+        215.5,
+        1116,
+        609.5
+       ],
+       "safeRect": [
+        270,
+        89,
+        1134,
+        736
+       ],
+       "inside": true,
+       "coveredBy": [],
+       "zoomPxPerM": 28.68
+      },
+      "picture": "e2e/7-conditions-1440x900.png"
+     },
+     "ok": true,
+     "seconds": 2.49
+    },
+    {
+     "id": "7.3a",
+     "journey": "7",
+     "action": "1280x800: open Beds with zones, select the bed in the Inspector, click Fit; click Axo, then Plan",
+     "expected": "no two of the panels (tools, inspector, command bar, mode tabs, stages, view switch, tool buttons, title) overlap; the fitted target is inside the free rectangle and under no panel; the view switch and Fit can be clicked",
+     "observed": {
+      "window": [
+       1280,
+       800
+      ],
+      "overlapping": [],
+      "panels": [
+       [
+        "#work",
+        18,
+        96,
+        270,
+        692
+       ],
+       [
+        "#dinspect",
+        974,
+        96,
+        1262,
+        369
+       ],
+       [
+        "#aibar",
+        322,
+        638,
+        958,
+        786
+       ],
+       [
+        "#modes",
+        543,
+        56,
+        737,
+        89
+       ],
+       [
+        "#flow",
+        282,
+        14,
+        782,
+        45
+       ],
+       [
+        "#views",
+        1084,
+        56,
+        1262,
+        90
+       ],
+       [
+        "#tools",
+        1083,
+        16,
+        1262,
+        46
+       ],
+       [
+        "#title",
+        14,
+        14,
+        255,
+        56
+       ]
+      ],
+      "fit": {
+       "target": {
+        "kind": "site"
+       },
+       "screenBox": [
+        311.9,
+        461.2,
+        1238.1,
+        544.1
+       ],
+       "safeRect": [
+        270,
+        369,
+        1280,
+        636
+       ],
+       "inside": true,
+       "coveredBy": [],
+       "zoomPxPerM": 5.97
+      },
+      "viewSwitch": [
+       "axo",
+       "plan"
+      ],
+      "picture": "e2e/7-beds-zones-1280x800.png"
+     },
+     "ok": true,
+     "seconds": 4.76
+    },
+    {
+     "id": "7.3b",
+     "journey": "7",
+     "action": "1280x800: Conditions, click Lawn 06, click Fit",
+     "expected": "the same: nothing overlaps, Lawn 06 is inside the free rectangle and under no panel, the view switch and Fit can be clicked",
+     "observed": {
+      "window": [
+       1280,
+       800
+      ],
+      "overlapping": [],
+      "panels": [
+       [
+        "#work",
+        18,
+        96,
+        270,
+        418
+       ],
+       [
+        "#dinspect",
+        974,
+        96,
+        1262,
+        772
+       ],
+       [
+        "#aibar",
+        322,
+        694,
+        958,
+        786
+       ],
+       [
+        "#modes",
+        543,
+        56,
+        737,
+        89
+       ],
+       [
+        "#flow",
+        282,
+        14,
+        782,
+        45
+       ],
+       [
+        "#views",
+        1084,
+        56,
+        1262,
+        90
+       ],
+       [
+        "#tools",
+        1083,
+        16,
+        1262,
+        46
+       ],
+       [
+        "#title",
+        14,
+        14,
+        255,
+        56
+       ]
+      ],
+      "fit": {
+       "target": {
+        "kind": "ids",
+        "ids": [
+         "cp.mm.06"
+        ]
+       },
+       "screenBox": [
+        288,
+        203.5,
+        956,
+        521.5
+       ],
+       "safeRect": [
+        270,
+        89,
+        974,
+        636
+       ],
+       "inside": true,
+       "coveredBy": [],
+       "zoomPxPerM": 23.13
+      },
+      "picture": "e2e/7-conditions-1280x800.png"
+     },
+     "ok": true,
+     "seconds": 2.44
+    },
+    {
+     "id": "7.4a",
+     "journey": "7",
+     "action": "1024x768: open Beds with zones, select the bed in the Inspector, click Fit; click Axo, then Plan",
+     "expected": "no two of the panels (tools, inspector, command bar, mode tabs, stages, view switch, tool buttons, title) overlap; the fitted target is inside the free rectangle and under no panel; the view switch and Fit can be clicked",
+     "observed": {
+      "window": [
+       1024,
+       768
+      ],
+      "overlapping": [],
+      "panels": [
+       [
+        "#work",
+        18,
+        96,
+        254,
+        589
+       ],
+       [
+        "#dinspect",
+        738,
+        96,
+        1006,
+        399
+       ],
+       [
+        "#aibar",
+        256,
+        606,
+        976,
+        754
+       ],
+       [
+        "#modes",
+        415,
+        56,
+        609,
+        89
+       ],
+       [
+        "#flow",
+        282,
+        14,
+        782,
+        45
+       ],
+       [
+        "#views",
+        828,
+        56,
+        1006,
+        90
+       ],
+       [
+        "#tools",
+        827,
+        16,
+        1006,
+        46
+       ],
+       [
+        "#title",
+        14,
+        14,
+        255,
+        56
+       ]
+      ],
+      "fit": {
+       "target": {
+        "kind": "site"
+       },
+       "screenBox": [
+        290,
+        470,
+        988,
+        532.5
+       ],
+       "safeRect": [
+        254,
+        399,
+        1024,
+        604
+       ],
+       "inside": true,
+       "coveredBy": [],
+       "zoomPxPerM": 4.5
+      },
+      "viewSwitch": [
+       "axo",
+       "plan"
+      ],
+      "picture": "e2e/7-beds-zones-1024x768.png"
+     },
+     "ok": true,
+     "seconds": 4.6
+    },
+    {
+     "id": "7.4b",
+     "journey": "7",
+     "action": "1024x768: Conditions, click Lawn 06, click Fit",
+     "expected": "the same: nothing overlaps, Lawn 06 is inside the free rectangle and under no panel, the view switch and Fit can be clicked",
+     "observed": {
+      "window": [
+       1024,
+       768
+      ],
+      "overlapping": [],
+      "panels": [
+       [
+        "#work",
+        18,
+        96,
+        254,
+        418
+       ],
+       [
+        "#dinspect",
+        738,
+        96,
+        1006,
+        646
+       ],
+       [
+        "#aibar",
+        256,
+        662,
+        976,
+        754
+       ],
+       [
+        "#modes",
+        415,
+        56,
+        609,
+        89
+       ],
+       [
+        "#flow",
+        282,
+        14,
+        782,
+        45
+       ],
+       [
+        "#views",
+        828,
+        56,
+        1006,
+        90
+       ],
+       [
+        "#tools",
+        827,
+        16,
+        1006,
+        46
+       ],
+       [
+        "#title",
+        14,
+        14,
+        255,
+        56
+       ]
+      ],
+      "fit": {
+       "target": {
+        "kind": "ids",
+        "ids": [
+         "cp.mm.06"
+        ]
+       },
+       "screenBox": [
+        272,
+        239.9,
+        720,
+        453.1
+       ],
+       "safeRect": [
+        254,
+        89,
+        738,
+        604
+       ],
+       "inside": true,
+       "coveredBy": [],
+       "zoomPxPerM": 15.52
+      },
+      "picture": "e2e/7-conditions-1024x768.png"
+     },
+     "ok": true,
+     "seconds": 2.36
+    },
+    {
+     "id": "7.5",
+     "journey": "7",
+     "action": "760x900: open Beds with zones; click the bed on the drawing; open Tools, then Inspector, then close; go to Conditions and click Fit",
+     "expected": "both panels start closed, so the drawing can be reached; opening Tools closes the Inspector and the other way round; the command bar, the mode tabs, the view switch and Fit can be reached",
+     "observed": {
+      "window": [
+       760,
+       900
+      ],
+      "drawerAtStart": "none",
+      "panelsShownAtStart": [
+       false,
+       false
+      ],
+      "reachableWhenClosed": {
+       "#aibar textarea[data-ai-input]": true,
+       "#modes [data-step=\"conditions\"]": true,
+       "#modes [data-step=\"beds\"]": true,
+       "#views [data-v=\"plan\"]": true,
+       "#views [data-v=\"axo\"]": true,
+       "#btnFit": true,
+       "#modes [data-drawer-toggle=\"tools\"]": true,
+       "#modes [data-drawer-toggle=\"inspect\"]": true
+      },
+      "bedSelectedByAClickOnTheDrawing": true,
+      "toolsOpen": [
+       "tools",
+       true,
+       false
+      ],
+      "inspectorOpen": [
+       "inspect",
+       false,
+       true
+      ],
+      "closedAgain": [
+       "none",
+       false,
+       false
+      ],
+      "reachableWithToolsOpen": {
+       "#aibar textarea[data-ai-input]": true,
+       "#modes [data-step=\"conditions\"]": true,
+       "#modes [data-step=\"beds\"]": true,
+       "#views [data-v=\"plan\"]": true,
+       "#views [data-v=\"axo\"]": true,
+       "#btnFit": true,
+       "#modes [data-drawer-toggle=\"tools\"]": true,
+       "#modes [data-drawer-toggle=\"inspect\"]": true
+      },
+      "reachableWithInspectorOpen": {
+       "#aibar textarea[data-ai-input]": true,
+       "#modes [data-step=\"conditions\"]": true,
+       "#modes [data-step=\"beds\"]": true,
+       "#views [data-v=\"plan\"]": true,
+       "#views [data-v=\"axo\"]": true,
+       "#btnFit": true,
+       "#modes [data-drawer-toggle=\"tools\"]": true,
+       "#modes [data-drawer-toggle=\"inspect\"]": true
+      },
+      "fitInConditions": {
+       "target": {
+        "kind": "site"
+       },
+       "screenBox": [
+        35.8,
+        394.7,
+        724.2,
+        456.3
+       ],
+       "safeRect": [
+        0,
+        111,
+        760,
+        740
+       ],
+       "inside": true,
+       "coveredBy": [],
+       "zoomPxPerM": 4.44
+      },
+      "viewSwitch": [
+       "axo",
+       "plan"
+      ],
+      "pictures": [
+       "e2e/7-narrow-760x900-closed.png",
+       "e2e/7-narrow-760x900-tools.png",
+       "e2e/7-narrow-760x900-inspector.png",
+       "e2e/7-narrow-760x900-conditions.png"
+      ]
+     },
+     "ok": true,
+     "seconds": 6.8
+    },
+    {
+     "id": "7.6",
+     "journey": "7",
+     "action": "390x844: open Beds with zones; click the bed on the drawing; open Tools, then Inspector, then close; go to Conditions and click Fit",
+     "expected": "both panels start closed, so the drawing can be reached; opening Tools closes the Inspector and the other way round; the command bar, the mode tabs, the view switch and Fit can be reached",
+     "observed": {
+      "window": [
+       390,
+       844
+      ],
+      "drawerAtStart": "none",
+      "panelsShownAtStart": [
+       false,
+       false
+      ],
+      "reachableWhenClosed": {
+       "#aibar textarea[data-ai-input]": true,
+       "#modes [data-step=\"conditions\"]": true,
+       "#modes [data-step=\"beds\"]": true,
+       "#views [data-v=\"plan\"]": true,
+       "#views [data-v=\"axo\"]": true,
+       "#btnFit": true,
+       "#modes [data-drawer-toggle=\"tools\"]": true,
+       "#modes [data-drawer-toggle=\"inspect\"]": true
+      },
+      "bedSelectedByAClickOnTheDrawing": true,
+      "toolsOpen": [
+       "tools",
+       true,
+       false
+      ],
+      "inspectorOpen": [
+       "inspect",
+       false,
+       true
+      ],
+      "closedAgain": [
+       "none",
+       false,
+       false
+      ],
+      "reachableWithToolsOpen": {
+       "#aibar textarea[data-ai-input]": true,
+       "#modes [data-step=\"conditions\"]": true,
+       "#modes [data-step=\"beds\"]": true,
+       "#views [data-v=\"plan\"]": true,
+       "#views [data-v=\"axo\"]": true,
+       "#btnFit": true,
+       "#modes [data-drawer-toggle=\"tools\"]": true,
+       "#modes [data-drawer-toggle=\"inspect\"]": true
+      },
+      "reachableWithInspectorOpen": {
+       "#aibar textarea[data-ai-input]": true,
+       "#modes [data-step=\"conditions\"]": true,
+       "#modes [data-step=\"beds\"]": true,
+       "#views [data-v=\"plan\"]": true,
+       "#views [data-v=\"axo\"]": true,
+       "#btnFit": true,
+       "#modes [data-drawer-toggle=\"tools\"]": true,
+       "#modes [data-drawer-toggle=\"inspect\"]": true
+      },
+      "fitInConditions": {
+       "target": {
+        "kind": "site"
+       },
+       "screenBox": [
+        26.7,
+        382.4,
+        363.3,
+        412.6
+       ],
+       "safeRect": [
+        0,
+        111,
+        390,
+        684
+       ],
+       "inside": true,
+       "coveredBy": [],
+       "zoomPxPerM": 2.17
+      },
+      "viewSwitch": [
+       "axo",
+       "plan"
+      ],
+      "pictures": [
+       "e2e/7-narrow-390x844-closed.png",
+       "e2e/7-narrow-390x844-tools.png",
+       "e2e/7-narrow-390x844-inspector.png",
+       "e2e/7-narrow-390x844-conditions.png"
+      ]
+     },
+     "ok": true,
+     "seconds": 6.48
+    }
+   ],
+   "passed": 9,
+   "total": 9
+  }
+ },
+ "network": {
+  "how": "CDP Network.requestWillBeSent of every page of this run (documents, modules, data, fetch, XHR, beacons); WebSockets through Network.webSocketCreated",
+  "requests": 573,
+  "hosts": {
+   "127.0.0.1": 573
+  },
+  "nonGet": [],
+  "turnRequests": [],
+  "apiPaths": {
+   "GET /api/ai/health": {
+    "count": 13,
+    "status": [
+     404
+    ]
+   }
+  },
+  "webSockets": [],
+  "dataOrBlobUrls": {
+   "count": 1,
+   "note": "addresses that are their own content (data:, blob:): nothing is requested from any host",
+   "list": [
+    [
+     "data",
+     "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My",
+     "3"
+    ]
+   ]
+  },
+  "perJourney": {
+   "1": 89,
+   "2": 44,
+   "3": 45,
+   "4": 44,
+   "5": 44,
+   "6": 44,
+   "7": 264
+  }
+ },
+ "aiRequests": 0,
+ "fixtureTransportCalls": {
+  "count": 16,
+  "note": "calls of the hand-written fixture function inside the harness page of journey 6; not network requests, not a model"
+ },
+ "pages": [
+  {
+   "journey": "1",
+   "query": "store=0",
+   "harness": false,
+   "requests": 0,
+   "probes": 1,
+   "backend": "none",
+   "live": false
+  },
+  {
+   "journey": "1",
+   "query": "store=0&step=overlay",
+   "harness": false,
+   "requests": 0,
+   "probes": 1,
+   "backend": "none",
+   "live": false
+  },
+  {
+   "journey": "2",
+   "query": "store=0&step=conditions",
+   "harness": false,
+   "requests": 0,
+   "probes": 1,
+   "backend": "none",
+   "live": false
+  },
+  {
+   "journey": "3",
+   "query": "store=0&step=beds",
+   "harness": false,
+   "requests": 0,
+   "probes": 1,
+   "backend": "none",
+   "live": false
+  },
+  {
+   "journey": "4",
+   "query": "store=0&step=beds",
+   "harness": false,
+   "requests": 0,
+   "probes": 1,
+   "backend": "none",
+   "live": false
+  },
+  {
+   "journey": "5",
+   "query": "store=0",
+   "harness": false,
+   "requests": 0,
+   "probes": 1,
+   "backend": "none",
+   "live": false
+  },
+  {
+   "journey": "6",
+   "query": "harness=fixture&store=0&step=beds",
+   "harness": true,
+   "requests": 16,
+   "probes": 1,
+   "backend": "fixture",
+   "live": true
+  },
+  {
+   "journey": "7",
+   "query": "step=beds",
+   "harness": false,
+   "requests": 0,
+   "probes": 1,
+   "backend": "none",
+   "live": false
+  },
+  {
+   "journey": "7",
+   "query": "step=beds&zones=1",
+   "harness": false,
+   "requests": 0,
+   "probes": 1,
+   "backend": "none",
+   "live": false
+  },
+  {
+   "journey": "7",
+   "query": "step=beds&zones=1",
+   "harness": false,
+   "requests": 0,
+   "probes": 1,
+   "backend": "none",
+   "live": false
+  },
+  {
+   "journey": "7",
+   "query": "step=beds&zones=1",
+   "harness": false,
+   "requests": 0,
+   "probes": 1,
+   "backend": "none",
+   "live": false
+  },
+  {
+   "journey": "7",
+   "query": "step=beds&zones=1",
+   "harness": false,
+   "requests": 0,
+   "probes": 1,
+   "backend": "none",
+   "live": false
+  },
+  {
+   "journey": "7",
+   "query": "step=beds&zones=1",
+   "harness": false,
+   "requests": 0,
+   "probes": 1,
+   "backend": "none",
+   "live": false
+  }
+ ],
+ "firstClickLost": {
+  "count": 0,
+  "note": "controls of the command bar on which ONE real click did nothing and a second click was needed (the step that made the click fails); empty when every click worked",
+  "list": []
+ },
+ "consoleErrors": [],
+ "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+ "gl": "ANGLE (Intel, ANGLE Metal Renderer: Intel(R) Iris(TM) Plus Graphics 650, Unspecified Version)",
+ "totals": {
+  "passed": 68,
+  "total": 68,
+  "failed": [],
+  "perJourney": {
+   "1": "10/10",
+   "2": "11/11",
+   "3": "6/6",
+   "4": "13/13",
+   "5": "6/6",
+   "6": "13/13",
+   "7": "9/9"
+  }
+ },
+ "finished": "2026-11-29 21:12:54",
+ "seconds": 167.8
+}

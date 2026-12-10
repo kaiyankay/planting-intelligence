@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Linework trial A / B · Main Mall crop</title>
+<style>
+html,body{margin:0;height:100%;font:12px -apple-system,"Helvetica Neue",Arial,sans-serif;color:#3B3F38;background:#fff}
+#wrap{display:grid;grid-template-columns:1fr 1fr;gap:0;height:calc(100% - 64px)}
+.pane{position:relative;border-right:1px solid #DADCD6;overflow:hidden}
+.pane canvas,.pane svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cap{position:absolute;left:14px;top:10px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#6A6E66;background:rgba(255,255,255,.9);padding:2px 6px}
+#bar{height:64px;padding:8px 14px;box-sizing:border-box;border-top:1px solid #DADCD6;display:flex;gap:18px;align-items:center}
+#bar pre{margin:0;font:11px ui-monospace,Menlo,monospace;white-space:pre-wrap;color:#55606E}
+button{font:inherit;border:1px solid #DADCD6;background:#fff;border-radius:999px;padding:5px 12px;cursor:pointer}
+</style>
+<script type="importmap">{ "imports": { "three": "../../vendor/three/three.module.js", "three/addons/": "../../vendor/three/addons/" } }</script>
+</head><body>
+<div id="wrap">
+  <div class="pane"><canvas id="a"></canvas><div class="cap">A · WebGL, orthographic, opaque faces, depth-tested feature edges</div></div>
+  <div class="pane"><svg id="b"></svg><div class="cap">B · SVG vector, same model and camera, painter's order</div></div>
+</div>
+<div id="bar"><button id="rot">Rotate both 30°</button><pre id="out">loading</pre></div>
+<script type="module" src="ab.js"></script>
+</body></html>

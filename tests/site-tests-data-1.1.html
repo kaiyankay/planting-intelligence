@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Site model tests on site data 1.1</title>
+<style>body{font:13px ui-monospace,Menlo,monospace;margin:20px;color:#3B3F38}.ok{color:#2e7d32}.no{color:#c62828}h1{font:600 15px -apple-system,sans-serif}</style>
+<script type="importmap">{ "imports": { "three": "../vendor/three/three.module.js", "three/addons/": "../vendor/three/addons/" } }</script>
+<script>
+// The Phase 01 test file (site-tests.js) is run unchanged; only the folder it reads is redirected to site data 1.1.
+// It shows which Phase 01 assertions hold on the corrected plantable framework. The record for data 1.0 is site-tests.html.
+(() => { const f = window.fetch, from = '../data/main-mall/', to = '../data/main-mall/v1.1/'; window.fetch = (u, o) => f(typeof u === 'string' && u.startsWith(from) && !u.startsWith(to) ? to + u.slice(from.length) : u, o); })();
+</script>
+</head><body><h1>Site model tests on site data 1.1 <span id="count"></span></h1><div id="summary"></div><div id="list"></div>
+<script type="module" src="site-tests.js"></script></body></html>

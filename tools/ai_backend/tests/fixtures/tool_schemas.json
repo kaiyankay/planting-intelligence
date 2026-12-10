@@ -1,0 +1,32 @@
+{
+ "version": "test-fixture",
+ "generatedFrom": "written by hand for tools/ai_backend/tests; not the project's real tool list",
+ "steps": {
+  "site": ["getContext", "queryAt"],
+  "conditions": ["getContext", "queryAt", "readConditions", "proposeConditionRecord"],
+  "beds": ["getContext", "queryAt", "createBed", "buffer", "validate"],
+  "mix": ["readMix", "submitMixProposal"]
+ },
+ "tools": [
+  { "name": "getContext", "step": "*", "writes": false, "description": "Fixture: the context summary.",
+    "input_schema": { "type": "object", "properties": {}, "required": [] } },
+  { "name": "queryAt", "step": "*", "writes": false, "description": "Fixture: what is known at one point.",
+    "input_schema": { "type": "object", "properties": { "x": { "type": "number" }, "y": { "type": "number" } }, "required": ["x", "y"] } },
+  { "name": "readConditions", "step": "conditions", "writes": false, "description": "Fixture: read conditions of an area.",
+    "input_schema": { "type": "object", "properties": { "extentIds": { "type": "array", "items": { "type": "string" } } }, "required": [] } },
+  { "name": "proposeConditionRecord", "step": "conditions", "writes": true, "description": "Fixture: propose a condition record.",
+    "input_schema": { "type": "object", "properties": { "values": { "type": "object" }, "evidence": { "type": "object" },
+      "extentIds": { "type": "array", "items": { "type": "string" } }, "note": { "type": "string" } }, "required": ["values", "evidence"] } },
+  { "name": "createBed", "step": "beds", "writes": true, "description": "Fixture: propose a new bed.",
+    "input_schema": { "type": "object", "properties": { "geometry": { "type": "object" }, "name": { "type": "string" },
+      "sides": { "enum": ["both", "left", "right"] } }, "required": ["geometry"] } },
+  { "name": "buffer", "step": "beds", "writes": true, "description": "Fixture: grow or shrink a bed.",
+    "input_schema": { "type": "object", "properties": { "bedId": { "type": "string" }, "distanceM": { "type": "number", "minimum": -10, "maximum": 10 } }, "required": ["bedId", "distanceM"] } },
+  { "name": "validate", "step": "beds", "writes": false, "description": "Fixture: check a shape.",
+    "input_schema": { "type": "object", "properties": { "geometry": { "type": "object" } }, "required": ["geometry"] } },
+  { "name": "readMix", "step": "mix", "writes": false, "description": "Fixture: read one mix (Intention & Mix step).",
+    "input_schema": { "type": "object", "additionalProperties": false, "properties": { "mixId": { "type": "string" } }, "required": ["mixId"] } },
+  { "name": "submitMixProposal", "step": "mix", "writes": true, "description": "Fixture: hand in complete mixes as one proposal (Intention & Mix step).",
+    "input_schema": { "type": "object", "additionalProperties": false, "properties": { "proposals": { "type": "array" }, "note": { "type": "string" } }, "required": ["proposals"] } }
+ ]
+}

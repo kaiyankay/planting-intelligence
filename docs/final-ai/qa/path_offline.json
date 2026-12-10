@@ -1,0 +1,481 @@
+{
+ "ran": "2026-12-01 15:45:41",
+ "seconds": 49.8,
+ "runner": "headless Chrome over CDP with real mouse and keyboard input, 127.0.0.1 only, served by tools/serve.py (no AI endpoint)",
+ "knowledge": "tracked public seed alone (?layers=public)",
+ "sentence": "I want a naturalistic planting with grasses, seasonal flowers and low maintenance.",
+ "passed": 8,
+ "total": 8,
+ "label": "OFFLINE. The reply that stands for a model is a scripted test fixture written by hand (tools/final_ai/path.py): not model output, not a recommendation; its statements about the new plant are test text. Everything else is real: the beds were drawn by hand, the engine validated the mix, the placement engine placed the plants.",
+ "results": [
+  {
+   "id": "P01",
+   "what": "Spatial Design: three planting beds drawn by hand",
+   "ok": true,
+   "evidence": {
+    "opened": {
+     "ai": "AI not enabled",
+     "live": false,
+     "backend": "none",
+     "layers": [],
+     "plants": 287
+    },
+    "beds": [
+     {
+      "id": "bed.001",
+      "name": "Bed A",
+      "areaM2": 27.2001,
+      "lawns": [
+       "cp.mm.04"
+      ]
+     },
+     {
+      "id": "bed.002",
+      "name": "Bed B",
+      "areaM2": 27.2,
+      "lawns": [
+       "cp.mm.03b"
+      ]
+     },
+     {
+      "id": "bed.003",
+      "name": "Bed C",
+      "areaM2": 27.2,
+      "lawns": [
+       "cp.mm.06"
+      ]
+     }
+    ],
+    "picture": "docs/final-ai/qa-local/path-offline/p01_beds_by_hand.png"
+   },
+   "seconds": 13.2,
+   "consoleErrors": []
+  },
+  {
+   "id": "P02",
+   "what": "Intention & Mix: the sentence is typed and sent; the proposal names a plant the base does not hold, so it waits under To confirm",
+   "ok": true,
+   "evidence": {
+    "scope": {
+     "ok": true,
+     "label": "All planting beds",
+     "areaM2": 81.6,
+     "underCrown": {
+      "key": "underCrown",
+      "label": "Under a tree crown",
+      "kind": "category",
+      "unit": null,
+      "values": {
+       "under": 0,
+       "open": 81.6
+      },
+      "knownAreaM2": 81.6,
+      "unknownAreaM2": 0,
+      "knownFraction": 1,
+      "evidence": {
+       "calculated": 81.6
+      }
+     },
+     "sun": {
+      "key": "sunHours",
+      "label": "Direct sun",
+      "kind": "number",
+      "unit": "h/day",
+      "knownAreaM2": 81.6,
+      "unknownAreaM2": 0,
+      "evidence": {
+       "calculated": 81.6
+      },
+      "min": 1.7,
+      "max": 8.2,
+      "bins": [
+       {
+        "from": 0,
+        "to": 3,
+        "areaM2": 9.1
+       },
+       {
+        "from": 3,
+        "to": 6,
+        "areaM2": 33.65
+       },
+       {
+        "from": 6,
+        "to": 9,
+        "areaM2": 38.85
+       },
+       {
+        "from": 9,
+        "to": 24,
+        "areaM2": 0
+       }
+      ],
+      "mean": 5.6865,
+      "knownFraction": 1
+     }
+    },
+    "label": "Test fixture · not AI",
+    "turn": {
+     "error": null,
+     "message": "[fixture, not model output] One mix. The grass is new to the knowledge base; what the mix needs to know about it is listed for you to accept or not.",
+     "rounds": 4,
+     "stop": "end",
+     "calls": [
+      {
+       "round": 1,
+       "name": "submitInterpretation",
+       "ok": true
+      },
+      {
+       "round": 1,
+       "name": "retrieveForIntent",
+       "ok": true
+      },
+      {
+       "round": 1,
+       "name": "resolvePlant",
+       "ok": true
+      },
+      {
+       "round": 1,
+       "name": "readDesignerNotes",
+       "ok": true
+      },
+      {
+       "round": 2,
+       "name": "submitMixProposal",
+       "ok": true
+      },
+      {
+       "round": 3,
+       "name": "previewKnowledge",
+       "ok": true
+      }
+     ],
+     "rejected": [],
+     "usage": {
+      "input": 0,
+      "output": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0
+     },
+     "budget": null,
+     "model": null,
+     "held": true,
+     "proposalsTaken": false,
+     "previews": 0
+    },
+    "toolResults": [
+     [
+      "first",
+      "conversation,designerNotes,limits,palette,proposalsShown,schema,scope,step,target,version"
+     ],
+     [
+      [
+       "submitInterpretation",
+       true
+      ],
+      [
+       "retrieveForIntent",
+       true
+      ],
+      [
+       "resolvePlant",
+       true
+      ],
+      [
+       "readDesignerNotes",
+       true
+      ]
+     ],
+     [
+      [
+       "submitMixProposal",
+       true
+      ]
+     ],
+     [
+      [
+       "previewKnowledge",
+       true
+      ]
+     ]
+    ],
+    "held": {
+     "id": "held.1",
+     "newPlants": [
+      {
+       "name": "Hakonechloa macra",
+       "plantId": "my:hakonechloa-macra"
+      }
+     ],
+     "mixes": [
+      "Fern, salal and a soft grass"
+     ]
+    },
+    "review": "TO CONFIRM\n\nTEST FIXTURE · scripted, not AI\n\nA proposal with a new plant\n\nNew to the knowledge base. Confirming adds each as a provisional name in your own layer; the shared base is not changed.\n\nHakonechloa macra\nprovisional name · identity not reviewed\nWhat the mix would need to know about them\nHakonechloa macra · light Test text: grows in sun to part shade.\nmodel statement · no source · not verified\nHakonechloa macra · soil moisture Test text: average to moist soil.\nmodel statement · no source · not verified\nHakonechloa macra · spread Test text: clumps 0.5 to 0.7 m wide.\nmodel statement · no source · not verified\nHakonechloa macra · height Test text: 0.3 to 0.5 m tall.\nmodel statement · no source · not verified\n\nA tick accepts a statement to work with. It stays unverified. Unticked statements are kept as pending and nothing is computed from them.\n\nThe mixes, as they would be\nFern, sal",
+    "picture": "docs/final-ai/qa-local/path-offline/p02_to_confirm.png"
+   },
+   "seconds": 7.2,
+   "consoleErrors": []
+  },
+  {
+   "id": "P03",
+   "what": "To confirm: the new plant and the statements are confirmed; the draft appears on the board, validated",
+   "ok": true,
+   "evidence": {
+    "draft": {
+     "id": "mix.001",
+     "name": "Fern, salal and a soft grass",
+     "method": "test_fixture",
+     "rules": "provisional",
+     "site": "provisional_concept",
+     "members": [
+      [
+       "Polystichum munitum",
+       "Floor",
+       0.5,
+       0.625,
+       1.135,
+       0
+      ],
+      [
+       "Gaultheria shallon",
+       "Run",
+       0.3,
+       0.375,
+       1.65,
+       0
+      ],
+      [
+       "Hakonechloa macra",
+       "Weaving grass",
+       0.2,
+       0.3,
+       0.4,
+       0
+      ]
+     ]
+    },
+    "knowledge": {
+     "events": 1,
+     "myPlants": [
+      [
+       "Hakonechloa macra",
+       "provisional"
+      ]
+     ],
+     "pending": 0,
+     "accepted": 4,
+     "observations": 0,
+     "preferences": 0
+    },
+    "cardRules": "provisional",
+    "boardLabel": "1 mix · TEST FIXTURE · proposal written offline for testing · not a live model response, not a recommendation · side by side, not ranked",
+    "picture": "docs/final-ai/qa-local/path-offline/p03_draft_on_board.png"
+   },
+   "seconds": 1.1,
+   "consoleErrors": []
+  },
+  {
+   "id": "P04",
+   "what": "The draft's parameters are confirmed and it is added to My Palette: ready for Composition; the site reading is unchanged",
+   "ok": true,
+   "evidence": {
+    "palette": [
+     {
+      "id": "mix.001",
+      "name": "Fern, salal and a soft grass",
+      "rules": "validated_input",
+      "site": "provisional_concept",
+      "reader": "validated_input"
+     }
+    ],
+    "siteReadingBefore": "provisional_concept",
+    "note": "Added to My Palette; 6 proposed values are now your choice. Its rules are complete: it can be placed in Composition. Whether the plants fit the site is a separate reading: fit unverified.",
+    "picture": "docs/final-ai/qa-local/path-offline/p04_in_palette.png"
+   },
+   "seconds": 1.1,
+   "consoleErrors": []
+  },
+  {
+   "id": "P05",
+   "what": "Composition: the mix is picked up and three beds are painted by click; the real plants appear",
+   "ok": true,
+   "evidence": {
+    "card": [
+     {
+      "id": "mix.001",
+      "name": "Fern, salal and a soft grass",
+      "pattern": "area_fill",
+      "ready": "validated_input"
+     }
+    ],
+    "clicked": [
+     {
+      "bed": "bed.001",
+      "toast": "Fern, salal and a soft grass placed · 33 plants"
+     },
+     {
+      "bed": "bed.002",
+      "toast": "Fern, salal and a soft grass placed · 33 plants"
+     },
+     {
+      "bed": "bed.003",
+      "toast": "Fern, salal and a soft grass placed · 33 plants"
+     }
+    ],
+    "assignments": [
+     {
+      "id": "asg.001",
+      "mix": "Fern, salal and a soft grass",
+      "pattern": "area_fill",
+      "target": "Bed A",
+      "kind": "bed",
+      "state": "placed",
+      "plants": 33,
+      "areaM2": 27.2001,
+      "bed": "bed.001"
+     },
+     {
+      "id": "asg.002",
+      "mix": "Fern, salal and a soft grass",
+      "pattern": "area_fill",
+      "target": "Bed B",
+      "kind": "bed",
+      "state": "placed",
+      "plants": 33,
+      "areaM2": 27.2,
+      "bed": "bed.002"
+     },
+     {
+      "id": "asg.003",
+      "mix": "Fern, salal and a soft grass",
+      "pattern": "area_fill",
+      "target": "Bed C",
+      "kind": "bed",
+      "state": "placed",
+      "plants": 33,
+      "areaM2": 27.2,
+      "bed": "bed.003"
+     }
+    ],
+    "plants": 99,
+    "sound": {
+     "ok": true,
+     "checks": 12,
+     "failed": [],
+     "book": true
+    },
+    "fill": [
+     null,
+     null,
+     null
+    ],
+    "bySpecies": {
+     "Hakonechloa macra": 39,
+     "Gaultheria shallon": 39,
+     "Polystichum munitum": 21
+    },
+    "picture": "docs/final-ai/qa-local/path-offline/p05_three_beds_planted.png"
+   },
+   "seconds": 6.8,
+   "consoleErrors": []
+  },
+  {
+   "id": "P06",
+   "what": "Plan, Axo, Section, Schedule and the Composition file hold the same plants",
+   "ok": true,
+   "evidence": {
+    "axo": {
+     "symbols": 99,
+     "volumes": 99,
+     "flat": 0,
+     "visible": true,
+     "pending": 0
+    },
+    "axoNote": "Each plant stands at the radius and the height its mix records.",
+    "section": {
+     "view": "section",
+     "plants": 20,
+     "real": true
+    },
+    "schedule": {
+     "plants": "99",
+     "species": "3",
+     "rows": [
+      "Salal Gaultheria shallon Fern, salal and a soft grass 0.375 m 39 39",
+      "Hakonechloa macra Hakonechloa macra Fern, salal and a soft grass 0.3 m 39 39",
+      "Western sword fern Polystichum munitum Fern, salal and a soft grass 0.625 m 21 21"
+     ],
+     "assignments": 3
+    },
+    "file": {
+     "schema": "planting-intelligence/composition",
+     "version": "1.0.0",
+     "assignments": 3,
+     "plants": 99
+    },
+    "pictures": [
+     "docs/final-ai/qa-local/path-offline/p_plan.png",
+     "docs/final-ai/qa-local/path-offline/p_planting_bed.png",
+     "docs/final-ai/qa-local/path-offline/p_axo.png",
+     "docs/final-ai/qa-local/path-offline/p_section.png",
+     "docs/final-ai/qa-local/path-offline/p_schedule.png"
+    ]
+   },
+   "seconds": 12.9,
+   "consoleErrors": []
+  },
+  {
+   "id": "P07",
+   "what": "Reload: the same plants at the same coordinates, the palette, the added plant and its accepted statements",
+   "ok": true,
+   "evidence": {
+    "same": true,
+    "solvedAtUnchanged": true,
+    "sig": "7b47d4e9",
+    "solved": [
+     "2026-12-01T22:45:18.949Z",
+     "2026-12-01T22:45:20.308Z",
+     "2026-12-01T22:45:21.647Z"
+    ],
+    "restored": {
+     "assignments": 3,
+     "plants": 99,
+     "stale": 0
+    },
+    "stale": 0,
+    "mix": null,
+    "beds": 3,
+    "palette": 1,
+    "knowledge": {
+     "myPlants": [
+      "Hakonechloa macra"
+     ],
+     "accepted": 4,
+     "pending": 0,
+     "convo": 4
+    },
+    "picture": "docs/final-ai/qa-local/path-offline/p_after_reload.png"
+   },
+   "seconds": 5.5,
+   "consoleErrors": []
+  },
+  {
+   "id": "P08",
+   "what": "What the page asked for: this origin only, no turn was posted (the fixture is in the page), no private file",
+   "ok": true,
+   "evidence": {
+    "hosts": [
+     "127.0.0.1:8867"
+    ],
+    "turnPosts": 0,
+    "privateFiles": 0,
+    "ai": "AI not enabled"
+   },
+   "seconds": 0.0,
+   "consoleErrors": []
+  }
+ ]
+}

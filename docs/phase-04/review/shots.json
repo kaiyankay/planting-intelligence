@@ -1,0 +1,752 @@
+{
+ "taken": "2026-11-30 21:19:07",
+ "from": "lab/place/index.html on 127.0.0.1 (engine preview, not the Composition workspace)",
+ "note": "Real site model, the demo beds of Phase 02 read from the Spatial Design output, the public knowledge seed. Mixes are hand-written examples, not AI. No model was called.",
+ "consoleErrors": [],
+ "shots": [
+  {
+   "file": "01_MainMall_three_methods.png",
+   "drawing": "01_MainMall_three_methods.svg",
+   "shows": "The three sample beds of the Phase 02 demo design on the Main Mall site model, with one method each: a pattern on Sample bands, a row on Sample island, an area fill on Sample across the path.",
+   "page": {
+    "ready": true,
+    "focus": "all",
+    "ok": true,
+    "summary": {
+     "assignments": 3,
+     "solved": 3,
+     "blocked": [],
+     "plants": 185,
+     "byAssignment": [
+      {
+       "id": "asg.003",
+       "mix": "Dogwood row",
+       "pattern": "row",
+       "ok": true,
+       "plants": 5,
+       "trial": false
+      },
+      {
+       "id": "asg.002",
+       "mix": "Flowering rhythm",
+       "pattern": "points",
+       "ok": true,
+       "plants": 95,
+       "trial": false
+      },
+      {
+       "id": "asg.001",
+       "mix": "Low dry carpet",
+       "pattern": "area_fill",
+       "ok": true,
+       "plants": 85,
+       "trial": false
+      }
+     ],
+     "ground": {
+      "assignments": [
+       {
+        "id": "asg.001",
+        "mixId": "mix.001",
+        "pattern": "area_fill",
+        "areaM2": 69.5769
+       },
+       {
+        "id": "asg.002",
+        "mixId": "mix.002",
+        "pattern": "points",
+        "areaM2": 68.9606
+       }
+      ],
+      "totalM2": 138.5375,
+      "sharedM2": 0,
+      "rows": [
+       {
+        "id": "asg.003",
+        "mixId": "mix.003",
+        "lengthM": 12.9861,
+        "bedId": "bed.002"
+       }
+      ]
+     },
+     "operations": [
+      "area_fill",
+      "points",
+      "row"
+     ]
+    },
+    "checks": [
+     {
+      "id": "V01",
+      "ok": true,
+      "checked": 185,
+      "failures": 0
+     },
+     {
+      "id": "V02",
+      "ok": true,
+      "checked": 185,
+      "failures": 0
+     },
+     {
+      "id": "V03",
+      "ok": true,
+      "checked": 180,
+      "failures": 0
+     },
+     {
+      "id": "V04",
+      "ok": true,
+      "checked": 3580,
+      "failures": 0
+     },
+     {
+      "id": "V05",
+      "ok": true,
+      "checked": 2607,
+      "failures": 0
+     },
+     {
+      "id": "V06",
+      "ok": true,
+      "checked": 2775,
+      "failures": 0
+     },
+     {
+      "id": "V07",
+      "ok": true,
+      "checked": 185,
+      "failures": 0
+     },
+     {
+      "id": "V08",
+      "ok": true,
+      "checked": 185,
+      "failures": 0
+     },
+     {
+      "id": "V09",
+      "ok": true,
+      "checked": 3,
+      "failures": 0
+     },
+     {
+      "id": "V10",
+      "ok": true,
+      "checked": 187,
+      "failures": 0
+     },
+     {
+      "id": "V11",
+      "ok": true,
+      "checked": 3,
+      "failures": 0
+     },
+     {
+      "id": "V12",
+      "ok": true,
+      "checked": 185,
+      "failures": 0
+     }
+    ],
+    "hashes": {
+     "asg.003": "bfa72f81",
+     "asg.002": "1501679b",
+     "asg.001": "1be0bd0e"
+    },
+    "chosen": {
+     "area": {
+      "chosen": [
+       {
+        "plant": "Arctostaphylos uva-ursi",
+        "radiusM": 0.685,
+        "claimIds": [
+         "arctostaphylos-uva-ursi:mature_spread:mobot01"
+        ],
+        "tier": "elsewhere",
+        "recordedValues": 2
+       }
+      ],
+      "provisional": [
+       "P-S1"
+      ],
+      "confirmed": true
+     },
+     "points": {
+      "chosen": [],
+      "provisional": [
+       "P-S1",
+       "P-G1"
+      ],
+      "confirmed": true
+     },
+     "row": {
+      "chosen": [],
+      "provisional": [
+       "P-S1"
+      ],
+      "confirmed": true
+     }
+    }
+   }
+  },
+  {
+   "file": "02_Area_fill_bed003.png",
+   "drawing": "02_Area_fill_bed003.svg",
+   "shows": "Area fill: Low dry carpet on the whole of Sample across the path (two parts either side of the path). No plant between the parts.",
+   "page": {
+    "ready": true,
+    "focus": "bed.003",
+    "ok": true,
+    "summary": {
+     "assignments": 3,
+     "solved": 3,
+     "blocked": [],
+     "plants": 185,
+     "byAssignment": [
+      {
+       "id": "asg.003",
+       "mix": "Dogwood row",
+       "pattern": "row",
+       "ok": true,
+       "plants": 5,
+       "trial": false
+      },
+      {
+       "id": "asg.002",
+       "mix": "Flowering rhythm",
+       "pattern": "points",
+       "ok": true,
+       "plants": 95,
+       "trial": false
+      },
+      {
+       "id": "asg.001",
+       "mix": "Low dry carpet",
+       "pattern": "area_fill",
+       "ok": true,
+       "plants": 85,
+       "trial": false
+      }
+     ],
+     "ground": {
+      "assignments": [
+       {
+        "id": "asg.001",
+        "mixId": "mix.001",
+        "pattern": "area_fill",
+        "areaM2": 69.5769
+       },
+       {
+        "id": "asg.002",
+        "mixId": "mix.002",
+        "pattern": "points",
+        "areaM2": 68.9606
+       }
+      ],
+      "totalM2": 138.5375,
+      "sharedM2": 0,
+      "rows": [
+       {
+        "id": "asg.003",
+        "mixId": "mix.003",
+        "lengthM": 12.9861,
+        "bedId": "bed.002"
+       }
+      ]
+     },
+     "operations": [
+      "area_fill",
+      "points",
+      "row"
+     ]
+    },
+    "checks": [
+     {
+      "id": "V01",
+      "ok": true,
+      "checked": 185,
+      "failures": 0
+     },
+     {
+      "id": "V02",
+      "ok": true,
+      "checked": 185,
+      "failures": 0
+     },
+     {
+      "id": "V03",
+      "ok": true,
+      "checked": 180,
+      "failures": 0
+     },
+     {
+      "id": "V04",
+      "ok": true,
+      "checked": 3580,
+      "failures": 0
+     },
+     {
+      "id": "V05",
+      "ok": true,
+      "checked": 2607,
+      "failures": 0
+     },
+     {
+      "id": "V06",
+      "ok": true,
+      "checked": 2775,
+      "failures": 0
+     },
+     {
+      "id": "V07",
+      "ok": true,
+      "checked": 185,
+      "failures": 0
+     },
+     {
+      "id": "V08",
+      "ok": true,
+      "checked": 185,
+      "failures": 0
+     },
+     {
+      "id": "V09",
+      "ok": true,
+      "checked": 3,
+      "failures": 0
+     },
+     {
+      "id": "V10",
+      "ok": true,
+      "checked": 187,
+      "failures": 0
+     },
+     {
+      "id": "V11",
+      "ok": true,
+      "checked": 3,
+      "failures": 0
+     },
+     {
+      "id": "V12",
+      "ok": true,
+      "checked": 185,
+      "failures": 0
+     }
+    ],
+    "hashes": {
+     "asg.003": "bfa72f81",
+     "asg.002": "1501679b",
+     "asg.001": "1be0bd0e"
+    },
+    "chosen": {
+     "area": {
+      "chosen": [
+       {
+        "plant": "Arctostaphylos uva-ursi",
+        "radiusM": 0.685,
+        "claimIds": [
+         "arctostaphylos-uva-ursi:mature_spread:mobot01"
+        ],
+        "tier": "elsewhere",
+        "recordedValues": 2
+       }
+      ],
+      "provisional": [
+       "P-S1"
+      ],
+      "confirmed": true
+     },
+     "points": {
+      "chosen": [],
+      "provisional": [
+       "P-S1",
+       "P-G1"
+      ],
+      "confirmed": true
+     },
+     "row": {
+      "chosen": [],
+      "provisional": [
+       "P-S1"
+      ],
+      "confirmed": true
+     }
+    }
+   }
+  },
+  {
+   "file": "03_Pattern_bed001.png",
+   "drawing": "03_Pattern_bed001.svg",
+   "shows": "Pattern fill: Flowering rhythm on the whole of Sample bands (two parts), a square grid turned to the axis of Main Mall. A point whose plant is known not to fit there is left empty.",
+   "page": {
+    "ready": true,
+    "focus": "bed.001",
+    "ok": true,
+    "summary": {
+     "assignments": 3,
+     "solved": 3,
+     "blocked": [],
+     "plants": 185,
+     "byAssignment": [
+      {
+       "id": "asg.003",
+       "mix": "Dogwood row",
+       "pattern": "row",
+       "ok": true,
+       "plants": 5,
+       "trial": false
+      },
+      {
+       "id": "asg.002",
+       "mix": "Flowering rhythm",
+       "pattern": "points",
+       "ok": true,
+       "plants": 95,
+       "trial": false
+      },
+      {
+       "id": "asg.001",
+       "mix": "Low dry carpet",
+       "pattern": "area_fill",
+       "ok": true,
+       "plants": 85,
+       "trial": false
+      }
+     ],
+     "ground": {
+      "assignments": [
+       {
+        "id": "asg.001",
+        "mixId": "mix.001",
+        "pattern": "area_fill",
+        "areaM2": 69.5769
+       },
+       {
+        "id": "asg.002",
+        "mixId": "mix.002",
+        "pattern": "points",
+        "areaM2": 68.9606
+       }
+      ],
+      "totalM2": 138.5375,
+      "sharedM2": 0,
+      "rows": [
+       {
+        "id": "asg.003",
+        "mixId": "mix.003",
+        "lengthM": 12.9861,
+        "bedId": "bed.002"
+       }
+      ]
+     },
+     "operations": [
+      "area_fill",
+      "points",
+      "row"
+     ]
+    },
+    "checks": [
+     {
+      "id": "V01",
+      "ok": true,
+      "checked": 185,
+      "failures": 0
+     },
+     {
+      "id": "V02",
+      "ok": true,
+      "checked": 185,
+      "failures": 0
+     },
+     {
+      "id": "V03",
+      "ok": true,
+      "checked": 180,
+      "failures": 0
+     },
+     {
+      "id": "V04",
+      "ok": true,
+      "checked": 3580,
+      "failures": 0
+     },
+     {
+      "id": "V05",
+      "ok": true,
+      "checked": 2607,
+      "failures": 0
+     },
+     {
+      "id": "V06",
+      "ok": true,
+      "checked": 2775,
+      "failures": 0
+     },
+     {
+      "id": "V07",
+      "ok": true,
+      "checked": 185,
+      "failures": 0
+     },
+     {
+      "id": "V08",
+      "ok": true,
+      "checked": 185,
+      "failures": 0
+     },
+     {
+      "id": "V09",
+      "ok": true,
+      "checked": 3,
+      "failures": 0
+     },
+     {
+      "id": "V10",
+      "ok": true,
+      "checked": 187,
+      "failures": 0
+     },
+     {
+      "id": "V11",
+      "ok": true,
+      "checked": 3,
+      "failures": 0
+     },
+     {
+      "id": "V12",
+      "ok": true,
+      "checked": 185,
+      "failures": 0
+     }
+    ],
+    "hashes": {
+     "asg.003": "bfa72f81",
+     "asg.002": "1501679b",
+     "asg.001": "1be0bd0e"
+    },
+    "chosen": {
+     "area": {
+      "chosen": [
+       {
+        "plant": "Arctostaphylos uva-ursi",
+        "radiusM": 0.685,
+        "claimIds": [
+         "arctostaphylos-uva-ursi:mature_spread:mobot01"
+        ],
+        "tier": "elsewhere",
+        "recordedValues": 2
+       }
+      ],
+      "provisional": [
+       "P-S1"
+      ],
+      "confirmed": true
+     },
+     "points": {
+      "chosen": [],
+      "provisional": [
+       "P-S1",
+       "P-G1"
+      ],
+      "confirmed": true
+     },
+     "row": {
+      "chosen": [],
+      "provisional": [
+       "P-S1"
+      ],
+      "confirmed": true
+     }
+    }
+   }
+  },
+  {
+   "file": "04_Row_bed002.png",
+   "drawing": "04_Row_bed002.svg",
+   "shows": "Linear planting: Dogwood row on a centreline inside Sample island, positions by arc length.",
+   "page": {
+    "ready": true,
+    "focus": "bed.002",
+    "ok": true,
+    "summary": {
+     "assignments": 3,
+     "solved": 3,
+     "blocked": [],
+     "plants": 185,
+     "byAssignment": [
+      {
+       "id": "asg.003",
+       "mix": "Dogwood row",
+       "pattern": "row",
+       "ok": true,
+       "plants": 5,
+       "trial": false
+      },
+      {
+       "id": "asg.002",
+       "mix": "Flowering rhythm",
+       "pattern": "points",
+       "ok": true,
+       "plants": 95,
+       "trial": false
+      },
+      {
+       "id": "asg.001",
+       "mix": "Low dry carpet",
+       "pattern": "area_fill",
+       "ok": true,
+       "plants": 85,
+       "trial": false
+      }
+     ],
+     "ground": {
+      "assignments": [
+       {
+        "id": "asg.001",
+        "mixId": "mix.001",
+        "pattern": "area_fill",
+        "areaM2": 69.5769
+       },
+       {
+        "id": "asg.002",
+        "mixId": "mix.002",
+        "pattern": "points",
+        "areaM2": 68.9606
+       }
+      ],
+      "totalM2": 138.5375,
+      "sharedM2": 0,
+      "rows": [
+       {
+        "id": "asg.003",
+        "mixId": "mix.003",
+        "lengthM": 12.9861,
+        "bedId": "bed.002"
+       }
+      ]
+     },
+     "operations": [
+      "area_fill",
+      "points",
+      "row"
+     ]
+    },
+    "checks": [
+     {
+      "id": "V01",
+      "ok": true,
+      "checked": 185,
+      "failures": 0
+     },
+     {
+      "id": "V02",
+      "ok": true,
+      "checked": 185,
+      "failures": 0
+     },
+     {
+      "id": "V03",
+      "ok": true,
+      "checked": 180,
+      "failures": 0
+     },
+     {
+      "id": "V04",
+      "ok": true,
+      "checked": 3580,
+      "failures": 0
+     },
+     {
+      "id": "V05",
+      "ok": true,
+      "checked": 2607,
+      "failures": 0
+     },
+     {
+      "id": "V06",
+      "ok": true,
+      "checked": 2775,
+      "failures": 0
+     },
+     {
+      "id": "V07",
+      "ok": true,
+      "checked": 185,
+      "failures": 0
+     },
+     {
+      "id": "V08",
+      "ok": true,
+      "checked": 185,
+      "failures": 0
+     },
+     {
+      "id": "V09",
+      "ok": true,
+      "checked": 3,
+      "failures": 0
+     },
+     {
+      "id": "V10",
+      "ok": true,
+      "checked": 187,
+      "failures": 0
+     },
+     {
+      "id": "V11",
+      "ok": true,
+      "checked": 3,
+      "failures": 0
+     },
+     {
+      "id": "V12",
+      "ok": true,
+      "checked": 185,
+      "failures": 0
+     }
+    ],
+    "hashes": {
+     "asg.003": "bfa72f81",
+     "asg.002": "1501679b",
+     "asg.001": "1be0bd0e"
+    },
+    "chosen": {
+     "area": {
+      "chosen": [
+       {
+        "plant": "Arctostaphylos uva-ursi",
+        "radiusM": 0.685,
+        "claimIds": [
+         "arctostaphylos-uva-ursi:mature_spread:mobot01"
+        ],
+        "tier": "elsewhere",
+        "recordedValues": 2
+       }
+      ],
+      "provisional": [
+       "P-S1"
+      ],
+      "confirmed": true
+     },
+     "points": {
+      "chosen": [],
+      "provisional": [
+       "P-S1",
+       "P-G1"
+      ],
+      "confirmed": true
+     },
+     "row": {
+      "chosen": [],
+      "provisional": [
+       "P-S1"
+      ],
+      "confirmed": true
+     }
+    }
+   }
+  }
+ ]
+}

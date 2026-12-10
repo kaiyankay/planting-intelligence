@@ -1,0 +1,297 @@
+{
+ "source": "docs/phase-02-1/demo/main-mall-demo-context.json (hypothetical demo design on real site data 1.1)",
+ "schema": "planting-intelligence/spatial-design-output",
+ "schemaVersion": "1.0.0",
+ "counts": {
+  "cells": 2054,
+  "beds": 3,
+  "zones": 10,
+  "fragments": 302,
+  "classes": 9,
+  "records": 4,
+  "fullFileBytes": 3771328
+ },
+ "closure": {
+  "perBed": [
+   {
+    "bedId": "bed.001",
+    "bedRevision": 1,
+    "bedAreaM2": 68.9606,
+    "fragmentAreaM2": 68.9606,
+    "differenceM2": -2.51e-07,
+    "toleranceM2": 0.001,
+    "closed": true
+   },
+   {
+    "bedId": "bed.002",
+    "bedRevision": 2,
+    "bedAreaM2": 75.3441,
+    "fragmentAreaM2": 75.3441,
+    "differenceM2": -2.74e-07,
+    "toleranceM2": 0.001,
+    "closed": true
+   },
+   {
+    "bedId": "bed.003",
+    "bedRevision": 1,
+    "bedAreaM2": 69.5769,
+    "fragmentAreaM2": 69.5769,
+    "differenceM2": -9.05e-07,
+    "toleranceM2": 0.001,
+    "closed": true
+   }
+  ],
+  "allClosed": true,
+  "note": "the fragments of a bed add up to the bed within toleranceM2; cut cells count with their real part"
+ },
+ "check": {
+  "ok": true,
+  "errors": []
+ },
+ "fingerprint": {
+  "siteData": "1.1.0",
+  "rule": "rule.ad3cbd47",
+  "scenario": "vancouver-demo#2",
+  "fields": "fld.winter_waterlogging:2",
+  "beds": {
+   "bed.001": 1,
+   "bed.002": 2,
+   "bed.003": 1
+  }
+ },
+ "summaries": {
+  "bed": {
+   "target": {
+    "kind": "bed",
+    "bedId": "bed.001"
+   },
+   "found": true,
+   "areaM2": 68.9606,
+   "fragmentCount": 104,
+   "bedIds": [
+    "bed.001"
+   ],
+   "classes": [
+    {
+     "classKey": "sunExposure:b1|underCrown:under|soilMoisture:moist|soilPH:b1|custom.fld.winter_waterlogging:unknown@rule.ad3cbd47",
+     "classId": "08",
+     "areaM2": 37.5565,
+     "share": 0.5446
+    },
+    {
+     "classKey": "sunExposure:b1|underCrown:open|soilMoisture:moist|soilPH:b1|custom.fld.winter_waterlogging:unknown@rule.ad3cbd47",
+     "classId": "05",
+     "areaM2": 17.2232,
+     "share": 0.2498
+    },
+    {
+     "classKey": "sunExposure:b2|underCrown:open|soilMoisture:moist|soilPH:b1|custom.fld.winter_waterlogging:unknown@rule.ad3cbd47",
+     "classId": "06",
+     "areaM2": 9.4269,
+     "share": 0.1367
+    },
+    {
+     "classKey": "sunExposure:b2|underCrown:under|soilMoisture:moist|soilPH:b1|custom.fld.winter_waterlogging:unknown@rule.ad3cbd47",
+     "classId": "09",
+     "areaM2": 4.7539,
+     "share": 0.0689
+    }
+   ],
+   "numeric": {
+    "sunHours": {
+     "mean": 5.1318,
+     "min": 3.5,
+     "max": 7.2,
+     "knownAreaM2": 68.9606
+    },
+    "slopePct": {
+     "mean": 2.9759,
+     "min": 0.6,
+     "max": 5.9,
+     "knownAreaM2": 68.9606
+    },
+    "elevationM": {
+     "mean": 90.194,
+     "min": 90.051,
+     "max": 90.414,
+     "knownAreaM2": 68.9606
+    },
+    "soilPH": {
+     "mean": 6.5,
+     "min": 6.5,
+     "max": 6.5,
+     "knownAreaM2": 68.9606
+    },
+    "distPathM": {
+     "mean": 0.9135,
+     "min": 0.029,
+     "max": 2.379,
+     "knownAreaM2": 68.9606
+    }
+   },
+   "category": {
+    "soilMoisture": {
+     "moist": 68.9606
+    },
+    "texture": {
+     "coarse: gravelly sandy loam or loamy sand": 68.9606
+    }
+   },
+   "unknown": {
+    "soilDepthM": {
+     "areaM2": 68.9606,
+     "share": 1
+    },
+    "drainage": {
+     "areaM2": 68.9606,
+     "share": 1
+    }
+   },
+   "note": "conditions, not suitability; unknown areas are stated, not filled in"
+  },
+  "zone": {
+   "target": {
+    "kind": "zone",
+    "zoneId": "bed.001/sunExposure:b1|underCrown:open|soilMoisture:moist|soilPH:b1|custom.fld.winter_waterlogging:unknown@rule.ad3cbd47"
+   },
+   "found": true,
+   "areaM2": 17.2232,
+   "fragmentCount": 32,
+   "bedIds": [
+    "bed.001"
+   ],
+   "classes": [
+    {
+     "classKey": "sunExposure:b1|underCrown:open|soilMoisture:moist|soilPH:b1|custom.fld.winter_waterlogging:unknown@rule.ad3cbd47",
+     "classId": "05",
+     "areaM2": 17.2232,
+     "share": 1
+    }
+   ],
+   "numeric": {
+    "sunHours": {
+     "mean": 4.9483,
+     "min": 3.8,
+     "max": 5.8,
+     "knownAreaM2": 17.2232
+    },
+    "slopePct": {
+     "mean": 3.2552,
+     "min": 0.64,
+     "max": 4.9,
+     "knownAreaM2": 17.2232
+    },
+    "elevationM": {
+     "mean": 90.152,
+     "min": 90.051,
+     "max": 90.351,
+     "knownAreaM2": 17.2232
+    },
+    "soilPH": {
+     "mean": 6.5,
+     "min": 6.5,
+     "max": 6.5,
+     "knownAreaM2": 17.2232
+    },
+    "distPathM": {
+     "mean": 1.1143,
+     "min": 0.187,
+     "max": 2.358,
+     "knownAreaM2": 17.2232
+    }
+   },
+   "category": {
+    "soilMoisture": {
+     "moist": 17.2232
+    },
+    "texture": {
+     "coarse: gravelly sandy loam or loamy sand": 17.2232
+    }
+   },
+   "unknown": {
+    "soilDepthM": {
+     "areaM2": 17.2232,
+     "share": 1
+    },
+    "drainage": {
+     "areaM2": 17.2232,
+     "share": 1
+    }
+   },
+   "note": "conditions, not suitability; unknown areas are stated, not filled in"
+  },
+  "classGroup": {
+   "target": {
+    "kind": "classGroup",
+    "classKey": "sunExposure:b1|underCrown:open|soilMoisture:moist|soilPH:b1|custom.fld.winter_waterlogging:unknown@rule.ad3cbd47"
+   },
+   "found": true,
+   "areaM2": 71.4673,
+   "fragmentCount": 120,
+   "bedIds": [
+    "bed.001",
+    "bed.002",
+    "bed.003"
+   ],
+   "classes": [
+    {
+     "classKey": "sunExposure:b1|underCrown:open|soilMoisture:moist|soilPH:b1|custom.fld.winter_waterlogging:unknown@rule.ad3cbd47",
+     "classId": "05",
+     "areaM2": 71.4673,
+     "share": 1
+    }
+   ],
+   "numeric": {
+    "sunHours": {
+     "mean": 5.031,
+     "min": 3,
+     "max": 5.8,
+     "knownAreaM2": 71.4673
+    },
+    "slopePct": {
+     "mean": 2.2794,
+     "min": 0.64,
+     "max": 4.9,
+     "knownAreaM2": 71.4673
+    },
+    "elevationM": {
+     "mean": 90.7154,
+     "min": 90.051,
+     "max": 91.075,
+     "knownAreaM2": 71.4673
+    },
+    "soilPH": {
+     "mean": 6.5,
+     "min": 6.5,
+     "max": 6.5,
+     "knownAreaM2": 71.4673
+    },
+    "distPathM": {
+     "mean": 2.6389,
+     "min": 0.009,
+     "max": 6.38,
+     "knownAreaM2": 71.4673
+    }
+   },
+   "category": {
+    "soilMoisture": {
+     "moist": 71.4673
+    },
+    "texture": {
+     "coarse: gravelly sandy loam or loamy sand": 71.4673
+    }
+   },
+   "unknown": {
+    "soilDepthM": {
+     "areaM2": 71.4673,
+     "share": 1
+    },
+    "drainage": {
+     "areaM2": 71.4673,
+     "share": 1
+    }
+   },
+   "note": "conditions, not suitability; unknown areas are stated, not filled in"
+  }
+ }
+}

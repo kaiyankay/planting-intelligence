@@ -1,0 +1,23 @@
+{
+ "label": "after",
+ "root": "Generative-Planting-Dev",
+ "shots": [
+  "site-1440x900.png",
+  "conditions-1440x900.png",
+  "beds-1440x900.png",
+  "zones-1440x900.png",
+  "site-1280x800.png",
+  "conditions-1280x800.png",
+  "beds-1280x800.png",
+  "zones-1280x800.png",
+  "site-1024x768.png",
+  "conditions-1024x768.png",
+  "beds-1024x768.png",
+  "zones-1024x768.png",
+  "site-390x844.png",
+  "conditions-390x844.png",
+  "beds-390x844.png",
+  "zones-390x844.png"
+ ],
+ "errors": []
+}

@@ -1,0 +1,965 @@
+{
+ "note": "Tool definitions prepared for a later live phase. NOT registered with tools/ai_backend and never sent to any model in this phase. modelTools lists what a model would be given: the offline prototype composer is not among them.",
+ "engine": {
+  "name": "mix-engine",
+  "version": "0.3.0",
+  "phase": "03 R2 (arrangement)",
+  "live": false,
+  "note": "offline: deterministic engine and labelled fixtures only; no model is called. The design path is a complete mix proposal validated by the engine; the composer is an offline prototype and test tool."
+ },
+ "modelTools": [
+  "readMixContext",
+  "searchKnowledge",
+  "readPlant",
+  "readMix",
+  "readMixView",
+  "submitInterpretation",
+  "retrieveForIntent",
+  "readCompositionKnowledge",
+  "readKnowledgeNeeds",
+  "submitMixProposal",
+  "previewMixEdit",
+  "previewReplaceByName",
+  "previewObservation",
+  "previewRememberPreference",
+  "previewKnowledge",
+  "previewRefreshMember",
+  "previewProvisionalParameters"
+ ],
+ "tools": [
+  {
+   "name": "readMixContext",
+   "kind": "read",
+   "description": "Summary of the current scope: area, light as area per interval, soil where stated, unknown areas, what is hypothetical. Conditions, not suitability.",
+   "input_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+   }
+  },
+  {
+   "name": "searchKnowledge",
+   "kind": "read",
+   "description": "Literal word search over plant names and active claims of the knowledge base. Returns plant ids with the claim ids that matched. Discovery only.",
+   "input_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "text"
+    ],
+    "properties": {
+     "text": {
+      "type": "string",
+      "maxLength": 200
+     }
+    }
+   }
+  },
+  {
+   "name": "readPlant",
+   "kind": "read",
+   "description": "What the knowledge base holds on one plant: typed facts with claim ids and the region each came from, regional evidence, gaps, the user's own observations.",
+   "input_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "plant"
+    ],
+    "properties": {
+     "plant": {
+      "type": "string",
+      "description": "a plant id or a name"
+     }
+    }
+   }
+  },
+  {
+   "name": "readMix",
+   "kind": "read",
+   "description": "One mix: members, roles, relative counts, parameters with their basis, readiness, blockers.",
+   "input_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "mixId"
+    ],
+    "properties": {
+     "mixId": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  {
+   "name": "readMixView",
+   "kind": "read",
+   "description": "One derived view of a mix: composition, relationships, season, conditions or sources.",
+   "input_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "mixId",
+     "view"
+    ],
+    "properties": {
+     "mixId": {
+      "type": "string"
+     },
+     "view": {
+      "enum": [
+       "composition",
+       "relationships",
+       "season",
+       "conditions",
+       "sources"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "name": "submitInterpretation",
+   "kind": "propose",
+   "description": "Hand in the user's words as explicit requests (prefer / require / exclude / open). Keep their wording in `text`. Do not add requests they did not make.",
+   "input_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "text",
+     "interpretation"
+    ],
+    "properties": {
+     "text": {
+      "type": "string",
+      "maxLength": 2000
+     },
+     "interpretation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "requests"
+      ],
+      "properties": {
+       "requests": {
+        "type": "array",
+        "maxItems": 12,
+        "items": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "text",
+          "kind"
+         ],
+         "properties": {
+          "text": {
+           "type": "string",
+           "minLength": 1,
+           "maxLength": 300,
+           "description": "the part of the user's words this request stands for, as they said it"
+          },
+          "kind": {
+           "enum": [
+            "prefer",
+            "require",
+            "exclude",
+            "open"
+           ]
+          },
+          "facet": {
+           "type": "string",
+           "maxLength": 40,
+           "description": "free label: style, plant, function, season, colour, experience ..."
+          },
+          "query": {
+           "type": "object",
+           "description": "what to look for; open vocabulary, known keys: forms, traits, flowering, colors, heightM, plants, keywords"
+          },
+          "compose": {
+           "type": "object",
+           "description": "how to organise the mix; known keys: structure, pattern, perRole"
+          }
+         }
+        }
+       },
+       "scope": {
+        "enum": [
+         "project",
+         "mix",
+         "personal"
+        ]
+       },
+       "note": {
+        "type": "string",
+        "maxLength": 400
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "retrieveForIntent",
+   "kind": "read",
+   "description": "Candidates for the current intent and scope: plants that meet a request and have regional records, the regional pool, plants whose regional applicability is unknown, and literal-word leads (leads are places to look, not met requests). Every candidate carries its stable id and how it stands on the real fragments of the scope (share of the area where a known condition does not fit, share unknown, which checks fail). Not a ranking.",
+   "input_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "max": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 40
+     }
+    }
+   }
+  },
+  {
+   "name": "readCompositionKnowledge",
+   "kind": "read",
+   "description": "Composition knowledge to draw on: role names from recorded structures (each with its source), recorded recipes with their place. Knowledge to quote, combine or leave aside. No proportions are recorded. Not templates: a mix defines its own roles.",
+   "input_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "text": {
+      "type": "string",
+      "maxLength": 120
+     }
+    }
+   }
+  },
+  {
+   "name": "readKnowledgeNeeds",
+   "kind": "read",
+   "description": "What one mix would need to know about its members that the knowledge base lacks (for the site comparison, the radius, the regional check), with the shape a claim on each field takes.",
+   "input_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "mixId"
+    ],
+    "properties": {
+     "mixId": {
+      "type": "string"
+     },
+     "memberId": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  {
+   "name": "submitMixProposal",
+   "kind": "propose",
+   "description": "Hand in one or several COMPLETE, independent mixes in one submission: name and rationale, members by stable plant id, the roles this mix defines (required or optional), proportions (a share of the count or of the ground, with your basis), the relationships you intend, placement parameters. You design; the engine checks identity and every reference and computes the site comparison, the regional check and readiness. Do not state plant facts, areas, fit or readiness: there is no field for them and an unknown key is refused. Every reference must be an id you read from a tool. Refused whole on any error, with all errors listed. Returns the validated mixes as cards; nothing is kept until the user keeps it.",
+   "input_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "proposals"
+    ],
+    "properties": {
+     "note": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 600,
+      "description": "a remark on the whole submission; kept, not checked"
+     },
+     "proposals": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 6,
+      "description": "one or several INDEPENDENT mixes; alternatives side by side, never ranked",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name",
+        "rationale",
+        "roles",
+        "members"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 80
+        },
+        "rationale": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 1200,
+         "description": "why this composition, in your own words. Design reasoning: it is shown as yours and is not checked. Do not state site areas, fit or readiness here; the engine computes them."
+        },
+        "intendedFor": {
+         "type": "array",
+         "maxItems": 6,
+         "description": "where the mix is meant for, as conditions of the scope; compared with the real fragments",
+         "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+           "field"
+          ],
+          "properties": {
+           "field": {
+            "enum": [
+             "underCrown",
+             "sunHours",
+             "soilMoisture",
+             "drainage",
+             "soilPH",
+             "slopePct"
+            ]
+           },
+           "value": {},
+           "in": {
+            "type": "array"
+           },
+           "min": {
+            "type": "number"
+           },
+           "max": {
+            "type": "number"
+           },
+           "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+           }
+          }
+         }
+        },
+        "knowledgeRefs": {
+         "type": "array",
+         "maxItems": 40,
+         "items": {
+          "type": "string",
+          "minLength": 1
+         },
+         "description": "ids of records in the knowledge base (claims, relations, recipes, structures, roles such as \"struct:matrix-based#matrix\"). Every id must exist."
+        },
+        "roles": {
+         "type": "array",
+         "minItems": 1,
+         "maxItems": 12,
+         "description": "the functional roles of THIS mix. Yours to define. `required: false` marks a role the mix can do without.",
+         "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+           "id",
+           "name",
+           "required"
+          ],
+          "properties": {
+           "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+           },
+           "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+           },
+           "required": {
+            "type": "boolean"
+           },
+           "description": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+           },
+           "knowledgeRefs": {
+            "type": "array",
+            "maxItems": 40,
+            "items": {
+             "type": "string",
+             "minLength": 1
+            },
+            "description": "ids of records in the knowledge base (claims, relations, recipes, structures, roles such as \"struct:matrix-based#matrix\"). Every id must exist."
+           }
+          }
+         }
+        },
+        "members": {
+         "type": "array",
+         "minItems": 1,
+         "maxItems": 24,
+         "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+           "ref",
+           "role",
+           "proportion"
+          ],
+          "properties": {
+           "ref": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20,
+            "description": "your own short handle for this member inside the proposal (A, B, ...)"
+           },
+           "plantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "description": "the stable id from the knowledge base"
+           },
+           "plantName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "description": "only for a plant the knowledge base does not hold: it becomes a provisional name with nothing known"
+           },
+           "role": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40,
+            "description": "the id of one of the roles above"
+           },
+           "proportion": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+             "share",
+             "of"
+            ],
+            "properties": {
+             "share": {
+              "type": "number",
+              "minimum": 0
+             },
+             "of": {
+              "enum": [
+               "count",
+               "cover"
+              ],
+              "description": "count: a share of the number of plants. cover: a share of the ground; the engine derives the count from the radius"
+             },
+             "basis": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 300,
+              "description": "why this share"
+             }
+            }
+           },
+           "requestedByUser": {
+            "type": "boolean",
+            "description": "true only for a plant the user asked for by name in this intent; the engine checks it"
+           },
+           "knowledgeRefs": {
+            "type": "array",
+            "maxItems": 40,
+            "items": {
+             "type": "string",
+             "minLength": 1
+            },
+            "description": "ids of records in the knowledge base (claims, relations, recipes, structures, roles such as \"struct:matrix-based#matrix\"). Every id must exist."
+           },
+           "note": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 400
+           }
+          }
+         }
+        },
+        "relationships": {
+         "type": "array",
+         "maxItems": 40,
+         "description": "relations you INTEND between members. Always recorded as a design proposal.",
+         "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+           "kind",
+           "between"
+          ],
+          "properties": {
+           "kind": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+           },
+           "between": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+             "type": "string"
+            }
+           },
+           "note": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+           },
+           "knowledgeRefs": {
+            "type": "array",
+            "maxItems": 40,
+            "items": {
+             "type": "string",
+             "minLength": 1
+            },
+            "description": "ids of records in the knowledge base (claims, relations, recipes, structures, roles such as \"struct:matrix-based#matrix\"). Every id must exist."
+           }
+          }
+         }
+        },
+        "placement": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "pattern"
+         ],
+         "properties": {
+          "pattern": {
+           "enum": [
+            "area_fill",
+            "row",
+            "points"
+           ],
+           "description": "how THIS mix is set out, read from the intention: area_fill over an area, points on a regular pattern, row along a line. Mixes of one answer may all use the same arrangement; do not vary it for its own sake"
+          },
+          "packingRatio": {
+           "type": [
+            "number",
+            "null"
+           ]
+          },
+          "bufferM": {
+           "type": [
+            "number",
+            "null"
+           ]
+          },
+          "layerSequence": {
+           "type": "array",
+           "items": {
+            "type": "string"
+           }
+          },
+          "note": {
+           "type": "string",
+           "minLength": 1,
+           "maxLength": 400
+          },
+          "memberOrder": {
+           "type": "object",
+           "additionalProperties": false,
+           "required": [
+            "kind"
+           ],
+           "description": "for a row or a point pattern with several members: their order. proportional_sequence = each member as often as its share, spread evenly; explicit = a repeating unit of member refs",
+           "properties": {
+            "kind": {
+             "enum": [
+              "proportional_sequence",
+              "explicit"
+             ]
+            },
+            "refs": {
+             "type": "array",
+             "maxItems": 48,
+             "items": {
+              "type": "string"
+             }
+            }
+           }
+          },
+          "pointPattern": {
+           "type": "object",
+           "additionalProperties": false,
+           "required": [
+            "layout",
+            "spacingM"
+           ],
+           "description": "for a point pattern: the grid. Its direction and position are chosen where the mix is applied",
+           "properties": {
+            "layout": {
+             "enum": [
+              "square",
+              "triangular"
+             ]
+            },
+            "spacingM": {
+             "type": "number",
+             "exclusiveMinimum": 0
+            }
+           }
+          },
+          "members": {
+           "type": "array",
+           "maxItems": 24,
+           "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+             "ref"
+            ],
+            "properties": {
+             "ref": {
+              "type": "string"
+             },
+             "spacing": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+               "kind",
+               "valueM"
+              ],
+              "properties": {
+               "kind": {
+                "enum": [
+                 "center_to_center_m",
+                 "edge_gap_m"
+                ]
+               },
+               "valueM": {
+                "type": "number",
+                "minimum": 0
+               }
+              }
+             },
+             "clusterRadiusM": {
+              "type": "number",
+              "minimum": 0
+             },
+             "radiusM": {
+              "type": "number"
+             },
+             "heightM": {
+              "type": "number"
+             },
+             "note": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 300
+             },
+             "knowledgeRefs": {
+              "type": "array",
+              "maxItems": 40,
+              "items": {
+               "type": "string",
+               "minLength": 1
+              },
+              "description": "ids of records in the knowledge base (claims, relations, recipes, structures, roles such as \"struct:matrix-based#matrix\"). Every id must exist."
+             }
+            }
+           }
+          }
+         }
+        },
+        "knowledgeNeeds": {
+         "type": "array",
+         "maxItems": 24,
+         "description": "what you would want to know to do this better; a request for knowledge, not knowledge",
+         "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+           "plant",
+           "what"
+          ],
+          "properties": {
+           "plant": {
+            "type": "string"
+           },
+           "what": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+           },
+           "why": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "proposeMixes",
+   "kind": "prototype",
+   "description": "OFFLINE PROTOTYPE, a test tool: runs the deterministic composer for the current intent and scope. Not given to a model.",
+   "input_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "perRole": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 6
+     }
+    }
+   }
+  },
+  {
+   "name": "previewMixEdit",
+   "kind": "propose",
+   "description": "Preview one edit of a mix (replace, add or remove a member, role, weight, parameter, placement rule). Returns what would change, what is kept and what stays unknown. Does not apply.",
+   "input_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "mixId",
+     "edit"
+    ],
+    "properties": {
+     "mixId": {
+      "type": "string"
+     },
+     "expectRevision": {
+      "type": "integer"
+     },
+     "edit": {
+      "type": "object",
+      "required": [
+       "type"
+      ],
+      "properties": {
+       "type": {
+        "enum": [
+         "replace_member",
+         "refresh_member",
+         "add_member",
+         "remove_member",
+         "set_role",
+         "set_weight",
+         "set_cover_share",
+         "set_parameter",
+         "confirm",
+         "set_roles",
+         "set_premise",
+         "set_placement",
+         "rename",
+         "set_scope",
+         "batch"
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "previewReplaceByName",
+   "kind": "propose",
+   "description": "Preview replacing one member by a plant given by name. A name the base does not hold becomes a provisional plant in the same turn, with nothing known about it.",
+   "input_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "mixId",
+     "memberId",
+     "name"
+    ],
+    "properties": {
+     "mixId": {
+      "type": "string"
+     },
+     "memberId": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string",
+      "maxLength": 120
+     }
+    }
+   }
+  },
+  {
+   "name": "previewObservation",
+   "kind": "propose",
+   "description": "Preview recording something the user reports from their own practice about one plant. Stored as their observation with its scope, never as a fact about the species.",
+   "input_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "plant",
+     "text"
+    ],
+    "properties": {
+     "plant": {
+      "type": "string"
+     },
+     "text": {
+      "type": "string",
+      "maxLength": 600
+     },
+     "scope": {
+      "enum": [
+       "personal",
+       "project"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "name": "previewRememberPreference",
+   "kind": "propose",
+   "description": "Only when the user explicitly asks to remember something for later. Preview keeping a preference; it is never inferred from what they looked at or chose.",
+   "input_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "text",
+     "kind",
+     "scope"
+    ],
+    "properties": {
+     "text": {
+      "type": "string",
+      "maxLength": 300
+     },
+     "kind": {
+      "enum": [
+       "prefer",
+       "require",
+       "exclude"
+      ]
+     },
+     "scope": {
+      "enum": [
+       "personal",
+       "project",
+       "mix"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "name": "previewKnowledge",
+   "kind": "propose",
+   "description": "Preview adding claims on one plant. From you (the model) a claim is a STATEMENT, not a fact: with no source it is kept as model_unsourced, with a source you name as model_cited_unverified. Either way it is pending and nothing is computed from it until the user accepts it; it is never marked verified. Only what the current mix needs. Do not invent a citation.",
+   "input_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "plant",
+     "items"
+    ],
+    "properties": {
+     "plant": {
+      "type": "string"
+     },
+     "mixId": {
+      "type": "string"
+     },
+     "items": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 12,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "field",
+        "statement"
+       ],
+       "properties": {
+        "field": {
+         "enum": [
+          "exposure",
+          "water_drainage",
+          "mature_spread",
+          "mature_height",
+          "hardiness_zone",
+          "seasonal_interest",
+          "regional_selection",
+          "soil_type"
+         ]
+        },
+        "value": {},
+        "statement": {
+         "type": "string",
+         "maxLength": 400
+        },
+        "place": {
+         "type": "string"
+        },
+        "neededFor": {
+         "type": "string",
+         "maxLength": 120
+        },
+        "source": {
+         "type": "object",
+         "additionalProperties": false,
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "url": {
+           "type": "string",
+           "maxLength": 300
+          },
+          "title": {
+           "type": "string",
+           "maxLength": 200
+          },
+          "accessed": {
+           "type": "string"
+          },
+          "locator": {
+           "type": "string",
+           "maxLength": 120
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "previewRefreshMember",
+   "kind": "propose",
+   "description": "Preview reading one member (or all members) of a mix again from the knowledge as it is now. Role, proportion and the user's choices stay; sizes, tolerances and claim references are rebuilt.",
+   "input_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "mixId"
+    ],
+    "properties": {
+     "mixId": {
+      "type": "string"
+     },
+     "memberId": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  {
+   "name": "previewProvisionalParameters",
+   "kind": "propose",
+   "description": "Preview provisional spacing for the members that have an operational radius (rule P-S1). Marked provisional until the user confirms the whole mix. Members without a radius get nothing.",
+   "input_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "mixId"
+    ],
+    "properties": {
+     "mixId": {
+      "type": "string"
+     }
+    }
+   }
+  }
+ ]
+}

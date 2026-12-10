@@ -1,0 +1,122 @@
+{
+ "ran": "2026-12-01 (Final AI Integration, final code, after the live acceptance)",
+ "where": "the private working checkout (all knowledge layers), same source tree as the public commits (cherry-picked); the Final AI suites also on the public checkout",
+ "note": "Result line per suite. Logs stay local. No model was called by any suite: every reply that stands for a model in a test is a labelled scripted fixture; the tests never open the real .env and never touch the real usage ledger (it stayed at 47 requests through all runs).",
+ "suites": [
+  {
+   "suite": "backend",
+   "result": "85 tests, OK",
+   "exit": 0,
+   "failedSteps": 0,
+   "logWritten": "2026-12-01 15:49"
+  },
+  {
+   "suite": "p01_browser",
+   "result": "45/45 passed",
+   "exit": 0,
+   "failedSteps": 0,
+   "logWritten": "2026-12-01 15:46"
+  },
+  {
+   "suite": "p01_e2e",
+   "result": "28/28 steps passed",
+   "exit": 0,
+   "failedSteps": 0,
+   "logWritten": "2026-12-01 15:47"
+  },
+  {
+   "suite": "p01_pipeline",
+   "result": "23 tests, OK",
+   "exit": 0,
+   "failedSteps": 0,
+   "logWritten": "2026-12-01 15:46"
+  },
+  {
+   "suite": "p021_unit",
+   "result": "23/23 passed",
+   "exit": 0,
+   "failedSteps": 0,
+   "logWritten": "2026-12-01 15:48"
+  },
+  {
+   "suite": "p022_e2e",
+   "result": "68/68 steps passed",
+   "exit": 0,
+   "failedSteps": 0,
+   "logWritten": "2026-12-01 15:52"
+  },
+  {
+   "suite": "p022_unit",
+   "result": "20/20 passed",
+   "exit": 0,
+   "failedSteps": 0,
+   "logWritten": "2026-12-01 15:48"
+  },
+  {
+   "suite": "p02_data_v11",
+   "result": "13 tests, OK",
+   "exit": 0,
+   "failedSteps": 0,
+   "logWritten": "2026-12-01 15:47"
+  },
+  {
+   "suite": "p02_design",
+   "result": "42/42 passed",
+   "exit": 0,
+   "failedSteps": 0,
+   "logWritten": "2026-12-01 15:48"
+  },
+  {
+   "suite": "p031_engine",
+   "result": "98/98 passed",
+   "exit": 0,
+   "failedSteps": 0,
+   "logWritten": "2026-12-01 15:49"
+  },
+  {
+   "suite": "p031_engine_public",
+   "result": "58/98 passed",
+   "exit": 0,
+   "failedSteps": 40,
+   "logWritten": "2026-12-01 15:55",
+   "note": "the tracked public seed alone: steps that need plants of the local layers differ there, by design (same counts as in every earlier round)"
+  },
+  {
+   "suite": "p032_acceptance",
+   "result": "28/28 steps passed",
+   "exit": 0,
+   "failedSteps": 0,
+   "logWritten": "2026-12-01 15:54"
+  },
+  {
+   "suite": "p032_acceptance_public",
+   "result": "25/28 steps passed",
+   "exit": 1,
+   "failedSteps": 0,
+   "logWritten": "2026-12-01 15:56",
+   "note": "the tracked public seed alone: steps that need plants of the local layers differ there, by design (same three as in every earlier round). The first run of this suite timed out while loading the page (other checks were running beside it); run again on its own: 25/28."
+  },
+  {
+   "suite": "tool_schemas",
+   "result": "matches the page",
+   "exit": 0,
+   "failedSteps": 0,
+   "logWritten": "2026-12-01 15:49"
+  }
+ ],
+ "phase04": {
+  "engine": "47/47 passed (tools/phase04/run_tests.py)",
+  "page": "26/26 steps passed (tools/phase04/e2e.py, real mouse and keyboard input)"
+ },
+ "finalAi": {
+  "backend": "85 tests, OK (tools/ai_backend/run_tests.py): 0 external requests, 0 vendor requests, the real .env never opened",
+  "offlineAcceptance": "14/14 steps passed (tools/final_ai/e2e.py; public seed; also 14/14 in the private checkout)",
+  "pathOffline": "8/8 steps passed (tools/final_ai/path.py; beds drawn by hand to placed plants and reload)",
+  "publicReleaseScan": "clean (files new or changed since the public base, and every blob of the new commits)"
+ },
+ "changedOnPurpose": [
+  "Phase 03.1 engine suite: the count of reading tools (8 -> 10) and the check of the stage's system prompt (it is in use now)",
+  "Phase 03.2 fixture step E02fix: a turn that uses all its rounds ends safely (six rounds) instead of raising an error after four"
+ ],
+ "liveModel": "Accepted with the real model on 2026-12-01: 47 requests, five design experiments. See docs/final-ai/LIVE_TEST_REPORT.md"
+}
