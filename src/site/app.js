@@ -7,7 +7,7 @@ import { initDesign } from '../design/ui.js';
 import '../lib/select.js';   // one dropdown for every <select> of the product
 import { restoreAssembly } from '../project/assembly.js';
 import { seedSpace, seedFailed } from '../project/seed.js';
-import { declaredSpace } from '../project/space.js';
+import { releasedPage } from '../project/space.js';
 import { legendBox, inspectRows, layerRows, renderSelectionBar } from '../design/panels.js';
 import { classesFor, displayLattice, latticeAt, isolines, clipSegments, simplifySegments, classShares, PROXIMITY, LINE_COLOR, NODATA_FILL } from './analysis.js';
 
@@ -36,10 +36,9 @@ let model, scene, sectionApi = null, cams = {}, design = null;
 
 // ---------------------------------------------------------------- start
 async function main() {
-  // RELEASE 1.0 · the UBC Main Mall Example (example/, <html data-space="mainmall">): its own project space is filled from the
-  // finished checkpoint before anything reads it, and a visit without a stage in the address opens at 05 Design Review.
+  // RELEASE 1.0 · the UBC Main Mall Example (example/, <html data-space="mainmall">): the finished checkpoint becomes the base of
+  // its own project space before anything reads it. Like the Tool, a visit without a stage in the address opens at the Intro.
   const seeded = await seedSpace(Q);
-  if (seeded.seed && !Q.has('step')) { Q.set('step', seeded.seed.open); history.replaceState(null, '', location.pathname + '?' + Q.toString()); }
   // site data versions: 1.1 (default) corrects the plantable framework; 1.0 is the Phase 01 record. ?data=1.0 opens the older one, a path opens any other folder.
   const DATA = { '1.0': 'data/main-mall/', '1.1': 'data/main-mall/v1.1/' };
   model = await SiteModel.load(DATA[Q.get('data')] || Q.get('data') || DATA['1.1']);
@@ -581,7 +580,7 @@ function writeUrl() {
   if (S.inspect?.point) p.set('at', S.inspect.point.map((v) => v.toFixed(2)).join(',')); if (S.inspect?.id) p.set('obj', S.inspect.id);
   if (S.view === 'section') { p.set('cut', S.cutPreset || S.cut.map((v) => v.toFixed(2)).join(',')); if (S.ve !== 1) p.set('ve', S.ve); }
   if (S.layersOpen) p.set('layers', '1'); if (S.planNorth) p.set('north', 'up');
-  if (S.step !== 'site' || declaredSpace()) p.set('step', S.step);      /* the Example opens at 05 when no stage is named: inside it, 01 is named too, so a reload stays there */ if (S.step === 'beds' && S.zones) p.set('zones', '1'); if (Object.keys(S.dl).length) p.set('dl', Object.entries(S.dl).map(([k, v]) => (v ? k : '-' + k)).join(','));
+  if (S.step !== 'site' || (releasedPage() && !(design && design.intro && design.intro.open))) p.set('step', S.step);      /* the released pages open at the Intro when no stage is named: inside them, 01 is named too, so a reload stays there */ if (S.step === 'beds' && S.zones) p.set('zones', '1'); if (Object.keys(S.dl).length) p.set('dl', Object.entries(S.dl).map(([k, v]) => (v ? k : '-' + k)).join(','));
   if (scene._userMoved) { p.set('az', c.az.toFixed(1)); p.set('el', c.el.toFixed(1)); p.set('zoom', c.zoom.toFixed(3)); p.set('cx', c.x.toFixed(1)); p.set('cy', c.y.toFixed(1)); p.set('cz', c.z.toFixed(1)); }
   for (const k of ['ui', 'motion', 'data', 'preserve', 'store', 'nav', 'harness', 'layers', 'project']) if (Q.has(k)) p.set(k, Q.get(k)); if (Q.get('intro') === '0') p.set('intro', '0');   // layers: which knowledge the page was opened with stays in the address, so that a reload does not load more
   const s = p.toString(); history.replaceState(null, '', location.pathname + (s ? '?' + s : ''));

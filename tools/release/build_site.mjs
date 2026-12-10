@@ -32,6 +32,9 @@ rmSync(OUT, { recursive: true, force: true }); mkdirSync(OUT);
 
 // ---- the Tool
 for (const p of ['index.html', 'src', 'assets', 'data', 'vendor', 'legacy', 'tests/fixtures']) copy(p);
+// the published Tool keeps its project under its own store namespace (space.js): the development previews on the same
+// github.io origin saved projects, mixes and palettes under the same keys, and the released Tool must not read them
+{ const t = readFileSync(join(OUT, 'index.html'), 'utf8'), u = t.replace(/<html([^>]*)>/, (m, a) => `<html${a} data-store="pi">`); if (u === t) throw new Error('index.html: no <html> element'); write('index.html', u); }
 // the documents the Tool links or reads at runtime (footer, Site Setup, 02 templates, the AI notice, the 02 demo context)
 for (const p of ['docs/main-mall/SOURCE_MANIFEST.md', 'docs/phase-02/PLANTABLE_AUDIT.md', 'docs/phase-02/templates', 'docs/phase-02-1/CLASSIFICATION_STUDY.md',
   'docs/phase-02-1/demo/main-mall-demo-context.json', 'docs/phase-02-2/API_SETUP.md']) copy(p);

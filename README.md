@@ -9,8 +9,8 @@ by an engine on real geometry and every choice traceable to its records. UBC MLA
 | **Planting Intelligence** · the Tool: start your own design | <https://kaiyankay.github.io/planting-intelligence/> |
 | **Planting Intelligence · UBC Main Mall Example**: the finished design, open to explore and edit | <https://kaiyankay.github.io/planting-intelligence/example/> |
 
-Both addresses are the same application and the same code. The Example only starts from a finished project instead of
-an empty one.
+Both addresses are the same application and the same code, and both open at the Intro. In the Example, the **Main Mall**
+card opens the finished design at 05 Design Review; in the Tool it starts a new project.
 
 ## What is in the Tool
 
@@ -34,8 +34,12 @@ The Example opens the final Main Mall design at 05 Design Review. Every stage ca
   round, stored as `data/examples/ubc-main-mall/project.json` without any change. See that folder's README.
 - Content, checked against the file: 11 planting beds (Floral Satoyama-inspired drift geometry), 1,116.6 m², 4,781 plants,
   25 species, 35 placements, 21 mixes, 8 design intentions.
-- It keeps its own project space in the browser (`gp.space.mainmall::…`). It never reads or writes the Tool's project, and the
-  Tool never reads or writes it.
+- The finished design is read from that file on every opening; the browser keeps only the visitor's changes, in the
+  Example's own space (`gp.space.mainmall::…`). All sites on kaiyankay.github.io share one small browser storage (about
+  5.2 million characters in Chrome; the design alone is 3.8 million), so nothing large is copied into it. If even the
+  changes do not fit, they last for the open tab and the page says so.
+- The Tool keeps its project under its own prefix (`pi::…`), so it never reads what the development previews saved on the
+  same domain, and never reads or writes the Example.
 - **Project ▾ → Reset Example** discards the visitor's changes to the Example and opens the original design again.
 - Two plants of the design (Eutrochium purpureum, Verbena bonariensis) come from a provisional knowledge layer that is loaded
   for the Example only (`data/examples/ubc-main-mall/knowledge/`).

@@ -159,7 +159,7 @@ class MixUI {
   // the designer's plant choices, as the candidate builder reads them: Must include / Exclude of this project (Database, Project use) and
   // the personal favourites kept in this browser. Read at the moment candidates are built; changing them and discovering again rebuilds.
   // GATE B · F03: one reader (src/mix/prefs.js) for the rule path and the AI-assisted path
-  plantPrefs() { const P = this.ui.project; let ls = null; try { ls = typeof localStorage !== 'undefined' ? localStorage : null; } catch { ls = null; } return readPlantChoices((P && P.d && P.d.plantUse) || {}, ls); }
+  plantPrefs() { const P = this.ui.project; let ls = null; try { ls = storageFor(this.ui.Q); } catch { ls = null; }      /* the favourites of THIS project space (database.js writes them there) */ return readPlantChoices((P && P.d && P.d.plantUse) || {}, ls); }
   // GATE B · F03: the same check on what a model handed in: a Must include left out is said with the mixes, never added for them
   aiChoicesNote(mixes) { const C = this.plantPrefs(), nm = (id) => { const p = this.store.plant(id); return p ? p.name : id; }; if (!(C.required.length || C.favorite.length) || !mixes.length) return '';
     const per = mixes.map((m) => checkPlantChoices(m.members.map((x) => x.plantId), C)), miss = C.required.filter((id) => per.every((c) => c.missing.some((x) => x.plantId === id))), fav = [...new Set(per.flatMap((c) => c.favorite))];

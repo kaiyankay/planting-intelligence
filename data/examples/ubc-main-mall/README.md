@@ -21,8 +21,9 @@ Checked against the checkpoint (not set by hand):
 | Mixes | 21 (nine base recipes and their local versions) |
 | Design intentions | 8 |
 
-How it is used (`src/project/seed.js`): on the first visit, or after **Project ▾ → Reset Example**, the checkpoint's keys are
-written into the Example's own browser space (`gp.space.mainmall::…`). Nothing is recomputed. The designer's own project
+How it is used (`src/project/seed.js`, `registerBase` in `src/project/space.js`): on every opening the checkpoint's keys are
+read from this file and become the base of the Example's own space; the browser keeps only what the visitor changes
+(`gp.space.mainmall::…`). **Project ▾ → Reset Example** removes those changes. Nothing is recomputed. The designer's own project
 (the Tool at `/`) is another space and is never read or written by the Example. Edits to the Example stay in that browser.
 
 To publish a different design: replace `project.json` with another checkpoint of the same format and change `version` in

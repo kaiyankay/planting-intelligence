@@ -9,6 +9,8 @@
 import { ExampleBuilder } from '../project/example.js';
 import { AssemblyDesk } from '../project/assembly.js';
 import { topBar } from '../project/flow.js';
+import { seedOf } from '../project/seed.js';
+import { releasedPage } from '../project/space.js';
 
 // the photograph of the demo site: kept with its credit (assets/demo/CREDITS.md) for the demo story, not shown and not attached here
 export const DEMO_PHOTO = { id: 'demo-photo', name: 'UBC-Main-Mall.jpg', kind: 'demo-photo', mime: 'image/jpeg', url: 'assets/demo/ubc-main-mall.jpg', staged: false, credit: 'Photo: Xicotencatl, CC BY-SA 4.0, Wikimedia Commons', creditUrl: 'https://commons.wikimedia.org/wiki/File:UBC-Main-Mall.jpg' };
@@ -26,7 +28,7 @@ class Intro {
   constructor(ui) {
     this.ui = ui; const Q = ui.Q, P = ui.project;
     // a first visit starts here; an address that names anything, and a project already started, do not
-    this.open = Q.get('intro') === '1' || (!P.started && [...Q.keys()].length === 0);      // the bare address of a new visitor; any address that names a state (tests, shared links) opens that state
+    this.open = Q.get('intro') === '1' || (!P.started && [...Q.keys()].length === 0) || (releasedPage() && !Q.has('step'));      /* RELEASE: the published Tool and Example always start at the Intro */      // the bare address of a new visitor; any address that names a state (tests, shared links) opens that state
     this.msg = null; this.dialog = false; this.grading = 'existing'; this.assembling = null; this._key = null; this.confirmNew = null;
     // a new project chosen on the page before this one: it starts as soon as the workspace is there
     try { this._auto = sessionStorage.getItem('gp.intro.start'); sessionStorage.removeItem('gp.intro.start'); } catch { this._auto = null; } if (this._auto && !P.started) this.open = true;
@@ -50,6 +52,8 @@ class Intro {
     if (entry === 'create') { this.confirmNew = null; this.msg = { kind: 'warn', text: 'Creating a site from dimensions is not available in this build: the analysis needs a surveyed site model, and none is made up. Main Mall opens a real one; Import keeps your own drawings with the project.' }; this.render(true); return; }
     if (entry === 'import') { if (P.started) { this.confirmNew = 'import'; this.msg = null; this.render(true); return; } this.confirmNew = null; this.siteInput(); return; }
     // a project is already saved here: opening the demo again would be a second project, so that is asked, never done silently
+    // RELEASE · in the UBC Main Mall Example, Main Mall IS the finished design: it opens at 05 Design Review, nothing is replaced
+    if (entry === 'demo' && seedOf(ui.Q) && P.started) { this.confirmNew = null; this.msg = null; ui.setStage(seedOf(ui.Q).open); return; }
     if (P.started) { this.confirmNew = entry; this.msg = null; this.render(true); return; }
     if ((P.d.intro.text || '').trim() && !P.d.intro.kept) P.d.intro.kept = P.d.intro.text.trim();
     P.start('demo'); this.open = false; this.msg = null; ui.siteObj = null; if (ui.S.step !== 'site') ui.setStep('site'); this.assemble();
@@ -104,11 +108,12 @@ class Intro {
         hasBrief ? h('button', { class: 'link', type: 'button', 'data-intro-clear': '', title: 'Removes the words and the files attached here; a saved design is not touched', onclick: clear }, 'Clear') : null,
         h('button', { class: 'btn send', type: 'button', 'data-interpret': '', 'aria-label': live ? 'Interpret the brief' : 'Save the brief', title: live ? 'Reads your words and files into the project brief' : 'Keeps your words and files as the project brief. Optional: a site can be opened without it.', onclick: () => this.interpret() }, '↑')));
     const note = this.msg ? h('p', { class: 'msg ' + this.msg.kind, 'data-intro-msg': this.msg.kind, role: 'status' }, this.msg.text) : d.intro.kept ? h('p', { class: 'msg context', 'data-intro-context': '' }, 'Project brief: ' + d.intro.kept, ' ', h('button', { class: 'link', onclick: () => { d.intro.kept = null; P.touch('intro'); this.render(true); } }, 'Edit')) : null;
-    const card = (id, icon, title) => h('button', { class: 'way', type: 'button', 'data-start': id, 'data-start-card': id, onclick: () => this.start(id) }, h('span', { class: 'icon', 'aria-hidden': 'true' }, icon), h('h2', {}, title), started && id !== 'create' ? h('small', { class: 'newp' }, 'New project') : null);
+    const ex = !!seedOf(ui.Q);      // RELEASE · the UBC Main Mall Example: its Main Mall card opens the finished design; no "continue" link, no link to itself
+    const card = (id, icon, title) => h('button', { class: 'way', type: 'button', 'data-start': id, 'data-start-card': id, onclick: () => this.start(id) }, h('span', { class: 'icon', 'aria-hidden': 'true' }, icon), h('h2', {}, title), ex && id === 'demo' ? h('small', { class: 'newp', 'data-example-design': '' }, 'The finished design') : started && id !== 'create' ? h('small', { class: 'newp' }, 'New project') : null);
     const stack = h('div', { class: 'ways', 'data-intro-entries': '' }, card('demo', '◎', 'Main Mall'), card('import', '⇧', 'Import a site'), card('create', '＋', 'Create a site'));
     const links = h('div', { class: 'links' },
-      started ? h('button', { class: 'link go', type: 'button', 'data-intro-continue': '', 'data-intro-resume': '', title: [d.name || 'UBC Main Mall · Sections 3–5', P.contextLine()].filter(Boolean).join(' · '), onclick: () => this.continueProject() }, 'Continue saved project →') : h('span'),
-      h('a', { class: 'link go example', href: new URL('example/', document.baseURI).pathname, 'data-start-card': 'example', 'data-example-open': '', title: 'The finished UBC Main Mall design, open to explore and edit. It keeps its own project in this browser and never changes yours.' }, 'UBC Main Mall Example →'));      /* RELEASE 1.0: the published Example (example/), the same application in its own project space */
+      started && !ex ? h('button', { class: 'link go', type: 'button', 'data-intro-continue': '', 'data-intro-resume': '', title: [d.name || 'UBC Main Mall · Sections 3–5', P.contextLine()].filter(Boolean).join(' · '), onclick: () => this.continueProject() }, 'Continue saved project →') : h('span'),
+      ex ? h('span') : h('a', { class: 'link go example', href: new URL('example/', document.baseURI).pathname, 'data-start-card': 'example', 'data-example-open': '', title: 'The finished UBC Main Mall design, open to explore and edit. It keeps its own project in this browser and never changes yours.' }, 'UBC Main Mall Example →'));      /* RELEASE 1.0: the published Example (example/), the same application in its own project space */
     // a way in while a project is saved: said plainly what each choice does; Import may also add to the saved project
     const imp = this.confirmNew === 'import';
     const ask = this.confirmNew ? h('div', { class: 'msg warn confirm', 'data-intro-confirm': this.confirmNew, role: 'alertdialog', 'aria-label': imp ? 'Import a site' : 'Start a new project' }, h('p', {}, imp ? 'A project is saved in this browser. Add the files to it, or start a new project: a new project removes its beds, condition records, mixes and placements here (your own plant knowledge is kept).' : 'A project is saved in this browser. A new project removes its beds, condition records, mixes and placements here. Your own plant knowledge is kept. Export the design file first (Project menu) if you need it again.'),
