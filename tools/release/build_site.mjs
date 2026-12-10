@@ -1,0 +1,78 @@
+// PLANTING INTELLIGENCE · the public site (GitHub Pages), built from this repository as it is checked out.
+//
+//     node tools/release/build_site.mjs            -> dist/
+//
+// The Pages workflow (.github/workflows/deploy-pages.yml) runs `npm ci && npm run build` and publishes dist/. This script is
+// that build. It copies; it computes nothing about a design.
+//
+//   /            the Tool: index.html and what it loads at runtime (src, assets, data, vendor, the offline fixtures, the few
+//                documents it links). Development material (docs, tests, tools, labs, trials, lab) is not published.
+//   /example/    the UBC Main Mall Example: index.html again, with <html data-space="mainmall"> and <base href="../">. Same code,
+//                same files; src/project/seed.js fills its own project space from data/examples/ubc-main-mall/project.json.
+//   /archive/v4.3/  the V4.3 website that was published here until 2026-12-10 (archive/site-v4.3/), unchanged. Its old addresses
+//                (/plants/, /knowledge/, /about/ …) forward to it. /a2/ and /video.html stay where they were.
+//
+// Never published, whatever is in the checkout: a private knowledge layer (data/knowledge/private/), a secrets file (.env*),
+// anything that looks like an API key. The public layer list leaves out every layer marked private.
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { dirname, join, relative, sep } from 'node:path';
+import { execSync } from 'node:child_process';
+
+const ROOT = process.cwd(), OUT = join(ROOT, 'dist');
+const say = (...a) => console.log(...a);
+const SKIP = (p) => /(^|[\\/])(\.DS_Store|__pycache__|\.env[^\\/]*|private)([\\/]|$)/.test(p) && !/\.env\.example$/.test(p);
+const copy = (from, to = from) => {
+  const src = join(ROOT, from); if (!existsSync(src)) throw new Error('missing: ' + from);
+  cpSync(src, join(OUT, to), { recursive: true, filter: (p) => !SKIP(relative(ROOT, p)) });
+};
+const write = (to, text) => { const p = join(OUT, to); mkdirSync(dirname(p), { recursive: true }); writeFileSync(p, text); };
+const walk = (dir) => readdirSync(dir).flatMap((n) => { const p = join(dir, n); return statSync(p).isDirectory() ? walk(p) : [p]; });
+
+rmSync(OUT, { recursive: true, force: true }); mkdirSync(OUT);
+
+// ---- the Tool
+for (const p of ['index.html', 'src', 'assets', 'data', 'vendor', 'legacy', 'tests/fixtures']) copy(p);
+// the documents the Tool links or reads at runtime (footer, Site Setup, 02 templates, the AI notice, the 02 demo context)
+for (const p of ['docs/main-mall/SOURCE_MANIFEST.md', 'docs/phase-02/PLANTABLE_AUDIT.md', 'docs/phase-02/templates', 'docs/phase-02-1/CLASSIFICATION_STUDY.md',
+  'docs/phase-02-1/demo/main-mall-demo-context.json', 'docs/phase-02-2/API_SETUP.md']) copy(p);
+// the public layer list: a layer marked private is never in the published tree, so the list does not name it either
+{ const f = 'data/knowledge/layers.json', d = JSON.parse(readFileSync(join(ROOT, f), 'utf8'));
+  d.layers = (d.layers || []).filter((L) => (L.visibility || 'public') === 'public'); d.note = (d.note || '') + ' Public build: private layers are left out of this list.';
+  write(f, JSON.stringify(d, null, 1) + '\n'); }
+
+// ---- the Example: the same page, its own project space
+{ const html = readFileSync(join(ROOT, 'index.html'), 'utf8');
+  let ex = html.replace(/<html([^>]*)>/, (m, a) => `<html${a} data-space="mainmall">`)
+    .replace(/<head>/, '<head>\n<base href="../">')
+    .replace(/<title>[^<]*<\/title>/, '<title>Planting Intelligence · UBC Main Mall Example</title>');
+  if (!/data-space="mainmall"/.test(ex) || !/<base href="\.\.\/">/.test(ex)) throw new Error('index.html: the Example could not be made from it');
+  write('example/index.html', ex); }
+
+// ---- the V4.3 website, archived; its addresses keep working
+const OLD = join(ROOT, 'archive/site-v4.3');
+if (existsSync(OLD)) {
+  for (const n of readdirSync(OLD)) if (!['a2', 'video.html', 'README.md', 'BUILD.md'].includes(n)) copy(join('archive/site-v4.3', n), join('archive/v4.3', n));
+  copy('archive/site-v4.3/a2', 'a2'); copy('archive/site-v4.3/video.html', 'video.html');
+  const stub = (to, target) => write(to, `<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><title>Moved · Planting Intelligence</title>\n<meta name="robots" content="noindex">\n<meta http-equiv="refresh" content="0; url=${target}">\n<script>location.replace(${JSON.stringify(target)} + location.search + location.hash);</script>\n</head><body><p>This page of the V4.3 website is archived at <a href="${target}">${target}</a>. The current Planting Intelligence is at <a href="${'../'.repeat(to.split('/').length - 1) || './'}">the Tool</a>.</p></body></html>\n`);
+  for (const p of walk(OLD)) { const rel = relative(OLD, p).split(sep).join('/');
+    if (!rel.endsWith('.html') || rel === 'index.html' || rel === 'video.html' || rel.startsWith('a2/') || existsSync(join(OUT, rel))) continue;
+    stub(rel, '../'.repeat(rel.split('/').length - 1) + 'archive/v4.3/' + rel); }
+}
+
+// ---- site files
+write('.nojekyll', '');
+write('404.html', `<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><title>Not found · Planting Intelligence</title>\n<meta name="robots" content="noindex">\n<style>body{font:15px/1.55 system-ui,sans-serif;margin:12vh auto;max-width:560px;padding:0 24px;color:#26362d}a{color:#3F5A35}</style></head>\n<body><h1>Page not found</h1><p>Planting Intelligence has two addresses:</p><ul><li><a href="/planting-intelligence/">The Tool</a>: start your own design.</li><li><a href="/planting-intelligence/example/">UBC Main Mall Example</a>: the finished design, open to explore and edit.</li></ul><p>The earlier V4.3 website is archived at <a href="/planting-intelligence/archive/v4.3/">/archive/v4.3/</a>.</p></body></html>\n`);
+let commit = process.env.GITHUB_SHA || null; try { commit = commit || execSync('git rev-parse HEAD', { cwd: ROOT }).toString().trim(); } catch { /* not a checkout */ }
+const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
+write('release.json', JSON.stringify({ product: 'Planting Intelligence', version: pkg.version, commit, built: new Date().toISOString(),
+  tool: 'https://kaiyankay.github.io/planting-intelligence/', example: 'https://kaiyankay.github.io/planting-intelligence/example/',
+  exampleCheckpoint: 'cf_final_main_mall (sha1 1caaebb8c9d665d077b5d3a5f1d5f5b93070fb9a)', liveAI: 'not available on this site: it needs the local backend (tools/ai_backend)' }, null, 1) + '\n');
+
+// ---- what must never be published
+const files = walk(OUT), bad = [];
+for (const p of files) { const rel = relative(OUT, p);
+  if (/(^|[\\/])(private|private-inputs)[\\/]|(^|[\\/])\.env($|\.)/.test(rel) || /\.(3dm|3dmbak|las|laz|dwg)$/i.test(rel)) bad.push(rel + ' (private or raw file)');
+  else if (/\.(html|js|mjs|json|md|css|csv|txt|geojson)$/i.test(rel) && /sk-ant-[A-Za-z0-9_-]{20,}/.test(readFileSync(p, 'utf8'))) bad.push(rel + ' (looks like an API key)'); }
+if (bad.length) { rmSync(OUT, { recursive: true, force: true }); throw new Error('refusing to build, these would be published:\n' + bad.join('\n')); }
+const mb = files.reduce((s, p) => s + statSync(p).size, 0) / 1048576;
+say(`dist/: ${files.length} files, ${mb.toFixed(1)} MB · Tool /, Example /example/, archive /archive/v4.3/ · commit ${commit || '?'}`);

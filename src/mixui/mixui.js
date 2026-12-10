@@ -22,6 +22,7 @@
 // With ?demo=fixtures the test inputs of the development harness are listed as well.
 import { plantRef, refFigureHtml, nameLinesHtml, commonBasisText } from '../mix/plantref.js';
 import { storageFor } from '../project/space.js';
+import { seedOf as spaceSeed } from '../project/seed.js';
 import { createMixEngine, fixtureAdapter, plantFacts, regionalEvidence, coverageOf, MONTHS, MixError, buildReview, previewPart, applyPart, reviewStale, deriveViews, completeness, slug } from '../mix/index.js';
 import * as MIX from '../mix/index.js';
 import { sceneModel, section, plan, specimen, specimenOfForm, glyph, shareBarHtml, formOf, FORMS, MODE_WORD } from './forms.js';
@@ -107,7 +108,7 @@ class MixUI {
     try {
       const storage = storageFor(this.ui.Q);
       // ?layers=public: the tracked public seed alone, without the local knowledge layers (what a public checkout has)
-      this.engine = await createMixEngine({ workspace: this.ui.ws, base: './', storage, provider: this.ui.provider, layers: this.ui.Q.get('layers') === 'public' ? false : undefined });
+      this.engine = await createMixEngine({ workspace: this.ui.ws, base: './', storage, provider: this.ui.provider, layers: this.ui.Q.get('layers') === 'public' ? false : undefined, extraLayers: (spaceSeed(this.ui.Q) || {}).layers || null });
       this.s.setPlantChoices(() => this.plantPrefs());   // GATE B · F03: the same choices travel with every AI request of this stage
       try { this.ST = await (await fetch('./src/mixui/starters.json')).json(); } catch { this.ST = null; }
       try { const r = await fetch('./data/knowledge/system_directions.json'); this.DIR = r.ok ? await r.json() : null; } catch { this.DIR = null; }

@@ -1,0 +1,7 @@
+{
+  "name": "planting-intelligence",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Planting Intelligence: the Tool (/) and the UBC Main Mall Example (/example/), one application. The Pages workflow runs `npm run build` and publishes dist/.",
+  "scripts": { "build": "node tools/release/build_site.mjs" }
+}

@@ -1,0 +1,14 @@
+{
+ "format": "planting-intelligence/knowledge-layers",
+ "version": "1.0.0",
+ "note": "Knowledge layers of the UBC Main Mall Example only (src/project/seed.js). Read after the public layers of data/knowledge/layers.json, and only in the Example's project space: the Tool does not load them.",
+ "layers": [
+  {
+   "id": "rehearsal-hapa-supplement-2026-12-08",
+   "path": "hapa_supplement.layer.json",
+   "optional": false,
+   "visibility": "public",
+   "why": "Eutrochium purpureum and Verbena bonariensis, two taxa of the final Main Mall design that the public knowledge base does not hold. Provisional: read from two public plant pages by an agent on 2026-12-08, not verified by a person. The Example was designed with this layer, so it is loaded with it."
+  }
+ ]
+}

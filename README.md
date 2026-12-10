@@ -1,103 +1,85 @@
-# Generative Planting Dev
+# Planting Intelligence
 
-In review: **R3.1 workflow integration** on the branch `feature/r3-1-workflow-integration`: one project through Intro, 01 Site Setup, 02 Spatial Design, 03 Intention & Mix, 04 Composition and 05 Overview. What is done, partial and open: [docs/r3-1/IMPLEMENTATION_STATUS.md](docs/r3-1/IMPLEMENTATION_STATUS.md). No model is called by this round; the stable tag below is unchanged.
+A knowledge-driven planting design workbench for a real site, UBC Main Mall (Vancouver). One project goes from the
+existing site through spatial planning, planting strategy and planting layout to a design review, with every plant placed
+by an engine on real geometry and every choice traceable to its records. UBC MLA · ARCH 540.
 
-Latest: **Final AI Integration**, tag `final-ai-integration-stable` on the public branch `release/phase-04-engine-public`. Stage 03 works with Claude through the local server (`tools/ai_backend`), behind two gates and a persistent budget; it was accepted with the real model on 2026-12-01 (five design experiments, 47 requests). Start on your own computer: `Start Planting Intelligence (Live AI).command`. Read [docs/final-ai/README.md](docs/final-ai/README.md), [ARCHITECTURE.md](docs/final-ai/ARCHITECTURE.md), [LIVE_TEST_REPORT.md](docs/final-ai/LIVE_TEST_REPORT.md). The public page has no server and no key: it stays offline, with every manual function and the labelled examples.
-
-Frozen: **Phase 04 · Composition**, tag `phase-04-composition-stable-r2` on the public branch `release/phase-04-engine-public` (development preview at <https://kaiyankay.github.io/Generative-Planting-Dev/>; not merged into `main`). Saved mixes of stage 03 are painted onto the real beds of stage 02 and placed by the Placement Engine of this page: every plant has coordinates, and the schedule is counted from them. A trial placement is kept apart from the committed design; how an area fill ended (capacity, or early because of the conditions) is reported from its result. No model is connected and no API is enabled. Notes, tests and open decisions: [docs/phase-04/README.md](docs/phase-04/README.md); test records: [docs/phase-04/qa/](docs/phase-04/qa/). Earlier tags `phase-04-composition-stable` and `-r1` are kept.
-
-Latest: **Phase 03 · Final visual implementation** of the stage *03 Intention & Mix* (public branch `release/phase-03-2-public`; development preview at <https://kaiyankay.github.io/Generative-Planting-Dev/?step=mix>, not merged, not tagged). The stage is drawn as the confirmed visual prototype's page: a top bar and step tabs (Intention, Discover, Customize, My Palette), the real site under the question on Intention, and full pages for the rest, with a Section study and a Plan swatch of every mix from six reusable plant forms (`src/mixui/forms.js`, sheet at `lab/plant-forms.html`). Everything shown comes from the engine, the knowledge and the Spatial Design output; no model is connected and the examples are hand-authored and labelled. Notes, the eight screens and open issues: [docs/phase-03-2/FINAL_VISUAL.md](docs/phase-03-2/FINAL_VISUAL.md); pictures: [docs/phase-03-2/review/](docs/phase-03-2/review/). The round before it: [docs/phase-03-2/REFINEMENT.md](docs/phase-03-2/REFINEMENT.md).
-
-Current milestone: **Phase 02.2 — Contextual Spatial Workspace & AI-ready Interaction (offline)**, display name *Planting Intelligence* (branch `feature/phase-02-2-claude-integration`, built on `feature/phase-02-1-workspace` @ `d29d00c`; not merged, not tagged, awaiting review).
-Phase 02.2 regroups the same page: project stages on top (01 Site Setup, 02 Spatial Design; 03 and 04 are named as planned), two editing modes inside Spatial Design (Conditions, Beds), manual Tools on the left, an interactive Inspector on the right, and one command bar at the bottom that carries the context of whatever was clicked. The overlay is derived automatically and shown as an optional Planting Zones view of Beds. A local, gated backend and a proposal session for Claude are prepared and tested offline with labelled fixtures; **no request to any model has been made, and none is made by the page or the server as shipped** (`AI_LIVE_ENABLED=false`).
-
-| Read (Phase 02.2) | For |
+| | Address |
 |---|---|
-| [docs/phase-02-2/HANDOFF.md](docs/phase-02-2/HANDOFF.md) | what changed, how to use it, limits, decisions awaiting review |
-| [docs/phase-02-2/SPATIAL_DESIGN_OUTPUT.md](docs/phase-02-2/SPATIAL_DESIGN_OUTPUT.md) | the versioned data contract handed to Phase 03 |
-| [docs/phase-02-2/API_SETUP.md](docs/phase-02-2/API_SETUP.md) | the local AI configuration, the two gates, how it would be switched on later |
-| [docs/phase-02-2/AI_ARCHITECTURE.md](docs/phase-02-2/AI_ARCHITECTURE.md) | shared context, tools, the turn protocol, proposal rules |
-| [docs/phase-02-2/UX_STATE_MACHINE.md](docs/phase-02-2/UX_STATE_MACHINE.md) | two-level workflow, the four places on screen, states of the command bar |
-| [docs/phase-02-2/CLASSIFICATION.md](docs/phase-02-2/CLASSIFICATION.md) | why the default reads "Habitat · Light + canopy" |
-| [docs/phase-02-2/TEST_REPORT.md](docs/phase-02-2/TEST_REPORT.md), [VISUAL_QA.md](docs/phase-02-2/VISUAL_QA.md) | offline tests, zero-request evidence, the design review and its fixes |
+| **Planting Intelligence** · the Tool: start your own design | <https://kaiyankay.github.io/planting-intelligence/> |
+| **Planting Intelligence · UBC Main Mall Example**: the finished design, open to explore and edit | <https://kaiyankay.github.io/planting-intelligence/example/> |
 
-Previous milestone: **Phase 02.1 — Intelligent Spatial Design Workspace** (branch `feature/phase-02-1-workspace`, built on `feature/phase-02-spatial-overlay` @ `c75b87c`; not merged, not tagged, awaiting review).
-Phase 02.1 keeps the model, the linework and the floating panels and changes how the workspace is used: any physical lawn or several can be selected (the selection is a focus, never a clipping limit), classes combine conditions (Light / Habitat / Spatial), the camera fits its target into the part of the window no panel covers, panels show what the current action needs, ordinary drawing always makes a new bed, users can define their own condition fields, and two reserved "Describe" entries state honestly that no language model is connected (**LLM live integration: not implemented, API pending**).
+Both addresses are the same application and the same code. The Example only starts from a finished project instead of
+an empty one.
 
-| Read (Phase 02.1) | For |
-|---|---|
-| [docs/phase-02-1/HANDOFF.md](docs/phase-02-1/HANDOFF.md) | what changed, how to use it, limits, decisions awaiting review |
-| [docs/phase-02-1/CLASSIFICATION_STUDY.md](docs/phase-02-1/CLASSIFICATION_STUDY.md) | rule-based classes against k-means on the real cells |
-| [docs/phase-02-1/UX_STATE_MACHINE.md](docs/phase-02-1/UX_STATE_MACHINE.md) | modes, transitions, camera rules, when a shape is committed or asked about |
-| [docs/phase-02-1/DATA_CONTRACT.md](docs/phase-02-1/DATA_CONTRACT.md) | additions to the design context: schemes, custom fields, working area, lawns |
-| [docs/phase-02-1/AI_INTEGRATION_HANDOFF.md](docs/phase-02-1/AI_INTEGRATION_HANDOFF.md) | the reserved Claude connection: what exists, what to do when API access arrives |
-| [docs/phase-02-1/TEST_REPORT.md](docs/phase-02-1/TEST_REPORT.md) · [VISUAL_QA.md](docs/phase-02-1/VISUAL_QA.md) | tests, the reproduced drawing problem, screenshots and recordings |
-| [docs/phase-02-1/METHOD_AND_SOURCES.md](docs/phase-02-1/METHOD_AND_SOURCES.md) | sources and methods of this round |
+## What is in the Tool
 
-Previous milestone: **Phase 02 — UBC Main Mall Sections 3–5 / Spatial Design & Environmental Overlay** (branch `feature/phase-02-spatial-overlay`, built on the Phase 01 stable version `phase-01-stable-r2`).
+Intro → **01 Site Setup** → **02 Spatial Planning** → **03 Planting Strategy** → **04 Planting Layout** → **05 Design Review**.
 
-One site, one canvas. Phase 01 is a true-scale, rotatable, layered and queryable model of the existing site: real geometry
-from UBC open data and LiDAR, seven environmental layers with units, sources and explicit "unknown", and three views
-(Axo, Plan, Section) in an architectural linework style. Phase 02 adds a four-step workflow on the same page:
+- 01 · the real site model: buildings, paths, existing trees, terrain, environmental layers; site presets and site import.
+- 02 · conditions, designer-drawn or imported beds, zones (conditions × beds), a global and a per-bed design priority.
+- 03 · Database, Intention, Discover, Customize and My Palette: plant knowledge with sources, design intentions, rule-built
+  candidates per planting system, species-level editing, reusable mixes.
+- 04 · Planting Composition: mixes placed on the beds by the placement engine (area, pattern, row), trial / apply / undo,
+  local versions, trims and recorded gaps.
+- 05 · Overview / Design Review: plan and axonometric drawings through the year, plant inspector, exports.
 
-- **Conditions** — the 1 m environmental cells of the lawns and a rule that names groups of like cells (01, 02, …); add what you know about the soil for an extent or a drawn area, or import it; an opt-in demo scenario
-- **Beds** — draw planting beds as your own vector shapes: whole lawn, polygon, freehand, brush, erase, split, corners
-- **Overlay** — each bed cut by environmental class into numbered parts with real areas; export the design context as JSON
+Projects are kept in the visitor's own browser (localStorage). Nothing is uploaded.
 
-The environmental classes are computed; the beds are drawn by the designer; the overlay is derived from both and changes neither.
+## The UBC Main Mall Example
 
-Site data versions: the page reads **site data 1.1** (`data/main-mall/v1.1/`), in which the plantable framework is every central lawn panel whole, up to its paving edge.
-Site data 1.0 (`data/main-mall/`, the Phase 01 record) is unchanged and opens with `?data=1.0`; it left 43.8 m² of lawn out at the section seams ([audit](docs/phase-02/PLANTABLE_AUDIT.md)).
+The Example opens the final Main Mall design at 05 Design Review. Every stage can be visited and edited.
 
-```
-python3 -I tools/serve.py --port 8801      # then open http://127.0.0.1:8801/
-```
+- Source: checkpoint `cf_final_main_mall` (sha1 `1caaebb8…`), written by the product at the end of the Phase 04 continuity
+  round, stored as `data/examples/ubc-main-mall/project.json` without any change. See that folder's README.
+- Content, checked against the file: 11 planting beds (Floral Satoyama-inspired drift geometry), 1,116.6 m², 4,781 plants,
+  25 species, 35 placements, 21 mixes, 8 design intentions.
+- It keeps its own project space in the browser (`gp.space.mainmall::…`). It never reads or writes the Tool's project, and the
+  Tool never reads or writes it.
+- **Project ▾ → Reset Example** discards the visitor's changes to the Example and opens the original design again.
+- Two plants of the design (Eutrochium purpureum, Verbena bonariensis) come from a provisional knowledge layer that is loaded
+  for the Example only (`data/examples/ubc-main-mall/knowledge/`).
 
-**Development preview** (GitHub Pages, branch `gh-pages`): https://kaiyankay.github.io/Generative-Planting-Dev/
-It shows one commit of a development branch; `preview.json` at that address names the branch and commit.
-It is not a release and `main` is not involved. To update it after a push:
+## Live AI
 
-```
-tools/deploy_preview.sh                    # publishes HEAD of the current branch (must already be pushed)
+The published site is static (GitHub Pages). It has no server, no key and no model: it says "AI offline" where a request
+would be sent, and every manual and rule-based function works. Model proposals already recorded in the Example (for
+instance its design intentions) are shown as they were recorded and labelled as model proposals; nothing is generated again.
+
+Live AI needs the local backend on your own computer: `tools/ai_backend` with a key in a git-ignored `.env` (template:
+`.env.example`), started with `Start Planting Intelligence (Live AI).command`. Read
+[docs/final-ai/README.md](docs/final-ai/README.md) first. It is gated, budgeted and off by default.
+
+## Run it locally
+
+```bash
+python3 -I tools/serve.py --port 8801        # the source tree: http://127.0.0.1:8801/
+npm run build                                # the published site, exactly as Pages serves it, in dist/
 ```
 
-| Read (Phase 02) | For |
+The Example exists only in the build (`dist/example/`): the build writes it from `index.html` with
+`<html data-space="mainmall">` and `<base href="../">`. Serve `dist/` under a folder named `planting-intelligence/` to
+reproduce the public paths.
+
+## How this repository is organised
+
+| Path | What |
 |---|---|
-| [docs/phase-02/HANDOFF.md](docs/phase-02/HANDOFF.md) | what was delivered, the full operating sequence, limits, the interface for Phase 03 |
-| [docs/phase-02/PLANTABLE_AUDIT.md](docs/phase-02/PLANTABLE_AUDIT.md) | audit of the plantable framework: 43.8 m² of lawn dropped at the section seams in site data 1.0, the cause, true-geometry figures, site data 1.1 |
-| [docs/phase-02/DATA_CONTRACT.md](docs/phase-02/DATA_CONTRACT.md) | cells, classes, scenarios, beds, overlay, the design-context file |
-| [docs/phase-02/METHOD_AND_SOURCES.md](docs/phase-02/METHOD_AND_SOURCES.md) | slide pages and public sources against what was built; libraries and licences |
-| [docs/phase-02/TEST_REPORT.md](docs/phase-02/TEST_REPORT.md) | what the tests check and their results, Phase 01 regression included |
-| [docs/phase-02/VISUAL_QA.md](docs/phase-02/VISUAL_QA.md) | screenshot index, what was changed after looking at them |
-| [docs/phase-02/PHASE_02_AGENT_BRIEF.md](docs/phase-02/PHASE_02_AGENT_BRIEF.md) | the brief this phase executed |
+| `index.html`, `src/`, `assets/`, `vendor/` | the application |
+| `data/` | site model (`main-mall/`), plant knowledge (`knowledge/`), the Example (`examples/ubc-main-mall/`) |
+| `tools/` | knowledge-base builders, the local AI backend, test drivers, `release/build_site.mjs` (the Pages build) |
+| `tests/`, `docs/` | tests, and the documentation of every phase ([docs/DEVELOPMENT_HISTORY.md](docs/DEVELOPMENT_HISTORY.md)) |
+| `legacy/` | the earlier Generative Planting prototype (Detroit, Knowledge workspace), linked from the footer |
+| `archive/site-v4.3/` | the V4.3 website published here until 2026-12-10, now at `/archive/v4.3/`; its old addresses forward there |
 
-![Overlay of Section 4](docs/phase-02/qa/shots/1440/12-overlay-section-4.png)
+Publishing: a push to `main` runs `.github/workflows/deploy-pages.yml` (`npm ci && npm run build`, publishes `dist/`).
+`release.json` on the site names the commit that is live.
 
-| Read (Phase 01) | For |
-|---|---|
-| [docs/main-mall/HANDOFF.md](docs/main-mall/HANDOFF.md) | what was delivered, how to run it, coverage, gaps, Phase 02 interface |
-| [docs/main-mall/LAYER_SPEC.md](docs/main-mall/LAYER_SPEC.md) | layers, units, evidence, the query contract |
-| [docs/main-mall/SOURCE_MANIFEST.md](docs/main-mall/SOURCE_MANIFEST.md) | data sources, licences, CRS, processing, missing data |
-| [docs/main-mall/SLIDES_TO_MODEL.md](docs/main-mall/SLIDES_TO_MODEL.md) | how the course slides map to this model |
-| [docs/main-mall/HAIRLINE_ADAPTATION.md](docs/main-mall/HAIRLINE_ADAPTATION.md) | which Hairline rules were adopted, adapted or left out |
-| [docs/main-mall/VISUAL_QA.md](docs/main-mall/VISUAL_QA.md) | A/B rendering trial, before / after, screenshot index |
-| [docs/main-mall/TEST_REPORT.md](docs/main-mall/TEST_REPORT.md) | what the tests check and their results |
-| [docs/phase-01/PHASE_01_AGENT_BRIEF.md](docs/phase-01/PHASE_01_AGENT_BRIEF.md) | the brief this phase executed |
+## History
 
-![Default axonometric view](docs/main-mall/qa/axo-default.png)
-
-## Roadmap
-
-1. Environmental Site Model (done, `phase-01-stable-r2`)
-2. Environmental Classification / Planting Bed Overlay (this phase)
-3. Design Intention / Living Knowledge / LLM
-4. Adaptive Planting Mix / Arrangement / Evaluation
-
-Not in this phase: plant database, knowledge extraction, plant selection, planting mix. No language model is connected;
-the bed tools are published as a tool contract (`GP.design.tools`) for Phase 03.
-
-## Notes
-
-- `legacy/generative-planting/` is a read-only snapshot of the earlier prototype (Detroit / Oudolf model, Knowledge workspace), see [legacy/README.md](legacy/README.md). The old repository https://github.com/kaiyankay/Generative-Planting is untouched.
-- Private course slides, the user's reference screenshots and raw downloads stay local (`private-inputs/`, gitignored). Only assets whose licence allows it are committed: UBC geospatial open data (ODC PDDL 1.0), City of Vancouver LiDAR 2022 as derived rasters and heights, not the point cloud (Open Government Licence – Vancouver), NRCan HRDEM and ECCC climate normals (Open Government Licence – Canada), three.js (MIT), polygon-clipping with splaytree (MIT) and robust-predicates (Unlicense).
-- Licence: the earlier work in `legacy/generative-planting/` is MIT (its `LICENSE` is included). No licence file has been added for the new Phase 01 and Phase 02 code yet; that is the owner's decision.
+Development ran in [kaiyankay/Generative-Planting-Dev](https://github.com/kaiyankay/Generative-Planting-Dev) (all phases,
+branches and previews, kept as an archive). Its full history up to the final product commit is part of this repository's
+`main`, and its stable checkpoints are kept here as tags under `dev/`. Earlier stages:
+[planting-db](https://github.com/kaiyankay/planting-db) (V1–V4.3 knowledge base and platform) and
+[Generative-Planting](https://github.com/kaiyankay/Generative-Planting) (Phase 01 model and Knowledge workspace).
+The October 2026 mid-review prototype stays at <https://kaiyankay.github.io/planting-intelligence/a2/>.

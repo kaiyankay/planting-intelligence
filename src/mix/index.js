@@ -38,11 +38,11 @@ export * from './review.js';
 export const MIX_ENGINE = { name: 'mix-engine', version: '0.4.0', phase: 'Final AI Integration', live: false, note: 'the engine itself calls no model: a model reaches it only through the tools of src/mix/tools.js. The design path is a complete mix proposal validated by the engine; the composer is an offline prototype and test tool.' };
 
 // One engine for one workspace. `spatial` re-reads the Phase 02 output on demand; the workspace itself is never changed from here.
-export async function createMixEngine({ workspace = null, spatial = null, base = '/', storage = null, clock = null, adapter = null, provider = null, selection = null, store = null, region = null, layers = undefined } = {}) {
+export async function createMixEngine({ workspace = null, spatial = null, base = '/', storage = null, clock = null, adapter = null, provider = null, selection = null, store = null, region = null, layers = undefined, extraLayers = null } = {}) {
   if (!workspace && !spatial) throw new Error('createMixEngine needs a workspace or a spatial() function');
   const read = spatial || (() => spatialDesignOutput(workspace, { selection }));
   const siteId = workspace ? workspace.model.id : read().versions.site.id;
-  const S = store || await KnowledgeStore.load(base + 'data/knowledge/seed.json', { storage, storageKey: `planting-intelligence.knowledge.${siteId}`, clock, layers });   // layers: false = the public seed alone
+  const S = store || await KnowledgeStore.load(base + 'data/knowledge/seed.json', { storage, storageKey: `planting-intelligence.knowledge.${siteId}`, clock, layers, extraLayers });   // layers: false = the public seed alone
   const R = region || await loadRegion(siteId, { base });
   const session = new MixSession({ store: S, region: R, spatial: read, storage, clock, adapter, provider });
   return { store: S, region: R, session, info: MIX_ENGINE };

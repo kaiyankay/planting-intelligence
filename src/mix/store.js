@@ -109,6 +109,9 @@ export class KnowledgeStore {
   static async load(url = '/data/knowledge/seed.json', opts = {}) {
     const f = opts.fetchImpl || fetch.bind(globalThis), r = await f(url); if (!r.ok) throw new MixError('NO_SEED', 'knowledge seed could not be read: ' + url);
     const seed = await r.json(), L = opts.layers === false ? { layers: [], missing: [] } : await loadLayers(opts.layersUrl || url.slice(0, url.lastIndexOf('/') + 1) + 'layers.json', { fetchImpl: opts.fetchImpl || null });
+    // RELEASE 1.0 · a seeded project space (the UBC Main Mall Example) may list layers of its own, read after the public ones and
+    // for that space only: the knowledge it was designed with. The Tool's own list is not changed by it.
+    if (opts.extraLayers && opts.layers !== false) { const X = await loadLayers(opts.extraLayers, { fetchImpl: opts.fetchImpl || null }); L.layers.push(...X.layers); L.missing.push(...X.missing); }
     const st = new KnowledgeStore(composeKnowledge(seed, L.layers), opts); st.layersMissing = L.missing; return st;
   }
   now() { return this._clock ? this._clock() : new Date().toISOString(); }

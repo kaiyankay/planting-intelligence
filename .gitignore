@@ -25,3 +25,5 @@ docs/phase-04/qa-local/
 
 # Final AI Integration: pictures of the offline acceptance run
 docs/final-ai/qa-local/
+dist/
+node_modules/
