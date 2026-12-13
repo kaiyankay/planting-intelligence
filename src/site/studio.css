@@ -118,10 +118,9 @@
 
 /* 05: the three outputs and the Plan | 3D choice as quiet segmented rows; small radius, chosen in pale green */
 .ov .ovviews, .ov .zoomset, .ov .disppop .dseg { border-radius: 6px; border-color: var(--st-line); }
-.ov .ovviews button, .ov .focusnav button, .ov .viewmenu button, .ov .trow button, #ovwreal .rpick button { border-radius: 4px; }
+.ov .ovviews button, .ov .focusnav button, .ov .viewmenu button, .ov .trow button { border-radius: 4px; }
 .ov .ovviews button.on, .ov .ovviews button[aria-pressed="true"] { background: var(--st-sel); color: var(--st-green); font-weight: 600; }
 .ov .viewmenu button.fp { border-radius: 4px; }
-#ovwreal .rchip { border-radius: 4px; }
 
 /* 01 / 02: the same language. Header actions as text; Conditions / Beds / Zones and Axo / Plan as quiet segmented rows;
    the bed tool bar keeps its icons, the chosen tool pale green */
@@ -270,47 +269,62 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .ov .xrow .btns button:hover { background: #f1f4ee; }
 @media (max-width: 720px) { .ov .xrow { grid-template-columns: 1fr; gap: 8px; } }
 
-/* Realistic View: one list of plant references, one row a species */
-#ovwreal { padding: 118px 40px 0 !important; display: flex; flex-direction: column; }
-#ovwreal .rwrap { max-width: 900px !important; width: 100%; margin: 0 auto; display: flex; flex-direction: column; flex: 1; min-height: 0; }
-#ovwreal header { max-width: none; }
-#ovwreal h2 { font-size: 20px; font-weight: 600; margin: 0 0 6px; }
-#ovwreal .lead { font-size: 13px; margin: 0 0 6px; max-width: 700px; }
-#ovwreal .rsite { color: var(--st-mut, #6e7b6a); margin: 0 0 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-#ovwreal .rsite .rphoto { display: inline-flex; align-items: center; gap: 8px; margin: 0; }
-#ovwreal .rsite .rphoto img { width: 44px; height: 30px; }
-#ovwreal .rsite .rphoto b { display: inline; }
-#ovwreal .rsite .rpick { margin: 0; }
-#ovwreal .rhead { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-#ovwreal .rhead p { margin: 0; }
-#ovwreal .rhead button { border-radius: 5px; padding: 5px 11px; font-size: 12.5px; }
-#ovwreal .rmiss { color: #8a5a2b; }
-#ovwreal .rrows { list-style: none; margin: 0; padding: 0; }
-#ovwreal .rrow { display: grid; grid-template-columns: 142px minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
-#ovwreal .rthumb { width: 142px; height: 104px; border-radius: 4px; overflow: hidden; background: #f1f3ee; position: relative; }
-#ovwreal .rthumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-#ovwreal .rthumb .noimg { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border: 1px dashed #c9b79a; border-radius: 4px; background: #fbf7f0; color: #8a5a2b; font-size: 11px; text-align: center; padding: 6px; }
+/* REALISTIC VIEW (2026-12-13): the white page language of My Palette and the Plant Database, not a sheet of its own. The title
+   and the progress left, Confirm all right; the plant photos as cards (white, hairline, 9 px corner, as the palette cards), the
+   most planted first; the render as one bar at the foot, as the Database's selection bar. The photo leads each card: it is what
+   the designer checks. Its credit is one line (author, licence); a tag on the photo only when it is not the plant itself. */
+#ovwreal { display: flex; flex-direction: column; padding-top: 104px; }
+#ovwreal .rwrap { flex: 1 0 auto; width: 100%; max-width: 1336px; margin: 0 auto; padding: 28px 40px 36px; }
+#ovwreal .rhead { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin: 0 0 22px; }
+#ovwreal .rhead h1 { margin: 0; font-size: 29px; font-weight: 500; line-height: 1.15; letter-spacing: -.02em; color: var(--ink); }
+#ovwreal .rhead p { margin: 4px 0 0; font-size: 13px; color: var(--muted, #868a82); font-variant-numeric: tabular-nums; }
+#ovwreal .rhead p b { font-weight: 600; color: var(--ink); }
+#ovwreal .rhead button { flex: none; border-radius: 6px; padding: 7px 13px; background: #fff; border: 1px solid var(--st-line); color: var(--ink); }
+#ovwreal .rhead button:hover { background: #f4f6f1; }
+#ovwreal .rgrid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(216px, 1fr)); gap: 18px; }
+#ovwreal .rcard { display: flex; flex-direction: column; min-width: 0; padding: 9px 9px 10px; background: #fff; border: 1px solid #e0e5dc; border-radius: 9px; }
+#ovwreal .rcard[data-ref-confirmed="1"] { border-color: #b9c9b1; }
+#ovwreal .rthumb { position: relative; aspect-ratio: 4 / 3; border-radius: 5px; overflow: hidden; background: #f4f6f1; }
+#ovwreal .rthumb > a, #ovwreal .rthumb img { display: block; width: 100%; height: 100%; }
+#ovwreal .rthumb img { object-fit: cover; }
+#ovwreal .rthumb .noimg { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 10px; text-align: center; font-size: 12px; color: var(--muted, #868a82); }
 #ovwreal .rthumb .noimg em { font-style: normal; }
-#ovwreal .rthumb .noimg .rspec { width: 42px; height: 42px; }
+#ovwreal .rthumb .noimg .rspec { width: 64px; height: 64px; }
+#ovwreal .rthumb .noimg .link { font-size: 12px; }
 #ovwreal .rthumb .noimg.fail { display: none; }
-#ovwreal .rthumb.failed a { display: none; }
+#ovwreal .rthumb.failed > a { display: none; }
 #ovwreal .rthumb.failed .noimg.fail { display: flex; }
-#ovwreal .rname { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-#ovwreal .rname i { font-size: 14px; font-weight: 600; color: var(--ink); }
-#ovwreal .rname span { font-size: 12.5px; color: var(--ink); }
-#ovwreal .rname small { font-size: 11.5px; color: var(--st-mut, #6e7b6a); overflow-wrap: anywhere; }
-#ovwreal .rname small a { color: inherit; }
-#ovwreal .racts { display: flex; gap: 6px; align-items: center; }
-#ovwreal .racts button { border-radius: 5px; padding: 5px 11px; font-size: 12.5px; white-space: nowrap; background: #fff; }
-#ovwreal .racts button.on { background: var(--st-sel, #e7eee1); border-color: #aabca3; color: var(--st-green, #354a32); font-weight: 600; }
-#ovwreal .racts button.quiet { border-color: transparent; background: none; color: var(--st-mut, #6e7b6a); }
-#ovwreal .racts button.quiet:hover { color: #8a3b2b; }
-#ovwreal .rfoot { position: sticky; bottom: 0; margin-top: auto; display: flex; align-items: center; gap: 10px; padding: 12px 0 14px; background: #fbfaf6; border-top: 1px solid var(--line); }
-#ovwreal .rfoot p { flex: 1; margin: 0; font-size: 12px; color: var(--st-mut, #6e7b6a); }
-#ovwreal .rfoot p b { color: var(--ink); font-weight: 600; }
-#ovwreal .rfoot button { border-radius: 5px; padding: 6px 14px; font-size: 12.5px; }
-#ovwreal .rfoot [data-ovw-generate]:disabled { opacity: 1; background: #e9ece5; border-color: #d9e0d5; color: #7c8878; cursor: not-allowed; }
-@media (max-width: 1080px) { #ovwreal { padding: 112px 20px 0 !important; } #ovwreal .rrow { grid-template-columns: 112px minmax(0, 1fr); } #ovwreal .rthumb { width: 112px; height: 82px; } #ovwreal .racts { grid-column: 2; } }
+#ovwreal .rtag, #ovwreal .roff { position: absolute; top: 8px; padding: 3px 8px; border-radius: 4px; background: rgba(255, 255, 255, .94); font-size: 11.5px; line-height: 1.3; color: var(--ink); }
+#ovwreal .rtag { left: 8px; }
+#ovwreal .roff { right: 8px; border: 0; cursor: pointer; }
+#ovwreal .roff:hover { color: #8a3b2b; }
+@media (hover: hover) { #ovwreal .roff { opacity: 0; transition: opacity .15s ease-out; } #ovwreal .rcard:hover .roff, #ovwreal .rcard:focus-within .roff { opacity: 1; } }
+#ovwreal .rname { display: flex; flex-direction: column; gap: 1px; min-width: 0; margin: 10px 2px 12px; }
+#ovwreal .rname .pn-sci { font-size: 14.5px; font-weight: 550; line-height: 1.3; color: var(--ink); }
+#ovwreal .rname .pn-com { font-size: 12.5px; color: var(--muted, #868a82); }
+#ovwreal .rname .pn-com:empty { display: none; }
+#ovwreal .rcredit { margin-top: 5px; font-size: 11px; color: #8d9289; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#ovwreal .rcredit a { color: inherit; text-decoration-color: #d3d8cf; text-underline-offset: 2px; }
+#ovwreal .rcredit a:hover { color: var(--ink); text-decoration-color: currentColor; }
+#ovwreal .racts { margin-top: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+#ovwreal .racts button { border-radius: 6px; padding: 6px 8px; font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: #fff; border: 1px solid var(--st-line); color: var(--ink); }
+#ovwreal .racts button:hover { background: #f4f6f1; }
+#ovwreal .racts button.on { background: var(--st-sel); border-color: #b9c9b1; color: var(--st-green); font-weight: 600; }
+#ovwreal .rfoot { position: sticky; bottom: 0; z-index: 2; background: #fff; border-top: 1px solid var(--st-line); }
+#ovwreal .rfin { max-width: 1336px; min-height: 60px; margin: 0 auto; padding: 9px 40px; display: flex; align-items: center; gap: 16px; }
+#ovwreal .rfin p { flex: 1; min-width: 0; margin: 0; font-size: 13px; color: var(--ink); }
+#ovwreal .rfin p b { font-weight: 600; }
+#ovwreal .rfin .rnote { color: var(--muted, #868a82); }
+#ovwreal .rsite { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12.5px; color: var(--muted, #868a82); }
+#ovwreal .rsite .rphoto { display: inline-flex; align-items: center; gap: 6px; }
+#ovwreal .rsite img { width: 28px; height: 28px; object-fit: cover; border-radius: 4px; }
+#ovwreal .rsite b { font-weight: 500; color: var(--ink); }
+#ovwreal .rpick { display: inline-flex; gap: 4px; }
+#ovwreal .rpick button { padding: 3px 9px; font-size: 11.5px; border-radius: 4px; max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#ovwreal .rpick button.on { background: var(--st-sel); color: var(--st-green); }
+#ovwreal .rfin [data-ovw-generate] { flex: none; padding: 10px 22px; border-radius: 6px; }
+#ovwreal .rfin [data-ovw-generate]:disabled { opacity: 1; background: #e9ece5; border-color: #d9e0d5; color: #7c8878; cursor: not-allowed; }
+@media (max-width: 1080px) { #ovwreal .rwrap { padding: 22px 20px 28px; } #ovwreal .rfin { padding: 9px 20px; } #ovwreal .rhead h1 { font-size: 24px; } }
 
 /* 04 · one instance panel: what may be done with the plant sits in the Inspector, as one row of quiet buttons */
 .cx .plantacts { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 4px; }
@@ -482,13 +496,6 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .ov .xreport .xpage img { width: 100%; height: 62px; object-fit: contain; margin: 4px 0; }
 .ov .xreport .ln { display: block; height: 4px; border-top: 1px solid #d7ddd1; }
 @media (max-width: 1100px) { .ov .xgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ov .xcard .xart { height: 150px; } }
-/* GATE B · F07: the references lead; the title carries the progress; the render line follows the rows instead of the window bottom */
-#ovwreal .rhead { border-top: 0; padding: 4px 0 10px; }
-#ovwreal .rhead h2 { margin: 0 auto 0 0; font-size: 20px; }
-#ovwreal .rhead p { margin: 0 4px 0 0; }
-#ovwreal .rfoot { margin-top: 14px; }
-#ovwreal .rfoot .rsite { display: inline-flex; gap: 6px; align-items: center; margin-left: 4px; }
-#ovwreal .rfoot .rsite img { width: 22px; height: 22px; object-fit: cover; border-radius: 3px; }
 
 /* ---------------------------------------------------------------- SITE SETUP · FINAL VISUAL REFINEMENT (01 only)
    The stage's panels begin under the top bar as it is laid out now (--site-top is measured: the bar wraps to two rows in a
