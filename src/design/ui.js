@@ -88,8 +88,10 @@ class DesignUI {
   // (project.d.layers.compose, every row off until the Layers tree shows it), so the beds and what is planted stand alone on
   // the canvas at their real positions. 01, 02 and 05 read S.base as before and never see what 04 hid. Display only: the
   // terrain, the crowns, the conditions and the obstacles are read by the engine exactly as when they are drawn.
-  siteVis(k) { if (this.S.step === 'compose') { const c = this.project.d.layers.compose; return !!(c && c[k]); } return !!this.S.base[k]; }
-  setSiteVis(k, on) { if (this.S.step === 'compose') { const L = this.project.d.layers; (L.compose || (L.compose = {}))[k] = !!on; this.project.save(); } else this.S.base[k] = !!on; }
+  // 05 · DESIGN REVIEW is the picture: its Names row is its own and off until Layers shows it (building and place names, the
+  // bed names and the plant codes of the Plan). 01 and 02 keep theirs; the names are display, never data.
+  siteVis(k) { if (this.S.step === 'compose') { const c = this.project.d.layers.compose; return !!(c && c[k]); } if (k === 'labels' && this.S.step === 'overview') { const o = this.project.d.overview; return !!(o && o.names); } return !!this.S.base[k]; }
+  setSiteVis(k, on) { if (this.S.step === 'compose') { const L = this.project.d.layers; (L.compose || (L.compose = {}))[k] = !!on; this.project.save(); } else if (k === 'labels' && this.S.step === 'overview') { const d = this.project.d; (d.overview || (d.overview = {})).names = !!on; this.project.save(); } else this.S.base[k] = !!on; }
   siteShown() { return ['buildings', 'hardscape', 'softscape', 'existingTrees', 'fixedElements', 'candidatePlantable', 'contours'].some((k) => this.siteVis(k)); }
   focused() { const st = this.S.step; if (this.S.view === 'section') return false; return st === 'compose' ? !this.siteShown() : st === 'beds' && !this.S.context; }
   setContext(on) { this.S.context = !!on; this.applyAll(); }

@@ -277,8 +277,9 @@ function afterRender() {
   if (exLabels.length) { const k = scene.liftK ?? 1, el = scene.getCamera().el, o = Math.max(0, Math.min(1, (k - 0.45) / 0.4)) * Math.max(0, Math.min(1, (72 - el) / 14));      // the layer names come in as the layers part and leave as they close (or as the view turns to the plan), never piled on each other
     for (const l of exLabels) { const p = scene.project(l.pos[0], l.pos[1], l.pos[2] - l.dy * (1 - k)); l.e.style.left = p[0] + 'px'; l.e.style.top = p[1] + 'px'; l.e.style.opacity = o.toFixed(3); l.e.style.visibility = o < 0.02 ? 'hidden' : ''; } }
   const c = scene.getCamera(), showNames = design.siteVis('labels') && app.dataset.ui !== '0' && innerWidth >= 760 && !scene.exploded;
+  if (scene.layers.scale) scene.layers.scale.visible = S.step !== 'overview' || showNames;      // 05 with Names off: no scale bar on the picture either
   for (const l of labels) {
-    const vis = l.layer === null ? true : S.solo ? false : l.layer === 'sections*' ? showNames : showNames && design.siteVis(l.layer) && scene.vis[l.layer] !== false;      // a name follows what is drawn: none for a thing a view leaves out
+    const vis = l.layer === null ? (S.step === 'overview' && l.e.classList.contains('scale') ? showNames : true) : S.solo ? false : l.layer === 'sections*' ? showNames : showNames && design.siteVis(l.layer) && scene.vis[l.layer] !== false;      // a name follows what is drawn: none for a thing a view leaves out
     if (!vis) { l.e.style.display = 'none'; continue; }
     const p = scene.project(...l.pos); const ok = p[0] > -40 && p[1] > -20 && p[0] < scene.w + 40 && p[1] < scene.h + 20;
     l.e.style.display = ok ? '' : 'none'; if (ok) { l.e.style.left = p[0] + 'px'; l.e.style.top = p[1] + 'px'; }

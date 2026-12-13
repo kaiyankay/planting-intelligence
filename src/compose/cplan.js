@@ -85,12 +85,13 @@ export function installCplan(ComposeUI) {
       let groups = 0, plants = 0, made = 0; const t0 = performance.now();
       for (const part of this._cpParts.values()) {
         const b = part.box, C = [[b[0], b[1]], [b[2], b[1]], [b[2], b[3]], [b[0], b[3]]].map(([x, y]) => sc.project(x, y, sc.z0)), on = Math.max(...C.map((p) => p[0])) > -120 && Math.min(...C.map((p) => p[0])) < W + 120 && Math.max(...C.map((p) => p[1])) > -120 && Math.min(...C.map((p) => p[1])) < H + 120; part.on = on;
-        if (on && (part.dirty || part.zb !== zb)) { const plot = { w: b[2] - b[0], h: b[3] - b[1] }, Wp = Math.max(8, Math.round(plot.w * PPM)), scale = z / PPM;
-          try { const D = plantingDrawing(part.arr, { ...this.cpOpts(part.arr), plot, origin: { x: b[0], y: b[1] }, ring: part.rings, W: Wp, scale, zoomable: true, labels: z >= 15 ? true : z >= 6 ? 'few' : false, bar: false, paper: !!part.rings, uid: 'c4' + part.id.replace(/\W/g, ''),
+        const nm = this._cpGuest && !this.ui.siteVis('labels');      // 05 with Names off: the same drawing without its codes
+        if (on && (part.dirty || part.zb !== zb || !!part.nm !== nm)) { const plot = { w: b[2] - b[0], h: b[3] - b[1] }, Wp = Math.max(8, Math.round(plot.w * PPM)), scale = z / PPM;
+          try { const D = plantingDrawing(part.arr, { ...this.cpOpts(part.arr), plot, origin: { x: b[0], y: b[1] }, ring: part.rings, W: Wp, scale, zoomable: true, labels: nm ? false : z >= 15 ? true : z >= 6 ? 'few' : false, bar: false, paper: !!part.rings, uid: 'c4' + part.id.replace(/\W/g, ''),
               attrs: `x="${b[0]}" y="${-b[3]}" width="${plot.w}" height="${plot.h}" overflow="visible"` });
             part.g.innerHTML = D.svg; part.groups = D.shown.drifts; part.list = D.groups; part.n = part.arr.length; made++; }
           catch (e) { console.warn('community plan', part.id, e); part.g.innerHTML = ''; part.groups = 0; }
-          part.dirty = false; part.zb = zb; part.th = null; }
+          part.dirty = false; part.zb = zb; part.nm = nm; part.th = null; }
         groups += part.groups || 0; plants += part.arr.length; }
       el.dataset.groups = String(groups); el.dataset.plants = String(plants); el.dataset.ids = idSig([...this._cpParts.values()].flatMap((p) => p.arr || [])); if (made) { this._cpMs = Math.round(performance.now() - t0); this._cpTh = null; this.cplanFrame(); }
     },
@@ -124,7 +125,8 @@ export function installCplan(ComposeUI) {
       if (th !== this._cpTh) { this._cpTh = th; for (const part of this._cpParts.values()) { if (part.th === th) continue; part.th = th; for (const L of part.g.querySelectorAll('.cl')) { const t = L.querySelector('text'); if (t) L.setAttribute('transform', `rotate(${-th} ${t.getAttribute('x')} ${t.getAttribute('y')})`); } } }
       // after a zoom or a pan the placements that came on the screen, or changed size, are drawn again (not while the camera moves)
       const zb = Math.round(Math.log2(this.cpZoom()) * 2), drift = Math.abs(zb - (this._cpZb ?? zb)) >= 2; if (drift !== this._cpDrift) { this._cpDrift = drift; g.classList.toggle('cp-zooming', drift); }   /* while the camera travels far, the names wait for the drawing made at the new size */
-      if (zb !== this._cpZb || m !== this._cpSeen) { this._cpSeen = m; clearTimeout(this._cpT); this._cpT = setTimeout(() => { if ((this.on || this._cpGuest) && this._cpPlants) this.cpDraw(); }, 150); }
+      const nm = this._cpGuest && !this.ui.siteVis('labels');      // Names switched in 05: drawn again with or without the codes
+      if (zb !== this._cpZb || m !== this._cpSeen || nm !== !!this._cpNm) { this._cpSeen = m; this._cpNm = nm; clearTimeout(this._cpT); this._cpT = setTimeout(() => { if ((this.on || this._cpGuest) && this._cpPlants) this.cpDraw(); }, 150); }
     },
   });
 }

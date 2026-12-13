@@ -531,9 +531,9 @@ class OverviewUI {
     // landscape: the bed edge is a thin pale line and a picked plant is shown by the others stepping back, not by a ring
     if (key !== this._lineKey) { this._lineKey = key; sc.designLines('ovwFocus', b && !(real && !land) ? { rings: toMP(b.geometry).flatMap((p) => p), color: land ? STYLES[this.style].edge : '#4b7045', width: land ? 0.8 : 1.6, order: 19, lift: land ? 0.05 : 0.16 } : null); sc.designLines('ovwSel', q && !land ? { rings: [ringOf(q.x, q.y, q.radiusM + 0.04)], color: '#D4573B', width: 2.2, order: 19.9, lift: 0.22 } : null); }
   }
-  // every frame: the standing forms face the viewer; the name of each planted bed sits below its outline
+  // every frame: the standing forms face the viewer; with Names shown, the name of each planted bed sits below its outline
   afterRender() {
-    if (this.layer) this.layer.face(); const ui = this.ui, sc = ui.scene, beds = this.labelBeds(), host = ui.labelHost;
+    if (this.layer) this.layer.face(); const ui = this.ui, sc = ui.scene, beds = ui.siteVis('labels') ? this.labelBeds() : [], host = ui.labelHost;      // names off (05 default): the drawing alone
     for (const [id, e] of this._bl) if (!beds.some((b) => b.bedId === id)) { e.remove(); this._bl.delete(id); }
     for (const b of beds) { let e = this._bl.get(b.bedId); if (!e) { e = document.createElement('div'); e.className = 'lab dz ovwbed'; e.setAttribute('role', 'button'); e.tabIndex = 0; e.dataset.ovwBedlabel = b.bedId; const go = (ev) => { ev.stopPropagation(); if (this.focus !== b.bedId) this.setFocus(b.bedId); }; e.addEventListener('click', go); e.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); go(ev); } }); host.append(e); this._bl.set(b.bedId, e); }
       /* GATE B · F06: a planted bed is reached from its name on the drawing */ e.title = b.bedId === this.focus ? '' : 'Look at this bed'; const lo = this._leftBeds.get(b.bedId), name = short(b.name || b.bedId) + (lo ? ` · ${lo}` : ''); if (e.textContent !== name) e.textContent = name; e.dataset.left = lo ? '1' : '0';
