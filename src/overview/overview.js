@@ -37,6 +37,16 @@ import { plantRef, refFigureHtml, nameLinesHtml, cap1, thumbAt } from '../mix/pl
 import { renderLayerTree, layerHidden } from '../project/layers.js';
 import { DesignTour, CanvasRecorder, recordSupport, mixCam } from './tour.js';
 
+// THE EXAMPLE'S RENDER (2026-12-13): the Main Mall design in early May, rendered into the photograph of the site: its camera
+// matched to the site model, the design's 3D drawn from it, the planting painted inside the beds by an image model, every
+// other pixel the photograph (assets/demo/CREDITS.md). Only the Example carries one; the Tool has no render service, so its
+// Render stays off. Shown after Render, once every plant reference is confirmed: the last step of the workflow.
+const EXAMPLE_RENDER = { space: 'mainmall', w: 2400, h: 1600, src: 'assets/demo/main-mall-render-may-1600.jpg',
+  srcset: 'assets/demo/main-mall-render-may-1600.jpg 1600w, assets/demo/main-mall-render-may-2400.jpg 2400w',
+  alt: 'The UBC Main Mall planting design in early May, rendered into a photograph of the site',
+  photo: 'https://commons.wikimedia.org/wiki/File:UBC-Main-Mall.jpg', licence: 'https://creativecommons.org/licenses/by-sa/4.0' };
+const ARROW_L = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3.5M7.5 3.8 3.3 8l4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
 export function initOverviewUI(ui) { return new OverviewUI(ui); }
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], MON = MONTHS.map((m) => m.slice(0, 3));
@@ -285,6 +295,8 @@ class OverviewUI {
       case 'sysOff': this.assets.noSystem[d.id] = true; if (this.assets.confirmed[d.id] && this.assets.confirmed[d.id].ref === 'system') delete this.assets.confirmed[d.id]; return ui.project.touch('assets');
       case 'sysOn': delete this.assets.noSystem[d.id]; return ui.project.touch('assets');
       case 'refShow': this.refSel = d.id; return this.renderReal();
+      case 'render': if (!this.canRender) return; this.realShow = 'render'; this.renderReal(); { const b = this.realEl.querySelector('[data-ovw-realback]'); if (b) b.focus({ preventScroll: true }); } return;
+      case 'realBack': this.realShow = null; this.renderReal(); { const b = this.realEl.querySelector('[data-ovw-generate]'); if (b) b.focus({ preventScroll: true }); } return;
       case 'confirmAll': for (const id of this.D.species.keys()) if (!this.assets.confirmed[id]) this.assets.confirmed[id] = { status: 'approximate', by: 'designer', ref: this.refState(id).kind, at: new Date().toISOString() }; return ui.project.touch('assets');
       case 'photo': this.pendingPhoto = d.id; return this.file.click();
       case 'photoOff': { const u = this.photos.get(d.id), ph = this.assets.photos[d.id]; if (u) URL.revokeObjectURL(u); this.photos.delete(d.id); if (ph && ph.att) ui.project.detach(ph.att); delete this.assets.photos[d.id]; const c = this.assets.confirmed[d.id]; if (c && c.ref === 'own') delete this.assets.confirmed[d.id]; this.refSel = d.id; return ui.project.touch('assets'); }
@@ -620,20 +632,36 @@ class OverviewUI {
 <div class="racts"><button type="button" data-ov="confirm" data-id="${id}" data-ovw-confirm="${id}" class="${c ? 'on' : ''}" aria-pressed="${!!c}">${c ? 'Confirmed ✓' : 'Confirm'}</button><button type="button" data-ov="photo" data-id="${id}" data-ovw-upload="${id}">${r.own ? 'Replace photo' : 'Use my photo'}</button></div></li>`; }).join('');
     return `<header class="rhead"><div><h1>Plant references</h1><p data-ovw-photorefs="${n}"><span data-ovw-assetcount><b>${done}</b> of ${list.length} confirmed</span>${miss ? ` · <span data-ovw-missing="${miss}">${miss} without a photo</span>` : ''}</p></div>${done < list.length ? `<button type="button" data-ov="confirmAll" data-ovw-confirmall>Confirm all</button>` : ''}</header><ul class="rgrid" data-ovw-assets>${cards}</ul>`;
   }
-  // THE REALISTIC VIEW. It covers the drawing with what a photo-level picture would be made from: the references of the plants, confirmed
-  // by the designer, and the committed design as it stands. The view is the one the 3D holds; a site photo is optional. No image
-  // generation is connected, so the page says that rendering is planned and its button stays off: no picture is shown in its place.
+  // the render this project has, if any: the Example's (EXAMPLE_RENDER); the Tool has none
+  get renderFile() { return this.ui.example && this.ui.example.space === EXAMPLE_RENDER.space ? EXAMPLE_RENDER : null; }
+  // Render reads the confirmed references: it opens once every plant of the design has one
+  get canRender() { const list = this.speciesList(); return !!this.renderFile && list.length > 0 && list.every((s) => this.assets.confirmed[s.plantId]); }
+  // THE REALISTIC VIEW. It covers the drawing with what a photo-level picture is made from: the references of the plants, confirmed
+  // by the designer, and the committed design as it stands. Render is the last step: in the Example, once every reference is
+  // confirmed, it shows the render of this design in the site photograph; in the Tool no render service is connected, so the
+  // button stays off and says so on hover. Nothing is shown in place of a render that does not exist.
   renderReal() {
-    const el = this.realEl, on = this.real && this.D.plants.length > 0; el.hidden = !on; if (!on) { if (el.firstChild) el.innerHTML = ''; return; }
-    const D = this.D, list = this.speciesList(), done = list.filter((s) => this.assets.confirmed[s.plantId]).length, top = el.scrollTop;
+    const el = this.realEl, on = this.real && this.D.plants.length > 0; el.hidden = !on; if (!on) { if (el.firstChild) el.innerHTML = ''; el.classList.remove('rendered'); return; }
+    const D = this.D, list = this.speciesList(), done = list.filter((s) => this.assets.confirmed[s.plantId]).length, file = this.renderFile, can = this.canRender;
+    if (this.realShow === 'render' && !can) this.realShow = null;      // a reference was unconfirmed: back to the references
+    const show = this.realShow === 'render';
+    el.classList.toggle('rendered', show);
+    if (show) {
+      const R = file, key = 'render|' + R.src; if (this._realKey === key && el.firstChild) return; this._realKey = key;
+      el.innerHTML = `<section class="rrender" data-ovw-realstep="result"><figure><img src="${esc(R.src)}" srcset="${esc(R.srcset)}" sizes="min(84vw, 1300px)" width="${R.w}" height="${R.h}" alt="${esc(R.alt)}" decoding="async" data-ovw-render><figcaption>Site photo: <a href="${esc(R.photo)}" target="_blank" rel="noopener noreferrer">Xicotencatl</a> · Wikimedia Commons · <a href="${esc(R.licence)}" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></figcaption></figure></section>
+<footer class="rfoot" data-ovw-realstep="render"><div class="rfin"><button type="button" class="rback" data-ov="realBack" data-ovw-realback>${ARROW_L}Plant references</button></div></footer>`;
+      return;
+    }
+    this._realKey = null;
+    const top = el.scrollTop;
     const pr = this.ui.project, shots = pr.attachmentsOf('site-photo', 'demo-photo'), shot = shots.find((a) => a.id === this.o.sitePhoto) || shots.find((a) => a.kind === 'site-photo') || shots[0] || null, surl = shot ? pr.urlOf(shot.id) : null;
-    // GATE B · F07: the references are the page: the title with the progress and Confirm all, then the cards. The render is one
-    // bar at the foot, as the Database's selection bar: the site photo and the Render button, which says on hover that it is off. Plan
-    // and 3D in the tab row go back to the drawing (X04), so the bar has no Done of its own. A site photo, when the project has
-    // one, is named in the bar; with none, nothing is asked for here.
+    // GATE B · F07: the references are the page: the title with the progress and Confirm all, then the cards. Render is one bar at
+    // the foot, as the Database's selection bar. Plan and 3D in the tab row go back to the drawing (X04), so the bar has no Done of
+    // its own. A site photo, when the project has one, is named in the bar; with none, nothing is asked for here.
     const sp = shot ? `<span class="rphoto" data-ovw-sitephoto="${esc(shot.id)}">${surl ? `<img src="${esc(surl)}" alt="">` : ''}Site photo: <b>${esc(shot.name)}</b></span>${shots.length > 1 ? `<span class="rpick" role="group" aria-label="Site photo to use">${shots.map((a) => `<button type="button" data-ov="sitePhoto" data-id="${esc(a.id)}" class="${a === shot ? 'on' : ''}" aria-pressed="${a === shot}">${esc(a.name)}</button>`).join('')}</span>` : ''}` : '';
+    const state = !file ? 'unavailable' : can ? 'ready' : 'waiting', tip = !file ? 'Render is not available in this build' : can ? '' : 'Confirm every plant reference to render';
     el.innerHTML = `<div class="rwrap"><section data-ovw-realstep="references">${this.refsHtml(list, done)}</section></div>
-<footer class="rfoot" data-ovw-realstep="render"><div class="rfin">${sp ? `<span class="rsite">${sp}</span>` : ''}<button type="button" class="primary" disabled data-ovw-generate data-ovw-realstate="unavailable" title="Render is not available in this build">Render</button></div></footer>`;
+<footer class="rfoot" data-ovw-realstep="render"><div class="rfin">${sp ? `<span class="rsite">${sp}</span>` : ''}<button type="button" class="primary" ${can ? 'data-ov="render"' : 'disabled'} data-ovw-generate data-ovw-realstate="${state}"${tip ? ` title="${tip}"` : ''}>Render</button></div></footer>`;
     el.scrollTop = top;
   }
   renderRight() {

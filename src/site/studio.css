@@ -321,7 +321,20 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 #ovwreal .rpick button.on { background: var(--st-sel); color: var(--st-green); }
 #ovwreal .rfin [data-ovw-generate] { flex: none; margin-left: auto; padding: 10px 22px; border-radius: 6px; }
 #ovwreal .rfin [data-ovw-generate]:disabled { opacity: 1; background: #e9ece5; border-color: #d9e0d5; color: #7c8878; cursor: not-allowed; }
-@media (max-width: 1080px) { #ovwreal .rwrap { padding: 22px 20px 28px; } #ovwreal .rfin { padding: 9px 20px; } #ovwreal .rhead h1 { font-size: 24px; } }
+/* Render (the Example): the picture fills the free area whole, without a scroll; the credit the photo's licence asks for under it */
+#ovwreal.rendered { overflow: hidden; }
+#ovwreal .rrender { flex: 1 1 auto; min-height: 0; display: flex; padding: 22px 40px 12px; }
+#ovwreal .rrender figure { flex: 1; min-width: 0; min-height: 0; margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px; }
+#ovwreal .rrender img { display: block; width: auto; height: auto; max-width: 100%; max-height: calc(100% - 26px); object-fit: contain; border-radius: 3px; background: #f4f6f1; animation: rrender-in .7s cubic-bezier(.16, 1, .3, 1) both; }
+#ovwreal .rrender figcaption { font-size: 11.5px; line-height: 1.4; color: #686d65; }
+#ovwreal .rrender figcaption a { color: inherit; text-decoration-color: #d3d8cf; text-underline-offset: 2px; }
+#ovwreal .rrender figcaption a:hover { color: var(--ink); text-decoration-color: currentColor; }
+#ovwreal .rback { display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px 8px 11px; border-radius: 6px; background: #fff; border: 1px solid var(--st-line); font-size: 13px; color: var(--ink); cursor: pointer; }
+#ovwreal .rback:hover { background: #f4f6f1; }
+#ovwreal .rback svg { width: 15px; height: 15px; }
+@keyframes rrender-in { from { opacity: 0; transform: scale(1.012); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { #ovwreal .rrender img { animation: none; } }
+@media (max-width: 1080px) { #ovwreal .rwrap { padding: 22px 20px 28px; } #ovwreal .rrender { padding: 16px 20px 10px; } #ovwreal .rfin { padding: 9px 20px; } #ovwreal .rhead h1 { font-size: 24px; } }
 
 /* 04 · one instance panel: what may be done with the plant sits in the Inspector, as one row of quiet buttons */
 .cx .plantacts { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 4px; }
