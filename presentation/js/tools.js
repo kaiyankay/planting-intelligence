@@ -7,10 +7,10 @@
 // Planting Intelligence. Land Kit is the main computational reference and carries four methods.
 //
 // TWO VERSIONS OF THE FIGURES
-//   classroom  real material from the vendors' own public pages, cropped and set on the white page. The files live in
-//              img/local/tools/, which git ignores: they are shown in the room, never published. See img/local/README.md.
-//   public     where those files are absent (the published preview) the three figures REDRAWN for R3 take their place.
-//              ?figures=drawn shows this version on a machine that has the files.
+//   real       one picture per tool from its own public pages, cropped to 3 : 2, in img/tools/ and published with its
+//              source in the caption (Kay's decision, 2026-12-13). Where they come from: img/local/README.md. The rest
+//              of the vendor material stays in img/local/tools/, which git ignores and the site build leaves out.
+//   drawn      the three figures REDRAWN for R3, shown if a picture fails to load, or with ?figures=drawn.
 // Every statement is taken from the vendor's own public pages (links in the Sources panel). The Design scope row is my
 // reading of those pages.
 import { glyph, hash, r1, TONE } from './draw.js';
@@ -18,6 +18,8 @@ import { head, chapterOf } from './chapter.js';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const LOCAL = 'img/local/tools/';
+// the one picture per tool that the website shows, published with its source in the caption (Kay, 2026-12-13)
+const PUB = 'img/tools/';
 // natural sizes of the local files, needed to place a crop without waiting for the image
 const SIZE = { 'vw_area.png': [582, 282], 'vw_area2.png': [599, 198], 'vw_massing.png': [479, 228], 'vw_data.png': [349, 205],
   'lk_workflow.png': [2500, 1528], 'lk_sun.png': [750, 802], 'lk_pattern.png': [750, 734],
@@ -149,7 +151,7 @@ const TAKE = [['Plant Representation', ['Plant objects', 'Mix proportions', 'Qua
 // Each step of the page brings its panel in during the first part of the step's scroll and then holds it to be read.
 export function mountTools(root) {
   const C = chapterOf('tools'), K = TOOLS.length + 2;
-  const pic = (t) => { const c = CASE[t.id]; return `<figure class="tc-fig tb-fig"><div class="tc-real" style="--fit:${c.pic[1]};--at:${c.pic[2] || '50% 50%'}"><img src="${LOCAL}${c.pic[0]}" alt="" draggable="false"></div><div class="tb-drawn">${FIG[t.id]()}</div>
+  const pic = (t) => { const c = CASE[t.id]; return `<figure class="tc-fig tb-fig"><div class="tc-real" style="--fit:${c.pic[1]};--at:${c.pic[2] || '50% 50%'}"><img src="${PUB}${c.pic[0]}" alt="" draggable="false"></div><div class="tb-drawn">${FIG[t.id]()}</div>
       <figcaption><span class="tb-real-cap">${t.real}</span><span class="tb-drawn-cap">${t.src}</span></figcaption></figure>`; };
   root.innerHTML = `<div class="tc-reel">
     <section class="tc-p tc-open" style="--k:0">
@@ -165,7 +167,7 @@ export function mountTools(root) {
       </div></section>`; }).join('')}
     <section class="tc-p tc-take" style="--k:${K - 1}">
       <div class="tc-take-a"><h2>Methods to Transfer</h2><p class="tc-lede">${C.p[1][0]}</p></div>
-      <div class="tc-groups">${TAKE.map(([g, items, from]) => `<div class="tc-group"><figure class="tc-from"><span class="tc-from-pic"><img src="${LOCAL}${CASE[from].pic[0]}" alt="" draggable="false"></span><figcaption>${TOOLS.find((t) => t.id === from).name}</figcaption></figure><h4>${g}</h4><ul>${items.map((x) => `<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>
+      <div class="tc-groups">${TAKE.map(([g, items, from]) => `<div class="tc-group"><figure class="tc-from"><span class="tc-from-pic"><img src="${PUB}${CASE[from].pic[0]}" alt="" draggable="false"></span><figcaption>${TOOLS.find((t) => t.id === from).name}</figcaption></figure><h4>${g}</h4><ul>${items.map((x) => `<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>
     </section></div>`;
   // the vendors' own pictures where this machine has them (classroom); the redrawn figures where it has not (published),
   // or with ?figures=drawn. A missing logo simply is not there.
