@@ -90,7 +90,7 @@ function siteRects() {
   const phone = /^phone/.test(document.documentElement.dataset.dev || ''), L0 = box($('#leftcol'));
   const L = phone && L0 && L0[3] - L0[1] < 64 ? null : L0, R = box($('#layers')) || box($('#siteinsp')), x0 = L && L[2] < W * 0.5 ? L[2] : 0, out = [];
   const ok = (r) => r[2] - r[0] >= (phone ? Math.min(200, W * 0.5) : Math.max(320, W * 0.36)) && r[3] - r[1] >= (phone ? 150 : 240);
-  if (phone && R && R[1] > H * 0.45 && R[2] - R[0] >= W * 0.6) out.push([0, Math.max(y0, L0 ? L0[3] : 0), W, R[1]]);
+  if (phone && R && R[1] > H * 0.45 && R[2] - R[0] >= W * 0.6) { const band = [0, Math.max(y0, L0 ? L0[3] : 0), W, R[1]]; out.push(ok(band) ? band : [0, y0, W, R[1]]); }      // the Layers column open down to the sheet: the band from the bar
   else if (!R || (R[0] <= W * 0.5 && R[2] - R[0] < W * 0.6)) out.push([x0, y0, W, H]);
   else if (R[0] <= W * 0.5) { const by = Math.max(y0, R[3]), band = [L && L[3] > by ? x0 : 0, by, W, H]; out.push(ok(band) ? band : [x0, y0, W, H]); }      // a drawer across the canvas (small windows): the model in the band it leaves
   else { out.push([x0, y0, R[0], H]); if (R[3] - R[1] < (H - y0) * 0.25) out.push([x0, Math.max(y0, R[3]), W, H]); }      // a title strip: a column beside it, or a band under it

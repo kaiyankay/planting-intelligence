@@ -8,7 +8,7 @@
 //   · THE DOCK GRIP (phones, 04): the dock of mixes and plants folds down to its tab row so the plan has the screen; a grip opens it.
 //   · A QUIET HINT (phone held upright, 02 and 04): drawing has more room with the phone turned sideways. Shown once per visit.
 //   · A NEW FIT when the device turns: the stages fit their drawing to the window on a resize; a turn is one more resize.
-// On a desktop nothing here runs: no element is added, no listener acts.
+// On a desktop nothing here runs: no element is added, and once the device marks are cleared a change of the page schedules nothing.
 const D = window.PIDevice || { dev: 'desktop', touch: false, on() {} };
 const html = document.documentElement;
 const isPhone = () => D.dev === 'phone-p' || D.dev === 'phone-l';
@@ -116,11 +116,12 @@ function keepCurrentInView() {
 }
 // a row that scrolls sideways shows a soft edge where more of it is hidden (and only there)
 const ROWS = '.pitop .wbar, #mixchrome .subbar, #mixchrome .subbar .steps, #ovwtop .ovbar, #bedbar, #cmpdock .dk-row, #cmpbar';
-const watched = new WeakSet();
+const watched = new Set(), rowRO = new ResizeObserver((es) => { for (const e of es) edge(e.target); });
 function edge(r) { const l = r.scrollLeft > 2, rt = r.scrollWidth - r.clientWidth - r.scrollLeft > 2; const v = (l ? 'l' : '') + (rt ? 'r' : ''); if ((r.dataset.piMore || '') !== v) { if (v) r.dataset.piMore = v; else delete r.dataset.piMore; } }
 function rows() {
+  for (const r of watched) if (!r.isConnected) { rowRO.unobserve(r); watched.delete(r); }      // a row the page has drawn anew
   for (const r of document.querySelectorAll(ROWS)) {
-    if (!watched.has(r)) { watched.add(r); r.addEventListener('scroll', () => edge(r), { passive: true }); new ResizeObserver(() => edge(r)).observe(r); }
+    if (!watched.has(r)) { watched.add(r); r.addEventListener('scroll', () => edge(r), { passive: true }); rowRO.observe(r); }
     edge(r);
   }
 }
@@ -144,9 +145,10 @@ function pins() {
     if (open) r.dataset.piPop = '1'; else if (r.dataset.piPop) delete r.dataset.piPop;
   }
 }
-function tick() { raf = 0; if (!active()) { closeMenu(); for (const p of document.querySelectorAll('[data-pi-pinned]')) unpin(p); for (const r of document.querySelectorAll('[data-pi-pop], [data-pi-more]')) { delete r.dataset.piPop; delete r.dataset.piMore; } return; } dockGrip(); dockMeasure(); hint(); keepCurrentInView(); rows(); pins(); }
+let clean = false;      // a desktop whose device marks are cleared: nothing to do until the mode changes
+function tick() { raf = 0; if (!active()) { closeMenu(); for (const p of document.querySelectorAll('[data-pi-pinned]')) unpin(p); for (const r of document.querySelectorAll('[data-pi-pop], [data-pi-more]')) { delete r.dataset.piPop; delete r.dataset.piMore; } clean = true; return; } clean = false; dockGrip(); dockMeasure(); hint(); keepCurrentInView(); rows(); pins(); }
 // the next frame, or a quarter second at most (a page in a background tab is given no frames)
-const schedule = () => { if (raf) return; raf = requestAnimationFrame(() => { if (raf) tick(); }); setTimeout(() => { if (raf) { cancelAnimationFrame(raf); tick(); } }, 250); };
+const schedule = () => { if (raf || (clean && !active())) return; raf = requestAnimationFrame(() => { if (raf) tick(); }); setTimeout(() => { if (raf) { cancelAnimationFrame(raf); tick(); } }, 250); };
 new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true });
 // a menu may open by a class or an attribute only (no new elements): a tap is followed by a look as well
 document.addEventListener('click', () => schedule(), true);

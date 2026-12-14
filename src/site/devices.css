@@ -267,3 +267,6 @@ html[data-dev="tablet-p"] #aibar#aibar:not(:focus-within):not([data-open="true"]
    dialogs take the screen that is really visible (100dvh) */
 html:not([data-dev="desktop"]) .mx .dialog.detaildlg { width: min(1420px, calc(100vw - 16px)); height: min(840px, calc(100dvh - 24px)); }
 html:not([data-dev="desktop"]) .cx .modal.wide, html:not([data-dev="desktop"]) .ov .modal { max-height: calc(100dvh - 24px); }
+
+/* the page itself may be zoomed by the reader (no maximum-scale); what stands on the drawing keeps a pinch for the drawing */
+html[data-touch] #stage :is(#labels, #handles) * { touch-action: none; }

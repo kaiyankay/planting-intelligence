@@ -425,8 +425,12 @@ class DesignUI {
   }
   _bind() {
     const st = this.stage, on = (t, f) => st.addEventListener(t, f, true);
-    // TOUCH (src/site/touch.js): two fingers became a pinch, or a Pencil is in use and this was a finger: a shape a finger had begun is withdrawn
-    addEventListener('pi:gesturestart', () => { if (this.drag) { this.drag = null; this.vdrag = null; this.cancelDraft(); this.refresh(); this.cam.flush(); } });
+    // TOUCH (src/site/touch.js): two fingers became a pinch. What the first finger had begun is withdrawn: a freehand or brush
+    // stroke, a split line, a corner being moved. The corners of a polygon already placed stay (only the press that began the pinch
+    // is dropped, so it adds no corner); the reader goes on placing them after zooming.
+    addEventListener('pi:gesturestart', () => { const d = this.drag; if (!d) return; this.drag = null;
+      if (d.kind !== 'polygon' && d.kind !== 'area') { this.vdrag = null; this.cancelDraft(); }
+      this.refresh(); this.cam.flush(); });
     on('pointerdown', (e) => this._down(e)); on('pointermove', (e) => this._move(e)); on('pointerup', (e) => this._up(e)); on('pointercancel', (e) => { if (this.drag) { try { this.canvas.releasePointerCapture(e.pointerId); } catch { /* not captured */ } this.cancelDraft(); this.refresh(); this.cam.flush(); } });
     on('dblclick', (e) => { if (e.target !== this.canvas) return; const t = this.activeTool(); if (this.drawing() && (t === 'polygon' || t === 'area')) { e.stopPropagation(); e.preventDefault(); this.closePolygon(); } });
     this.canvas.addEventListener('pointerleave', () => { if (!this.drag) { this.cursor = null; this.drawEdit(); } });

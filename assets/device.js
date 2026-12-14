@@ -7,7 +7,7 @@
                  phone-l    a phone turned sideways        (landscape, shorter than 520 px and narrower than 1000 px)
                  tablet-p   an iPad held upright           (portrait, 700 to 1099 px wide)
                  tablet-l   an iPad turned sideways        (landscape with touch up to 1400 px, or any landscape below 1000 px)
-                 desktop    everything else: the layout as it was designed, unchanged
+                 desktop    everything else, and every window with a mouse or trackpad at any size: the layout as designed, unchanged
      data-touch  "1" when the main pointer is a finger or a pencil (pointer: coarse); absent with a mouse or trackpad
      data-pen    "1" once an Apple Pencil (pointerType "pen") has touched the page: from then on a finger moves the view
                  and the pencil draws, as in a drawing app. Set by the first pen event, never cleared in the visit.
@@ -22,6 +22,7 @@
   var forced = /^pi-touch/.test(window.name || '');
   var S = { dev: '', touch: false, pen: false, phone: false, tablet: false, portrait: false, on: function (fn) { fns.push(fn); } };
   function kind(w, h, touch) {
+    if (!touch) return 'desktop';   // a mouse or a trackpad: the desktop layout at any window size, as it was
     var land = w > h;
     if (!land && w < 700) return 'phone-p';
     if (land && h < 520 && w < 1000) return 'phone-l';
