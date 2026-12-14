@@ -8,14 +8,15 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <style>
 /* the loading screen: painted before the code and the site model have arrived, gone when app.js marks #app ready (or failed).
-   Its line moves by transform only, so it keeps moving while the page is busy building the site. */
+   Its line moves by transform only, so it keeps moving while the page is busy building the site. It is a span: an empty
+   <i> would make the browser fetch the italic font for nothing. */
 #boot { position: fixed; inset: 0; z-index: 60; background: #fff; color: #3B3F38; font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Arial, sans-serif; }
 #boot b { display: flex; align-items: center; height: 58px; padding: 0 28px; border-bottom: 1px solid #e0e4dc; font-size: 18px; font-weight: 600; letter-spacing: -.035em; }
 #boot p { position: absolute; left: 0; right: 0; top: 38%; margin: 0; text-align: center; font-size: 13px; color: #677062; }
-#boot i { display: block; width: 168px; height: 2px; margin: 14px auto 0; overflow: hidden; background: #e3e7df; }
-#boot i::after { content: ''; display: block; width: 40%; height: 100%; background: #526e44; will-change: transform; animation: boot-line 1.3s ease-in-out infinite; }
+#boot span { display: block; width: 168px; height: 2px; margin: 14px auto 0; overflow: hidden; background: #e3e7df; }
+#boot span::after { content: ''; display: block; width: 40%; height: 100%; background: #526e44; will-change: transform; animation: boot-line 1.3s ease-in-out infinite; }
 @keyframes boot-line { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
-@media (prefers-reduced-motion: reduce) { #boot i::after { animation: none; width: 100%; opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { #boot span::after { animation: none; width: 100%; opacity: .35; } }
 #app:not([data-ready="0"]) ~ #boot { display: none; }
 </style>
 <!-- AI connection (Claude): OFFLINE SETUP. This page holds no key, no provider address and no model choice, and it makes no
@@ -69,7 +70,7 @@
   <div id="readout" aria-live="off"></div>
   <footer id="foot"><a href="docs/main-mall/SOURCE_MANIFEST.md">Sources</a> · <a href="legacy/generative-planting/index.html">Earlier prototype (Detroit, Knowledge)</a></footer>
 </div>
-<div id="boot" aria-live="polite"><b>Planting Intelligence</b><p>Loading the site model<i></i></p></div>
+<div id="boot" aria-live="polite"><b>Planting Intelligence</b><p>Loading the site model<span></span></p></div>
 <script type="module" src="src/site/app.js"></script>
 </body>
 </html>
