@@ -1,0 +1,40 @@
+/* Planting Intelligence · shared tokens for phones and tablets (the Tool, the Example and About).
+
+   The desktop pages keep their own stylesheets as they were. This file adds what every page needs on a touch screen and the
+   values the device layouts share, so a phone and an iPad read as the same product as the desktop: the same Instrument
+   Sans, the same greens and greys, the same hairlines, the same 8 px panels, only sized for a finger and a pencil.
+
+   The modes come from assets/device.js (html[data-dev], html[data-touch], html[data-pen]); see docs/DESIGN.md. */
+:root {
+  --pi-font: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Arial, sans-serif;
+  /* colour: one palette, named as both stylesheets already name it */
+  --pi-ink: #3b3f38; --pi-ink-strong: #30392e; --pi-quiet: #677062; --pi-index: #8f998a; --pi-faint: #b4b8b0;
+  --pi-line: #e0e4dc; --pi-hair: #dadcd6; --pi-sel: #e9eee4; --pi-chip: #f4f5f2; --pi-wash: #f7f8f5; --pi-paper: #ffffff;
+  --pi-green: #354a32; --pi-rule: #526e44; --pi-leaf: #77896d; --pi-warm: #ad8464; --pi-accent: #d4573b;
+  /* touch: a finger needs 44 px (Apple HIG); a dense bar on a phone held sideways keeps 38 px, never less */
+  --pi-hit: 44px; --pi-hit-dense: 38px;
+  /* surfaces */
+  --pi-radius: 8px; --pi-radius-sheet: 14px;
+  --pi-shadow: 0 2px 10px #273c2412; --pi-shadow-float: 0 4px 18px #273c241c; --pi-shadow-sheet: 0 -4px 22px #273c241a;
+  --pi-scrim: #1f271d33;
+  /* the edges of the screen: the notch, the home bar, the rounded corners */
+  --pi-safe-t: env(safe-area-inset-top, 0px); --pi-safe-r: env(safe-area-inset-right, 0px);
+  --pi-safe-b: env(safe-area-inset-bottom, 0px); --pi-safe-l: env(safe-area-inset-left, 0px);
+  /* spacing and type for the device layouts (the desktop keeps its own) */
+  --pi-pad: 16px; --pi-gap: 10px;
+  --pi-t-title: 24px; --pi-t-head: 17px; --pi-t-body: 15px; --pi-t-small: 13px; --pi-t-label: 12px;
+  --pi-ease: cubic-bezier(.2, .7, .2, 1); --pi-dur: .28s;
+}
+html[data-dev="phone-l"] { --pi-pad: 12px; --pi-gap: 8px; --pi-t-title: 20px; --pi-t-head: 15px; --pi-t-body: 14px; }
+html[data-dev^="tablet"] { --pi-pad: 20px; --pi-t-title: 28px; --pi-t-head: 18px; --pi-t-body: 16px; --pi-t-small: 14px; --pi-t-label: 12.5px; }
+
+/* iOS: no automatic text inflation when the phone turns sideways */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+/* touch: no grey flash on a tap and no double-tap zoom on a control (a pinch still zooms the page where the page allows it).
+   A text field that takes focus does not zoom the page either: the Tool's viewport says maximum-scale=1, which iOS honours
+   for that zoom only (a reader can still pinch). */
+html[data-touch] { -webkit-tap-highlight-color: transparent; }
+html[data-touch] body { touch-action: manipulation; }
+/* a pencil or a finger never selects the words of a control or calls up the iOS callout on a drawing */
+html[data-touch] button, html[data-touch] [role="tab"], html[data-touch] canvas, html[data-touch] svg { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+@media (prefers-reduced-motion: reduce) { :root { --pi-dur: 0s; } }

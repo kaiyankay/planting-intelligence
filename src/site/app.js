@@ -5,6 +5,7 @@ import { renderSection, wind } from './sectionview.js';
 import { RAMPS, cssRgb, ENV_LAYERS, BASE_LAYERS, SUN_DAYS, SUN_VARIANTS, PROX_TARGETS, THEMES, SCOPES } from './style.js';
 import { initDesign } from '../design/ui.js';
 import '../lib/select.js';   // one dropdown for every <select> of the product
+import './devices.js';       // phones and tablets: the stage menu, sheets and the dock grip (layout itself is in devices.css)
 import { restoreAssembly } from '../project/assembly.js';
 import { seedSpace, seedFailed } from '../project/seed.js';
 import { releasedPage } from '../project/space.js';
@@ -84,11 +85,17 @@ function siteRects() {
   const cr = $('#c3d').getBoundingClientRect(), W = scene.w, H = scene.h;
   const box = (e) => { if (!e || e.closest('[hidden]')) return null; const st = getComputedStyle(e); if (st.display === 'none' || st.visibility === 'hidden') return null; const r = e.getBoundingClientRect(); return r.width > 2 && r.height > 2 ? [r.left - cr.left, r.top - cr.top, r.right - cr.left, r.bottom - cr.top] : null; };
   let y0 = 0; for (const e of [$('#sitetop'), $('#views'), $('#tools'), ...document.querySelectorAll('.wbar')]) { const b = box(e); if (b && b[1] < H * 0.3) y0 = Math.max(y0, b[3]); }      // the top bar and its tool row
-  const L = box($('#leftcol')), R = box($('#layers')) || box($('#siteinsp')), x0 = L && L[2] < W * 0.5 ? L[2] : 0, out = [];
-  const ok = (r) => r[2] - r[0] >= Math.max(320, W * 0.36) && r[3] - r[1] >= 240;
-  if (!R || (R[0] <= W * 0.5 && R[2] - R[0] < W * 0.6)) out.push([x0, y0, W, H]);
+  // PHONES (assets/device.js): the Layers column folded to its title is a chip, not a column; a panel that rises from the bottom
+  // edge is a sheet, and the model takes the band above it; the smallest useful area is a phone's, not a desktop window's
+  const phone = /^phone/.test(document.documentElement.dataset.dev || ''), L0 = box($('#leftcol'));
+  const L = phone && L0 && L0[3] - L0[1] < 64 ? null : L0, R = box($('#layers')) || box($('#siteinsp')), x0 = L && L[2] < W * 0.5 ? L[2] : 0, out = [];
+  const ok = (r) => r[2] - r[0] >= (phone ? Math.min(200, W * 0.5) : Math.max(320, W * 0.36)) && r[3] - r[1] >= (phone ? 150 : 240);
+  if (phone && R && R[1] > H * 0.45 && R[2] - R[0] >= W * 0.6) out.push([0, Math.max(y0, L0 ? L0[3] : 0), W, R[1]]);
+  else if (!R || (R[0] <= W * 0.5 && R[2] - R[0] < W * 0.6)) out.push([x0, y0, W, H]);
   else if (R[0] <= W * 0.5) { const by = Math.max(y0, R[3]), band = [L && L[3] > by ? x0 : 0, by, W, H]; out.push(ok(band) ? band : [x0, y0, W, H]); }      // a drawer across the canvas (small windows): the model in the band it leaves
   else { out.push([x0, y0, R[0], H]); if (R[3] - R[1] < (H - y0) * 0.25) out.push([x0, Math.max(y0, R[3]), W, H]); }      // a title strip: a column beside it, or a band under it
+  // a tall window on a touch device (an iPad upright): the columns end high up, so the band under all of them is offered too
+  if (!phone && document.documentElement.dataset.dev === 'tablet-p') { const by = Math.max(y0, L ? L[3] : 0, R ? R[3] : 0); if (by < H * 0.5) out.push([0, by, W, H]); }
   return out.filter(ok);
 }
 const LSIZE = new WeakMap();      // half width and height of a label as drawn (fixed type sizes: measured once)

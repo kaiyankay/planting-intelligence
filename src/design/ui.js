@@ -34,6 +34,7 @@ import { stageOf } from '../project/flow.js';
 import { initOverviewUI } from '../overview/overview.js';
 import { initIntro } from '../intro/intro.js';
 import { initSiteSetup } from '../project/sitesetup.js';
+import { navTouch } from '../site/touch.js';
 
 export const STEPS = [['site', 'Site Setup'], ['conditions', 'Conditions'], ['beds', 'Beds'], ['mix', 'Planting Strategy'], ['compose', 'Composition'], ['overview', 'Overview']];      // 'overlay' is no longer a step: it opens Beds with the Zones view (setStep)
 export const SHAPE_TOOLS = [['polygon', 'Polygon', 'P', 'Click corners; click the first corner or press Enter to close'], ['freehand', 'Freehand', 'D', 'Press, draw around the area, release'], ['brush', 'Brush', 'B', 'Paint with a round brush; [ and ] change its width']];
@@ -424,6 +425,8 @@ class DesignUI {
   }
   _bind() {
     const st = this.stage, on = (t, f) => st.addEventListener(t, f, true);
+    // TOUCH (src/site/touch.js): two fingers became a pinch, or a Pencil is in use and this was a finger: a shape a finger had begun is withdrawn
+    addEventListener('pi:gesturestart', () => { if (this.drag) { this.drag = null; this.vdrag = null; this.cancelDraft(); this.refresh(); this.cam.flush(); } });
     on('pointerdown', (e) => this._down(e)); on('pointermove', (e) => this._move(e)); on('pointerup', (e) => this._up(e)); on('pointercancel', (e) => { if (this.drag) { try { this.canvas.releasePointerCapture(e.pointerId); } catch { /* not captured */ } this.cancelDraft(); this.refresh(); this.cam.flush(); } });
     on('dblclick', (e) => { if (e.target !== this.canvas) return; const t = this.activeTool(); if (this.drawing() && (t === 'polygon' || t === 'area')) { e.stopPropagation(); e.preventDefault(); this.closePolygon(); } });
     this.canvas.addEventListener('pointerleave', () => { if (!this.drag) { this.cursor = null; this.drawEdit(); } });
@@ -434,6 +437,7 @@ class DesignUI {
   _world(e) { const p = this._px(e), g = this.scene.groundAt(p[0], p[1]); return g ? [g.x, g.y] : null; }
   _capture(e) { e.stopPropagation(); e.preventDefault(); try { this.canvas.setPointerCapture(e.pointerId); } catch { /* synthetic pointer */ } }
   _down(e) {
+    if (navTouch(e)) return;      // the view's pointer (a pinch, or a finger while the Pencil draws): the camera takes it
     if (e.button !== 0 || e.target !== this.canvas || this.S.view === 'section') return;
     if (this.proposal) { e.stopPropagation(); e.preventDefault(); this.hint('Decide about the shape in the bar first, or press Esc to cancel it.', 'warn'); return; }      // the canvas does not take new shapes while a decision is open
     if (this.aiPending() && (this.drawing() || this.activeTool() === 'edit')) { e.stopPropagation(); e.preventDefault(); this.hint('Apply or discard the proposal in the bar below first.', 'warn'); return; }
@@ -453,6 +457,7 @@ class DesignUI {
     this.cursor = w; this.drawEdit();
   }
   _move(e) {
+    if (!this.drag && navTouch(e)) return;
     if (e.target !== this.canvas && !this.drag) return; const tool = this.activeTool();
     if (!this.drag && !this.drawing()) return;
     const p = this._px(e); let w = this._world(e); if (!w) return;

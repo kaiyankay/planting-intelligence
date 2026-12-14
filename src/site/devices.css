@@ -1,0 +1,269 @@
+/* Planting Intelligence · the Tool and the Example on phones and tablets. Loaded last.
+
+   One product on four screens. The desktop layout is untouched: every rule here is scoped to a device mode written by
+   assets/device.js on <html> (data-dev = phone-p | phone-l | tablet-p | tablet-l; data-touch; data-pen). The shared values
+   (--pi-*) are in assets/device.css; the reasoning is in docs/DESIGN.md.
+
+     phone-p   a phone upright     one bar (the stage as a menu button, the project menu) over one scrolling tool row; panels
+                                   rise as sheets from the bottom; the dock folds to its tab row
+     phone-l   a phone sideways    one 44 px bar holds the stage button, the stage's tools and the project menu; the drawing has
+                                   the rest of the screen; panels slide in from the right
+     tablet-p  an iPad upright     the brand and the project over the six stages, full width; the tool row; panels float as on
+                                   the desktop, narrower
+     tablet-l  an iPad sideways    the desktop layout, sized for a finger and a pencil */
+
+/* ================================================================ the chrome heights, one variable per mode */
+html[data-dev="phone-p"] { --pi-bar: 48px; --pi-row: 44px; --pi-chrome: calc(var(--pi-bar) + var(--pi-row)); }
+html[data-dev="phone-l"] { --pi-bar: 44px; --pi-row: 0px; --pi-chrome: 44px; }
+html[data-dev="tablet-p"] { --pi-bar: 96px; --pi-row: 48px; --pi-chrome: 144px; }
+
+/* the stage button exists in every bar (flow.js) and is shown on a phone only */
+.pi-stagebtn { display: none; }
+
+/* ================================================================ PHONES: the bar */
+html[data-dev^="phone"] .pitop { display: flex !important; align-items: center; flex-wrap: nowrap; gap: 6px; height: var(--pi-bar); min-height: 0;
+  padding: 0 calc(8px + var(--pi-safe-r)) 0 calc(8px + var(--pi-safe-l)); column-gap: 6px; }
+html[data-dev^="phone"] .pitop .brand, html[data-dev^="phone"] .pitop .workflow, html[data-dev^="phone"] .pitop .spaceback,
+html[data-dev^="phone"] .pitop .aistate { display: none !important; }
+html[data-dev^="phone"] .pi-stagebtn { display: inline-flex; align-items: center; gap: 8px; flex: 0 1 auto; min-width: 0; height: var(--pi-hit-dense); padding: 0 30px 0 12px;
+  position: relative; border: 1px solid var(--pi-line); border-radius: 6px; background: #fff; color: var(--pi-green); font: 600 14.5px/1 var(--pi-font); letter-spacing: -.01em; cursor: pointer; }
+html[data-dev^="phone"] .pi-stagebtn i { font-style: normal; font-size: 11px; font-weight: 500; letter-spacing: .075em; color: #73806e; font-variant-numeric: tabular-nums; }
+html[data-dev^="phone"] .pi-stagebtn span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html[data-dev^="phone"] .pi-stagebtn::after { content: ''; position: absolute; right: 12px; top: 50%; width: 6px; height: 6px; margin-top: -5px; border: solid var(--pi-quiet); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); transition: transform var(--pi-dur) var(--pi-ease); }
+html[data-dev^="phone"] .pi-stagebtn[aria-expanded="true"] { border-color: var(--pi-rule); background: var(--pi-sel); }
+html[data-dev^="phone"] .pi-stagebtn[aria-expanded="true"]::after { transform: translateY(3px) rotate(-135deg); }
+html[data-dev^="phone"] .pitop .side { margin-left: auto; flex: none; gap: 4px; display: flex; align-items: center; }
+html[data-dev^="phone"] .pitop .side .pmbtn { height: var(--pi-hit-dense); padding: 0 12px; border: 1px solid var(--pi-line); border-radius: 6px; font-size: 14px; }
+html[data-dev^="phone"] .pitop .pmpop { position: fixed; top: calc(var(--pi-bar) + 6px); right: calc(8px + var(--pi-safe-r)); left: auto; max-width: min(320px, calc(100vw - 16px)); max-height: calc(100dvh - var(--pi-bar) - 20px); overflow: auto; z-index: 40; }
+html[data-dev^="phone"] .pitop .pmpop .pmitem { min-height: var(--pi-hit); font-size: 14px; }
+
+/* phone upright: the tool row under the bar, one line that scrolls sideways */
+html[data-dev="phone-p"] .pitop .wbar { top: 100%; height: var(--pi-row); display: flex; align-items: center; gap: 6px; padding: 0 calc(8px + var(--pi-safe-r)) 0 calc(8px + var(--pi-safe-l));
+  overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+html[data-dev="phone-p"] .pitop .wbar::-webkit-scrollbar { display: none; }
+html[data-dev^="phone"] .pitop .wbar .wslot { flex: none; height: 100%; gap: 4px; }
+html[data-dev="phone-p"] .pitop .wbar .wslot:empty { display: none; }
+html[data-dev="phone-p"] .pitop .wbar .wslot + .wslot::before { content: ''; flex: none; width: 1px; height: 22px; margin: 0 4px 0 2px; background: var(--pi-line); }
+/* phone sideways: the tool row moves up into the bar, between the stage button and the project menu */
+html[data-dev="phone-l"] .pi-stagebtn { max-width: 196px; }
+html[data-dev="phone-l"] .pitop .wbar { top: 0; height: var(--pi-bar); left: calc(212px + var(--pi-safe-l)); right: calc(96px + var(--pi-safe-r)); width: auto; display: flex; align-items: center; justify-content: flex-start; gap: 4px;
+  padding: 0 4px; border-bottom: 0; background: transparent; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior-x: contain; }
+html[data-dev="phone-l"] .pitop .wbar::-webkit-scrollbar { display: none; }
+html[data-dev="phone-l"] .pitop .wbar .wslot:empty { display: none; }
+/* the controls of the tool row: a finger's height, the desktop's lettering */
+html[data-dev^="phone"] #app .pitop .wbar button, html[data-dev^="phone"] #app .pitop .wbar .seg button, html[data-dev^="phone"] #app .pitop .wbar a { min-height: 36px; font-size: 13.5px; white-space: nowrap; }
+html[data-dev^="phone"] #app .pitop .wbar .wprimary { min-height: 36px; padding: 0 12px; }
+
+/* ================================================================ PHONES: the stage menu */
+.pi-scrim { position: fixed; inset: 0; z-index: 60; background: var(--pi-scrim); animation: pi-fade var(--pi-dur) var(--pi-ease); }
+.pi-stagemenu { position: fixed; z-index: 61; top: var(--psm-top, 56px); left: var(--psm-left, 8px); width: min(340px, calc(100vw - 16px - var(--pi-safe-l) - var(--pi-safe-r)));
+  max-height: calc(100dvh - var(--psm-top, 56px) - 12px - var(--pi-safe-b)); overflow: auto; overscroll-behavior: contain; padding: 6px; background: #fff; border: 1px solid var(--pi-line); border-radius: 10px;
+  box-shadow: var(--pi-shadow-float); font-family: var(--pi-font); color: var(--pi-ink); animation: pi-drop var(--pi-dur) var(--pi-ease); }
+.pi-stagemenu .psm-head { display: flex; align-items: baseline; gap: 8px; padding: 8px 10px 10px; border-bottom: 1px solid var(--pi-line); margin-bottom: 4px; }
+.pi-stagemenu .psm-head b { font-size: 16px; font-weight: 600; letter-spacing: -.035em; color: var(--pi-ink); }
+.pi-stagemenu .psm-head small { font-size: 12px; color: #496c40; }
+.pi-stagemenu .psm-item { all: unset; box-sizing: border-box; display: grid; grid-template-columns: 26px minmax(0, 1fr); align-items: start; gap: 4px; width: 100%; min-height: var(--pi-hit); padding: 9px 10px; border-radius: 6px; cursor: pointer; }
+.pi-stagemenu .psm-item i { font-style: normal; font-size: 11px; font-weight: 500; letter-spacing: .075em; color: #91968d; padding-top: 3px; font-variant-numeric: tabular-nums; }
+.pi-stagemenu .psm-item b { display: block; font-size: 15px; font-weight: 500; color: var(--pi-ink); }
+.pi-stagemenu .psm-item small { display: block; margin-top: 2px; font-size: 12px; line-height: 1.35; color: var(--pi-quiet); }
+.pi-stagemenu .psm-item.on { background: var(--pi-sel); }
+.pi-stagemenu .psm-item.on b { color: var(--pi-green); font-weight: 600; }
+.pi-stagemenu .psm-item.on i { color: #73806e; }
+.pi-stagemenu .psm-item:focus-visible, .pi-stagemenu .psm-link:focus-visible { outline: 2px solid var(--pi-rule); outline-offset: -2px; }
+.pi-stagemenu .psm-foot { display: flex; flex-direction: column; gap: 2px; margin-top: 4px; padding: 10px 10px 6px; border-top: 1px solid var(--pi-line); }
+.pi-stagemenu .psm-link { align-self: flex-start; display: inline-flex; align-items: center; min-height: 32px; font-size: 14px; color: var(--pi-green); text-decoration: underline; text-underline-offset: 4px; }
+.pi-stagemenu .psm-foot small { font-size: 12px; color: var(--pi-quiet); }
+@keyframes pi-fade { from { opacity: 0; } }
+@keyframes pi-drop { from { opacity: 0; transform: translateY(-6px); } }
+
+/* the hint for a phone held upright */
+.pi-hint { position: fixed; z-index: 55; left: calc(12px + var(--pi-safe-l)); right: calc(12px + var(--pi-safe-r)); bottom: calc(12px + var(--pi-safe-b)); display: flex; align-items: center; gap: 10px;
+  padding: 10px 10px 10px 14px; background: var(--pi-green); color: #fff; border-radius: 8px; box-shadow: var(--pi-shadow-float); font: 500 13.5px/1.35 var(--pi-font); animation: pi-rise var(--pi-dur) var(--pi-ease); transition: opacity .25s, transform .25s; }
+.pi-hint span { flex: 1; }
+.pi-hint button { all: unset; flex: none; min-height: 36px; padding: 0 12px; border-radius: 6px; background: #ffffff22; font-weight: 600; cursor: pointer; }
+.pi-hint.out { opacity: 0; transform: translateY(8px); }
+@keyframes pi-rise { from { opacity: 0; transform: translateY(10px); } }
+
+/* ================================================================ TABLET UPRIGHT: the bar in two rows */
+html[data-dev="tablet-p"] .pitop { display: grid !important; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: 52px 44px; height: var(--pi-bar); min-height: 0; padding: 0 20px; column-gap: 16px; flex-wrap: nowrap; }
+html[data-dev="tablet-p"] .pitop .brand { grid-row: 1; grid-column: 1; font-size: 17px; }
+html[data-dev="tablet-p"] .pitop .side { grid-row: 1; grid-column: 2; margin-left: 0; gap: 12px; }
+html[data-dev="tablet-p"] .pitop .workflow { grid-row: 2; grid-column: 1 / -1; order: 0; flex-basis: auto; height: 44px; justify-content: space-between; gap: 8px; overflow: visible; border-top: 1px solid var(--pi-line); margin: 0 -20px; padding: 0 20px; }
+html[data-dev="tablet-p"] .pitop .workflow button { font-size: 13.5px; }
+html[data-dev="tablet-p"] .pitop .workflow button i { display: inline; margin-right: 6px; }
+html[data-dev="tablet-p"] .pitop .side .pmbtn, html[data-dev="tablet-p"] .pitop .spaceback { font-size: 14px; }
+html[data-dev="tablet-p"] .pitop .side .pmbtn { min-height: 38px; }
+html[data-dev="tablet-p"] .pitop .wbar { padding: 0 16px; }
+html[data-dev="tablet-p"] #app .pitop .workflow { justify-self: stretch; }
+
+/* ================================================================ every page starts under the chrome as it is laid out now */
+:is(html[data-dev="phone-p"], html[data-dev="phone-l"], html[data-dev="tablet-p"]) #app[data-top="1"],
+:is(html[data-dev="phone-p"], html[data-dev="phone-l"], html[data-dev="tablet-p"]) #app[data-step="site"][data-top="1"] { --col-top: var(--site-top, calc(var(--pi-chrome) + 18px)); }
+:is(html[data-dev="phone-p"], html[data-dev="phone-l"], html[data-dev="tablet-p"]) #mixboard,
+:is(html[data-dev="phone-p"], html[data-dev="phone-l"], html[data-dev="tablet-p"]) .pdb.in03,
+:is(html[data-dev="phone-p"], html[data-dev="phone-l"], html[data-dev="tablet-p"]) #app[data-bench="1"] #cmpwork,
+:is(html[data-dev="phone-p"], html[data-dev="phone-l"], html[data-dev="tablet-p"]) #app[data-bench="1"] #cmpsched { top: var(--pi-chrome); }
+:is(html[data-dev="phone-p"], html[data-dev="phone-l"], html[data-dev="tablet-p"]) #ovwreal { --rtop: var(--pi-chrome); }
+
+/* 03 and 05 carry their tool row under the header in the page's own flow (not in the bar's .wbar) */
+:is(html[data-dev="phone-p"], html[data-dev="tablet-p"]) .mx .subbar, :is(html[data-dev="phone-p"], html[data-dev="tablet-p"]) .ov .ovbar { height: var(--pi-row); }
+html[data-dev="phone-p"] .mx .subbar, html[data-dev="phone-p"] .ov .ovbar { display: flex; align-items: center; gap: 6px; padding: 0 calc(8px + var(--pi-safe-r)) 0 calc(8px + var(--pi-safe-l)); overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior-x: contain; }
+html[data-dev="phone-p"] .mx .subbar::-webkit-scrollbar, html[data-dev="phone-p"] .ov .ovbar::-webkit-scrollbar { display: none; }
+html[data-dev="phone-p"] .mx .steps, html[data-dev="phone-p"] .ov .ovtabs, html[data-dev="phone-p"] .ov .viewmenu { flex: none; }
+html[data-dev="phone-p"] .mx .steps { gap: 16px; }
+html[data-dev="phone-p"] .mx .steps button { height: var(--pi-row); font-size: 13.5px; }
+html[data-dev="phone-l"] #mixchrome, html[data-dev="phone-l"] #ovwtop { height: var(--pi-bar); }
+html[data-dev="phone-l"] .mx .subbar, html[data-dev="phone-l"] .ov .ovbar { position: absolute; top: 0; height: var(--pi-bar); left: calc(212px + var(--pi-safe-l)); right: calc(96px + var(--pi-safe-r)); display: flex; align-items: center; gap: 6px;
+  padding: 0 4px; border: 0; background: transparent; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior-x: contain; z-index: 12; }
+html[data-dev="phone-l"] .mx .subbar::-webkit-scrollbar, html[data-dev="phone-l"] .ov .ovbar::-webkit-scrollbar { display: none; }
+html[data-dev="phone-l"] .mx .steps { gap: 14px; flex: none; } html[data-dev="phone-l"] .mx .steps button { height: var(--pi-bar); font-size: 13.5px; }
+html[data-dev="phone-l"] .ov .ovtabs, html[data-dev="phone-l"] .ov .viewmenu { flex: none; } html[data-dev="phone-l"] .ov .ovtabs button { height: var(--pi-bar); }
+html[data-dev="phone-l"] .ov .ovhead, html[data-dev="phone-l"] .mx > .pitop { border-bottom: 1px solid var(--pi-line); }
+
+/* ================================================================ PANELS on phones: one language for every stage
+   A panel on a phone is either a CHIP (folded to its title, top left, under the tool row), a SHEET (a phone upright: it rises
+   from the bottom edge, full width, its top corners rounded, never taller than 60 % of the screen) or a DRAWER (a phone sideways:
+   it stands on the right, full height under the bar, 300 px wide). The drawing keeps the rest; the camera fits into what is free. */
+html[data-dev^="phone"] #app { --side: 10px; }
+/* the Layers column folds to its title; a tap on the title opens it (devices.js) */
+html[data-dev^="phone"] #leftcol { left: calc(10px + var(--pi-safe-l)); width: min(260px, calc(100vw - 20px)); max-height: calc(100% - var(--col-top) - 90px); z-index: 9; }
+html[data-dev^="phone"] #ltree { min-height: 0; padding: 0; }
+html[data-dev^="phone"] #ltree > .lt-top { display: flex; align-items: center; gap: 8px; min-height: var(--pi-hit-dense); padding: 0 12px; cursor: pointer; }
+html[data-dev^="phone"] #ltree > .lt-top::after { content: ''; width: 6px; height: 6px; margin-left: auto; border: solid var(--pi-quiet); border-width: 0 1.5px 1.5px 0; transform: rotate(-45deg); transition: transform var(--pi-dur) var(--pi-ease); }
+html[data-dev^="phone"][data-pi-ltree="open"] #ltree > .lt-top::after { transform: rotate(45deg); }
+html[data-dev^="phone"] #ltree > .lt-top h2 { margin: 0; font-size: 13.5px; }
+html[data-dev^="phone"] #ltree > :not(.lt-top) { margin: 0 8px; }
+html[data-dev^="phone"] #ltree > :last-child { margin-bottom: 8px; }
+html[data-dev^="phone"]:not([data-pi-ltree="open"]) #ltree > :not(.lt-top), html[data-dev^="phone"]:not([data-pi-ltree="open"]) #leftcol > :not(#ltree):not(#work) { display: none !important; }
+html[data-dev^="phone"]:not([data-pi-ltree="open"]) #leftcol { width: auto; }
+html[data-dev^="phone"]:not([data-pi-ltree="open"]) #ltree { width: auto; }
+html[data-dev^="phone"] #ltree .lt-row, html[data-dev^="phone"] #ltree .lt-head { min-height: 36px; }
+html[data-dev^="phone"] #ltree .lt-name, html[data-dev^="phone"] #ltree .lt-head { font-size: 13.5px; }
+html[data-dev^="phone"] #ltree .lt-eye { min-width: 32px; min-height: 32px; }
+
+/* SHEETS: a phone upright */
+html[data-dev="phone-p"] #siteinsp, html[data-dev="phone-p"] #layers, html[data-dev="phone-p"] #app:not([data-view="section"]) #inspector {
+  left: calc(8px + var(--pi-safe-l)); right: calc(8px + var(--pi-safe-r)); width: auto; top: auto; bottom: calc(8px + var(--pi-safe-b)); max-height: 60%; z-index: 9;
+  border-radius: var(--pi-radius-sheet); box-shadow: var(--pi-shadow-sheet); }
+html[data-dev="phone-p"] #siteinsp.min { max-height: none; }
+html[data-dev="phone-p"] #work, html[data-dev="phone-p"] #dinspect { border-radius: var(--pi-radius-sheet); box-shadow: var(--pi-shadow-sheet); max-height: 52%; }
+/* DRAWERS: a phone sideways */
+html[data-dev="phone-l"] #siteinsp, html[data-dev="phone-l"] #layers, html[data-dev="phone-l"] #app:not([data-view="section"]) #inspector, html[data-dev="phone-l"] #work, html[data-dev="phone-l"] #dinspect {
+  left: auto; right: calc(8px + var(--pi-safe-r)); width: 300px; top: calc(var(--pi-chrome) + 8px); bottom: auto; max-height: calc(100% - var(--pi-chrome) - 16px - var(--pi-safe-b)); z-index: 9;
+  border-radius: 10px; box-shadow: var(--pi-shadow-float); }
+html[data-dev="phone-l"] #siteinsp.min { max-height: none; }
+/* a sideways phone shows one drawer at a time: Display wins over the inspector it covers */
+html[data-dev="phone-l"] #app[data-layers="1"] #siteinsp { display: none; }
+/* the bodies of panels read at the device's size */
+html[data-dev^="phone"] #siteinsp .body, html[data-dev^="phone"] #dinspect .body, html[data-dev^="phone"] #work { font-size: 13px; }
+html[data-dev^="phone"] #siteinsp > header .x, html[data-dev^="phone"] #dinspect > header .x { min-width: 36px; min-height: 36px; font-size: 18px; }
+
+/* 02: the drawing tools stand in one row under the tool row, beside the Layers chip; the row scrolls sideways if it must */
+html[data-dev^="phone"] #bedbar { top: var(--col-top); left: calc(124px + var(--pi-safe-l)); right: calc(10px + var(--pi-safe-r)); width: auto; max-width: none; margin: 0; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; flex-wrap: nowrap; z-index: 6; }
+html[data-dev^="phone"] #bedbar::-webkit-scrollbar { display: none; }
+html[data-dev^="phone"] #bedbar > * { flex: none; }
+html[data-dev^="phone"] #bedbar button, html[data-dev^="phone"] #bedbar .filebtn { min-width: 36px; min-height: 36px; }
+html[data-dev="phone-l"] #bedbar { left: 50%; right: auto; transform: translateX(-50%); max-width: calc(100% - 2 * (124px + var(--pi-safe-l))); }
+/* the plan's orientation and the site context sit side by side, never on each other */
+html[data-dev="tablet-l"] #app[data-view="plan"] #ctxbtn { left: calc(58px + 160px); bottom: 50px; }
+html[data-dev="tablet-p"] #app[data-view="plan"] #ctxbtn { left: calc(58px + 160px); bottom: calc(var(--aibar-h, 86px) + 32px); }
+html[data-dev^="phone"] #north { left: calc(10px + var(--pi-safe-l)); }
+html[data-dev^="phone"] #orient, html[data-dev^="phone"] #app[data-view="plan"] #ctxbtn { display: none; }
+/* margin 0: the narrow-window rule centres the bar with auto margins, which would shrink a positioned box to its content */
+html[data-dev="phone-p"] #aibar { left: calc(8px + var(--pi-safe-l)); right: calc(8px + var(--pi-safe-r)); bottom: calc(8px + var(--pi-safe-b)); transform: none; width: auto; margin: 0; }
+html[data-dev="phone-l"] #aibar { left: 50%; right: auto; transform: translateX(-50%); bottom: calc(8px + var(--pi-safe-b)); width: min(480px, calc(100% - 140px)); margin: 0; max-width: none; }
+
+/* ================================================================ 04 PLANTING LAYOUT on phones */
+html[data-dev^="phone"] #app[data-bench="1"] #cmpwork { --wb-side: calc(8px + var(--pi-safe-l)); --wb-top: 8px; --wb-right: min(300px, calc(100vw - 24px)); }
+html[data-dev="phone-p"] #app[data-bench="1"] #cmpwork { --dock-h: 66px; }
+html[data-dev="phone-p"][data-dock="open"] #app[data-bench="1"] #cmpwork { --dock-h: 236px; }
+html[data-dev="phone-l"] #app[data-bench="1"] #cmpwork { --dock-h: 60px; }
+html[data-dev="phone-l"][data-dock="open"] #app[data-bench="1"] #cmpwork { --dock-h: 156px; }
+/* the tool rail: one column upright, two columns sideways so it fits the short screen */
+html[data-dev^="phone"] #app[data-bench="1"] #cmpbar { padding: 3px; border-radius: 10px; max-height: calc(100% - var(--dock-h) - 24px); overflow-y: auto; scrollbar-width: none; }
+html[data-dev^="phone"] #app[data-bench="1"] #cmpbar button { width: 38px; height: 38px; }
+html[data-dev="phone-l"] #app[data-bench="1"] #cmpbar { display: grid; grid-template-columns: 38px 38px; gap: 2px; }
+html[data-dev="phone-l"] #app[data-bench="1"] #cmpbar .tooldivider { grid-column: 1 / -1; }
+html[data-dev="phone-l"] #app[data-bench="1"] #cmpleft { left: calc(var(--wb-side) + 90px); }
+html[data-dev="phone-p"] #app[data-bench="1"] #cmpleft { left: calc(var(--wb-side) + 52px); right: calc(8px + var(--pi-safe-r)); width: auto; }
+/* the inspector of a bed or a placement: a sheet upright, a drawer sideways */
+html[data-dev="phone-p"] #app[data-bench="1"] #cmpright { left: calc(8px + var(--pi-safe-l)); right: calc(8px + var(--pi-safe-r)); width: auto; top: auto; bottom: calc(8px + var(--pi-safe-b)); max-height: 62%; z-index: 9; border-radius: var(--pi-radius-sheet); box-shadow: var(--pi-shadow-sheet); }
+html[data-dev="phone-l"] #app[data-bench="1"] #cmpright { top: 8px; bottom: 8px; max-height: none; width: 300px; z-index: 9; }
+html[data-dev^="phone"] #app[data-bench="1"] #cmpright .insp-x { width: 36px; height: 36px; line-height: 36px; font-size: 18px; }
+/* the dock folds to its tab row; the grip opens it */
+.pi-grip { display: none; }
+html[data-dev^="phone"] #cmpdock .pi-grip { all: unset; display: block; position: relative; height: 18px; margin: -6px 0 0; cursor: pointer; flex: none; }
+html[data-dev^="phone"] #cmpdock .pi-grip::before { content: ''; position: absolute; left: 50%; top: 7px; width: 36px; height: 4px; margin-left: -18px; border-radius: 2px; background: #cdd3c8; }
+html[data-dev^="phone"] #app[data-bench="1"] #cmpdock { left: calc(8px + var(--pi-safe-l)); right: calc(8px + var(--pi-safe-r)); bottom: calc(8px + var(--pi-safe-b)); width: auto; max-height: calc(var(--dock-h) + 40px); overflow: hidden; display: flex; flex-direction: column; border-radius: 12px; }
+html[data-dev^="phone"]:not([data-dock="open"]) #cmpdock .dk-body { display: none; }
+html[data-dev^="phone"] #cmpdock .dk-head { flex-wrap: wrap; row-gap: 4px; }
+html[data-dev="phone-p"]:not([data-dock="open"]) #cmpdock .dk-time, html[data-dev="phone-p"] #cmpdock .dk-ask { display: none; }
+html[data-dev="phone-p"] #cmpdock .dk-time { order: 5; flex-basis: 100%; }
+html[data-dev^="phone"] #cmpdock .dk-body { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+html[data-dev^="phone"] #cmpdock .dk-tabs button { min-height: 36px; font-size: 13.5px; }
+html[data-dev^="phone"] #app[data-bench="1"] #cmpnote { width: auto; left: calc(8px + var(--pi-safe-l)); right: calc(8px + var(--pi-safe-r)); transform: none; }
+/* a phone upright: the tools in one strip at the bottom, above the dock, where the thumb is */
+html[data-dev="phone-p"] #app[data-bench="1"] #cmpbar { top: auto; bottom: calc(var(--pi-dock-top, calc(var(--dock-h) + 40px)) + 8px); left: 50%; right: auto; transform: translateX(-50%); max-width: calc(100% - 16px); max-height: none;
+  flex-direction: row; align-items: center; overflow-x: auto; overflow-y: hidden; }
+html[data-dev="phone-p"] #app[data-bench="1"] #cmpbar .tooldivider { width: 1px; height: 24px; align-self: center; margin: 0 3px; }
+html[data-dev="phone-p"] #app[data-bench="1"] #cmpleft { top: 8px; }
+/* a finger on an iPad: the rail and the dock's controls grow to a finger's size */
+html[data-dev^="tablet"][data-touch] #app[data-bench="1"] #cmpbar button { width: 40px; height: 40px; }
+html[data-dev^="tablet"][data-touch] #cmpdock .dk-tabs button { min-height: 36px; }
+
+/* ---------------------------------------------------------------- 03 Planting Strategy on a phone held upright
+   The pages already read as one column; their headings are made to stack (the name, then its actions in one wrapping row). */
+html[data-dev="phone-p"] #app .fullpage .heading { flex-direction: column; align-items: stretch; gap: 10px; }
+html[data-dev="phone-p"] #app .fullpage .heading > * { max-width: 100%; }
+html[data-dev="phone-p"] #app .fullpage.custom .heading .namerow { flex-wrap: wrap; gap: 6px 10px; align-items: baseline; }
+html[data-dev="phone-p"] #app .fullpage.custom .heading .row.wrap { flex-wrap: wrap; justify-content: flex-start; gap: 8px 12px; align-items: center; }
+html[data-dev="phone-p"] #app .fullpage.custom .heading .row.wrap > button:last-child { margin-left: auto; }
+html[data-dev="phone-p"] #app .discoverpage .sysgroup > header { flex-wrap: wrap; gap: 8px 12px; }
+html[data-dev="phone-p"] #app .discoverpage .sysgroup > header > .grow { flex: 1 1 calc(100% - 120px); min-width: 0; }
+html[data-dev="phone-p"] #app .discoverpage .sysgroup > header > button { flex: 1 1 100%; min-height: var(--pi-hit-dense); }
+/* every tap target in the 03 pages a finger reaches: at least the dense touch size */
+html[data-touch] #mixchrome .subbar .steps button { min-height: var(--pi-hit-dense); }
+
+/* a row that scrolls sideways: a soft edge where more is hidden (src/site/devices.js sets data-pi-more = l, r or lr) */
+html:not([data-dev="desktop"]) [data-pi-more="r"] { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); }
+html:not([data-dev="desktop"]) [data-pi-more="l"] { -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to left, #000 calc(100% - 28px), transparent); }
+html:not([data-dev="desktop"]) [data-pi-more="lr"] { -webkit-mask-image: linear-gradient(to right, transparent, #000 28px, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to right, transparent, #000 28px, #000 calc(100% - 28px), transparent); }
+
+/* a menu is open from the row: no soft edges while it is (they would cut it off) */
+html:not([data-dev="desktop"]) [data-pi-pop] { -webkit-mask-image: none !important; mask-image: none !important; }
+
+/* 04 · the view menu (⋯) of the top row, as the drawing menu of 04 is drawn (src/compose/bench.css #cmptools .vb-more):
+   in the top row it had only a position. On the four device modes it gets its panel; the desktop is left as it is. */
+html:not([data-dev="desktop"]) #app .pitop .wbar #cmpfit .vb-more { min-width: 210px; padding: 8px; display: flex; flex-direction: column; gap: 2px; background: #fff; border: 1px solid var(--pi-hair); border-radius: 12px; box-shadow: 0 8px 24px #273c2420; }
+html:not([data-dev="desktop"]) #app .pitop .wbar #cmpfit .vb-sec { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 2px 4px 8px; font-size: 11px; color: #6e7b6a; border-bottom: 1px solid #edf0ea; margin-bottom: 4px; }
+html:not([data-dev="desktop"]) #app .pitop .wbar #cmpfit .vb-sec .seg { display: inline-flex; border: 1px solid #d9e0d5; border-radius: 999px; padding: 1px; }
+html:not([data-dev="desktop"]) #app .pitop .wbar #cmpfit .vb-sec .seg button { padding: 3px 10px; min-height: 30px; }
+html:not([data-dev="desktop"]) #app .pitop .wbar #cmpfit .vb-check { display: flex; align-items: center; gap: 6px; border-radius: 8px; width: 100%; padding: 6px 8px; min-height: 40px; }
+html:not([data-dev="desktop"]) #app .pitop .wbar #cmpfit .vb-check i { width: 14px; font-style: normal; color: #496c40; }
+
+/* ---------------------------------------------------------------- iPad with a finger: the small desktop controls grow
+   toward a fingertip (36 px; Apple asks 44, the panels stay as drawn with 36). The Pencil is precise and needs none of this,
+   but the same controls serve both. */
+html[data-dev^="tablet"][data-touch] #bedbar button { min-width: 36px; min-height: 34px; }
+html[data-dev^="tablet"][data-touch] #ltree .lt-eye { width: 32px; height: 32px; }
+html[data-dev^="tablet"][data-touch] #ltree .lt-name, html[data-dev^="tablet"][data-touch] #ltree .lt-head { min-height: 32px; }
+html[data-dev^="tablet"][data-touch] #app .x { min-width: 34px; min-height: 34px; }
+html[data-dev^="tablet"][data-touch] #orient button { min-height: 30px; }
+html[data-dev^="tablet"][data-touch] #app .pitop .wbar button, html[data-dev^="tablet"][data-touch] #app .pitop .wbar [role="tab"] { min-height: 34px; }
+html[data-dev^="tablet"][data-touch] #app .pitop .workflow button { min-height: 36px; }
+
+/* 02 · Tools (#work) lives inside the left column: on a phone it leaves the column and is a sheet (upright) or a drawer (sideways) */
+html[data-dev="phone-p"] #app[data-drawer="tools"] #work { position: fixed; left: calc(8px + var(--pi-safe-l)); right: calc(8px + var(--pi-safe-r)); top: auto; bottom: calc(8px + var(--pi-safe-b)); width: auto; max-height: 52%; overflow: auto; z-index: 12; background: #fff; border: 1px solid var(--pi-line); }
+html[data-dev="phone-l"] #app[data-drawer="tools"] #work { position: fixed; left: auto; right: calc(8px + var(--pi-safe-r)); top: calc(var(--pi-chrome) + 8px); bottom: auto; width: 300px; max-height: calc(100% - var(--pi-chrome) - 16px - var(--pi-safe-b)); overflow: auto; z-index: 12; background: #fff; border: 1px solid var(--pi-line); }
+
+/* the command bar's width on a phone: the compact bar's own rule (#aibar:not(:focus-within):not([data-open]):not(:has(…)))
+   subtracts the desktop's side columns from the window and comes out below zero on a phone; the doubled id outranks it */
+html[data-dev="phone-p"] #aibar#aibar { width: auto; }
+html[data-dev="phone-l"] #aibar#aibar { width: min(480px, calc(100% - 140px)); }
+/* an iPad upright: the compact bar keeps the desktop's 430 px (the same formula left it 216 px) */
+html[data-dev="tablet-p"] #aibar#aibar:not(:focus-within):not([data-open="true"]):not(:has(.aiprop:not([hidden]), .aihist:not([hidden]), .aiinfo:not([hidden]), .aipin:not([hidden]), .aimsg:not([hidden]), textarea:not(:placeholder-shown))) { width: min(430px, calc(100% - 40px)); }
+
+/* iOS: 100vh is the screen with Safari's bars hidden, so a dialog sized by it can end under the bottom bar; on the devices the
+   dialogs take the screen that is really visible (100dvh) */
+html:not([data-dev="desktop"]) .mx .dialog.detaildlg { width: min(1420px, calc(100vw - 16px)); height: min(840px, calc(100dvh - 24px)); }
+html:not([data-dev="desktop"]) .cx .modal.wide, html:not([data-dev="desktop"]) .ov .modal { max-height: calc(100dvh - 24px); }

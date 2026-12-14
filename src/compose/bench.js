@@ -23,6 +23,7 @@ import { BRUSH } from './brush.js';
 import { DENSITIES } from './edit.js';
 import { renderLayerTree } from '../project/layers.js';
 import { lookOf } from '../overview/overview.js';
+import { navTouch } from '../site/touch.js';
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const I = (d, extra = '') => `<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">${d}${extra}</svg>`;
@@ -245,6 +246,7 @@ export function installBench(ComposeUI) {
     // target out in the worker, and the plants come up along the path as soon as the answer is there. What is kept on Complete
     // is that answer itself (project.applySolved): Fill of the same target with the same brush gives the same plants.
     strokeDown(e) {
+      if (navTouch(e)) return;      // a pinch, or a finger while the Pencil paints: the view's, not the brush's
       if (e.button !== 0 || e.target !== this.ui.canvas || !this.canStroke()) return; const g = this.gAt(e); if (!g) return; const T = this.targetAt(g.x, g.y); if (!T) return; let S = this.stroke;
       if (S && S.T.key !== T.key) { this._strokeAt = performance.now(); this.toast(`${this.bedName(S.T.bedIds[0])} is being painted: complete it or cancel it first.`, 'warn'); return; }
       if (!S) { const P = this.P, m = this.mix(), rd = this.readiness(m, 'area_fill');

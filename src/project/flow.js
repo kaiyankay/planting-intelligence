@@ -36,7 +36,13 @@ export function topBar(ui, current = stageOf(ui), ...right) {
   brand.title = `Planting Intelligence · ${sm.textContent} · Start`; const pm = projectMenu(ui, current); if (pm) pm.querySelector('.pmbtn').title = sm.textContent;
   // GATE B · F09: "AI offline" is said where a request would be sent (the composer of Start, the bars of 02 and 03, Ask AI in 04),
   // not in the header of every stage. A connected model stays marked here: requests may then cost.
-  side.append(...[pv && pv.live ? st : null, pm].filter(Boolean)); el.append(brand, flowNav(ui, current), side);
+  side.append(...[pv && pv.live ? st : null, pm].filter(Boolean));
+  // PHONES (src/site/devices.js): the six stages fold into one button that names the stage and opens them as a list. It is not
+  // shown on a tablet or a desktop (src/site/devices.css), where the six stages stand in the bar.
+  const cur = STAGES.find((s) => s[0] === current) || STAGES[0], sb = document.createElement('button'); sb.type = 'button'; sb.className = 'pi-stagebtn'; sb.dataset.stageMenu = '';
+  sb.setAttribute('aria-haspopup', 'menu'); sb.setAttribute('aria-expanded', 'false'); sb.title = 'Project stages';
+  if (cur[1]) { const i = document.createElement('i'); i.textContent = cur[1]; sb.append(i); } { const t = document.createElement('span'); t.textContent = cur[2]; sb.append(t); }
+  el.append(sb, brand, flowNav(ui, current), side);
   // FINAL REFINEMENT: what a stage adds (Display / Fit / Reset, Undo / History / Schedule, the view of 01 and 02) is no longer in the
   // header, where it pushed the six stages sideways. It stands in one workspace tool row under the header, top right, on every stage.
   // FINAL IMPLEMENTATION (v2 shell): a stage may hand over its tools as three slots; they stand in one full-width tool row under

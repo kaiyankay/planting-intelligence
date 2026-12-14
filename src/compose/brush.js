@@ -16,6 +16,7 @@
 // committed design, a trial, or the plants a stroke has shown so far.
 import { groupInstances, communityMarkup } from '../community/plan.js';
 import { esc, f1, short, ringOf, KIND_WORD, legacyKind, idSig } from './shared.js';
+import { navTouch } from '../site/touch.js';
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 export const BRUSH = { min: 0.5, max: 6, step: 0.25, start: 1.5 };
@@ -108,6 +109,8 @@ export function installBrush(ComposeUI) {
       window.addEventListener('pointerdown', (e) => this.strokeDown(e), true); window.addEventListener('pointermove', (e) => this.strokeMove(e), true);
       window.addEventListener('pointerup', (e) => this.strokeUp(e), true); window.addEventListener('pointercancel', (e) => this.strokeUp(e), true);
       window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && this.on && this.stroke) { e.stopPropagation(); this.strokeCancel(); } }, true);
+      // two fingers became a pinch: the pass the first finger began ends where it is (the painted passes before it are kept)
+      window.addEventListener('pi:gesturestart', () => { if (this._stroking) this.strokeUp({ pointerId: this._stroking.id }); });
     },
     canStroke() { return !!(this.on && this.P && !this.heldTrial() && this.tab === 'assign' && this.tool === 'place' && this.kind === 'area_fill' && (this.paintMode || 'paint') === 'paint' && this.scope !== 'region' && !this.modal && !this.schedOpen && this.ui.S.view !== 'section' && !(this.refine && (this.refine.preview || this.refine.drawing)) && this.mix()); },
     gAt(e) { const r = this.ui.canvas.getBoundingClientRect(); return this.ui.scene.groundAt(e.clientX - r.left, e.clientY - r.top); },
@@ -120,6 +123,7 @@ export function installBrush(ComposeUI) {
       return (this.stroke = { spec, T, mixId: m.id, plants: pv.result.plants, hash: pv.result.hash, shown: new Set(), rev: P.rev, ms: Math.round(performance.now() - t0), passes: 0 });
     },
     strokeDown(e) {
+      if (navTouch(e)) return;      // a pinch, or a finger while the Pencil paints: the view's, not the brush's
       if (e.button !== 0 || e.target !== this.ui.canvas || !this.canStroke()) return; const g = this.gAt(e); if (!g) return; const T = this.targetAt(g.x, g.y); if (!T) return; let S = this.stroke;
       if (S && S.T.key !== T.key) { this._strokeAt = performance.now(); this.toast(`${this.bedName(S.T.bedIds[0])} is being painted: complete it or cancel it first.`, 'warn'); return; }
       if (!S) { S = this.strokeBegin(T); if (!S) return; this.bedId = T.bedIds[0]; }
