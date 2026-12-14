@@ -5,11 +5,10 @@ planting beds, plant mixes, a planting laid out plant by plant, and a review of 
 has a position, and every choice can be traced to the record it came from. The designer decides; knowledge, rules and
 an optional AI assistant support the decisions.
 
-![The UBC Main Mall Example in early May](assets/demo/main-mall-render-may-1600.jpg)
+![The UBC Main Mall Example in early summer, in 3D](assets/readme/cover.jpg)
 
-<sub>The UBC Main Mall Example in early May. A design visualisation, not a photograph of a built planting: only the beds
-were generated; every other pixel is the photograph "Main Mall, University of British Columbia, Canada" by Xicotencatl
-(Wikimedia Commons, CC BY-SA 4.0). This image is shared under the same licence.</sub>
+<sub>The UBC Main Mall Example in early summer. Every plant stands where the design placed it, coloured by its own month
+records. A still from the project film, drawn from the Example's data.</sub>
 
 ## Open it
 
@@ -85,7 +84,7 @@ Two kinds of records in it come from outside the public knowledge layers:
 © 2026 Kaiyan Huang. The project is open:
 
 - **Code** (`index.html`, `src/`, `tools/`, `tests/`, the build): [MIT License](LICENSE).
-- **Text, drawings and design** (the Introduction in `about/`, this README, `docs/`, the Example design in `data/examples/`):
+- **Text, drawings and design** (the Introduction in `about/`, this README and its cover in `assets/readme/`, `docs/`, the Example design in `data/examples/`):
   [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): share and adapt them, credit "Kaiyan Huang, Planting Intelligence".
 
 Third-party parts keep their own terms:
@@ -131,15 +130,14 @@ It is gated, budgeted and off by default; read [docs/final-ai/README.md](docs/fi
 
 | Document | About (most are in Chinese) |
 |---|---|
-| [main-mall/SOURCE_MANIFEST.md](docs/main-mall/SOURCE_MANIFEST.md) | site data: sources, licences, processing (linked from the Tool) |
-| [main-mall/SLIDES_TO_MODEL.md](docs/main-mall/SLIDES_TO_MODEL.md) | the course material and what the model takes from it |
-| [phase-02/PLANTABLE_AUDIT.md](docs/phase-02/PLANTABLE_AUDIT.md), `phase-02/templates/` | the plantable-area audit; templates for importing conditions (linked from 02) |
-| [phase-02-1/CLASSIFICATION_STUDY.md](docs/phase-02-1/CLASSIFICATION_STUDY.md), [UX_STATE_MACHINE.md](docs/phase-02-1/UX_STATE_MACHINE.md) | how planting zones are classified; the states of the workspace |
-| [phase-02-2/API_SETUP.md](docs/phase-02-2/API_SETUP.md) | local AI configuration and its gates |
-| [phase-03-1/MIX_CONTRACT.md](docs/phase-03-1/MIX_CONTRACT.md), [ENGINE_METHOD.md](docs/phase-03-1/ENGINE_METHOD.md) | the mix format and the method of the mix engine |
-| [phase-04/LANDKIT_NOTES.md](docs/phase-04/LANDKIT_NOTES.md) | what the placement engine learned from Land Kit's components |
-| [knowledge-base/SOURCES.md](docs/knowledge-base/SOURCES.md), [KNOWLEDGE_HANDOFF.md](docs/knowledge-base/KNOWLEDGE_HANDOFF.md) | knowledge sources and their terms; how the layers are rebuilt |
-| [final-ai/](docs/final-ai/README.md) | Live AI: how to run it, architecture, the test with the real model |
+| [Site data sources](docs/main-mall/SOURCE_MANIFEST.md) | where every site record comes from, its licence and processing (linked from the Tool) |
+| [Course material in the model](docs/main-mall/SLIDES_TO_MODEL.md) | what the model takes from the course |
+| [Plantable-area audit](docs/phase-02/PLANTABLE_AUDIT.md) | how the plantable lawn was checked; with templates for importing conditions (linked from 02) |
+| [Zone classification](docs/phase-02-1/CLASSIFICATION_STUDY.md), [workspace states](docs/phase-02-1/UX_STATE_MACHINE.md) | how planting zones are classified; the states of the workspace |
+| [Mix format](docs/phase-03-1/MIX_CONTRACT.md), [mix engine](docs/phase-03-1/ENGINE_METHOD.md) | what a planting mix holds; how the engine builds one |
+| [Placement notes](docs/phase-04/LANDKIT_NOTES.md) | what the placement engine learned from Land Kit's components |
+| [Knowledge sources](docs/knowledge-base/SOURCES.md), [rebuilding the layers](docs/knowledge-base/KNOWLEDGE_HANDOFF.md) | every knowledge source and its terms; how the layers are rebuilt |
+| [Live AI](docs/final-ai/README.md), [AI setup and gates](docs/phase-02-2/API_SETUP.md) | how to run the optional AI assistant, its architecture and safeguards, the test with the real model |
 
 ## History
 
