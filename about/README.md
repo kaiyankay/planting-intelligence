@@ -146,9 +146,10 @@ Put the file in `media/` and name it:
 Video files in `media/` are ignored by git on purpose (size, and the clearance of what the film shows is the designer's
 decision). A file chosen or dropped in the browser is played from memory in that tab only.
 
-The published film is the one exception, named in `media/.gitignore`: `PI_Film_Intro-05_v1.mp4` (2026-12-14), the whole
-film (01–04 + 05, no sound yet) as a web encode under GitHub's 100 MB file limit, so that GitHub Pages serves it as
-`video/mp4`. Its cover is a frame of the film. A new cut gets a new file name, so no browser keeps the old one.
+The published film is the one exception, named in `media/.gitignore`: `PI_Film_Intro-05_v2.mp4` (2026-12-14), the whole
+film (Intro–05, 9:11, with narration and sound) as a web encode under GitHub's 100 MB file limit, so that GitHub Pages
+serves it as `video/mp4`. Its cover is a frame of the film. A new cut gets a new file name, so no browser keeps the old
+one; `PI_Film_Intro-05_v1.mp4` (the silent cut) is in the git history only.
 
 ## Rebuild the data and the cuts
 

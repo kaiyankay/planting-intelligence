@@ -3,5 +3,6 @@
 *.mov
 *.webm
 *.m4v
-# the published film (Kay, 2026-12-14): the web encode of the whole film, 01–04 + 05, kept under GitHub's 100 MB file limit
-!PI_Film_Intro-05_v1.mp4
+# the published film (Kay, 2026-12-14): the web encode of the whole film, 01–05 with narration and sound (FINAL V2),
+# kept under GitHub's 100 MB file limit. v1 (no sound) left the tree; it stays in the git history.
+!PI_Film_Intro-05_v2.mp4
