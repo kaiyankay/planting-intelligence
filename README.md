@@ -1,14 +1,23 @@
 # Planting Intelligence
 
-A planting design tool built on one real site, UBC Main Mall in Vancouver. A project goes from the existing site to
-planting beds, plant mixes, a planting laid out plant by plant, and a review of the design through the year. Every plant
-has a position, and every choice can be traced to the record it came from. The designer decides; knowledge, rules and
-an optional AI assistant support the decisions.
+Planting Intelligence is an AI-assisted planting design tool that integrates planting knowledge and computational design
+methods into a continuous design workflow.
 
 ![The UBC Main Mall Example in early summer, in 3D](assets/readme/cover.jpg)
 
 <sub>The UBC Main Mall Example in early summer. Every plant stands where the design placed it, coloured by its own month
 records. A still from the project film, drawn from the Example's data.</sub>
+
+Planting design involves repeated iterations between spatial planning and plant selection. Each revision requires
+designers to revisit site conditions, plant characteristics, planting relationships and design intentions. Planting
+Intelligence explores how knowledge and design tools can work together to reduce repetitive work and support design
+exploration.
+
+The tool combines a structured plant database, computational design methods and large language models, allowing
+designers to access and expand planting knowledge, explore design strategies through natural language, and develop
+planting layouts from community to individual plant scale. Demonstrated through a design project at UBC Main Mall in
+Vancouver, the workflow extends from site analysis to seasonal visualization and export, allowing designers to bring the
+results back into their existing design workflows.
 
 ## Open it
 
