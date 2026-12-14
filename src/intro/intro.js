@@ -115,7 +115,7 @@ class Intro {
       started && !ex ? h('button', { class: 'link go', type: 'button', 'data-intro-continue': '', 'data-intro-resume': '', title: [d.name || 'UBC Main Mall · Sections 3–5', P.contextLine()].filter(Boolean).join(' · '), onclick: () => this.continueProject() }, 'Continue saved project →') : h('span'),
       // RELEASE 1.0: the published Example (example/), the same application in its own project space; beside it the introduction
       // (what the project is and how it works), so the three ways in link to each other
-      h('span', { class: 'right' }, h('a', { class: 'link go about', href: new URL('presentation/', document.baseURI).pathname, 'data-intro-about': '', title: 'What Planting Intelligence is, how it works and why it was made' }, 'About this project →'),
+      h('span', { class: 'right' }, h('a', { class: 'link go about', href: new URL('about/', document.baseURI).pathname, 'data-intro-about': '', title: 'What Planting Intelligence is, how it works and why it was made' }, 'About this project →'),
         ex ? null : h('a', { class: 'link go example', href: new URL('example/', document.baseURI).pathname, 'data-start-card': 'example', 'data-example-open': '', title: 'The finished UBC Main Mall design, open to explore and edit. It keeps its own project in this browser and never changes yours.' }, 'UBC Main Mall Example →')));
     // a way in while a project is saved: said plainly what each choice does; Import may also add to the saved project
     const imp = this.confirmNew === 'import';

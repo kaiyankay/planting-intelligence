@@ -15,7 +15,7 @@ were generated; every other pixel is the photograph "Main Mall, University of Br
 
 | | |
 |---|---|
-| **Introduction**: why the tool exists and how it works, in seven chapters | <https://kaiyankay.github.io/planting-intelligence/presentation/> |
+| **Introduction**: why the tool exists and how it works, in seven chapters | <https://kaiyankay.github.io/planting-intelligence/about/> |
 | **UBC Main Mall Example**: the finished design, open to explore and edit | <https://kaiyankay.github.io/planting-intelligence/example/> |
 | **The Tool**: start your own design | <https://kaiyankay.github.io/planting-intelligence/> |
 
@@ -82,15 +82,23 @@ Two kinds of records in it come from outside the public knowledge layers:
 
 **Planting Intelligence** · Kaiyan Huang · Instructor: Xun Liu · ARCH 540 Studio
 
-Code, text and design © 2026 Kaiyan Huang. No open licence is granted for them yet. Third-party parts keep their own terms:
+© 2026 Kaiyan Huang. The project is open:
+
+- **Code** (`index.html`, `src/`, `tools/`, `tests/`, the build): [MIT License](LICENSE).
+- **Text, drawings and design** (the Introduction in `about/`, this README, `docs/`, the Example design in `data/examples/`):
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): share and adapt them, credit "Kaiyan Huang, Planting Intelligence".
+
+Third-party parts keep their own terms:
 
 | Part | Terms |
 |---|---|
 | three.js, polygon-clipping (`vendor/`) | MIT |
-| Instrument Sans (`assets/fonts/`, `presentation/fonts/`) | SIL Open Font License 1.1 |
+| Instrument Sans (`assets/fonts/`, `about/fonts/`) | SIL Open Font License 1.1 |
 | Main Mall photograph by Xicotencatl and the render made from it (`assets/demo/`) | CC BY-SA 4.0, see [CREDITS.md](assets/demo/CREDITS.md) |
-| The three tool pictures in chapter 03 of the Introduction | © their owners; shown for commentary and review with their sources, see [SOURCES.md](presentation/img/tools/SOURCES.md) |
+| The three tool pictures in chapter 03 of the Introduction | © their owners; shown for commentary and review with their sources, see [SOURCES.md](about/img/tools/SOURCES.md) |
 | Plant knowledge | each source's own terms, recorded with every source in the layer files |
+| Site data (`data/main-mall/`) | the terms of the datasets it is made from (UBC Geodata ODC PDDL, City of Vancouver LiDAR OGL-Vancouver, NRCan HRDEM OGL-Canada, ECCC), see [SOURCE_MANIFEST.md](docs/main-mall/SOURCE_MANIFEST.md) |
+| The course *Generative Planting at Scale* (Rainer, Landau, Xun Liu), paraphrased in [SLIDES_TO_MODEL.md](docs/main-mall/SLIDES_TO_MODEL.md) | the course material belongs to its authors; the paraphrase is not covered by the licences above |
 | `legacy/generative-planting/` | MIT |
 
 ## For developers
@@ -115,7 +123,7 @@ It is gated, budgeted and off by default; read [docs/final-ai/README.md](docs/fi
 |---|---|
 | `index.html`, `src/`, `assets/`, `vendor/` | the application |
 | `data/` | site model (`main-mall/`), plant knowledge (`knowledge/`), the Example (`examples/ubc-main-mall/`) |
-| `presentation/` | the Introduction, served at `/presentation/` |
+| `about/` | the Introduction, served at `/about/` (the earlier address `/presentation/` forwards to it) |
 | `tools/` | knowledge-base builders (`kb/`), the site model pipeline (`main_mall/`), the local AI backend (`ai_backend/`), the Pages build (`release/`), test drivers |
 | `tests/` | browser tests |
 | `docs/` | the documents listed below |

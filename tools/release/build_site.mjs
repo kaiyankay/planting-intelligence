@@ -9,9 +9,10 @@
 //                documents it links). Development material (docs, tests, tools, labs, trials, lab) is not published.
 //   /example/    the UBC Main Mall Example: index.html again, with <html data-space="mainmall"> and <base href="../">. Same code,
 //                same files; src/project/seed.js fills its own project space from data/examples/ubc-main-mall/project.json.
-//   /presentation/  the presentation that comes before the Demo (presentation/, the Narrative): its own page, its own files.
+//   /about/      the introduction (about/, made from the Narrative): its own page, its own files. It was served at /presentation/
+//                until 2026-12-13; that address forwards here, query and #chapter kept.
 //                Its development material (tools/, the .md notes) is not published, and neither is img/local/, the vendor
-//                material shown in the room only (presentation/img/local/README.md): page 03A then shows its redrawn figures.
+//                material shown in the room only (about/img/local/README.md): page 03A then shows its redrawn figures.
 //   /archive/v4.3/  the V4.3 website that was published here until 2026-12-10 (archive/site-v4.3/), unchanged. Its old addresses
 //                (/plants/, /knowledge/, /about/ …) forward to it. /a2/ and /video.html stay where they were.
 //
@@ -77,11 +78,14 @@ for (const p of ['docs/main-mall/SOURCE_MANIFEST.md', 'docs/phase-02/PLANTABLE_A
   if (!/data-space="mainmall"/.test(ex) || !/<base href="\.\.\/">/.test(ex)) throw new Error('index.html: the Example could not be made from it');
   write('example/index.html', withPreload(ex)); }
 
-// ---- the presentation: its own page, without its development material and without the vendor material
-{ const P = join(ROOT, 'presentation');
-  if (!existsSync(join(P, 'index.html'))) throw new Error('missing: presentation/index.html');
-  cpSync(P, join(OUT, 'presentation'), { recursive: true, filter: (p) => { const r = relative(P, p).split(sep).join('/');
+// ---- the introduction: its own page, without its development material and without the vendor material
+{ const P = join(ROOT, 'about');
+  if (!existsSync(join(P, 'index.html'))) throw new Error('missing: about/index.html');
+  cpSync(P, join(OUT, 'about'), { recursive: true, filter: (p) => { const r = relative(P, p).split(sep).join('/');
     return !SKIP(relative(ROOT, p)) && !/^(tools|img\/local)(\/|$)/.test(r) && !/\.(md|ps1|command)$/i.test(r) && !/(^|\/)\.gitignore$/.test(r); } }); }
+
+// the introduction's old address: a link already sent keeps working, with its query and its #chapter
+write('presentation/index.html', `<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><title>Moved · Planting Intelligence</title>\n<meta name="robots" content="noindex">\n<link rel="canonical" href="../about/">\n<meta http-equiv="refresh" content="0; url=../about/">\n<script>location.replace('../about/' + location.search + location.hash)</script></head>\n<body><p>The introduction is now at <a href="../about/">/about/</a>.</p></body></html>\n`);
 
 // ---- the V4.3 website, archived; its addresses keep working
 const OLD = join(ROOT, 'archive/site-v4.3');
@@ -101,15 +105,15 @@ let commit = process.env.GITHUB_SHA || null; try { commit = commit || execSync('
 const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
 write('release.json', JSON.stringify({ product: 'Planting Intelligence', version: pkg.version, commit, built: new Date().toISOString(),
   tool: 'https://kaiyankay.github.io/planting-intelligence/', example: 'https://kaiyankay.github.io/planting-intelligence/example/',
-  presentation: 'https://kaiyankay.github.io/planting-intelligence/presentation/',
+  about: 'https://kaiyankay.github.io/planting-intelligence/about/',
   exampleCheckpoint: 'cf_final_main_mall (sha1 1caaebb8c9d665d077b5d3a5f1d5f5b93070fb9a)', liveAI: 'not available on this site: it needs the local backend (tools/ai_backend)' }, null, 1) + '\n');
 
 // ---- what must never be published
 const files = walk(OUT), bad = [];
 for (const p of files) { const rel = relative(OUT, p);
-  if (/^presentation[\\/]img[\\/]local([\\/]|$)/.test(rel)) bad.push(rel + ' (vendor material, shown in the room only)');
+  if (/^(about|presentation)[\\/]img[\\/]local([\\/]|$)/.test(rel)) bad.push(rel + ' (vendor material, shown in the room only)');
   else if (/(^|[\\/])(private|private-inputs)[\\/]|(^|[\\/])\.env($|\.)/.test(rel) || /\.(3dm|3dmbak|las|laz|dwg)$/i.test(rel)) bad.push(rel + ' (private or raw file)');
   else if (/\.(html|js|mjs|json|md|css|csv|txt|geojson)$/i.test(rel) && /sk-ant-[A-Za-z0-9_-]{20,}/.test(readFileSync(p, 'utf8'))) bad.push(rel + ' (looks like an API key)'); }
 if (bad.length) { rmSync(OUT, { recursive: true, force: true }); throw new Error('refusing to build, these would be published:\n' + bad.join('\n')); }
 const mb = files.reduce((s, p) => s + statSync(p).size, 0) / 1048576;
-say(`dist/: ${files.length} files, ${mb.toFixed(1)} MB · Tool /, Example /example/, presentation /presentation/, archive /archive/v4.3/ · ${MODULES.length} modules preloaded · commit ${commit || '?'}`);
+say(`dist/: ${files.length} files, ${mb.toFixed(1)} MB · Tool /, Example /example/, introduction /about/ (/presentation/ forwards), archive /archive/v4.3/ · ${MODULES.length} modules preloaded · commit ${commit || '?'}`);
