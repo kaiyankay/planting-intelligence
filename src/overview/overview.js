@@ -563,9 +563,13 @@ class OverviewUI {
     const fa = this.bar.contains(document.activeElement) ? document.activeElement : null, fk = fa ? ['ovwOpen', 'ovwView', 'ovwMode'].map((k) => fa.dataset[k] ? `[data-${k.replace(/[A-Z]/g, (c) => '-' + c.toLowerCase())}="${fa.dataset[k]}"]` : '').find(Boolean) : null;      // a control that had the focus keeps it when the bar is drawn again (X03)
     this.bar.innerHTML = `<div class="ovtabs" role="tablist" aria-label="Overview" data-ovw-viewseg>${seg.map(([k, n]) => tab(k, n, !this.real && v === k, `data-ov="view" data-view="${k}" data-ovw-view="${k}" ${any ? '' : ''}`)).join('')}${tab('real', 'Realistic View', this.real, `data-ov="mode" data-mode="real" data-ovw-mode="real" data-ovw-view="realistic" ${any ? '' : 'disabled'} title="The plant references a photo-level picture would be made from"`)}</div>
 <div class="ovtotal"></div>
-<div class="viewmenu">${this.reviewHtml()}${touring ? `<button type="button" class="on" aria-pressed="true" data-ov="tourGo" data-ovw-mode="tour" title="Leaves the tour: back to the view it started from">Leave tour</button>` : ''}${this.real ? '' : this.scaleHtml()}${this.real ? '' : `<button type="button" data-ov="layers" data-ovw-open="layers" class="${this.layersOpen ? 'on' : ''}" aria-expanded="${this.layersOpen}" title="The site and the planting: show and hide. It changes no plant and no count.">Layers</button><span class="zoomset" role="group" aria-label="Camera"><button type="button" data-ov="zoom" data-k="0.8" aria-label="Zoom out">−</button><button type="button" data-ov="fit" title="The whole site">Fit</button><button type="button" data-ov="zoom" data-k="1.25" aria-label="Zoom in">+</button></span>`}<button type="button" class="xbtn ${this.modal === 'export' ? 'on' : ''}" aria-haspopup="dialog" aria-expanded="${this.modal === 'export'}" data-ov="mode" data-mode="export" data-ovw-mode="export" data-ovw-open="export" ${any ? '' : 'disabled'}>Export <span aria-hidden="true">↗</span></button></div>`;
+<div class="viewmenu">${this.reviewHtml()}${touring ? `<button type="button" class="on" aria-pressed="true" data-ov="tourGo" data-ovw-mode="tour" title="Leaves the tour: back to the view it started from">Leave tour</button>` : ''}${this.real ? '' : this.scaleHtml()}${this.real || v !== 'plan' || !any ? '' : this.planDrawHtml()}${this.real ? '' : `<button type="button" data-ov="layers" data-ovw-open="layers" class="${this.layersOpen ? 'on' : ''}" aria-expanded="${this.layersOpen}" title="The site and the planting: show and hide. It changes no plant and no count.">Layers</button><span class="zoomset" role="group" aria-label="Camera"><button type="button" data-ov="zoom" data-k="0.8" aria-label="Zoom out">−</button><button type="button" data-ov="fit" title="The whole site">Fit</button><button type="button" data-ov="zoom" data-k="1.25" aria-label="Zoom in">+</button></span>`}<button type="button" class="xbtn ${this.modal === 'export' ? 'on' : ''}" aria-haspopup="dialog" aria-expanded="${this.modal === 'export'}" data-ov="mode" data-mode="export" data-ovw-mode="export" data-ovw-open="export" ${any ? '' : 'disabled'}>Export <span aria-hidden="true">↗</span></button></div>`;
     if (fk) { const n = this.bar.querySelector(fk); if (n) n.focus(); }
   }
+  // PLAN · COMMUNITY or INDIVIDUAL: the two drawings of the same committed plants, a choice of drawing kept with the project.
+  // Community = neighbouring plants of one species as one outlined group (the plan of Composition); Individual = every plant.
+  planDrawHtml() { const d = this.planDraw;
+    return `<span class="zoomset" role="group" aria-label="Plan drawing" data-ovw-plandrawset>${[['community', 'Community', 'Neighbouring plants of one species as one outlined group: the plan of Planting Layout'], ['individual', 'Individual', 'Every plant at its position and spread']].map(([k, n, t]) => `<button type="button" data-ov="plandraw" data-draw="${k}" data-ovw-plandraw="${k}" class="${d === k ? 'on' : ''}" aria-pressed="${d === k}" title="${esc(t)}">${n}</button>`).join('')}</span>`; }
   // GATE B · F06 · SITE ↔ BED ↔ CLOSE-UP: shown only while a bed is looked at (from the whole site a bed is reached from its
   // name on the drawing). The same group style as the camera controls; nothing here changes the design.
   scaleHtml() { const b = this.focusBed(); if (!b || (this.tour && this.tour.active)) return ''; const cl = this.o.scale === 'close';
@@ -624,13 +628,12 @@ class OverviewUI {
     const D = this.D, list = this.speciesList(), done = list.filter((s) => this.assets.confirmed[s.plantId]).length, top = el.scrollTop;
     const pr = this.ui.project, shots = pr.attachmentsOf('site-photo', 'demo-photo'), shot = shots.find((a) => a.id === this.o.sitePhoto) || shots.find((a) => a.kind === 'site-photo') || shots[0] || null, surl = shot ? pr.urlOf(shot.id) : null;
     // GATE B · F07: the references are the page: the title with the progress and Confirm all, then the cards. The render is one
-    // bar at the foot, as the Database's selection bar: what it reads, that it is not connected, the disabled Render button. Plan
+    // bar at the foot, as the Database's selection bar: the site photo and the Render button, which says on hover that it is off. Plan
     // and 3D in the tab row go back to the drawing (X04), so the bar has no Done of its own. A site photo, when the project has
     // one, is named in the bar; with none, nothing is asked for here.
-    const own = list.filter((s) => this.refState(s.plantId).kind === 'own').length;
     const sp = shot ? `<span class="rphoto" data-ovw-sitephoto="${esc(shot.id)}">${surl ? `<img src="${esc(surl)}" alt="">` : ''}Site photo: <b>${esc(shot.name)}</b></span>${shots.length > 1 ? `<span class="rpick" role="group" aria-label="Site photo to use">${shots.map((a) => `<button type="button" data-ov="sitePhoto" data-id="${esc(a.id)}" class="${a === shot ? 'on' : ''}" aria-pressed="${a === shot}">${esc(a.name)}</button>`).join('')}</span>` : ''}` : '';
     el.innerHTML = `<div class="rwrap"><section data-ovw-realstep="references">${this.refsHtml(list, done)}</section></div>
-<footer class="rfoot" data-ovw-realstep="render"><div class="rfin"><p data-ovw-realstate="unavailable" data-ovw-realstep-scene><b>Render</b> from the confirmed photos and the 3D view in ${MONTHS[this.month]}. <span class="rnote">Not connected in this build${own ? '; your photos stay in this browser' : ''}.</span></p>${sp ? `<span class="rsite">${sp}</span>` : ''}<button type="button" class="primary" disabled data-ovw-generate title="Not available in this build">Render</button></div></footer>`;
+<footer class="rfoot" data-ovw-realstep="render"><div class="rfin">${sp ? `<span class="rsite">${sp}</span>` : ''}<button type="button" class="primary" disabled data-ovw-generate data-ovw-realstate="unavailable" title="Render is not available in this build">Render</button></div></footer>`;
     el.scrollTop = top;
   }
   renderRight() {
@@ -675,7 +678,7 @@ ${this.assetRows(list)}
   }
   // EXPORT (final implementation, reference 03_Design_Review: four equal cards, six formats). 2D Drawings writes the plan as it is
   // drawn now (Community or Individual), Planting Data the schedule, Design Report opens the existing printable page. DXF, OBJ
-  // and IFC are named as the intended handoff and are off: nothing is written for them. Local XY, the model, the mix
+  // and IFC are named as the intended handoff and are off: nothing is written for them. Planting geometry, the model, the mix
   // specification, the bloom calendar, the view as PNG and the Design Tour stay in the Project menu of this stage.
   // The pictures of 2D and 3D are artwork of the kind of file; the schedule card is read from this design.
   renderModal() {

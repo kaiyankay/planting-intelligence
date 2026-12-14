@@ -59,29 +59,35 @@ function projectMenu(ui, current = null) {
   const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
   const wrap = mk('div', 'pmenu'), btn = mk('button', 'pmbtn', 'Project ▾'), pop = mk('div', 'pmpop'); btn.type = 'button'; btn.dataset.projectMenu = ''; btn.setAttribute('aria-haspopup', 'menu'); btn.setAttribute('aria-expanded', 'false'); pop.setAttribute('role', 'menu'); pop.hidden = true;
   const close = () => { pop.hidden = true; btn.setAttribute('aria-expanded', 'false'); document.removeEventListener('pointerdown', away, true); }, away = (e) => { if (!wrap.contains(e.target)) close(); };
-  const item = (label, hint, run, key) => { const b = mk('button', 'pmitem'); b.type = 'button'; b.setAttribute('role', 'menuitem'); b.dataset.projectAct = key; b.append(mk('b', null, label), mk('small', null, hint)); b.addEventListener('click', () => { close(); run(); }); return b; };
-  const imp = mk('label', 'pmitem file'); imp.dataset.projectAct = 'import'; imp.append(mk('b', null, 'Import design file…'), mk('small', null, 'A design exported from this tool (JSON)')); const inp = mk('input'); inp.type = 'file'; inp.accept = '.json,application/json'; inp.dataset.importContext = ''; inp.addEventListener('change', async () => { const f = inp.files[0]; inp.value = ''; close(); if (f) ui.importContextText(await f.text()); }); imp.append(inp);
-  pop.append(item('Export design file', 'Conditions, rules, beds and zones as one JSON file', () => ui.exportContext(), 'export'), imp,
-    item('Spatial Planning output', 'The data handed to the next stage, with evidence and versions', () => ui.exportContract(), 'contract'),
-    item('Reset design', 'Removes beds, your condition records and fields. Can be undone until you reload.', () => { ui.ws.resetAll(); ui.selBed = null; ui.mode = 'idle'; ui.hint('Design reset to the existing site.', 'info', { label: 'Undo', run: () => ui.undo() }); ui.refresh(); }, 'reset'),
-    item('New project…', 'Back to Start. A saved project is only replaced after you confirm.', () => ui.setStage('intro'), 'new'),
+  // one line per action: the name, and on the right what it writes; what it does in full is said on hover (title)
+  const tagOf = (fmt) => fmt ? mk('span', 'pmfmt', fmt) : null;
+  const item = (label, hint, run, key, fmt = null) => { const b = mk('button', 'pmitem'); b.type = 'button'; b.setAttribute('role', 'menuitem'); b.dataset.projectAct = key; b.title = hint; b.append(...[mk('b', null, label), tagOf(fmt)].filter(Boolean)); b.addEventListener('click', () => { close(); run(); }); return b; };
+  const imp = mk('label', 'pmitem file'); imp.dataset.projectAct = 'import'; imp.title = 'A design exported from this tool (JSON)'; imp.append(mk('b', null, 'Import design file…'), tagOf('.json')); const inp = mk('input'); inp.type = 'file'; inp.accept = '.json,application/json'; inp.dataset.importContext = ''; inp.addEventListener('change', async () => { const f = inp.files[0]; inp.value = ''; close(); if (f) ui.importContextText(await f.text()); }); imp.append(inp);
+  const head = (t) => mk('p', 'pmhead', t), sep = () => { const e = mk('hr', 'pmsep'); e.setAttribute('aria-hidden', 'true'); return e; };
+  pop.append(head('Design file'),
+    item('Export design file', 'Conditions, rules, beds and zones as one JSON file', () => ui.exportContext(), 'export', '.json'), imp,
+    item('Spatial Planning output', 'The data handed to the next stage, with evidence and versions', () => ui.exportContract(), 'contract', '.json'),
+    // FINAL IMPLEMENTATION (05 Export): the files that are not among the six formats of Export stay here, at Design Review only
+    ...designData(ui, current, head, item),
+    // what starts again: kept apart, last
+    sep(),
     // RELEASE 1.0 · the UBC Main Mall Example: back to the finished design as it was published; your own project is another space
     ...(seedOf(ui.Q) ? [item('Reset Example', 'Discards your changes to this example in this browser and opens the original design again', () => { if (window.confirm('Reset the UBC Main Mall Example?\n\nYour changes to the example in this browser are discarded and the original design opens again. Your own project is not touched.')) resetSpace(ui.Q); }, 'reset-example')] : []),
-    // FINAL IMPLEMENTATION (05 Export): the files that are not among the six formats of Export stay here, at Design Review only
-    ...designData(ui, current, mk, item),
+    item('Reset design', 'Removes beds, your condition records and fields. Can be undone until you reload.', () => { ui.ws.resetAll(); ui.selBed = null; ui.mode = 'idle'; ui.hint('Design reset to the existing site.', 'info', { label: 'Undo', run: () => ui.undo() }); ui.refresh(); }, 'reset'),
+    item('New project…', 'Back to Start. A saved project is only replaced after you confirm.', () => ui.setStage('intro'), 'new'),
     mk('p', 'pmnote', ui.ws && ui.ws.storage ? 'Saved in this browser as you work; not uploaded.' : 'This window does not store the design: export it to keep it.'));
   btn.addEventListener('click', () => { const open = pop.hidden; if (open) { pop.hidden = false; btn.setAttribute('aria-expanded', 'true'); document.addEventListener('pointerdown', away, true); } else close(); });
   wrap.append(btn, pop); return wrap;
 }
 
 // the further outputs of Design Review: written by the same code as before, offered where the project's files are
-function designData(ui, current, mk, item) {
+function designData(ui, current, head, item) {
   const ov = current === 'overview' && ui.overview && ui.overview.D && ui.overview.D.plants.length ? ui.overview : null; if (!ov) return [];
-  return [mk('p', 'pmhead', 'Design data'),
-    item('Local XY · JSON', 'Beds and every plant with position, spread and height in local site metres', () => ov.exportAs('geometry'), 'ovw-geometry'),
-    item('Plant model · JSON', 'Every plant with its id, mix and coordinates', () => ov.exportAs('model'), 'ovw-model'),
-    item('Mix specification · JSON', 'The saved mixes this design is made from', () => ov.exportAs('mixes'), 'ovw-mixes'),
-    item('Bloom calendar · CSV', 'The months on record for flowering, by species', () => ov.exportAs('bloom'), 'ovw-bloom'),
-    item('Current view · PNG', 'The drawing as it is on screen now', () => ov.exportAs('png'), 'ovw-png'),
-    item('Design Tour', 'Plays the presentation tour of the site; its bar can record it', () => ov.run('tourGo'), 'ovw-tour')];
+  return [head('Design data'),
+    item('Planting geometry', 'Beds and every plant with position, spread and height, in site metres (local x, y)', () => ov.exportAs('geometry'), 'ovw-geometry', '.json'),
+    item('Plant model', 'Every plant with its id, mix and coordinates', () => ov.exportAs('model'), 'ovw-model', '.json'),
+    item('Mix specification', 'The saved mixes this design is made from', () => ov.exportAs('mixes'), 'ovw-mixes', '.json'),
+    item('Bloom calendar', 'The months on record for flowering, by species', () => ov.exportAs('bloom'), 'ovw-bloom', '.csv'),
+    item('Current view', 'The drawing as it is on screen now', () => ov.exportAs('png'), 'ovw-png', '.png'),
+    item('Design Tour', 'Plays the presentation tour of the site; its bar can record it', () => ov.run('tourGo'), 'ovw-tour', '▶')];
 }
