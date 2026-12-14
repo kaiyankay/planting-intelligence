@@ -2,20 +2,5 @@
   "version": 1,
   "style": {},
   "pages": {},
-  "text": {
-    "cover": {
-      "0.0.3": {
-        "tag": "P",
-        "html": "<b contenteditable=\"plaintext-only\" data-adj-ed=\"\">Before the demo shows how it works,</b> this talk says why it is built, and what it builds on. 多余文字不要"
-      },
-      "0.2.2": {
-        "tag": "P",
-        "html": "An AI-assisted tool for planting design 多余文字不要"
-      },
-      "0.2.0": {
-        "tag": "P",
-        "html": "Introducing the Tool 和tool的design界面language差异太大了"
-      }
-    }
-  }
+  "text": {}
 }

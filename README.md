@@ -13,7 +13,7 @@ designers to revisit site conditions, plant characteristics, planting relationsh
 Intelligence explores how knowledge and design tools can work together to reduce repetitive work and support design
 exploration.
 
-The tool combines a structured plant database, computational design methods and large language models, allowing
+The tool combines a structured plant database, computational design methods and large language models (LLMs), allowing
 designers to access and expand planting knowledge, explore design strategies through natural language, and develop
 planting layouts from community to individual plant scale. Demonstrated through a design project at UBC Main Mall in
 Vancouver, the workflow extends from site analysis to seasonal visualization and export, so that designers can bring the
@@ -47,9 +47,9 @@ Example are the same application: the Example starts with the finished Main Mall
 - **Rules and an engine.** Candidates come from planting systems and site conditions. The placement engine gives every
   plant coordinates, and the plant schedule is counted from them.
 - **The designer decides.** Changes are tried before they are applied, and can be undone.
-- **AI, optional and local.** The published site has no model and no key: where a request would go it says
-  "AI offline", and every manual and rule-based function works. Model proposals already recorded in the Example are shown
-  as recorded and labelled. Live AI (Claude, in 03) needs the local backend on your own computer:
+- **The LLM, optional and local.** The published site has no language model and no key: where a request would go it
+  says "AI offline", and every manual and rule-based function works. LLM proposals already recorded in the Example are
+  shown as recorded and labelled. The live LLM (Claude, in 03) needs the local backend on your own computer:
   [docs/final-ai/README.md](docs/final-ai/README.md).
 - **Method.** The computational approach follows the course material *Generative Planting at Scale* (Thomas Rainer,
   Chris Landau, Xun Liu); what was taken from it and how is in [docs/main-mall/SLIDES_TO_MODEL.md](docs/main-mall/SLIDES_TO_MODEL.md).
@@ -81,7 +81,7 @@ layers it does not have.
 Two kinds of records in it come from outside the public knowledge layers:
 
 - *Eutrochium purpureum* and *Verbena bonariensis* come from a supplement loaded only for the Example: 15 facts from the
-  NC State Extension and RHS plant pages, read by an AI agent with a locator for each, then checked against those pages
+  NC State Extension and RHS plant pages, read by an LLM agent with a locator for each, then checked against those pages
   by the designer on 2026-12-13.
 - The height and spread of *Salvia nemorosa* 'Caradonna' are the designer's own records of the RHS size band
   (0.1–0.5 m): a band, not a measurement. The mixes use it as an operational size.
@@ -124,7 +124,7 @@ runs `.github/workflows/deploy-pages.yml` (`npm ci && npm run build`); `release.
 Browser storage: the Tool keeps its project under `pi::…`, the Example only the visitor's changes under
 `gp.space.mainmall::…` (Project ▾ → Reset Example discards them). All sites on kaiyankay.github.io share one storage.
 
-Live AI: copy `.env.example` to `.env` (git-ignored), add a key, and double-click `tools/ai_backend/start-live-ai.command` (macOS) or run it in a terminal.
+Live LLM: copy `.env.example` to `.env` (git-ignored), add a key, and double-click `tools/ai_backend/start-live-ai.command` (macOS) or run it in a terminal.
 It is gated, budgeted and off by default; read [docs/final-ai/README.md](docs/final-ai/README.md) first.
 
 | Path | What |
@@ -132,7 +132,7 @@ It is gated, budgeted and off by default; read [docs/final-ai/README.md](docs/fi
 | `index.html`, `src/`, `assets/`, `vendor/` | the application |
 | `data/` | site model (`main-mall/`), plant knowledge (`knowledge/`), the Example (`examples/ubc-main-mall/`) |
 | `about/` | the Introduction, served at `/about/` (the earlier address `/presentation/` forwards to it) |
-| `tools/` | knowledge-base builders (`kb/`), the site model pipeline (`main_mall/`), the local AI backend (`ai_backend/`), the Pages build (`release/`), test drivers |
+| `tools/` | knowledge-base builders (`kb/`), the site model pipeline (`main_mall/`), the local LLM backend (`ai_backend/`), the Pages build (`release/`), test drivers |
 | `tests/` | browser tests; `tests/cases/` holds the Main Mall case the placement tests share |
 | `docs/` | the documents listed below |
 | `archive/` | earlier work, not part of the Tool: the V4.3 website (`site-v4.3/`, served at `/archive/v4.3/`, with the October 2026 mid-review prototype at `/a2/`) and the Generative Planting prototype (`generative-planting/`, Detroit and the Knowledge workspace; not published) |
@@ -146,7 +146,7 @@ It is gated, budgeted and off by default; read [docs/final-ai/README.md](docs/fi
 | [Mix format](docs/phase-03-1/MIX_CONTRACT.md), [mix engine](docs/phase-03-1/ENGINE_METHOD.md) | what a planting mix holds; how the engine builds one |
 | [Placement notes](docs/phase-04/LANDKIT_NOTES.md) | what the placement engine learned from Land Kit's components |
 | [Knowledge sources](docs/knowledge-base/SOURCES.md), [rebuilding the layers](docs/knowledge-base/KNOWLEDGE_HANDOFF.md) | every knowledge source and its terms; how the layers are rebuilt |
-| [Live AI](docs/final-ai/README.md), [AI setup and gates](docs/phase-02-2/API_SETUP.md) | how to run the optional AI assistant, its architecture and safeguards, the test with the real model |
+| [Live LLM](docs/final-ai/README.md), [LLM setup and gates](docs/phase-02-2/API_SETUP.md) | how to run the optional LLM assistant, its architecture and safeguards, the test with the real model |
 
 ## History
 
