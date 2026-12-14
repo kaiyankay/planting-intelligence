@@ -119,7 +119,7 @@ It is gated, budgeted and off by default; read [docs/final-ai/README.md](docs/fi
 | `tools/` | knowledge-base builders (`kb/`), the site model pipeline (`main_mall/`), the local AI backend (`ai_backend/`), the Pages build (`release/`), test drivers |
 | `tests/` | browser tests |
 | `docs/` | the documents listed below |
-| `lab/`, `labs/`, `trials/` | development sheets (plant forms, mix and placement labs, Plant Representation Lab); not published |
+| `lab/place/` | the placement engine's review case, used by the browser tests; not published |
 | `legacy/` | the earlier Generative Planting prototype (Detroit, Knowledge workspace), linked from the Tool's footer |
 | `archive/site-v4.3/` | the V4.3 website, served at `/archive/v4.3/`; the October 2026 mid-review prototype at `/a2/` |
 
