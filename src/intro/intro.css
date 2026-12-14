@@ -96,6 +96,7 @@
 #intro .msg.confirm { margin: 16px 0 0; }
 #intro .links { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; padding: 0 10px; }
 #intro .links .link.go { font-size: 13px; text-decoration: none; color: var(--st-quiet, #677062); }
+#intro .links .right { display: flex; align-items: center; gap: 24px; }
 #intro .links .link.go:hover { color: var(--st-green, #354a32); text-decoration: underline; }
 @media (max-width: 650px) { #intro .ways { grid-template-columns: 1fr; } }
 /* GATE B · F09: the state of the assistant beside the send arrow it concerns */
