@@ -524,7 +524,10 @@ class OverviewUI {
     // Realistic draws nothing from the 3D scene: its page says what a render would be made from and that none can be made yet
     if (this.real) { if (geo.group.visible) { geo.group.visible = false; geo.clear(); this._geoKey = null; } this.layer.show(false); this.clearLines(); sc.requestRender(); return; }
     const dimOf = (q) => Math.max(selId && q.plantId !== selId ? 0.62 : 0, fid && this.D.bedOf.get(q.id) !== fid ? 0.8 : 0);
-    if (land) {
+    // PLAN · INDIVIDUAL: a plan, as the plan of Customize: every plant at its position and spread as the plan symbol of its growth
+    // form (seen from above, line drawn), never the standing forms of the 3D seen from overhead; Footprints adds the spread circles
+    const sym = this.view === 'plan';
+    if (land && !sym) {
       // ADAPTER: the committed placement -> what the renderer draws. Site metres (x east, y north, z up) become the scene's
       // (x, up, -y) about the scene's own origin; id, species, position, height and spread go through as they are.
       const gk = [lk, month, selId || '', fid || '', this.style].join('|');
@@ -537,7 +540,7 @@ class OverviewUI {
       geo.group.visible = true; this.layer.show(this._flat > 0); sc.requestRender();
     } else {
       if (geo.group.visible) { geo.group.visible = false; geo.clear(); this._geoKey = null; }
-      this.layer.set(this.drawn, (q) => { const info = this.infoOf(q), k = lookOf(info, month); return { color: k.color, form: info.form, state: k.state, leafColor: info.color, flowerTone: info.flowerTone || null, kindKey: q.plantId, opacity: k.opacity * (selId && q.plantId !== selId ? 0.26 : 1) * (fid && this.D.bedOf.get(q.id) !== fid ? 0.2 : 1) }; }, { key: [lk, month, selId || '', fid || ''].join('|'), volumes: ui.S.view === 'axo', mode: 'working', footprints: true });
+      this.layer.set(this.drawn, (q) => { const info = this.infoOf(q), k = lookOf(info, month); return { color: k.color, form: info.form, state: k.state, leafColor: info.color, flowerTone: info.flowerTone || null, kindKey: q.plantId, opacity: k.opacity * (selId && q.plantId !== selId ? 0.26 : 1) * (fid && this.D.bedOf.get(q.id) !== fid ? 0.2 : 1) }; }, { key: [lk, month, selId || '', fid || ''].join('|'), volumes: ui.S.view === 'axo', mode: 'working', footprints: sym ? this.footprints : true, rings: sym ? this.footprints : true });
       this.layer.show(true);
     }
     // what is looked at: the focused bed (thin), the picked plant (a ring at its real radius)
@@ -650,8 +653,9 @@ class OverviewUI {
     el.classList.toggle('rendered', show);
     if (show) {
       const R = file, key = 'render|' + R.src; if (this._realKey === key && el.firstChild) return; this._realKey = key;
-      el.innerHTML = `<section class="rrender" data-ovw-realstep="result"><figure><img src="${esc(R.src)}" srcset="${esc(R.srcset)}" sizes="min(84vw, 1300px)" width="${R.w}" height="${R.h}" alt="${esc(R.alt)}" decoding="async" data-ovw-render><figcaption>Site photo: <a href="${esc(R.photo)}" target="_blank" rel="noopener noreferrer">Xicotencatl</a> · Wikimedia Commons · <a href="${esc(R.licence)}" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></figcaption></figure></section>
-<footer class="rfoot" data-ovw-realstep="render"><div class="rfin"><button type="button" class="rback" data-ov="realBack" data-ovw-realback>${ARROW_L}Plant references</button></div></footer>`;
+      // the picture fills the page from edge to edge, framed on the planting (its lower half); the credit its licence asks for sits in the bar
+      el.innerHTML = `<section class="rrender" data-ovw-realstep="result"><img src="${esc(R.src)}" srcset="${esc(R.srcset)}" sizes="100vw" width="${R.w}" height="${R.h}" alt="${esc(R.alt)}" decoding="async" data-ovw-render></section>
+<footer class="rfoot" data-ovw-realstep="render"><div class="rfin"><button type="button" class="rback" data-ov="realBack" data-ovw-realback>${ARROW_L}Plant references</button><small class="rcred" data-ovw-rendercredit>Site photo: <a href="${esc(R.photo)}" target="_blank" rel="noopener noreferrer">Xicotencatl</a> · Wikimedia Commons · <a href="${esc(R.licence)}" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></small></div></footer>`;
       return;
     }
     this._realKey = null;

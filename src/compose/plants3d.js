@@ -67,11 +67,11 @@ export class PlantLayer {
   // plants: [{ id, x, y, radiusM, heightM, fit }], styleOf(q) -> { color, form, opacity?, flag? }. key: anything that changes when the list does
   // mode: 'working' (Plan, Composition Axo) | 'landscape' (Overview Axo and Realistic). footprints: draw the helper circles of
   // every standing plant; selectedId: the plant (species) whose helper circles are drawn although footprints is off
-  set(plants, styleOf, { key = null, volumes = false, mode = 'working', footprints = false, selectedId = null } = {}) {
-    const k = [key, volumes, mode, footprints, selectedId || ''].join('|'); if (key !== null && k === this.key) return; this.key = k; this.clear(); this.mode = mode; this.circles = 0; this.plants = plants;
+  set(plants, styleOf, { key = null, volumes = false, mode = 'working', footprints = false, selectedId = null, rings = true } = {}) {
+    const k = [key, volumes, mode, footprints, selectedId || '', rings].join('|'); if (key !== null && k === this.key) return; this.key = k; this.clear(); this.mode = mode; this.circles = 0; this.plants = plants;
     if (mode === 'landscape' && volumes) return this._landscape(plants, styleOf);
     const sc = this.sc, by = new Map(), M = new THREE.Matrix4(), Q = new THREE.Quaternion(), Q2 = new THREE.Quaternion(), N = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0), S = new THREE.Vector3(), T = new THREE.Vector3();
-    for (const q of plants) { const st = styleOf(q), known = !st.flag, tall = volumes && typeof q.heightM === 'number' && q.heightM > 0, v = tall ? 0 : Math.floor(hash(q.id + 'v') * 2), op = st.opacity ?? 1, ring = !volumes || footprints || !known || (selectedId && q.plantId === selectedId) ? 1 : 0, kk = [st.color, st.form, known, tall ? 'f' : 't' + v, op, ring].join('|'); let e = by.get(kk); if (!e) by.set(kk, e = { st, known, tall, v, op, ring, list: [] }); e.list.push(q); }
+    for (const q of plants) { const st = styleOf(q), known = !st.flag, tall = volumes && typeof q.heightM === 'number' && q.heightM > 0, v = tall ? 0 : Math.floor(hash(q.id + 'v') * 2), op = st.opacity ?? 1, ring = (!volumes && rings) || footprints || !known || (selectedId && q.plantId === selectedId) ? 1 : 0, kk = [st.color, st.form, known, tall ? 'f' : 't' + v, op, ring].join('|'); let e = by.get(kk); if (!e) by.set(kk, e = { st, known, tall, v, op, ring, list: [] }); e.list.push(q); }
     for (const e of by.values()) {
       if (e.tall && !e.ring) { this._stand(e); this.count += e.list.length; continue; }      // a standing form without its helper circle
       if (e.ring && volumes) this.circles += e.list.length;
