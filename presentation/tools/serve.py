@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Narrative R1 · local preview server. Serves the narrative folder alone (it is self-contained), no cache, range requests
-for the film. No API, no proxy, no write path.
+for the film. No API, no proxy. One write path: POST /__adjust writes the Adjust panel's settings to data/adjust.json
+(valid JSON only, at most 2 MB; the server listens on 127.0.0.1 only).
 
   python3 -I narrative/tools/serve.py --port 8890      then open http://localhost:8890/
 """
-import http.server, os, sys, re
+import http.server, os, sys, re, json
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 PORT = int(sys.argv[sys.argv.index('--port') + 1]) if '--port' in sys.argv else 8890
@@ -14,7 +15,18 @@ class H(http.server.SimpleHTTPRequestHandler):
     def __init__(self, *a, **k): super().__init__(*a, directory=ROOT, **k)
     def end_headers(self):
         self.send_header('Cache-Control', 'no-store'); self.send_header('Accept-Ranges', 'bytes'); super().end_headers()
-    def do_POST(self): self.send_error(405)
+    def do_POST(self):
+        if self.path.split('?')[0] != '/__adjust': return self.send_error(405)
+        n = int(self.headers.get('Content-Length') or 0)
+        if n <= 0 or n > 2_000_000: return self.send_error(413)
+        body = self.rfile.read(n)
+        try: data = json.loads(body.decode('utf-8'))
+        except Exception: return self.send_error(400, 'not JSON')
+        if not isinstance(data, dict): return self.send_error(400, 'not an object')
+        out = os.path.join(ROOT, 'data', 'adjust.json'); tmp = out + '.tmp'
+        with open(tmp, 'w', encoding='utf-8') as f: json.dump(data, f, ensure_ascii=False, indent=2); f.write('\n')
+        os.replace(tmp, out)
+        self.send_response(204); self.end_headers()
     def send_head(self):
         rng = self.headers.get('Range'); path = self.translate_path(self.path)
         if not rng or not os.path.isfile(path): return super().send_head()

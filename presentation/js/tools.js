@@ -14,6 +14,7 @@
 // Every statement is taken from the vendor's own public pages (links in the Sources panel). The Design scope row is my
 // reading of those pages.
 import { glyph, hash, r1, TONE } from './draw.js';
+import { head, chapterOf } from './chapter.js';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const LOCAL = 'img/local/tools/';
@@ -35,7 +36,7 @@ const A = 1.95, CELL = { main: [0, 0, 60, 100], d1: [63, 0, 37, 47.5], d2: [63, 
 //   take                the method taken as reference, as a name only: the capability above it is its evidence, so the
 //                       two rows do not say the same thing twice
 const TOOLS = [
-  { id: 'vw', name: 'Vectorworks Landmark', real: 'Vectorworks 2026 help', src: 'Redrawn from the Vectorworks 2026 help',
+  { id: 'vw', name: 'Vectorworks Landmark', real: 'vectorworks.net · BIM for Landscape', src: 'Redrawn from the Vectorworks 2026 help',
     type: 'Desktop CAD and BIM software for landscape architecture.',
     need: 'A workstation, a paid licence and CAD training.',
     flow: [['Plant styles', 'from the office or a plant catalog'], ['Site model', 'the terrain'], ['Landscape areas', 'areas that hold a plant mix'], ['Plant tool', 'places the plants'], ['Tags and schedules', 'read from the drawing']],
@@ -43,6 +44,7 @@ const TOOLS = [
     can: [['A plant object: 2D symbol, 3D form, botanical data', 0], ['A landscape area: a mix by rate and percentage', 1], ['Placement: single plants, arrays, edges, hedgerows'], ['Tags, schedules and water budget reports']],
     take: ['Plant as a data object', 'Mix as percentage and density'],
     // as the help shows it: plant symbols in plan and in 3D; a landscape area tagged with its mix, and the same area in 3D
+    one: ['vw_area.png', '50% 50%'],
     crops: [['vw_area.png', [140, 0, 470, 282], 'main', 0], ['vw_area2.png', [0, 0, 345, 198], 'd1', 1, '', [296, 58, 345, 198]], ['vw_area2.png', [300, 58, 599, 198], 'd2', 1]] },
   { id: 'lk', name: 'Land Kit', real: 'landkit.design', src: 'Redrawn from landkit.design',
     type: 'Parametric landscape toolkit: a Grasshopper plug-in for Rhino.',
@@ -53,8 +55,9 @@ const TOOLS = [
     take: ['Preset workflows', 'Environmental constraints', 'Plant parameters', 'Placement methods'],
     // as Rhino shows it, on its own dark viewport: the baked plan with its species count; the Planting Workflow panel and
     // its plant filter (the panel's key field, between them, is never shown)
+    one: ['lk_pattern.png', '50% 52%'],
     crops: [['lk_workflow.png', [150, 60, 1820, 1487], 'main', 3], ['lk_workflow.png', [1944, 30, 2484, 195], 'd1', 0], ['lk_workflow.png', [1944, 945, 2484, 1300], 'd2', 2]] },
-  { id: 'pp', name: 'Pollinator Pathmaker', real: 'pollinator.art, an artwork by Alexandra Daisy Ginsberg', src: 'Redrawn from pollinator.art, an artwork by Alexandra Daisy Ginsberg',
+  { id: 'pp', name: 'Pollinator Pathmaker', real: 'Pollinator Pathmaker, Alexandra Daisy Ginsberg · image via fotoexpositie.nl', src: 'Redrawn from pollinator.art, an artwork by Alexandra Daisy Ginsberg',
     type: 'An artwork by Alexandra Daisy Ginsberg: an online tool that designs a garden for pollinators.',
     need: 'A web browser. Free up to 15 × 15 m.',
     flow: [['Your garden', 'location and plot size'], ['Soil', 'the plot’s soil'], ['Light', 'the plot’s light'], ['Empathy', 'three sliders'], ['Planting instructions', 'a 3D view and a planting plan']],
@@ -62,6 +65,7 @@ const TOOLS = [
     can: [['Plants for the most pollinator species possible', 0], ['Flower shapes matched to pollinator mouthparts', 0], ['Flowering staggered through the seasons', 1], ['Seedheads kept through winter', 1], ['Sliders: plant species, pattern, flight paths'], ['Regional plant palettes']],
     take: ['Explicit ecological objective', 'Diversity through the year'],
     // as the artwork shows it: the painted garden it grows, its planting plan, its plant paintings
+    one: ['pp_painting.webp', '50% 40%'],
     crops: [['pp_garden.png', [140, 0, 889, 640], 'main', 1], ['pp_plan.webp', [0, 0, 1024, 640], 'd1', 0], ['pp_plants.webp', [0, 15, 1024, 625], 'd2']] },
 ];
 
@@ -69,6 +73,7 @@ const TOOLS = [
 // a bottom-right corner left out of the picture, in the file's pixels; the white of the crop shows through
 const clip = ([a, b], nw, nh) => { const X = r1(a / nw * 100), Y = r1(b / nh * 100); return `;clip-path:polygon(0 0,100% 0,100% ${Y}%,${X}% ${Y}%,${X}% 100%,0 100%)`; };
 function collage(t) {
+  if (t.one) return `<div class="tb-real tb-one"><img src="${LOCAL}${t.one[0]}" alt="" draggable="false" style="object-position:${t.one[1]}"></div>`;
   return `<div class="tb-real">${t.crops.map(([f, [x0, y0, x1, y1], cell, m, tone, cut]) => {
     const [L, T, CW, CH] = CELL[cell], [nw, nh] = SIZE[f], w = x1 - x0, h = y1 - y0, a = w / h, Wd = a >= CW / CH * A ? CW : CH * a / A, top = T + (CH - Wd * A / a) / 2;
     return `<span class="tb-crop${tone ? ' ' + tone : ''}"${m != null ? ` data-m="${m}"` : ''} style="left:${L}%;top:${r1(top)}%;width:${r1(Wd)}%;aspect-ratio:${w}/${h}"><img src="${LOCAL}${f}" alt="" draggable="false" style="width:${r1(nw / w * 100)}%;left:${r1(-x0 / w * 100)}%;top:${r1(-y0 / h * 100)}%${cut ? clip(cut, nw, nh) : ''}"></span>`;
@@ -122,31 +127,58 @@ function figPP() {   // the pixel planting plan, the three sliders, and the same
 }
 const FIG = { vw: figVW, lk: figLK, pp: figPP };
 
+// pic: one picture per tool, each cropped beforehand to 3 : 2 (img/local/README.md says from where), shown whole
+// what the page says of each tool (Kay's reading, 2026-12-12): its kind in a few words, its own steps, how it thinks,
+// and what Planting Intelligence takes from it, grouped as Plant Representation, Design Methods and Design Intention
+const CASE = {
+  vw: { cat: 'Landscape CAD & BIM', pic: ['vw_bim.jpg', 'cover'],
+    logic: ['Each plant is an object: a 2D symbol, a 3D form and its botanical data', 'A landscape area holds a mix, set by rate and percentage, and is counted in schedules'] },
+  lk: { cat: 'Parametric Design · Grasshopper', pic: ['lk_island.jpg', 'cover'],
+    logic: ['Environment layers map sun, moisture and soil across the site', 'Niche rules keep each plant in its conditions; plants are packed by weight and spacing'] },
+  pp: { cat: 'Algorithmic Ecological Design', pic: ['pp_bozar.jpg', 'cover'],
+    logic: ['The planting is chosen for as many pollinator species as possible', 'Flower shapes, flowering times and seedheads cover the whole year'] },
+};
+// each group is what one tool lends (its take above): Kay, 2026-12-12, the page must say whose it is
+const TAKE = [['Plant Representation', ['Plant objects', 'Mix proportions', 'Quantification'], 'vw'],
+  ['Design Methods', ['Environmental constraints', 'Plant parameters', 'Placement algorithms', 'Preset workflows'], 'lk'],
+  ['Design Intention', ['Objective-driven selection', 'Ecological relationships', 'Seasonal diversity'], 'pp']];
+
+// THE PAGE AS A REEL. Five panels side by side, and the reel moves sideways as the page is scrolled down (onScroll):
+//   the opening (the chapter and its first sentence, the three tools as a contents) · one panel for each tool (its most
+//   telling picture, what it is, its own steps, how it thinks) · Methods to Transfer (the second sentence)
+// Each step of the page brings its panel in during the first part of the step's scroll and then holds it to be read.
 export function mountTools(root) {
-  const row = (label, f, cls = '') => `<div class="tb-row ${cls}" role="row"><div class="tb-l" role="rowheader">${label}</div>${TOOLS.map((t) => `<div class="tb-c" role="cell" data-tool="${t.id}">${f(t)}</div>`).join('')}</div>`;
-  const can = (a) => `<ul class="tb-can">${a.map(([c, m]) => `<li${m != null ? ` data-m="${m}"` : ''}>${esc(c)}</li>`).join('')}</ul>`;
-  const take = (a) => `<ul class="tb-take">${a.map((c, i) => `<li data-m="${i}" style="--i:${i}"><mark>${esc(c)}</mark></li>`).join('')}</ul>`;
-  root.innerHTML = `<div class="head"><h1>Method Transfer</h1></div>
-    <div class="fig tb" role="table" aria-label="Vectorworks Landmark, Land Kit and Pollinator Pathmaker compared on nature, environment and prerequisites, workflow, design scope, core capabilities and the methods taken as reference">
-      ${row('', (t) => `<button type="button" class="tb-name" data-tool="${t.id}" aria-pressed="false">${t.name}</button><p class="tb-what">${esc(t.type)}</p>`, 'tb-head')}
-      ${row('', (t) => `<figure class="tb-fig">${collage(t)}<div class="tb-drawn">${FIG[t.id]()}</div><figcaption><span class="tb-real-cap">${t.real}</span><span class="tb-drawn-cap">${t.src}</span></figcaption></figure>`, 'tb-figs')}
-      ${row('Nature', (t) => esc(t.type), 'tb-fact tb-nat')}
-      ${row('Environment and prerequisites', (t) => esc(t.need), 'tb-fact tb-env')}
-      ${row('Workflow', (t) => `<ol class="tb-steps">${t.flow.map(([s, g]) => `<li><b>${s}</b> ${esc(g)}</li>`).join('')}</ol>`)}
-      ${row('Design scope', (t) => esc(t.scope), 'tb-fact')}
-      ${row('Core capabilities', (t) => can(t.can), 'tb-core')}
-      ${row('Methods to transfer', (t) => take(t.take), 'tb-last')}
-    </div>`;
-  // the public version: no local material, or asked for by ?figures=drawn
+  const C = chapterOf('tools'), K = TOOLS.length + 2;
+  const pic = (t) => { const c = CASE[t.id]; return `<figure class="tc-fig tb-fig"><div class="tc-real" style="--fit:${c.pic[1]};--at:${c.pic[2] || '50% 50%'}"><img src="${LOCAL}${c.pic[0]}" alt="" draggable="false"></div><div class="tb-drawn">${FIG[t.id]()}</div>
+      <figcaption><span class="tb-real-cap">${t.real}</span><span class="tb-drawn-cap">${t.src}</span></figcaption></figure>`; };
+  root.innerHTML = `<div class="tc-reel">
+    <section class="tc-p tc-open" style="--k:0">
+      <div class="tc-open-a">${head('tools', 'big')}<p class="tc-lede">${C.p[0][0]}</p></div>
+      <ol class="tc-index">${TOOLS.map((t, i) => `<li><button type="button" data-to="${i + 1}"><span class="tc-thumb">${pic(t)}</span><span class="tc-ix-n">${t.name}</span><span class="tc-ix-c">${CASE[t.id].cat}</span></button></li>`).join('')}</ol>
+    </section>
+    ${TOOLS.map((t, i) => { const c = CASE[t.id]; return `<section class="tc-p tc-tool" data-tool="${t.id}" style="--k:${i + 1}">
+      <div class="tc-media">${pic(t)}</div>
+      <div class="tc-about">
+        <h2 class="tc-name">${t.name}</h2><p class="tc-cat">${c.cat}</p>
+        <h3>Design workflow</h3><ol class="tc-flow">${t.flow.map(([n, w]) => `<li><b>${n}</b><span>${w}</span></li>`).join('')}</ol>
+        <h3>Design logic</h3><ul class="tc-logic">${c.logic.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+      </div></section>`; }).join('')}
+    <section class="tc-p tc-take" style="--k:${K - 1}">
+      <div class="tc-take-a"><h2>Methods to Transfer</h2><p class="tc-lede">${C.p[1][0]}</p></div>
+      <div class="tc-groups">${TAKE.map(([g, items, from]) => `<div class="tc-group"><figure class="tc-from"><span class="tc-from-pic"><img src="${LOCAL}${CASE[from].pic[0]}" alt="" draggable="false"></span><figcaption>${TOOLS.find((t) => t.id === from).name}</figcaption></figure><h4>${g}</h4><ul>${items.map((x) => `<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>
+    </section></div>`;
+  // the vendors' own pictures where this machine has them (classroom); the redrawn figures where it has not (published),
+  // or with ?figures=drawn. A missing logo simply is not there.
   const drawn = () => { root.dataset.figs = 'drawn'; };
   if (new URLSearchParams(location.search).get('figures') === 'drawn') drawn();
-  else root.querySelectorAll('.tb-real img').forEach((im) => im.addEventListener('error', drawn, { once: true }));
-
-  const names = [...root.querySelectorAll('.tb-name')], ORDER = ['', 'vw', 'lk', 'pp', 'all'];
-  const show = (h) => { root.dataset.hl = h; names.forEach((b) => b.setAttribute('aria-pressed', String(h === b.dataset.tool))); };
-  // after a click with the mouse the button lets go of the focus, so the arrow keys keep turning the page during a talk
-  names.forEach((b) => b.addEventListener('click', (e) => { show(root.dataset.hl === b.dataset.tool ? 'all' : b.dataset.tool); mine.onHand?.(); if (e.detail) b.blur(); }));
-  const mine = { onHand: null, setStep(i) { show(ORDER[i] ?? 'all'); }, leave() {} };
-  show('');
+  else root.querySelectorAll('.tc-real img').forEach((im) => im.addEventListener('error', drawn, { once: true }));
+  const reel = root.querySelector('.tc-reel'), panels = [...root.querySelectorAll('.tc-p')];
+  const ease = (x) => 1 - Math.pow(1 - x, 3);
+  // p: how far the page has been scrolled, in steps. Step k brings panel k in over its first 40 %, then holds it.
+  function onScroll(p) { const k = Math.min(K - 1, Math.floor(p)), f = p - Math.floor(p), at = p >= K - 1 ? K - 1 : k === 0 ? 0 : k - 1 + ease(Math.min(1, f / .4));
+    reel.style.transform = `translateX(${(-at * 1440).toFixed(1)}px)`; panels.forEach((el, j) => el.style.setProperty('--o', Math.max(-1, Math.min(1, j - at)).toFixed(3))); }
+  const mine = { onHand: null, onScroll, jump: null, setStep() {}, leave() {} };
+  root.querySelectorAll('[data-to]').forEach((b) => b.addEventListener('click', () => mine.jump?.(+b.dataset.to)));
+  onScroll(0);
   return mine;
 }

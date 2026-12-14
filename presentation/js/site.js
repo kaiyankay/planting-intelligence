@@ -71,6 +71,15 @@ export function arrow(x0, y0, x1, y1, both = false, L = 10, HW = 3.7) { const dx
   const head = (x, y, sx, sy) => `M${r1(x)} ${r1(y)}L${r1(x - sx * L - sy * HW)} ${r1(y - sy * L + sx * HW)}L${r1(x - sx * L + sy * HW)} ${r1(y - sy * L - sx * HW)}Z`;
   const a = both ? [x0 + ux * (L - 1), y0 + uy * (L - 1)] : [x0, y0], b = [x1 - ux * (L - 1), y1 - uy * (L - 1)];
   return { shaft: `M${r1(a[0])} ${r1(a[1])}L${r1(b[0])} ${r1(b[1])}`, heads: head(x1, y1, ux, uy) + (both ? head(x0, y0, -ux, -uy) : ''), head1: head(x1, y1, ux, uy), head0: head(x0, y0, -ux, -uy) }; }
+// an open chevron at (x, y) pointing along (ux, uy): two strokes, round ends (the arrows of pages 01 and 07)
+export const chev = (x, y, ux, uy, L = 12, HW = 8) => `M${r1(x - ux * L - uy * HW)} ${r1(y - uy * L + ux * HW)}L${r1(x)} ${r1(y)}L${r1(x - ux * L + uy * HW)} ${r1(y - uy * L - ux * HW)}`;
+// a straight arrow from (x, y0) down to (x, y1) with an open head
+export const drop = (x, y0, y1) => ({ shaft: `M${r1(x)} ${r1(y0)}V${r1(y1 - 1)}`, head: chev(x, y1, 0, 1) });
+// the iteration between two stages: down on the right, back up on the left, two open heads
+export function loop2(x, y0, y1, bow = 46, gap = 13) { const h = y1 - y0, c0 = y0 + h * .22, c1 = y1 - h * .22, t = (dx, dy) => { const n = Math.hypot(dx, dy); return [dx / n, dy / n]; };
+  const down = `M${r1(x + gap)} ${r1(y0)}C${r1(x + bow)} ${r1(c0)} ${r1(x + bow)} ${r1(c1)} ${r1(x + gap)} ${r1(y1)}`, up = `M${r1(x - gap)} ${r1(y1)}C${r1(x - bow)} ${r1(c1)} ${r1(x - bow)} ${r1(c0)} ${r1(x - gap)} ${r1(y0)}`;
+  const td = t(gap - bow, y1 - c1), tu = t(bow - gap, y0 - c0);
+  return { down, up, downHead: chev(x + gap, y1, td[0], td[1]), upHead: chev(x - gap, y0, tu[0], tu[1]) }; }
 export const every = (pts, k) => pts.filter((_, i) => i % k === 0);
 // a closed ring walked again at an even pace, d apart
 export function pace(pts, d) { const out = [], n = pts.length; let carry = 0;

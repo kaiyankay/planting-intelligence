@@ -12,6 +12,7 @@
 // REPLAY, NOT A MODEL CALL. Plants, positions, counts, shares, heights and water records are read from data/*.json
 // (tools/build_data.py). The proposal itself (replace one member with another already in the mix) and the designer's note are
 // written for this board and are marked as an example; nothing here claims a saving.
+import { head } from './chapter.js';
 import { sceneModel, section, glyph } from '../tool/forms.js';
 import { sequence, reduced } from './deck.js';
 import { every } from './clock.js';
@@ -36,7 +37,6 @@ export async function mountLLM(root) {
   const trialList = mem.filter((m) => m.id !== OUT).map((m) => (m.id === IN ? { ...m, share: m.share + outM.share } : m));
   const S0 = model(mem), S1 = model(trialList);
   const roles = [...new Set(mem.map((m) => m.role))], roleShare = (list, r) => list.filter((m) => m.role === r).reduce((a, m) => a + m.share, 0);
-  const tallest = (list) => list.reduce((a, m) => (m.heightMaxM > a.heightMaxM ? m : a));
   const bar = (list) => roles.map((r) => `<span class="lm-role" style="flex:${roleShare(list, r)}"><span class="segs">${list.filter((m) => m.role === r).map((m) => `<i style="flex:${m.share};background:${colour[m.id]}" title="${esc(m.common)} ${m.share} %"></i>`).join('')}</span><b>${esc(r)} <span class="num">${roleShare(list, r)} %</span></b></span>`).join('');
 
   // ------------------------------------------------------------------ the bed in plan: every plant where the design has it
@@ -63,7 +63,7 @@ export async function mountLLM(root) {
       <svg class="g" viewBox="-16 -16 32 32" aria-hidden="true">${glyph({ f: S0.ps[i].f, c: colour[m.id] }, 0, 0, 27, 0, i, true)}</svg>
       <div class="nm"><strong>${esc(m.common)}</strong><em class="latin">${esc(m.latin.length > 26 ? m.latin.replace(/^(\w)\w+ /, '$1. ') : m.latin)}</em></div>
       <div class="strip${wide ? ' wide' : ''}">${WATER.map((w) => `<i${by[w] ? ` style="--a:${r1(.38 + .62 * by[w] / top)}"` : ' class="off"'} title="${w}: ${by[w]} of ${m.water.length} records"></i>`).join('')}</div>
-      <div class="src num">${m.water.length} ${m.water.length === 1 ? 'record' : 'records'}${only ? '<b>moist to wet only</b>' : m.drought.length ? `<span>drought tolerance ${esc(m.drought[0].level)}</span>` : ''}</div></div>`; }).join('');
+      <div class="src num">${only ? '<b>moist to wet only</b>' : ''}</div></div>`; }).join('');
   const rule = K.localRules.find((r) => r.claim === 'mvw:trees-shrubs-flowers'), period = K.localRules.find((r) => r.claim === 'mvw:restriction-period');
 
   const sign = (k, body) => `<svg class="lm-mk ${k}" viewBox="0 0 16 16" aria-hidden="true">${body}</svg>`;
@@ -73,21 +73,20 @@ export async function mountLLM(root) {
   const mk = (k, show) => `<span class="lm-at" data-show="${show}">${MK[k]}</span>`;
 
   root.innerHTML = `
-    <div class="head"><h1>Large Language Model</h1><p class="sub">The Web Tool and the Knowledge Base work without a model. The model extends them in three ways.</p></div>
+    ${head('llm', 'corner')}
     <div class="lm">
       <div class="lm-ask">
         <div class="lm-composer" role="img" aria-label="Request: Can we reduce watering without losing the planting character?"><p class="lm-q" aria-hidden="true"></p><i class="lm-send" aria-hidden="true"></i></div><span class="lm-tag">Replay</span></div>
       <svg class="lm-threads" aria-hidden="true"><path class="k"/><path class="t"/></svg>
 
       <section class="lm-col lm-tool" aria-label="In the Web Tool">
-        <header><strong>Web Tool</strong><span class="lm-tag" data-show="3-">Illustrative trial</span>
+        <header data-show="2-"><strong>Web Tool</strong>
           <span class="seg" role="group" aria-label="Design state"><button type="button" data-view="original" aria-pressed="true">Original</button><button type="button" data-view="trial" aria-pressed="false" disabled>Trial</button></span></header>
-        <div class="lm-plan">${planSvg}</div>
-        <div class="lm-sec"><div data-v="original">${section(S0)}</div><div data-v="trial">${section(S1)}</div></div>
+        <div class="lm-plan" data-show="2-">${planSvg}</div>
+        <div class="lm-sec" data-show="2-"><div data-v="original">${section(S0)}</div><div data-v="trial">${section(S1)}</div></div>
         <div class="lm-bar" data-show="2-"><div data-v="original">${bar(mem)}</div><div data-v="trial">${bar(trialList)}</div></div>
         <div class="lm-op" data-show="3-">
           <p class="what"><b>Replace</b> ${esc(outM.common)} <i class="to"></i> ${esc(inM.common)}<span class="num">${count[OUT]} of ${total} plants</span>${mk('me', '5-')}</p>
-          <ul><li>Roles stay ${roles.map((r) => roleShare(mem, r)).join(' / ')}</li><li>Mix of ${mem.length} becomes ${trialList.length}</li><li class="mine">Tallest ${tallest(mem).heightMaxM.toFixed(1)} m becomes ${tallest(trialList).heightMaxM.toFixed(1)} m</li></ul>
           <span class="acts"><button type="button" class="pill" data-act="discard">Discard</button><button type="button" class="pill go" data-act="apply">Apply</button></span>
         </div>
       </section>
@@ -103,25 +102,13 @@ export async function mountLLM(root) {
       </section>
 
       <div class="lm-note">
-        <div class="lm-nh now"><span class="lm-tag">In the Tool, replayed here</span></div>
-        <div class="lm-nh nb" data-show="4-"><strong>My Planting Notebook</strong><span class="lm-tag warm">Research direction</span></div>
-        <section class="lm-way-c">
-          <h3>Natural language interaction</h3>
-          <p style="--i:0" data-show="0-">${MK.ask}<b>Ask</b> in the designer’s own words</p>
-          <p style="--i:0" data-show="1-">${MK.route}<b>Route</b> each half of the request to what can answer it</p>
-          <p style="--i:0" data-show="3-">${MK.prop}<b>Propose</b> an editable trial; the designer applies it</p>
-        </section>
         <section class="lm-grow" data-show="4-">
-          <h3>Knowledge expansion</h3>
-          <p style="--i:0">${MK.ext}<b>Extract</b> claims from a new source, with the source</p>
-          <p style="--i:1">${MK.org}<b>Organise</b> the five plants’ records by question</p>
-          <p style="--i:2">${MK.add}<b>Supplement</b> the gap: soil moisture of this bed</p>
+          <h3>An Evolving Knowledge Base</h3>
+          <p>Beyond supporting design decisions, a large language model can help designers access, organize and expand their planting knowledge. Through new references, personal experience and continuous refinement, the knowledge base can gradually become a personalized planting notebook.</p>
         </section>
-        <section class="lm-own" data-show="5-">
-          <h3>User-editable knowledge</h3>
-          <p style="--i:0">${MK.ok}<b>Review</b> what the model brings, before it is kept</p>
-          <p style="--i:1">${MK.pen}<b>Edit</b> a record, kept beside its source</p>
-          <p style="--i:2">${MK.me}<b>Add experience</b> ${esc(outM.common.replace(/^Persicaria /, ''))} replaced by ${esc(inM.common)}, ${esc(bed.name.split(' ')[0])}</p>
+        <section class="lm-way-c">
+          <h3>Natural Language as a Design Interface</h3>
+          <p>A large language model allows designers to interact with planting design methods through natural language. Designers can express their intentions, explore different planting possibilities and test changes directly within the design environment.</p>
         </section>
       </div>
     </div>`;

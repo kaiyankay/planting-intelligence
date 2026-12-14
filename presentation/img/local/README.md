@@ -40,6 +40,22 @@ left filled in. That part of the panel is never shown: keep it outside any new c
 
 The other files fetched by `fetch.ps1` were looked at and are not used on the page.
 
+## The three pictures on page 03 (Kay, 2026-12-12)
+
+Kay chose one picture per tool and gave the addresses. Each was downloaded once and kept unchanged
+(`*_original.jpg`); the page shows a copy cropped to 3 : 2 with no resizing, so all three have one frame.
+
+| File | Original | Source | Crop (x, y, w, h of the original) | Taken out |
+|---|---|---|---|---|
+| `vw_bim.jpg` | `vw_bim_original.jpg`, 1864 × 1088 | vectorworks.net/storage/media/lp/bim-for-landscape/extract-from-BIM-models.jpg (Vectorworks, BIM for Landscape page) | 844, 168, 1002, 668 | the window, toolbars and plant list; the plan only |
+| `lk_island.jpg` | `lk_island_original.jpg`, 1578 × 1016 | images.squarespace-cdn.com/content/v1/611ffd4b87c1b24b98fabb3e/1633891666209-TCSZ9YC12DAKSR1BU47W/ISLAND_NE____.png (Land Kit's own site, hosted by Squarespace) | 100, 96, 1377, 918 | empty grey ground and the edge of a path |
+| `pp_bozar.jpg` | `pp_bozar_original.jpg`, 1200 × 973 | fotoexpositie.nl/exposities_beelden/bozar_ecosystemen_3.jpg (a page on the exhibition at Bozar showing Pollinator Pathmaker by Alexandra Daisy Ginsberg) | 0, 104, 1200, 800 | the site's menu, title and player controls |
+
+Kay's judgement (2026-12-12): the three pictures are public and can be found and downloaded through Google, so Kay
+sees no copyright problem in using them. None of the three pages states a licence for reuse. They stay in this
+ignored folder, shown with the source named, until Kay decides to publish. The earlier pictures (`vw_area.png`, `lk_workflow.png`,
+`pp_garden.png`) are no longer on the page.
+
 ## On another computer
 
 Run `fetch.ps1` in this folder once (it downloads the same files from the vendors' pages), then

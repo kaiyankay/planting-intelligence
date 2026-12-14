@@ -1,0 +1,137 @@
+/* Planting Intelligence · Narrative · additions of 2026-12-12, loaded last. The boards keep the Narrative's own language
+   (white paper, hairlines, Instrument Sans, the Tool's green; warm only for what the designer does). Here: the heavier
+   arrows of page 01, page 02 Iterative Review, and the Adjust panel. */
+
+/* ---------------------------------------------------------------------------------------------- 01 the arrows carry the page */
+#workflow .ar-l, #conclusion .cn-stage .ar-l { stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+#workflow .ar-run { stroke-width: 5; }
+.wf-rel.live .two .ar-l, .wf-rel.done .one .ar-l, #conclusion[data-step="5"] .cn-stage .ar-l, #conclusion[data-step="6"] .cn-stage .ar-l { stroke: var(--green); }
+/* 01 the three drawings, quieter: the bubbles without hatching or a second pencil line; label lines straight down */
+#workflow .ck-hatch, #workflow .ck-line.thin, #workflow .ck-site.thin { display: none; }
+#workflow .ck-line { stroke-width: 1.3; }
+#workflow .cad.lead { stroke: #6b7366; }
+
+/* ---------------------------------------------------------------------------------------------- 02 Iterative Review */
+#review.instant * { animation-duration: 0s !important; animation-delay: 0s !important; transition-duration: 0s !important; transition-delay: 0s !important; }
+.rv { display: flex; flex-direction: column; align-items: center; justify-content: center; padding-bottom: 24px; }
+.rv-bed { position: relative; width: 1140px; height: 340px; flex: none; margin-top: 10px; }
+.rv-bed svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; opacity: 0; transition: opacity .9s var(--ease-io); }
+.rv-bed svg.on { opacity: 1; }
+#review .rp-cword, #review .ck-hatch, #review .ck-ghost, #review .rp-cline .ck-line.thin { display: none; }
+#review .rr-bed .rp-cline { opacity: .95 !important; } #review .rr-bed .rp-cfill { opacity: .5 !important; }
+#review .rr-bed .rr-kept { opacity: .28; filter: grayscale(1); }
+
+/* the same eight questions, once per round: words once, above the first row; the decision at the end of each row */
+.rv-q, .rv-row { display: grid; grid-template-columns: 128px 40px repeat(8, 80px) 56px 120px; align-items: center; }
+.rv-q { margin-top: 34px; padding-bottom: 8px; }
+.rv-q > span { text-align: center; font-size: var(--t-small); color: var(--index); }
+.rv-mode { grid-column: 1 / 3; position: relative; height: 1.3em; font-size: var(--t-label); font-weight: 600; }
+.rv-mode span { position: absolute; left: 0; top: 0; transition: opacity .6s var(--ease-io); }
+.rv-mode .hand { color: var(--warm-ink); } .rv-mode .ai { color: var(--green); opacity: 0; }
+#review[data-assist="1"] .rv-mode .hand { opacity: 0; } #review[data-assist="1"] .rv-mode .ai { opacity: 1; }
+.rv-dec { grid-column: 11 / 13; padding-left: 14px; font-size: var(--t-small); font-weight: 600; color: var(--warm-ink); }
+.rv-rows { position: relative; }
+.rv-row { height: 64px; border-top: 1px solid var(--line); }
+.rv-row:last-child { border-bottom: 1px solid var(--line); }
+.rv-row > b { font-size: var(--t-label); font-weight: 520; color: var(--faint); transition: color .5s var(--ease-io); }
+.rv-row[data-state="now"] > b, .rv-row[data-state="done"] > b { color: var(--ink); }
+.rv-icons { grid-column: 3 / 11; position: relative; display: grid; grid-template-columns: repeat(8, 80px); justify-items: center; align-items: center; height: 100%; }
+.rv-icons svg { position: relative; width: 26px; height: 26px; fill: none; stroke: var(--line); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; background: var(--paper); border-radius: 50%; transition: stroke .35s var(--ease-io); }
+.rv-row[data-state="now"] .rv-icons svg { transition-delay: calc(350ms + var(--c) * 170ms); }
+.rv-row[data-state="now"] .rv-icons svg, .rv-row[data-state="done"] .rv-icons svg { stroke: var(--warm-ink); }
+/* the hand going through the questions, left to right */
+.rv-line { position: absolute; left: 38px; right: 38px; top: 50%; height: 2px; background: var(--warm); opacity: .35; transform-origin: left; transform: scaleX(0); transition: transform 1.36s cubic-bezier(.45, 0, .55, 1) .35s; }
+.rv-row[data-state="now"] .rv-line, .rv-row[data-state="done"] .rv-line { transform: none; }
+/* begun again: the review starts from nothing when the plants change */
+.rv-again { width: 26px; height: 26px; fill: none; stroke: var(--warm-ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; opacity: 0; transform: rotate(-200deg); transition: opacity .3s var(--ease-io), transform .7s var(--ease); }
+.rv-row[data-state="now"] .rv-again, .rv-row[data-state="done"] .rv-again { opacity: 1; transform: none; }
+/* the decision, once the questions are answered */
+.rv-ok { grid-column: 11; justify-self: center; width: 30px; height: 30px; fill: none; stroke: var(--warm-ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; opacity: 0; transform: scale(.6); transition: opacity .3s var(--ease-io), transform .5s var(--ease); }
+.rv-row[data-state="now"] .rv-ok { transition-delay: 1.85s; }
+.rv-row[data-state="now"] .rv-ok, .rv-row[data-state="done"] .rv-ok { opacity: 1; transform: none; }
+.rv-row[data-state="done"] .rv-ok circle, .rv-row[data-state="now"] .rv-ok circle { fill: var(--warm-wash); }
+/* with the tool: every round's answers arrive together, with their sources; the decision stays the designer's */
+#review[data-assist="1"] .rv-icons svg { stroke: var(--green); transition-delay: calc(var(--c) * 25ms); }
+#review[data-assist="1"] .rv-line { background: var(--leaf); transition-duration: .4s; }
+#review[data-assist="1"] .rv-again { stroke: var(--green); }
+
+/* ---------------------------------------------------------------------------------------------- the Adjust panel (A, localhost only) */
+#deck { left: calc((100vw - var(--side, 0px)) / 2); }
+.adj { position: fixed; z-index: 60; top: 0; right: 0; bottom: 0; width: 360px; overflow-y: auto; background: #fbfcfa; border-left: 1px solid var(--line); box-shadow: -18px 0 40px -34px rgba(48, 57, 46, .4); font-size: 13.5px; color: var(--ink); transform: translateX(100%); transition: transform .35s var(--ease); }
+html:not(.adjusting) .adj { visibility: hidden; transition: transform .35s var(--ease), visibility 0s linear .35s; }
+html.adjusting .adj { transform: none; }
+.adj header { position: sticky; top: 0; z-index: 1; display: flex; align-items: baseline; gap: .7em; padding: 14px 18px 10px; background: #fbfcfa; border-bottom: 1px solid var(--line); }
+.adj header b { font-size: 16px; } .adj header span { color: var(--quiet); }
+.adj-x { margin-left: auto; border: 0; background: none; font-size: 20px; line-height: 1; cursor: pointer; color: var(--quiet); }
+.adj-status { margin: 0; padding: 8px 18px; font-size: 12.5px; color: var(--leaf); } .adj-status.dirty { color: var(--warm-ink); }
+.adj section { padding: 10px 18px 14px; border-bottom: 1px solid var(--line); display: grid; gap: 9px; }
+.adj h3 { margin: 0; font-size: 11.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--index); }
+.adj label { display: grid; gap: 4px; font-size: 12.5px; color: var(--quiet); }
+.adj label.row { grid-template-columns: 92px 1fr 40px; align-items: center; gap: 8px; }
+.adj label.row input[type="color"] { grid-column: 2 / 4; width: 56px; height: 24px; padding: 0; border: 1px solid var(--hair); border-radius: 4px; background: none; }
+.adj label.check { display: flex; align-items: center; gap: 8px; color: var(--ink); font-size: 13px; }
+.adj input:not([type]), .adj textarea { font: inherit; font-size: 14px; color: var(--ink); padding: 6px 8px; border: 1px solid var(--hair); border-radius: 5px; background: #fff; resize: vertical; }
+.adj input:not([type]):focus, .adj textarea:focus { outline: none; border-color: var(--green); }
+.adj input[type="range"] { width: 100%; accent-color: var(--green); }
+.adj output { font-variant-numeric: tabular-nums; color: var(--ink); text-align: right; }
+.adj-hint { margin: 0; font-size: 12px; line-height: 1.35; color: var(--index); }
+.adj-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+.adj button:not(.adj-x) { font: inherit; font-size: 12.5px; padding: 5px 11px; border: 1px solid var(--hair); border-radius: 999px; background: #fff; color: var(--ink); cursor: pointer; }
+.adj button:not(.adj-x):hover { border-color: var(--green); }
+.adj footer { position: sticky; bottom: 0; display: flex; gap: 6px; padding: 12px 18px; background: #fbfcfa; border-top: 1px solid var(--line); }
+.adj footer .go { background: var(--green) !important; color: #fff !important; border-color: var(--green) !important; font-weight: 600; }
+.adj-open { position: fixed; z-index: 55; left: 14px; bottom: 12px; font: inherit; font-size: 12px; padding: 4px 11px; border: 1px solid var(--hair); border-radius: 999px; background: rgba(255, 255, 255, .92); color: var(--quiet); cursor: pointer; opacity: 0; transition: opacity .3s; }
+body:not(.idle) .adj-open { opacity: 1; } html.adjusting .adj-open { display: none; }
+/* text on the board that can be typed into */
+html.adj-editing [data-adj-ed] { outline: 1px dashed rgba(53, 74, 50, .35); outline-offset: 2px; cursor: text; border-radius: 2px; }
+html.adj-editing [data-adj-ed]:hover { outline-color: var(--green); background: rgba(237, 243, 232, .6); }
+html.adj-editing [data-adj-ed]:focus { outline: 1.5px solid var(--green); background: #fff; }
+
+/* ---------------------------------------------------------------------------------------------- 04 · 05 fewer words */
+#knowledge .kb-note, #knowledge .kb-kind span, #knowledge .kb-ans > div > span, #knowledge .kb-ans em { display: none; }
+.lm-nh strong.tool { color: var(--green); }
+
+/* ---------------------------------------------------------------------------------------------- 03 one picture, fewer words */
+#tools .tb-one { aspect-ratio: 1.75 !important; overflow: hidden; border-radius: 3px; background: var(--wash); }
+#tools .tb-one img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.tb-flow { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: .25em .55em; font-size: var(--t-body); color: var(--ink-2); line-height: 1.5; }
+.tb-flow i { width: 14px; height: 1px; background: var(--faint); position: relative; }
+.tb-flow i::after { content: ""; position: absolute; right: 0; top: -3px; width: 6px; height: 6px; border-top: 1px solid var(--faint); border-right: 1px solid var(--faint); transform: rotate(45deg); }
+#tools .tb-core .tb-c { color: var(--quiet); }
+#tools .tb-row.tb-last { padding-top: calc(var(--u) * 1.1); }
+#tools .tb-take { row-gap: .35em; column-gap: 1.2em; }
+#tools .tb-take li { font-size: calc(var(--t-label) * 1.3); letter-spacing: -.018em; }
+#tools .tb-c[data-tool="vw"] .tb-one img { inset: auto; left: -103%; top: 0; width: 203%; height: auto; object-fit: initial; }
+/* 04 the design uses as the designer asks them; more air between them */
+#knowledge .kb-q { gap: 12px; }
+.kb-ask { margin-left: auto; font-size: 15px; font-weight: 450; font-style: italic; color: var(--warm-ink); }
+#knowledge .kb-app { padding: 6px 0 22px; }
+#knowledge .kb-apps { height: 650px; } #knowledge .kb-app { flex: 1 0 auto; }
+
+
+/* ---------------------------------------------------------------------------------------------- 07 the review drawn with fewer lines */
+#conclusion .cn-move { display: none; }
+#conclusion .cn-ghost { stroke-dasharray: none; stroke-width: .7; opacity: .45; }
+#conclusion .cn-marq { stroke-dasharray: none !important; stroke-width: 1; opacity: .55; }
+#conclusion .cn-zone path { stroke: #5f6a7a; stroke-width: .8; stroke-dasharray: none; fill: rgba(95, 106, 122, .12); }
+#conclusion .cn-done-line { display: none; }
+#conclusion .cn-pick { stroke-width: .8; }
+
+/* ---------------------------------------------------------------------------------------------- 01 · 02 the paragraph under the title */
+.lede { flex: none; max-width: 860px; margin: 12px 0 0; font-size: 17px; line-height: 1.5; color: var(--quiet); text-wrap: pretty; }
+.scene.arrive .lede { animation: pi-settle .8s var(--ease) .45s both; }
+
+/* ---------------------------------------------------------------------------------------------- one type scale for every page
+   title 35 · heading 24/560 · subheading 18/560 · body 15.5/400 (emphasis 600) · small 13/400. Text inside the drawings and
+   inside the small source cards of 04 keeps its own size: it belongs to the drawing. */
+#tools .tb-name, .kb-h, .kb-name strong, #llm header strong, #llm .lm-rows > header strong, #demo .dm-facts dd { font-size: 24px !important; font-weight: 560 !important; letter-spacing: -.02em; }
+.rv-row > b, .rv-mode, #knowledge .kb-q, .kb-src strong, #llm h3, .lm-nh strong, #llm .nm strong, #llm .what, #llm .what b, #demo .dm-ln-name, #tools .tb-take li { font-size: 18px !important; font-weight: 560 !important; letter-spacing: -.012em; }
+#tools .tb-take li mark { font-weight: 560; }
+.tb-flow, .tb-can li, #knowledge .kb-claim b, #knowledge .kb-ans b, .kb-ask, #llm .lm-note p { font-size: 15.5px !important; font-weight: 400 !important; }
+.tb-flow span { font-weight: 450; }
+#llm .lm-note p b { font-weight: 600 !important; }
+.kb-ask { font-style: italic; }
+.rv-q > span, .rv-dec, .tb-what, .tb-l, .tb-real-cap, .tb-drawn-cap, .kb-name em, .kb-pick button, #llm .seg button, #llm .pill, #llm .lm-role b, #llm .num, #llm .src, #llm .latin, #llm .lm-ctx, #llm .lm-ctx *, #llm .lm-scalehead i, #llm .lm-tag, #demo dt, #demo .dm-ln-url { font-size: 13px !important; }
+.rv-dec, .tb-l { font-weight: 600 !important; }
+#workflow .cad-tag { font-size: 14px; }
+#llm .what .num { font-weight: 400 !important; font-size: 13px !important; }

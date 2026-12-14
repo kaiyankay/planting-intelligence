@@ -13,10 +13,11 @@
 //   DETAILED DESIGN: the same bed as a planting plan in CAD manner, every plant a block, with the legend of its blocks.
 //   It is drawn here from the same plant positions. CAD block output is a FUTURE DIRECTION and is labelled so; the Tool
 //   does not export blocks today.
+import { head, chapterOf } from './chapter.js';
 import { el, axo, dPath, r1, glyph, hash } from './draw.js';
-import { loadSite, arrow, SP, CODE, FORB } from './site.js';
+import { loadSite, drop, SP, CODE, FORB } from './site.js';
 
-const W = 1440, H = 742;
+const W = 1440; let H = 742;   // H is set to the drawing's own height once it is laid out
 const circle = (x, y, r) => `M${r1(x - r)} ${r1(y)}a${r1(r)} ${r1(r)} 0 1 0 ${r1(2 * r)} 0a${r1(r)} ${r1(r)} 0 1 0 ${r1(-2 * r)} 0`;
 // one plant as a drafting symbol, a different one for each species
 function block(id, x, y, r) {
@@ -31,32 +32,44 @@ function block(id, x, y, r) {
 
 export async function mountConclusion(root) {
   const B = await loadSite(), { R, len, wid, plants, bed, species } = B;
-  root.innerHTML = '<div class="head"><h1>Workflow Integration</h1></div><div class="fig"></div>';
-  const svg = el('svg', { class: 'cn', viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: 'xMidYMid meet', role: 'img', 'aria-label': `Bed ${bed.name} as a plant axonometric, reviewed by the designer on the drawing itself: select, modify, verify, confirm. Below it the same bed as a detailed planting plan in CAD manner; CAD block output is a future direction.` }, root.querySelector('.fig'));
+  root.innerHTML = `${head('conclusion', 'line')}<p class="cn-lede">${chapterOf('conclusion').lede}</p><div class="fig"></div>`;
+  // the sentence stands in the upper right: its top on the title's top, its left edge on the CAD block column below it
+  { const h = root.querySelector('.ch h1'), l = root.querySelector('.cn-lede'), al = () => { const t = root.querySelector('.cb .cn-name'); if (!t) return;
+      const S = root.getBoundingClientRect(), f = S.width / (root.offsetWidth || 1); if (!(f > 0)) return;
+      l.style.left = `${((t.getBoundingClientRect().left - S.left) / f).toFixed(1)}px`; l.style.top = `${((h.getBoundingClientRect().top - S.top) / f).toFixed(1)}px`; };
+    requestAnimationFrame(() => requestAnimationFrame(al)); document.fonts?.ready?.then(al); addEventListener('resize', al); }
+  const svg = el('svg', { class: 'cn', viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: 'xMidYMin meet', role: 'img', 'aria-label': `Bed ${bed.name} as a plant axonometric, reviewed by the designer on the drawing itself: select, modify, verify, confirm. Below it the same bed as a detailed planting plan in CAD manner; CAD block output is a future direction.` }, root.querySelector('.fig'));
 
   // ---------------------------------------------------------------- the page as page 01 drew it: the stage names on the left, the drawings beside them
   // X0 and the names' column are those of page 01; the review is named once, above the drawing it happens on.
   const X0 = 280, DW = W - X0, SY = 30;
-  const VERBS = ['Select', 'Modify', 'Verify', 'Confirm'];
-  const review = el('g', { class: 'cn-review', transform: `translate(${X0} 0)` }, svg, `<text class="cn-hr" x="0" y="${SY}">Human Review</text>` + VERBS.map((v, i) => `<text class="cn-verb v${i + 1}" y="${SY}">${v}</text>`).join(''));
+  const VERBS = [];   // the drawing shows the four acts (select, modify, verify, confirm): they are not listed
+  const review = el('g', { class: 'cn-review', transform: `translate(${X0} 0)` }, svg, `<text class="cn-hr" x="0" y="${SY}">Designer Review</text>` + VERBS.map((v, i) => `<text class="cn-verb v${i + 1}" y="${SY}">${v}</text>`).join(''));
   const layReview = () => { let x = (review.querySelector('.cn-hr').getComputedTextLength() || 150) + 34; review.querySelectorAll('.cn-verb').forEach((t) => { t.setAttribute('x', r1(x)); x += (t.getComputedTextLength() || 60) + 26; }); };
 
   // ---------------------------------------------------------------- Detailed design sits at the foot; its size sets what is left for the axonometric
-  const Sd = 18.6, PW = len * Sd, PH = wid * Sd, x0 = X0, yD = H - PH - 44;
+  const Sd = 19.8, PW = len * Sd, PH = wid * Sd, x0 = X0; let yD = 0;
 
   // ---------------------------------------------------------------- the plant axonometric of R2, set beside its name
-  const P = axo({ phi: 13, elev: 27, S: 21.6, ox: 0, oy: 0 }), m = 1.5;
+  // Kay (2026-12-12): the axonometric and the plan must read as one bed. The axonometric is turned square to the plan
+  // (phi 0) and drawn at the plan's own scale, straight above it, so every point of the bed stands over its point in the
+  // plan; thin projection lines join the two. No sheet is drawn under the axonometric.
+  const P = axo({ phi: 0, elev: 50, S: 21.6, ox: 0, oy: 0 }), m = 0;
   const corners = [[-m, -m], [len + m, -m], [len + m, wid + m], [-m, wid + m]].map(([x, y]) => P(x, y, 0)), xs = corners.map((p) => p[0]), ys = corners.map((p) => p[1]);
-  const TOP = 50, AH = yD - 70 - TOP, bw = Math.max(...xs) - Math.min(...xs), bh = Math.max(...ys) - Math.min(...ys), K = Math.min(DW / bw, AH / (bh + 30)), SHX = X0 + (DW - bw * K) / 2 - Math.min(...xs) * K, SHY = TOP + 30 * K - Math.min(...ys) * K + Math.max(0, AH - (bh + 30) * K) * .3;
+  const K = Sd / P.S, SHX = x0;
+  // from the top: the review's name, the axonometric, the plan; the drawing is as tall as it needs (the page sets it
+  // straight under Kay's sentence)
+  const SHY = 100 - Math.min(...ys) * K; yD = SHY + Math.max(...ys) * K + 96; H = yD + PH + 64; svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
   const axMid = SHY + ((Math.min(...ys) + Math.max(...ys)) / 2) * K, planMid = yD + PH / 2, axTop = SHY + Math.min(...ys) * K;
-  review.setAttribute('transform', `translate(${X0} ${r1(Math.max(0, axTop - 34 - SY))})`);
-  const stage = el('g', { class: 'cn-stage' }, svg, `<text class="p" x="0" y="${r1(axMid + 9)}">Planting design</text><text class="d" x="0" y="${r1(planMid + 9)}">Detailed design</text><path class="ar-l"/><path class="ar-h"/>`);
+  review.setAttribute('transform', `translate(${X0} ${r1(Math.max(0, axTop - 70 - SY))})`);
+  const stage = el('g', { class: 'cn-stage' }, svg, `<text class="p" x="0" y="${r1(axMid + 9)}">Planting design</text><text class="d" x="0" y="${r1(planMid + 9)}">Detailed plan</text><path class="ar-l s"/><path class="ar-l h"/>`);
   // the one-way arrow of page 01, on the axis through the middle of the names
-  const layStage = () => { const w = stage.querySelector('.p').getComputedTextLength() || 170, a = arrow(w / 2, axMid + 31, w / 2, planMid - 25); stage.querySelector('.ar-l').setAttribute('d', a.shaft); stage.querySelector('.ar-h').setAttribute('d', a.heads); };
+  const layStage = () => { const w = stage.querySelector('.p').getComputedTextLength() || 170, a = drop(w / 2, axMid + 36, planMid - 30); stage.querySelector('.ar-l.s').setAttribute('d', a.shaft); stage.querySelector('.ar-l.h').setAttribute('d', a.head); };
   layStage(); layReview(); document.fonts?.ready?.then(() => { layStage(); layReview(); });
+  const proj = el('g', { class: 'cn-proj', 'data-show': '5-' }, svg);   // filled once the plan is placed, below
   const ax = el('g', { transform: `translate(${r1(SHX)} ${r1(SHY)}) scale(${K.toFixed(4)})` }, svg);
   const g0 = el('g', { class: 'cn-ground' }, ax);
-  el('path', { class: 'lp-sheet', d: dPath(corners) }, g0); el('path', { class: 'cn-bed', d: dPath(R.map(([x, y]) => P(x, y, 0))) }, g0);
+  el('path', { class: 'cn-bed', d: dPath(R.map(([x, y]) => P(x, y, 0))) }, g0);
   el('path', { class: 'cn-firm', 'data-show': '4-', d: dPath(R.map(([x, y]) => P(x, y, 0))) }, g0);
 
   // the group under review, and the four of it that the designer moves
@@ -89,6 +102,14 @@ export async function mountConclusion(root) {
   // ---------------------------------------------------------------- Detailed design: the bed as a planting plan in CAD manner
   const dp = (x, y) => [x0 + x * Sd, yD + y * Sd];
   const g2 = el('g', { class: 'hd', 'data-show': '5-' }, svg), d = el('g', {}, g2);
+  // projection lines: from the two tips of the bed and the two sides of the reviewed group, down from the axonometric's
+  // ground to the same points in the plan
+  { const onAx = (x, y) => { const [X, Y] = P(x, y, 0); return [SHX + X * K, SHY + Y * K]; };
+    const tipL = R.reduce((u, q) => (q[0] < u[0] ? q : u)), tipR = R.reduce((u, q) => (q[0] > u[0] ? q : u));
+    let a = ''; for (const [x, y] of [tipL, tipR]) { const t = onAx(x, y), b = dp(x, y); a += `M${r1(t[0])} ${r1(t[1] + 6)}V${r1(b[1] - 6)}`; }
+    let w = ''; for (const x of [gx0, gx1]) { const t = onAx(x, gy1), b = dp(x, gy0); w += `M${r1(t[0])} ${r1(t[1] + 6)}V${r1(b[1] - 4)}`; }
+    proj.innerHTML = `<path class="cn-pl" d="${a}"/><path class="cn-pl w" d="${w}"/>`;
+    el('path', { class: 'hd-grp', d: dPath([[gx0, gy0], [gx1, gy0], [gx1, gy1], [gx0, gy1]].map(([x, y]) => dp(x, y))) }, d); }
   let gridX = ''; for (let gx = 0; gx <= len; gx += 5) for (const gy of [0, 5]) { const [X, Y] = dp(gx, gy); gridX += `M${r1(X - 4)} ${r1(Y)}h8M${r1(X)} ${r1(Y - 4)}v8`; }
   el('path', { class: 'hd-grid', d: gridX }, d);
   for (const z of B.zones) for (const q of z.rings) el('path', { class: 'hd-zone', d: dPath(q.map(([x, y]) => dp(x, y))) }, d);
@@ -96,14 +117,17 @@ export async function mountConclusion(root) {
   for (const sp of species) { let b = ''; for (const p of plants) if (p.sp.id === sp.id) { const to = movedTo.get(p.i), [X, Y] = to ? dp(to[0], to[1]) : dp(p.x, p.y); b += block(sp.id, X, Y, sp.r * Sd); } el('path', { class: `hd-blk ${CODE[sp.id].toLowerCase()}`, d: b }, d); }
   // one tag for each species, standing evenly under the plan, pointing at a plant of its kind near the lower edge
   const tags = species.map((sp) => { const list = plants.filter((p) => p.sp.id === sp.id); return { sp, list, mx: list.reduce((q, p) => q + p.x, 0) / list.length }; }).sort((u, v) => u.mx - v.mx);
-  tags.forEach((t, i) => { const tx = x0 + 70 + i * (PW - 260) / (tags.length - 1), ty = yD + PH + 26, wx = (tx - x0) / Sd, cost = (p) => Math.abs(p.x - wx) - p.y * .6, at = t.list.filter((p) => !movedTo.has(p.i)).sort((p, q) => cost(p) - cost(q))[0], [X, Y] = dp(at.x, at.y);
-    el('path', { class: 'hd-lead', d: `M${r1(X)} ${r1(Y)}L${r1(tx)} ${r1(ty - 14)}` }, d); el('circle', { class: 'hd-pt', cx: r1(X), cy: r1(Y), r: 1.7 }, d);
-    el('text', { class: 'hd-t hd-b', x: r1(tx), y: r1(ty), 'text-anchor': 'middle' }, d, `${t.list.length} ${CODE[t.sp.id]}`); });
+  // every line goes straight down from its plant; where two tags would touch, the lower end of a line steps aside
+  const ty = yD + PH + 26, put = tags.map((t, i) => { const tx = x0 + 70 + i * (PW - 260) / (tags.length - 1), wx = (tx - x0) / Sd, cost = (p) => Math.abs(p.x - wx) * 1.4 - p.y, at = t.list.filter((p) => !movedTo.has(p.i)).sort((p, q) => cost(p) - cost(q))[0], [X, Y] = dp(at.x, at.y); return { t, X, Y, L: X }; }).sort((u, v) => u.X - v.X);
+  for (let k = 1; k < put.length; k++) put[k].L = Math.max(put[k].L, put[k - 1].L + 84);
+  put.forEach(({ t, X, Y, L }) => { const knee = ty - 34;
+    el('path', { class: 'hd-lead', d: L === X ? `M${r1(X)} ${r1(Y)}V${r1(ty - 16)}` : `M${r1(X)} ${r1(Y)}V${r1(knee)}L${r1(L)} ${r1(knee + 10)}V${r1(ty - 16)}` }, d); el('circle', { class: 'hd-pt', cx: r1(X), cy: r1(Y), r: 1.7 }, d);
+    el('text', { class: 'hd-t hd-b', x: r1(L), y: r1(ty), 'text-anchor': 'middle' }, d, `${t.list.length} ${CODE[t.sp.id]}`); });
   const sbx = x0 + PW - 5 * Sd, sby = yD + PH + 20; el('g', {}, d, `<path class="hd-thin" d="M${r1(sbx)} ${r1(sby)}h${5 * Sd}M${r1(sbx)} ${r1(sby - 4)}v8M${r1(sbx + 5 * Sd)} ${r1(sby - 4)}v8"/><text class="hd-q" x="${r1(sbx - 8)}" y="${r1(sby + 4)}" text-anchor="end">5 m</text>`);
 
   // ---------------------------------------------------------------- the legend of its blocks: CAD block output, a future direction
-  const g3 = el('g', { class: 'cb', 'data-show': '6-' }, svg), LX = x0 + PW + 64, LW = W - LX, ly = yD - 34, rows = species.slice().sort((u, v) => v.count - u.count), short = (sp) => sp.latin.replace("amplexicaulis 'Firetail'", '‘Firetail’'), RH = 37;
-  g3.innerHTML = `<text class="cn-name" x="${LX}" y="${ly}">CAD block output</text><text class="cn-future" x="${W}" y="${ly}" text-anchor="end">Future direction</text><path class="hd-rule" d="M${LX} ${ly + 12}h${LW}"/>` +
+  const g3 = el('g', { class: 'cb', 'data-show': '6-' }, svg), LX = x0 + PW + 48, LW = W - LX, ly = yD - 34, rows = species.slice().sort((u, v) => v.count - u.count), short = (sp) => sp.latin.replace("amplexicaulis 'Firetail'", '‘Firetail’'), RH = 37;
+  g3.innerHTML = `<text class="cn-name" x="${LX}" y="${ly - 24}">CAD block output</text><text class="cn-future" x="${LX}" y="${ly}">Future direction</text><path class="hd-rule" d="M${LX} ${ly + 12}h${LW}"/>` +
     rows.map((sp, i) => { const y = ly + 22 + i * RH, q = 30, cx = LX + q / 2, cy = y + q / 2;
       return `<rect class="cb-cell" x="${LX}" y="${y}" width="${q}" height="${q}"/><path class="cb-ins" d="M${cx - 5} ${cy}h10M${cx} ${cy - 5}v10"/><path class="hd-blk cb-blk" d="${block(sp.id, cx, cy, Math.min(11, sp.r * 34))}"/><text class="hd-t hd-b" x="${LX + 46}" y="${cy + 4.5}">${CODE[sp.id]}</text><text class="hd-t hd-latin" x="${LX + 80}" y="${cy + 4.5}">${short(sp)}</text><text class="hd-t hd-num" x="${W}" y="${cy + 4.5}" text-anchor="end">${sp.count}</text>`; }).join('');
   { const [tx, ty] = [SHX + tagAt[0] * K, SHY + tagAt[1] * K];

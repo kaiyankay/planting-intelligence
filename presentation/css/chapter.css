@@ -1,0 +1,284 @@
+/* Narrative · the website (loaded last). Kay, 2026-12-12: no bar, no header band shared by every page; the drawing holds
+   still and the words travel past it. Each chapter places its number, title and words in its own way:
+     01 a column right of the three drawings, its sentences on a reel     02 the title in the corner beside the bed, the
+     sentences beside the review rows                                     03 a reel that moves sideways, one tool a screen
+     04 the drawing first, the words as its caption                       05 one line, then the request in its own order
+     06 the film first, the words and the way in beside it                07 the drawing alone; the words close the site
+   Type in the sheet (1440 × 900, scaled to the window): the one scale below (--t-*). */
+
+/* ---------------------------------------------------------------------------------------------- the chapter's name */
+.pageno { display: none !important; }
+/* ONE TYPE SCALE for the website (Kay, 2026-12-12: check size, weight and colour again). Every chapter takes its sizes
+   from here; a figure's own labels (svg) keep the drawing scale of css/cd.css. */
+:root { --t-num-l: 120px; --t-num: 80px; --t-h1: 36px; --t-h2: 24px; --t-lead: 24px; --t-body: 19px; --t-note: 17px; --t-small: 16px; --t-cap: 13px;
+  --unlit: #8f978b; }
+.ch { flex: none; display: block; }
+.ch .ch-id { display: flex; align-items: baseline; gap: 14px; margin: 0; }
+.ch .ch-n { font-size: var(--t-num); font-weight: 300; line-height: .8; letter-spacing: -.06em; color: var(--green); font-variant-numeric: tabular-nums; }
+.ch .ch-k { font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--quiet); white-space: nowrap; }
+.scene .ch h1 { margin: 18px 0 0; font-size: var(--t-h1); font-weight: 540; letter-spacing: -.028em; line-height: 1.1; text-wrap: balance; color: var(--ink); }
+/* in one line: the number, the name, the title (05, 06, 07) */
+.ch.line { display: flex; align-items: baseline; gap: 26px; }
+.ch.line .ch-n { font-size: var(--t-num); }
+.scene .ch.line h1 { margin: 0; font-size: var(--t-h1); white-space: nowrap; }
+/* the opening of 03: the number large */
+.ch.big .ch-n, .ch.col .ch-n { font-size: var(--t-num-l); }
+.scene .ch.big h1 { margin-top: 26px; }
+/* 04: a caption under the drawing */
+.ch.cap .ch-n { font-size: var(--t-num); }
+.scene .ch.cap h1 { margin-top: 12px; }
+/* the head comes in once: the number, then the title */
+.scene.arrive .ch .ch-id { animation: pi-settle .8s var(--ease) .05s both; }
+.scene.arrive .ch h1 { animation: pi-settle .8s var(--ease) .16s both; }
+.scene.arrive .ch-p, .scene.arrive .beats { animation: pi-settle .9s var(--ease) .3s both; }
+.wordmark { position: absolute; left: 72px; top: 40px; margin: 0; font-size: 16px; font-weight: 620; letter-spacing: -.02em; color: var(--ink); }
+
+/* ---------------------------------------------------------------------------------------------- the words */
+/* a term the drawing shows: green for the tool and the drawing, warm for the designer's own work */
+.beat b, .ch-p b, .finale-p b { font-weight: 600; color: var(--green); }
+.beat b.w, .ch-p b.w, .finale-p b.w { color: var(--warm-ink); }
+/* the reel: the sentences pass through a window of the page as it is scrolled; the one of the steps now playing in ink */
+.beats { position: relative; min-height: 0; overflow: hidden; -webkit-mask-image: linear-gradient(transparent, #000 12%, #000 78%, transparent); mask-image: linear-gradient(transparent, #000 12%, #000 78%, transparent); }
+.beats .reel { position: absolute; left: 0; right: 0; top: 36%; will-change: transform; }
+.beat { margin: 0 0 30px; font-size: var(--t-body); line-height: 1.52; letter-spacing: -.004em; color: var(--unlit); text-wrap: pretty; transition: color .6s var(--ease-io); }
+.beat.lead { }   /* one size for every sentence (Kay, 2026-12-13): the key terms carry the emphasis */
+.beat[data-lit-on] { color: var(--ink); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* a paragraph read whole: the sentence of the step now playing in ink, all of it in ink at the end */
+.ch-p { margin: 0; font-size: var(--t-body); line-height: 1.6; text-wrap: pretty; }
+.ch-p span { color: var(--unlit); transition: color .8s var(--ease-io); }
+.ch-p span[data-lit-on], .scene[data-final] .ch-p span { color: var(--ink); }
+.instant .ch-p span, .instant .beat { transition: none; }
+
+/* ---------------------------------------------------------------------------------------------- 01 the drawings, the words right */
+#workflow { flex-direction: row; align-items: stretch; gap: 64px; padding-top: 92px; }
+#workflow > .fig { flex: 1; min-width: 0; margin: 0; }
+#workflow .ch-col { width: 410px; flex: none; display: flex; flex-direction: column; padding-top: 34px; }
+#workflow .beats { flex: 1; margin-top: 26px; }
+/* each drawing is laid down as its stage is reached: the planting sweeps in, the plan is drafted across */
+#workflow .wf-row .wf-cad, #workflow .wf-row.r1 .wf-v { transition: clip-path 1.5s var(--ease-io), opacity .9s var(--ease-io); clip-path: inset(-40px 0 -40px 0); }
+#workflow .wf-row.r2.wait .wf-cad { opacity: 1; clip-path: inset(-40px 100% -40px 0); }
+#workflow .wf-row.r1.wait .wf-v { clip-path: inset(-40px 100% -40px 0); }
+
+/* ---------------------------------------------------------------------------------------------- 02 the corner, the bed, the rounds */
+#review { gap: 0; }
+#review .rv-top { flex: none; display: flex; align-items: flex-start; gap: 36px; height: 300px; }
+#review .ch.corner { width: 380px; padding-top: 8px; }
+#review .rv-top .rv-bed { flex: 1; width: auto; height: 300px; margin: 0; }
+#review .rv-low { flex: 1; min-height: 0; display: flex; align-items: stretch; gap: 56px; margin-top: 14px; }
+#review .fig.rv { flex: none; width: 904px; justify-content: flex-start; padding: 0; }
+#review .rv-q, #review .rv-row { grid-template-columns: 128px 40px repeat(8, 70px) 56px 120px; } #review .rv-icons { grid-template-columns: repeat(8, 70px); }
+#review .rv-q { margin-top: 6px; }
+#review .rv-row { height: 76px; }
+#review .rv-low .beats { flex: 1; }
+
+/* ---------------------------------------------------------------------------------------------- 03 a reel that moves sideways */
+#tools { padding: 0; }
+#tools .tc-reel { position: absolute; left: 0; top: 0; height: 100%; display: flex; will-change: transform; }
+.tc-p { flex: none; width: 1440px; height: 100%; overflow: hidden; padding: 84px 72px 92px; display: flex; align-items: center; gap: 72px; }
+/* the opening: the chapter, its first sentence; the three tools as a contents */
+.tc-open-a { width: 600px; flex: none; }
+.tc-lede { margin: 30px 0 0; font-size: var(--t-body); line-height: 1.52; color: var(--ink); text-wrap: pretty; max-width: 34em; }
+.tc-index { flex: 1; min-width: 0; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.tc-index li { border-bottom: 1px solid var(--line); }
+.tc-index button { width: 100%; display: grid; grid-template-columns: 188px 1fr; grid-template-rows: auto auto; column-gap: 26px; align-items: center; padding: 16px 0; border: 0; background: none; text-align: left; cursor: pointer; }
+.tc-thumb { grid-row: 1 / 3; display: block; }
+.tc-thumb .tc-fig { margin: 0; } .tc-thumb figcaption { display: none; }
+.tc-thumb .tc-real, .tc-thumb .tb-drawn { aspect-ratio: 1.5; }
+.tc-ix-n { align-self: end; font-size: var(--t-h2); font-weight: 560; letter-spacing: -.02em; color: var(--ink); transition: color .25s; }
+.tc-ix-c { align-self: start; margin-top: 4px; font-size: var(--t-small); color: var(--quiet); }
+.tc-index button:hover .tc-ix-n { color: var(--green); }
+.tc-index button:hover .tc-real img { transform: scale(1.04); }
+/* a tool: its picture large, the reading beside it; the picture travels a little further than the words */
+.tc-media { flex: 1; min-width: 0; transform: translateX(calc(var(--o, 0) * 180px)); }
+.tc-about { width: 440px; flex: none; transform: translateX(calc(var(--o, 0) * 70px)); opacity: calc(1 - max(var(--o, 0), -1 * var(--o, 0)) * 1.6); }
+.tc-fig { margin: 0; }
+.tc-real { overflow: hidden; background: var(--wash); border: 1px solid var(--line); }
+.tc-media .tc-real, .tc-media .tb-drawn { aspect-ratio: 1.5; }
+.tc-real img { width: 100%; height: 100%; display: block; object-fit: var(--fit); object-position: var(--at); transition: transform .6s var(--ease); }
+#tools[data-figs="drawn"] .tc-real { display: none; }
+#tools .tb-drawn svg { width: 100%; height: 100%; }
+.tc-fig figcaption { margin-top: 8px; font-size: 13px; color: var(--index); }
+.tc-fig figcaption span { font-size: 13px !important; }
+.tc-logo { display: block; max-width: 220px; max-height: 44px; margin: 0 0 20px; }
+.tc-name { margin: 0; font-size: var(--t-h1); font-weight: 560; letter-spacing: -.03em; line-height: 1.05; color: var(--ink); }
+.tc-cat { margin: 8px 0 0; font-size: var(--t-small); color: var(--quiet); }
+.tc-about h3 { margin: 30px 0 12px; font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--index); }
+/* the tool's own steps, on one thread */
+.tc-flow { margin: 0; padding: 0; list-style: none; }
+.tc-flow li { position: relative; padding: 0 0 11px 24px; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.tc-flow li::before { content: ""; position: absolute; left: 0; top: .5em; width: 7px; height: 7px; border-radius: 50%; border: 1.5px solid var(--rule); background: var(--paper); z-index: 1; }
+.tc-flow li::after { content: ""; position: absolute; left: 4.2px; top: .9em; bottom: -.4em; width: 1px; background: var(--hair); }
+.tc-flow li:last-child::after { display: none; }
+.tc-flow b { font-size: var(--t-small); font-weight: 560; color: var(--ink); }
+.tc-flow span { font-size: var(--t-small); color: var(--quiet); }
+.tc-logic { margin: 0; padding: 0; list-style: none; }
+.tc-logic li { font-size: var(--t-small); line-height: 1.5; color: var(--ink); padding-left: 16px; position: relative; }
+.tc-logic li + li { margin-top: 6px; }
+.tc-logic li::before { content: ""; position: absolute; left: 0; top: .74em; width: 6px; height: 1px; background: var(--index); }
+/* what is taken */
+.tc-take-a { width: 440px; flex: none; }
+.tc-take-a h2 { margin: 0; font-size: var(--t-h1); font-weight: 560; letter-spacing: -.03em; line-height: 1.04; color: var(--ink); }
+/* one grid for the three groups: the heads share a row and each item's row is as tall as the tallest item in it, so
+   the lines run straight across the three columns even where an item takes two lines */
+.tc-groups { flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(6, auto); column-gap: 44px; align-content: start; }
+.tc-group { display: grid; grid-row: span 6; grid-template-rows: subgrid; }
+/* whose it is: each group stands under the picture of the tool it comes from (the reader has just seen it whole) and
+   that tool's name; picture and name sit tight, the group a clear step below */
+.tc-from { margin: 0 0 30px; display: flex; flex-direction: column; gap: 10px; }
+.tc-from-pic { display: block; width: 100%; aspect-ratio: 1.5; overflow: hidden; border: 1px solid var(--line); background: var(--wash); }
+.tc-from-pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.tc-from figcaption { font-size: var(--t-cap); color: var(--quiet); }
+#tools[data-figs="drawn"] .tc-from-pic { display: none; }
+/* the panel: the title and its sentence stand at the top of the pictures, the whole block in the middle of the height */
+.tc-p.tc-take { align-items: flex-start; padding-top: 196px; gap: 80px; }
+.tc-take .tc-take-a { width: 340px; }
+.tc-take .tc-groups { column-gap: 40px; }
+.tc-group h4 { margin: 0; padding-bottom: 14px; border-bottom: 1px solid var(--line); align-self: end; font-size: var(--t-h2); font-weight: 560; letter-spacing: -.016em; color: var(--warm-ink); }
+.tc-group ul { display: contents; }
+.tc-group li { list-style: none; padding: 15px 0; border-bottom: 1px solid var(--line); font-size: var(--t-body); line-height: 1.3; color: var(--ink); }
+.tc-take .tc-group { opacity: 0; transform: translateY(14px); transition: opacity .7s var(--ease-io), transform .9s var(--ease); }
+#tools[data-step="4"] .tc-group { opacity: 1; transform: none; }
+#tools[data-step="4"] .tc-group:nth-child(2) { transition-delay: .12s; } #tools[data-step="4"] .tc-group:nth-child(3) { transition-delay: .24s; }
+
+/* ---------------------------------------------------------------------------------------------- 04 the drawing, then its caption */
+#knowledge .kb-fig { flex: 1; min-height: 0; }
+#knowledge .kb-cap { flex: none; display: grid; grid-template-columns: 500px minmax(0, 1fr); column-gap: 72px; align-items: start; padding-top: 24px; border-top: 1px solid var(--line); }
+#knowledge .kb-cap .ch-p { max-width: 46em; padding-top: 6px; }
+
+/* ---------------------------------------------------------------------------------------------- 05 */
+/* the title in the corner, the request beside it (the title stands where the Knowledge Base will be, above it) */
+#llm .ch.corner { position: absolute; left: 72px; top: 56px; width: 600px; }
+#llm .ch.corner h1 { margin-top: 14px; white-space: nowrap; }
+#llm .lm { margin-top: 10px; }
+#llm .lm-ask { justify-content: flex-end !important; padding-left: 640px; min-height: 160px; align-items: center; }
+/* what is still to come is there in outline, quiet, so the page is never empty while the request is typed */
+#llm .lm-col [data-show]:not([data-on]) { opacity: .1; }
+#llm .lm-col header[data-show]:not([data-on]) { opacity: .22; }
+#llm .lm-note { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); column-gap: calc(var(--u) * 5); padding-top: 16px; border-top: 1px solid var(--line); }
+#llm .lm-note section { display: block; }
+#llm .lm-note h3 { margin: 0 0 6px; font-size: var(--t-body) !important; font-weight: 560 !important; letter-spacing: -.012em; color: var(--ink); white-space: normal; }
+#llm .lm-note p { margin: 0; display: block; font-size: var(--t-note) !important; line-height: 1.55; color: var(--ink); text-wrap: pretty; max-width: 62ch; opacity: 1 !important; transform: none !important; }
+#llm .lm-grow { transition: opacity .7s var(--ease-io); } #llm .lm-grow:not([data-on]) { opacity: 0 !important; } #llm .lm-grow:not([data-on]) h3 { opacity: 1; }
+
+/* ---------------------------------------------------------------------------------------------- 06 the film first; the words and the way in beside it */
+#demo .ch.line { margin-bottom: 26px; }
+#demo .dm { flex: 1; min-height: 0; margin: 0; display: flex; flex-direction: row; align-items: flex-start; gap: 56px; }
+#demo .dm-main { flex: 1; min-width: 0; width: auto; gap: 0; }
+#demo .dm-text { flex: none; width: 360px; display: flex; flex-direction: column; }
+#demo .dm-foot { min-height: 0; }
+#demo .dm-foot:not(:has(.dm-name:not(:empty))):not(:has([data-act="clear"]:not([hidden]))) { display: none; }
+.dm-case { margin-top: 30px; padding-top: 18px; border-top: 1px solid var(--line); }
+.dm-case-n { margin: 0 0 14px; font-size: var(--t-body); font-weight: 560; letter-spacing: -.012em; color: var(--ink); }
+.dm-case-n span { font-weight: 400; color: var(--quiet); margin-right: .5em; }
+.dm-case dl { margin: 0; display: grid; grid-template-columns: repeat(2, auto); justify-content: start; gap: 14px 40px; }
+.dm-case dt { font-size: var(--t-cap); color: var(--index); }
+.dm-case dd { margin: 2px 0 0; font-size: 26px; font-weight: 520; letter-spacing: -.024em; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.dm-cta, .finale-cta { margin: 32px 0 0; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.dm-go { display: inline-flex; align-items: center; gap: .55em; padding: 11px 20px; border-radius: 999px; border: 1px solid var(--hair); color: var(--ink); text-decoration: none; font-size: 15.5px; font-weight: 560; transition: background .25s, border-color .25s, color .25s; }
+.dm-go span { color: var(--green); transition: transform .3s var(--ease); }
+.dm-go.first { background: var(--green); border-color: var(--green); color: #fff; }
+.dm-go.first span { color: #d9e3d2; }
+.dm-go:hover { border-color: var(--green); } .dm-go.first:hover { background: #2a3c28; }
+.dm-go:hover span { transform: translate(2px, -2px); }
+
+/* ---------------------------------------------------------------------------------------------- 07 */
+#conclusion .ch.line { margin-bottom: 6px; }
+#conclusion .cn-future { fill: var(--index) !important; font-weight: 500 !important; }
+#conclusion .cn-hr { fill: var(--warm-ink); }
+/* Kay's sentence for the page, under the title, on the drawing's left edge (x 280 of the figure's 1440) */
+html.scroll #conclusion .fig { flex: none; margin-top: 100px; } html.scroll #conclusion .fig svg { height: auto; }
+#conclusion .cn-lede { position: absolute; left: 1105px; top: 72px; right: 72px; margin: 0; font-size: var(--t-body); line-height: 1.6; color: var(--ink); text-wrap: pretty; }
+#conclusion .cn-lede b { font-weight: 600; color: var(--green); } #conclusion .cn-lede b.w { color: var(--warm-ink); }
+/* the axonometric over its plan: projection lines, and the reviewed group marked again in the plan */
+#conclusion .cn-pl { fill: none; stroke: #b4bbb0; stroke-width: 1; stroke-dasharray: 3 4; } #conclusion .cn-pl.w { stroke: var(--warm); opacity: .55; }
+#conclusion .hd-grp { fill: rgba(138, 98, 68, .05); stroke: var(--warm); stroke-width: 1; stroke-dasharray: 4 3; }
+
+/* ---------------------------------------------------------------------------------------------- the close of the site */
+/* the Sources panel: the whole page tall (there is no bar), every chapter's sources at once from the foot of the site */
+html.scroll .notes { top: 0; } html.scroll .notes .tabs { display: none; }
+.finale { display: none; }
+/* set on the sheets' own left edge: the window's margin round the sheet, then the sheet's padding */
+/* the close: the whole Main Mall leads, the closing words stand under it and the two ways in follow the words directly;
+   one sheet tall, sized with the chapters (--fit) */
+html.scroll .finale { display: flex; flex-direction: column; min-height: 100vh; padding: 0 calc((100vw - 1440px * var(--fit)) / 2 + 72px * var(--fit)); background: var(--paper); }
+.finale-a { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: calc(96px * var(--fit)) 0 calc(80px * var(--fit)); }
+.finale-site { position: relative; width: 100%; max-height: 34vh; }
+.finale-site svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
+.fs-beds path { fill: #f4f6f0; fill-opacity: 0; stroke: var(--leaf); stroke-width: 1; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1.4s var(--ease-io) calc(var(--i) * 70ms), fill-opacity .8s var(--ease-io) calc(600ms + var(--i) * 70ms); }
+.finale.in .fs-beds path { stroke-dashoffset: 0; fill-opacity: 1; }
+/* then the plants, planted along the Mall from one end to the other */
+.fs-plants { clip-path: inset(0 100% 0 0); transition: clip-path 2.6s var(--ease-io) 1.1s; }
+.finale.in .fs-plants { clip-path: inset(0 0 0 0); }
+/* under the Mall: the closing words and the ways in on the left; on the right the Tool itself, small, and who made it */
+.finale-b { margin: calc(64px * var(--fit)) 0 0; display: grid; grid-template-columns: minmax(0, 1fr) calc(340px * var(--fit)); column-gap: calc(96px * var(--fit)); align-items: stretch; }
+.finale-r { display: flex; flex-direction: column; justify-content: space-between; gap: 28px; }
+.finale-tool { display: block; aspect-ratio: 1.5; overflow: hidden; border: 1px solid var(--line); background: var(--wash); }
+.finale-tool img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .8s var(--ease); }
+.finale-tool:hover img, .finale-tool:focus-visible img { transform: scale(1.03); }
+/* the credit: set like the site's captions, quiet; the name in ink */
+.finale-credit { margin: 0; display: grid; gap: 2px; font-size: calc(var(--t-cap) * var(--fit) + 1px); line-height: 1.5; color: var(--quiet); }
+.finale-credit .fc-work { color: var(--ink); }   /* a portfolio credit: the work, then who, the instructor, the course; one weight */
+.finale.in .finale-r.reveal { transition-delay: 1.4s; }
+.finale-p { margin: 0; max-width: calc(860px * var(--fit)); font-size: calc(26px * var(--fit)); line-height: 1.46; font-weight: 420; letter-spacing: -.012em; color: var(--ink); text-wrap: pretty; }
+.finale-cta { margin: calc(36px * var(--fit)) 0 0; flex-direction: row; flex-wrap: wrap; gap: 12px; }
+.finale-foot { margin: 0; padding: 22px 0 30px; border-top: 1px solid var(--line); display: flex; align-items: baseline; gap: 28px; font-size: 14px; color: var(--quiet); }
+.finale-foot strong { font-size: 15px; font-weight: 620; letter-spacing: -.02em; color: var(--ink); margin-right: auto; }
+.finale-foot button, .finale-foot a { border: 0; background: none; padding: 0; font: inherit; color: var(--quiet); text-decoration: none; cursor: pointer; }
+.finale-foot button:hover, .finale-foot a:hover { color: var(--ink); }
+.finale .reveal { opacity: 0; transform: translateY(18px); transition: opacity .9s var(--ease-io), transform 1.1s var(--ease); }
+.finale.in .reveal { opacity: 1; transform: none; }
+.finale.in .finale-p.reveal { transition-delay: .9s; } .finale.in .finale-cta.reveal { transition-delay: 1.2s; }
+
+/* ---------------------------------------------------------------------------------------------- the website */
+html.presenting .track, html.presenting .stage { display: contents; }
+html.scroll, html.scroll body { height: auto; overflow: visible; overscroll-behavior: auto; } html.scroll body { overflow-x: clip; }
+html.scroll .bar { display: none; }
+html.scroll #deck { position: static; left: auto; top: auto; width: auto; height: auto; transform: none; }
+html.scroll .track { position: relative; height: calc(100vh + (var(--n) - 1) * var(--sh, .5) * 100vh + 40vh); }
+/* fixed stops: deck.js moves the page from stop to stop (one for every step, the close, the foot); the browser never moves
+   the page by itself to keep something in view (scroll anchoring) */
+html.scroll { overflow-anchor: none; }
+/* smooth scrolling over very large drawings (02 alone has some 19,000 elements): each held chapter is its own layer, so
+   moving the page never repaints it; the sentences' reel is a layer of its own; a chapter far from the window is not drawn */
+html.scroll .stage { will-change: transform; } html.scroll .reel { will-change: transform; }
+/* 02's four states of the bed cross-fade as layers, never repainted while they fade */
+html.scroll #review .rr-bed { will-change: opacity; }
+html.scroll .track { content-visibility: auto; contain-intrinsic-size: auto 100vh; }
+html.scroll .stage { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+html.scroll .scene { position: absolute; inset: auto; left: 50%; top: 0; width: 1440px; height: 900px; padding: 56px 72px 72px; transform: translateX(-50%) scale(var(--fit)); transform-origin: 50% 0; visibility: visible; opacity: 1; transition: none; }
+html.scroll #tools { padding: 0; }
+html.scroll #workflow { padding-top: 92px; }
+html.scroll .scene:not(.arrive) .ch > *, html.scroll .scene:not(.arrive) .beats, html.scroll .scene:not(.arrive) .ch-p { opacity: 0; }
+html.scroll .present, html.scroll .paused-mark { display: none !important; }
+/* the chapters: a quiet mark for each at the right edge; the chapter on the screen in green; the name on hover */
+.rail { display: none; }
+html.scroll .rail { position: fixed; z-index: 25; right: 14px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.rail button { position: relative; display: flex; align-items: center; justify-content: flex-end; width: 34px; height: 20px; padding: 0; border: 0; background: none; cursor: pointer; }
+.rail button::after { content: ""; width: 12px; height: 1.5px; background: var(--faint); transition: width .4s var(--ease), background .3s; }
+.rail button[aria-current="step"]::after { width: 24px; background: var(--green); }
+.rail button span { position: absolute; right: 36px; white-space: nowrap; font-size: 13px; color: var(--quiet); background: rgba(255, 255, 255, .94); padding: 2px 6px; border-radius: 4px; opacity: 0; transform: translateX(4px); transition: opacity .2s, transform .3s var(--ease); pointer-events: none; }
+.rail:hover button span, .rail button:focus-visible span { opacity: 1; transform: none; }
+.rail button[aria-current="step"] span { color: var(--ink); font-weight: 600; }
+.rail button:hover::after { background: var(--green); }
+/* the next chapter, one click away; it rises a little once the chapter on the screen has played to its end */
+.cue { display: none; }
+html.scroll .cue { display: grid; place-items: center; position: fixed; z-index: 20; left: 50%; bottom: 14px; width: 40px; height: 40px; margin-left: -20px; border-radius: 50%; border: 1px solid var(--hair); background: rgba(255, 255, 255, .92); color: var(--quiet); cursor: pointer; opacity: .5; transition: opacity .4s, color .3s, border-color .3s; }
+html.scroll .cue svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+html.scroll body[data-final] .cue { opacity: 1; color: var(--green); border-color: var(--green); animation: cue-bob 1.8s var(--ease-io) 3; }
+html.scroll body[data-last] .cue { display: none; }
+.cue:hover { opacity: 1 !important; color: var(--green); }
+/* play: the cue's twin, beside it on the first screen and wherever the story is playing or paused; the ring fills as it plays */
+.play { display: none; }
+html.scroll body:is([data-top], [data-play]) .play { display: grid; place-items: center; position: fixed; z-index: 20; left: 50%; bottom: 14px; width: 40px; height: 40px; margin-left: 6px; padding: 0; border-radius: 50%; border: 1px solid var(--hair); background: rgba(255, 255, 255, .92); color: var(--quiet); cursor: pointer; opacity: .5; transition: opacity .4s, color .3s; }
+html.scroll body:is([data-top], [data-play]) .cue { margin-left: -46px; }
+html.scroll body[data-last] .play { margin-left: -20px; }
+html.scroll body[data-play] .play, .play:hover, .play:focus-visible { opacity: 1 !important; color: var(--green); }
+.play svg { width: 40px; height: 40px; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.play .pl-ring { stroke: var(--green); stroke-width: 1.4; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--p, 0)); transform: rotate(-90deg); transform-origin: 20px 20px; opacity: 0; }
+body[data-play] .play .pl-ring { opacity: 1; }
+.play .pl-stop, body[data-play="on"] .play .pl-go { display: none; }
+body[data-play="on"] .play .pl-stop { display: inline; }
+@keyframes cue-bob { 0%, 100% { transform: none; } 50% { transform: translateY(4px); } }
+@media (prefers-reduced-motion: reduce) { html.scroll body[data-final] .cue { animation: none; } .tc-media, .tc-about { transform: none; } .finale .reveal, .fs-beds path, .fs-plants { transition: none; } }

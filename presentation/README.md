@@ -11,6 +11,29 @@ original repository: R1 `feature/narrative-production` (`080092e`), R2 `feature/
 `feature/narrative-visual-r3` (`7cdd99a`), Independent Creative Direction `feature/narrative-creative-direction`
 (`8b0730d`), Targeted Visual and Research Refinement `feature/narrative-refinement` (`c52cfd8`).
 
+## Story v2 (2026-12-12, branch `feature/narrative-story-v2`)
+
+The designer's seven chapters, in the Narrative's own language: white paper, hairlines, the simple page title, no cover,
+no chapter labels or rail, and no words on the boards that a drawing already says. `css/story.css` (loaded last) holds
+the few additions.
+
+| Page | File | What it shows |
+| --- | --- | --- |
+| 01 Workflow | `js/workflow.js` | Bubble diagram → planting diagram → detailed plan of B06, nothing else on the sheets; heavier arrows. |
+| 02 Review | `js/review.js` | One bed through the proposal and three revisions; under it the same eight questions, filled by hand and begun again from nothing at every revision; last, the review assisted. |
+| 03 Method Transfer | `js/tools.js` | The comparison table, as before. |
+| 04 Knowledge Transfer | `js/knowledge.js` | As before, without the provenance words under each claim and answer. |
+| 05 Large Language Model | `js/llm.js` | As before, fewer words; the lower band says what the model is for: For the Tool, For the Method. |
+| 06 Demo · 07 Integration | `js/demo.js`, `js/conclusion.js` | As before. |
+
+**Adjust panel** (`A`, or the small Adjust button bottom left; only on localhost): the current page's pace; any text on the
+board, its title included, edited in place (labels inside the drawings excepted); the title size, the green and the warm
+colour. Changes show at once and are kept as a draft in the browser; **Save to project** writes them to `data/adjust.json`
+(through `tools/serve.py`), which the Narrative reads at start, so saved changes also travel with a published copy. Export
+downloads the same file; Reset all drops the draft. Text edited on a board is found again by its place on the page: if the
+page's code changes, an edit may no longer apply. `js/position.js` stays: it draws the four rounds of 02.
+`tools/check.mjs` was written for the earlier pages.
+
 ## Open it
 
 ```bash
@@ -166,3 +189,34 @@ not looked at is listed in `CONTENT_HANDOFF.md`.
   is the designer's decision). Motion is CSS transitions and one `requestAnimationFrame` timeline per figure, so every
   animation can be edited as plain text.
 - Research sources are listed per page in the Sources panel (`js/notes.js`).
+
+## Website (2026-12-12, fifth review)
+
+The Narrative is a website only (Kay: no talk use any more; `?present=1` still shows a board whole, for checking).
+There is no bar: a quiet rail of seven marks at the right edge (the name on hover) and a ↓ button to the next chapter.
+The seven chapters follow one another down the page, each held still while its steps are scrolled through. A chapter can
+set how much scrolling each step takes (`stepH` in `js/main.js`, a share of the window's height).
+
+The words are Kay's, verbatim (`js/chapter.js`). Each chapter places them its own way (`css/chapter.css`):
+
+| Chapter | Layout |
+|---|---|
+| 01 | The drawings are on the left. The column on the right holds the number, the title and the sentences on a reel. |
+| 02 | The title sits in the corner beside the bed. The sentences run beside the review rows. |
+| 03 | A reel that moves sideways as the page is scrolled down. Its panels are the opening (with the three tools as a contents you can click), one tool per screen, and Methods to Transfer. |
+| 04 | The drawing comes first; the words are its caption. |
+| 05 | Everything is in one line. The request then plays in its own order: the question, the Knowledge Base, the Web Tool, the trial, the decision, the notebook. |
+| 06 | The film comes first. The words, the case study and the two ways into the Tool sit beside it. |
+| 07 | The drawing stands alone. Kay's paragraph and the way into the Tool close the site at its foot, with every chapter's Sources. |
+
+Every scroll has its stop (deck.js, "FIXED STOPS"): one gesture of the wheel or trackpad, one swipe or one key moves
+the page to the next stop with the browser's own smooth scroll (it stays even while a large drawing repaints); a new
+swipe during a glide is taken at once, one stop further on; a stop for each step of each chapter, then the close and the foot. Type comes
+from one scale at the head of `css/chapter.css` (`--t-*`). Page 03 shows three pictures Kay chose, cropped to 3 : 2
+(sources and crops in `img/local/README.md`; not cleared, never published). 07 draws the axonometric square over its
+plan at the plan's scale, joined by projection lines.
+
+A sentence on a reel (`beats()` in `js/chapter.js`, `travel()` in `js/deck.js`) holds at the reading line while its steps
+are scrolled through, then the reel slides on to the next. A term the drawing shows is set in green, or warm for the
+designer's own work. Page 03 shows the vendors' own pictures where this machine has them (classroom only) and the redrawn
+figures elsewhere or with `?figures=drawn`.

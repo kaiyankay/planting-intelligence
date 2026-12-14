@@ -16,8 +16,9 @@
 // base is called; it is not a product feature and no model is called here. The Personal Notebook belongs to page 04.
 import { el, r1, glyph, TONE } from './draw.js';
 import { sequence, reduced } from './deck.js';
+import { head, para } from './chapter.js';
 
-const W = 1440, H = 660, ROW0 = 86, ROWH = 90, AX = 168, AW = 234, AH = 76, NX = 420, LX = 436, LW = 204, BX = 652, PX = 776, PR = 72, QX = 934, QW = 506;
+const W = 1440, H = 680, ROW0 = 92, ROWH = 94, AX = 168, AW = 234, AH = 76, NX = 420, LX = 436, LW = 204, BX = 652, PX = 776, PR = 72, QX = 934, QW = 506;
 const Y = (i) => ROW0 + i * ROWH, PY = Y(2.5);
 const ROWS = [
   { k: 'library', name: 'Plant library', kind: 'Plant attributes and growing requirements' },
@@ -29,10 +30,10 @@ const ROWS = [
 ];
 const STATE_WORD = { record: 'record about the plant', design: 'design proposal', related: 'reached by relation', context: 'applies by place', none: 'nothing on record' };
 const APPS = [
-  { name: 'Plant selection', calls: ['library', 'survey'] },
-  { name: 'Planting composition', calls: ['literature', 'recipes'] },
-  { name: 'Ecological considerations', calls: ['robertson'] },
-  { name: 'Site-specific design decisions', calls: ['local'] },
+  { name: 'Plant selection', ask: 'Will it grow here?', calls: ['library', 'survey'] },
+  { name: 'Planting composition', ask: 'What does it do in the mix?', calls: ['literature', 'recipes'] },
+  { name: 'Ecological considerations', ask: 'Who does it feed?', calls: ['robertson'] },
+  { name: 'Site-specific design decisions', ask: 'What do the local rules allow?', calls: ['local'] },
 ];
 const FIELD = { exposure: 'Exposure', water_drainage: 'Water', mature_height: 'Height', mature_spread: 'Spread', bloom_time: 'Bloom', soil: 'Soil' };
 const LOOK = { 'achillea-millefolium': { f: 'Perennial', c: TONE.Cream }, 'taxon:monarda-bradburiana': { f: 'Perennial', c: TONE.Pink }, 'gaultheria-shallon': { f: 'Shrub', c: TONE.Shrub } };
@@ -45,8 +46,8 @@ const shortSrc = (t) => String(t || '').split(/[:(—]/)[0].trim();
 
 export async function mountKnowledge(root) {
   const K = await (await fetch('data/knowledge.json')).json(), C = K.counts; let plant = 0, focus = -1, step = 0;
-  root.innerHTML = `<div class="head"><h1>Knowledge Transfer</h1></div>
-    <div class="fig kb-fig"><div class="kb-stage" style="width:${W}px;height:${H}px"></div></div>`;
+  root.innerHTML = `<div class="fig kb-fig"><div class="kb-stage" style="width:${W}px;height:${H}px"></div></div>
+    <footer class="kb-cap">${head('knowledge', 'cap')}${para('knowledge')}</footer>`;
   const fig = root.querySelector('.kb-fig'), stage = root.querySelector('.kb-stage');
   const svg = el('svg', { class: 'kb-svg', viewBox: `0 0 ${W} ${H}`, width: W, height: H, 'aria-hidden': 'true' }, stage);
   const html = document.createElement('div'); html.className = 'kb-html'; stage.append(html);
@@ -70,7 +71,7 @@ export async function mountKnowledge(root) {
     <p class="kb-note" data-show="1-" style="left:${PX - 120}px;top:26px;width:240px">The claims of all six sources, filed under one plant.</p>`);
   // ---------------------------------------------------------------------------------- the four design uses and their answers
   const gCalls = el('g', { class: 'kb-calls', 'data-show': '2-' }, svg), calls = APPS.map((_, i) => el('path', { class: 'kb-call', pathLength: 1, 'data-app': i, style: `--i:${i}` }, gCalls));
-  html.insertAdjacentHTML('beforeend', `<div class="kb-apps" data-show="2-" style="left:${QX}px;top:34px;width:${QW}px">${APPS.map((a, i) => `<section class="kb-app" data-app="${i}" style="--i:${i}"><button type="button" class="kb-q" data-app="${i}" aria-pressed="false"><i></i>${a.name}</button><div class="kb-answer" aria-live="polite"></div></section>`).join('')}</div>`);
+  html.insertAdjacentHTML('beforeend', `<div class="kb-apps" data-show="2-" style="left:${QX}px;top:34px;width:${QW}px">${APPS.map((a, i) => `<section class="kb-app" data-app="${i}" style="--i:${i}"><button type="button" class="kb-q" data-app="${i}" aria-pressed="false"><i></i>${a.name}<span class="kb-ask">${a.ask}</span></button><div class="kb-answer" aria-live="polite"></div></section>`).join('')}</div>`);
   const apps = [...html.querySelectorAll('.kb-app')], nameEl = html.querySelector('.kb-name'), qBtns = [...html.querySelectorAll('.kb-q')], pBtns = [...html.querySelectorAll('.kb-pick button')];
   // what belongs to which step (the deck toggles data-on on [data-show])
   [['.kb-threads', '1-'], ['.kb-claim', '1-']].forEach(([s, v]) => stage.querySelectorAll(s).forEach((n) => n.setAttribute('data-show', v)));
