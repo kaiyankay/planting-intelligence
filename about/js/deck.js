@@ -52,6 +52,14 @@ export function createDeck(scenes) {
   scenes.forEach((s) => { const track = document.createElement('div'), stage = document.createElement('div'); track.className = 'track'; stage.className = 'stage';
     track.style.setProperty('--n', s.steps); track.style.setProperty('--sh', s.stepH || .5); track.dataset.for = s.id; s.root.before(track); track.append(stage); stage.append(s.root); s.track = track; s.stage = stage; });
   const scrolling = () => !html.classList.contains('presenting');
+  // DEVICES (2026-12-14). assets/device.js names the screen (html[data-dev]); every branch below asks for it first, so the
+  // desktop runs exactly as before. tablet-l keeps the scaled board, made for a finger (TOUCH, below). phone-p, phone-l and
+  // tablet-p READ (html.rd, css/devices.css): no --fit, the sheet is the window's width, the chapters in normal flow, the
+  // page scrolls natively, and a chapter's drawing plays its sequence once as it comes into view (READING, below).
+  const DEV = () => (window.PIDevice && window.PIDevice.dev) || 'desktop';
+  const reading = () => scrolling() && /^(phone-p|phone-l|tablet-p)$/.test(DEV());
+  // per chapter, while reading: fresh (not yet played) · playing · done (on its final board); how much of its drawing is seen
+  const rd = { state: scenes.map(() => 'fresh'), vis: scenes.map(() => 0), at: -1, lastY: 0, anchor: null, bar: false };
   const cue = document.createElement('button'); cue.type = 'button'; cue.className = 'cue'; cue.setAttribute('aria-label', 'Next chapter');
   cue.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v13M6.5 12.5L12 18l5.5-5.5"/></svg>'; document.body.append(cue);
   cue.addEventListener('click', () => go(cur + 1));
@@ -78,6 +86,7 @@ export function createDeck(scenes) {
   // ---------------------------------------------------------------------------------------------- playing
   function setStatus(v) {
     status = v; ctl.dataset.status = v; document.body.dataset.status = v;
+    if (v !== 'playing' && reading()) rdSettled();
     pmark.textContent = v === 'paused' ? 'Paused · Space plays on' : v === 'held' ? 'Held · Space plays on' : '';
     const p = v === 'playing';
     bPause.innerHTML = p ? `${icon.pause}<span>Pause</span>` : `${icon.play}<span>Resume</span>`;
@@ -138,6 +147,7 @@ export function createDeck(scenes) {
   // its sentence are both in place
   const stepY = (s, k) => trackTop(s) + (k ? (k + .45) * (s.stepH || .5) * innerHeight : 0);
   const go = (i, o) => { if (typeof i === 'string') i = scenes.findIndex((x) => x.id === i); i = Math.max(0, Math.min(scenes.length - 1, i));
+    if (reading()) { rdGo(i, o); return; }
     // in the website a chapter is reached by scrolling to it; the page then plays as the reader scrolls on
     if (scrolling()) { const y = stepY(scenes[i], o?.end ? scenes[i].steps - 1 : 0); if (o?.jump) scrollTo(0, y); else glide(y); return; }
     if (i !== cur) enter(i, o); };
@@ -160,7 +170,8 @@ export function createDeck(scenes) {
 
   // ---------------------------------------------------------------------------------------------- the speaker's hands
   // a control pressed on a figure holds the page at what the hand chose
-  addEventListener('pointerdown', (e) => { if (e.target.closest?.('[data-scene] button, [data-scene] [role="slider"], [data-scene] input')) hold(); }, true);
+  addEventListener('pointerdown', (e) => { const c = e.target.closest?.('[data-scene] button, [data-scene] [role="slider"], [data-scene] input'); if (!c) return;
+    if (reading() && (cur < 0 || !scenes[cur].root.contains(c) || c.closest('.rd-foot, .dv-pager'))) return; hold(); }, true);
   // after a click the control gives the focus back, so the presenter's keys keep turning pages (keyboard focus is kept)
   addEventListener('pointerup', (e) => { const c = e.target.closest?.('button, a, video, summary'); if (c) requestAnimationFrame(() => { if (document.activeElement === c) c.blur(); }); }, true);
   const typing = (t) => t.closest && t.closest('input, select, textarea, [contenteditable], [role="slider"]');
@@ -169,10 +180,16 @@ export function createDeck(scenes) {
     const k = e.key;
     if (k === 'F5' && !e.metaKey && !e.ctrlKey) { e.preventDefault(); present(true); fullscreen(); return; }   // a clicker's "start show" key, never a reload
     if (e.ctrlKey || e.altKey || e.metaKey) return;
+    if (k === 'Escape' && !dvList.hidden) { listOpen(false); return; }
     if (k === 'Escape') { if (panel.classList.contains('open')) panel.classList.remove('open'); else if (!blank.hidden) blank.hidden = true; else if (chapters) setChapters(false); else if (presenting() && !document.fullscreenElement) present(false); document.activeElement?.blur?.(); return; }
     if (typing(e.target)) return;
     const onButton = e.target.closest && e.target.closest('button, a');
     // in the website the page scrolls as any page does; → and ← go to the next and the previous chapter
+    // reading (phones, iPad upright): the keys scroll the page as the browser does; → and ← still go from chapter to chapter
+    if (reading() && blank.hidden) {
+      if (k === 'ArrowRight') { e.preventDefault(); go(rd.at + 1); } else if (k === 'ArrowLeft') { e.preventDefault(); go(rd.at - 1); }
+      else if (/^[1-9]$/.test(k) && +k <= scenes.length) go(+k - 1); else if (k === 's' || k === 'S') toggleNotes('refs');
+      return; }
     if (scrolling() && blank.hidden) {
       if (k === 'ArrowDown' || k === 'PageDown' || (k === ' ' && !e.shiftKey && !onButton)) { e.preventDefault(); stopTo(1); return; }
       if (k === 'ArrowUp' || k === 'PageUp' || (k === ' ' && e.shiftKey && !onButton)) { e.preventDefault(); stopTo(-1); return; }
@@ -209,7 +226,10 @@ export function createDeck(scenes) {
   const sheet = document.getElementById('deck'); sheet.append(pageno, pmark);
   // with the Adjust panel open the sheet keeps to the room left of it
   // in the website the sheet keeps a strip free at the foot of the screen for the button to the next chapter
-  function fit() { const top = html.classList.contains('presenting') ? 0 : bar.offsetHeight, side = html.classList.contains('adjusting') ? 360 : 0, foot = 0;
+  function fit() { html.classList.toggle('rd', reading());
+    // reading: the sheet is the window's width and is never scaled
+    if (reading()) { html.style.setProperty('--side', '0px'); html.style.setProperty('--fit', '1'); html.style.setProperty('--fit-top', '0px'); return; }
+    const top = html.classList.contains('presenting') ? 0 : bar.offsetHeight, side = html.classList.contains('adjusting') ? 360 : 0, foot = 0;
     html.style.setProperty('--side', `${side}px`); html.style.setProperty('--fit', Math.min((innerWidth - side) / 1440, (innerHeight - top - foot) / 900).toFixed(4)); html.style.setProperty('--fit-top', `${top}px`); }
   addEventListener('resize', fit);
   // ---------------------------------------------------------------------------------------------- Presentation Mode
@@ -237,7 +257,7 @@ export function createDeck(scenes) {
   // ---------------------------------------------------------------------------------------------- the website: scrolling
   // the step of a page follows how far its track has been scrolled: one step for every half screen
   function sync() {
-    ticking = false; if (!scrolling()) return; const mid = innerHeight / 2;
+    ticking = false; if (!scrolling()) return; if (reading()) { rdSync(); return; } const mid = innerHeight / 2;
     let i = scenes.findIndex((s) => { const r = s.track.getBoundingClientRect(); return r.top <= mid && r.bottom > mid; });
     // past the last chapter (the close of the site) the last chapter is the one being read
     if (i < 0) i = scenes[scenes.length - 1].track.getBoundingClientRect().bottom <= mid ? scenes.length - 1 : Math.max(0, cur);
@@ -259,6 +279,7 @@ export function createDeck(scenes) {
   const remeasure = () => { scenes.forEach((s) => { s.reels = null; }); travel(); };
   document.fonts?.ready?.then(remeasure);
   function travel() {
+    if (reading()) return;   // reading: the sentences stand as paragraphs, nothing travels
     const H = innerHeight;
     scenes.forEach((s) => { const r = s.track.getBoundingClientRect(); if (r.bottom < -H || r.top > 2 * H) return; const p = -r.top / ((s.stepH || .5) * H);
       (s.reels ||= measure(s)).forEach(({ reel, bs, A, B, y }) => {
@@ -291,7 +312,7 @@ export function createDeck(scenes) {
   function stopTo(dir) { touched = true; const a = stops(), y = gliding && aim != null ? aim : scrollY, t = dir > 0 ? a.find((v) => v > y + 2) : a.slice().reverse().find((v) => v < y - 2); if (t != null) glide(t); }
   const own = (t) => t.closest?.('.notes, .adj, [data-own-scroll]');   // panels that scroll themselves
   let lastSeen = 0, lastT = 0, lastDir = 0, lastMag = 0, peak = 0, sum = 0, fired = false, lastNotch = 0;
-  addEventListener('wheel', (e) => { if (!scrolling() || e.ctrlKey || own(e.target)) return; e.preventDefault();
+  addEventListener('wheel', (e) => { if (!scrolling() || e.ctrlKey || own(e.target) || reading()) return; e.preventDefault();
     const now = e.timeStamp || performance.now(), d = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1), mag = Math.abs(d), dir = Math.sign(d); if (!dir) return;
     // a mouse wheel's notch: whole multiples of 120 in the old wheelDelta, each its own gesture (but not faster than a stop a fifth of a second)
     if (e.wheelDeltaY && Math.abs(e.wheelDeltaY) % 120 === 0 && mag >= 50) { lastT = now; if (now - lastNotch > 200) { lastNotch = now; stopTo(dir); } return; }
@@ -302,25 +323,218 @@ export function createDeck(scenes) {
     if (fresh) { peak = 0; sum = 0; fired = false; }
     peak = Math.max(peak, mag); sum += d; lastT = now; lastSeen = performance.now(); lastDir = dir; lastMag = mag;
     if (!fired && Math.abs(sum) >= 6) { fired = true; stopTo(dir); } }, { passive: false });
+  // a screen of the desktop size: as before. Phones and iPads: TOUCH and READING, below.
   let touchY = null;
-  addEventListener('touchstart', (e) => { touchY = own(e.target) ? null : e.touches[0].clientY; }, { passive: true });
-  addEventListener('touchmove', (e) => { if (scrolling() && touchY != null) e.preventDefault(); }, { passive: false });
-  addEventListener('touchend', (e) => { if (!scrolling() || touchY == null) return; const dy = touchY - e.changedTouches[0].clientY; touchY = null; if (Math.abs(dy) > 30) stopTo(Math.sign(dy)); });
-  const settle = () => { if (!scrolling() || gliding || performance.now() - lastSeen < 300) return; const a = stops(), y = scrollY, near = a.reduce((u, v) => (Math.abs(v - y) < Math.abs(u - y) ? v : u)); if (Math.abs(near - y) > 2) glide(near); };
+  addEventListener('touchstart', (e) => { if (DEV() !== 'desktop') return; touchY = own(e.target) ? null : e.touches[0].clientY; }, { passive: true });
+  addEventListener('touchmove', (e) => { if (DEV() !== 'desktop') return; if (scrolling() && touchY != null) e.preventDefault(); }, { passive: false });
+  addEventListener('touchend', (e) => { if (DEV() !== 'desktop') return; if (!scrolling() || touchY == null) return; const dy = touchY - e.changedTouches[0].clientY; touchY = null; if (Math.abs(dy) > 30) stopTo(Math.sign(dy)); });
+  const settle = () => { if (!scrolling() || gliding || performance.now() - lastSeen < 300 || reading() || finger) return; const a = stops(), y = scrollY, near = a.reduce((u, v) => (Math.abs(v - y) < Math.abs(u - y) ? v : u)); if (Math.abs(near - y) > 2) glide(near); };
   addEventListener('scrollend', settle); let rz = 0; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(settle, 250); });
   let ticking = false; addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(sync); } }, { passive: true });
+  // ---------------------------------------------------------------------------------------------- TOUCH (tablet-l)
+  // The iPad held sideways keeps the board, and a finger works it as the wheel does: one swipe, one stop. While the finger is
+  // down the board follows it a little (never more than a third of the way to the next stop, so no step turns under the
+  // finger); let go, and it glides on to the next stop the way the swipe went, or back to its own stop when the swipe was
+  // short and slow. A swipe during a glide counts from where the glide is going. The board moves only by stops, so there is
+  // no momentum to fight. Two fingers are a pinch (the browser's); the film and the panels keep their own gestures. 03, which
+  // moves sideways, also turns its panels with a sideways swipe.
+  let finger = null;
+  const nearStop = (a, y) => a.reduce((u, v) => (Math.abs(v - y) < Math.abs(u - y) ? v : u), a[0]);
+  const stopFrom = (a, y, dir) => (dir > 0 ? a.find((v) => v > y + 2) : a.slice().reverse().find((v) => v < y - 2));
+  addEventListener('touchstart', (e) => {
+    if (DEV() === 'desktop' || !scrolling() || reading()) return;
+    if (e.touches.length > 1 || own(e.target) || e.target.closest?.('video')) { finger = null; return; }
+    const t = e.touches[0], a = stops();
+    finger = { x: t.clientX, y: t.clientY, oy: t.clientY, y0: scrollY, from: gliding && aim != null ? aim : nearStop(a, scrollY), a, axis: '', v: 0, ly: t.clientY, lt: e.timeStamp };
+  }, { passive: true });
+  addEventListener('touchmove', (e) => {
+    const F = finger; if (!F) return; if (e.touches.length > 1) { finger = null; return; }
+    const t = e.touches[0], dx = t.clientX - F.x, dy = t.clientY - F.y; e.preventDefault();
+    const dt = e.timeStamp - F.lt; if (dt > 0) F.v = .5 * F.v + .5 * ((t.clientY - F.ly) / dt); F.ly = t.clientY; F.lt = e.timeStamp;
+    if (!F.axis) { if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return; F.axis = Math.abs(dy) >= Math.abs(dx) ? 'y' : 'x'; F.y0 = scrollY; F.oy = t.clientY; }
+    if (F.axis !== 'y') return;
+    const to = stopFrom(F.a, F.from, dy < 0 ? 1 : -1), room = to != null ? Math.abs(to - F.from) / 3 : 28, off = -(t.clientY - F.oy) * .5;
+    if (gliding) { gliding = false; aim = null; clearTimeout(gT); }
+    scrollTo(0, Math.round(F.y0 + Math.max(-room, Math.min(room, off))));
+  }, { passive: false });
+  const lift = (e) => { const F = finger; finger = null; if (!F || !F.axis) return; touched = true;
+    const t = e.changedTouches && e.changedTouches[0], dx = t ? t.clientX - F.x : 0, dy = t ? t.clientY - F.y : 0, ended = e.type === 'touchend';
+    if (F.axis === 'y') { const on = ended && (Math.abs(dy) > 44 || (Math.abs(dy) > 14 && Math.abs(F.v) > .3)); glide((on ? stopFrom(F.a, F.from, dy < 0 ? 1 : -1) : null) ?? F.from); return; }
+    if (ended && Math.abs(dx) > 44 && scenes[cur]?.id === 'tools') stopTo(dx < 0 ? 1 : -1); };
+  addEventListener('touchend', lift, { passive: true }); addEventListener('touchcancel', lift, { passive: true });
+  // the rail on a touch screen: a finger has no hover, so the names show while it rests on the rail and a moment after
+  let railT = 0;
+  nav.addEventListener('touchstart', () => { if (DEV() === 'desktop') return; clearTimeout(railT); nav.classList.add('touching'); }, { passive: true });
+  nav.addEventListener('touchend', () => { if (DEV() === 'desktop') return; clearTimeout(railT); railT = setTimeout(() => nav.classList.remove('touching'), 1600); }, { passive: true });
+
+  // ---------------------------------------------------------------------------------------------- READING (phones, iPad upright)
+  // The page scrolls as any page does. Each chapter is its number and title, its sentences as paragraphs, its drawing at
+  // the column's width (css/devices.css). A drawing plays its whole sequence once, at the chapter's own pace, the first time
+  // it is well in view, and stops on its final board. One plays at a time; one that leaves the screen is finished at once.
+  // Replay under it (or a tap on a drawing that has no controls of its own) plays it again. With reduced motion every
+  // chapter stands on its final board. A slim bar at the top names the chapter and opens the list of chapters; it steps out
+  // of the way while the reader reads on (scrolls down) and comes back when they scroll up.
+  const PLAYS = { workflow: '.fig', review: '.fig.rv', knowledge: '.kb-fig', llm: '.lm', conclusion: '.fig' };
+  const TAPS = { workflow: '.fig', review: '.rv-bed, .fig.rv', conclusion: '.fig' };   // pure drawings: a tap replays them
+  const plays = (s) => !!PLAYS[s.id] && s.steps > 1;
+  const rdFinal = (s) => { paintStep(s, s.steps - 1); s.setStep?.(s.steps - 1, { instant: true }); };
+  const rdFirst = (s) => { paintStep(s, 0); s.setStep?.(0, { instant: true }); };
+  const rdMark = () => scenes.forEach((s, i) => { s.root.dataset.rd = rd.state[i]; });
+  function rdPlay(i) {   // chapter i from its first step, at its pace, to its final board
+    const p = rd.state.indexOf('playing'); if (p >= 0 && p !== i) rdFinish(p);
+    cur = i; clock.rate = scenes[i].pace || 1; rd.state[i] = 'playing'; rdMark(); replay();
+  }
+  function rdFinish(i) {   // one that leaves the screen while it plays: its final board, at once
+    if (rd.state[i] !== 'playing') return; rd.state[i] = 'done';
+    if (cur === i) { timer?.cancel(); timer = null; release(); scenes[i].leave?.(); status = 'complete'; }
+    rdFinal(scenes[i]); rdMark();
+  }
+  // the chapter that played has come to its end (or a hand on one of its controls held it): done; another may play now
+  function rdSettled() { if (cur >= 0 && rd.state[cur] === 'playing') { rd.state[cur] = 'done'; rdMark(); } requestAnimationFrame(rdTick); }
+  function rdTick() {
+    if (!reading()) return;
+    const p = rd.state.indexOf('playing'); if (p >= 0 && rd.vis[p] < .15) rdFinish(p);
+    if (rd.state.includes('playing') || reduced()) return;
+    let best = -1; scenes.forEach((s, i) => { if (rd.state[i] === 'fresh' && plays(s) && rd.vis[i] >= .55 && (best < 0 || rd.vis[i] > rd.vis[best])) best = i; });
+    if (best >= 0) rdPlay(best);
+  }
+  // how much of each drawing is on the screen, as a share of what can be (a drawing taller than the screen counts as whole
+  // when it fills it)
+  const rdIO = new IntersectionObserver((es) => { es.forEach((e) => { const i = scenes.findIndex((s) => s.root.contains(e.target)); if (i < 0) return;
+    const h = Math.min(e.boundingClientRect.height, (e.rootBounds && e.rootBounds.height) || innerHeight) || 1; rd.vis[i] = e.isIntersecting ? Math.min(1, e.intersectionRect.height / h) : 0; });
+    rdTick(); }, { threshold: Array.from({ length: 21 }, (_, k) => k / 20) });
+  // a chapter's head comes in once, as it is reached (the desktop's arrive, for a page of any height)
+  const rdSeen = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting && reading()) e.target.closest('.scene')?.classList.add('arrive'); }), { rootMargin: '0px 0px -6% 0px' });
+
+  // the bar: the site's name, and the chapter being read, which opens the list of chapters
+  const dvBar = document.createElement('div'); dvBar.className = 'dv-bar';
+  dvBar.innerHTML = `<a class="dv-brand" href="#workflow">Planting Intelligence</a><button type="button" class="dv-now" aria-expanded="false" aria-controls="dv-list"><span class="dv-n"></span><span class="dv-k"></span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.6l3 3 3-3"/></svg></button>`;
+  const dvList = document.createElement('nav'); dvList.className = 'dv-list'; dvList.id = 'dv-list'; dvList.setAttribute('aria-label', 'Chapters'); dvList.hidden = true;
+  dvList.innerHTML = scenes.map((s, i) => `<button type="button" data-i="${i}"><span class="n">${s.n}</span><span>${s.label}</span></button>`).join('');
+  document.body.append(dvBar, dvList);
+  const dvN = dvBar.querySelector('.dv-n'), dvK = dvBar.querySelector('.dv-k'), dvNow = dvBar.querySelector('.dv-now');
+  function barShow(v) { if (!v && !dvList.hidden) return; rd.bar = v; dvBar.classList.toggle('on', v); }
+  function listOpen(v) { dvList.hidden = !v; dvNow.setAttribute('aria-expanded', String(v)); dvBar.classList.toggle('open', v); if (v) barShow(true); }
+  dvNow.addEventListener('click', () => listOpen(dvList.hidden));
+  dvList.addEventListener('click', (e) => { const b = e.target.closest('button[data-i]'); if (!b) return; listOpen(false); go(+b.dataset.i); });
+  dvBar.querySelector('.dv-brand').addEventListener('click', (e) => { e.preventDefault(); listOpen(false); go(0); });
+  addEventListener('pointerdown', (e) => { if (!dvList.hidden && !dvList.contains(e.target) && !dvBar.contains(e.target)) listOpen(false); }, true);
+
+  // where a chapter starts for the reader: its head, a little air above it
+  // where things are on the page, from the layout itself (offsets): a transform on its way out (the board's, as reading
+  // begins) never moves them
+  const docTop = (e) => { let y = 0; for (; e; e = e.offsetParent) y += e.offsetTop; return y; };
+  const rdTop = (i) => { if (i <= 0) return 0; const h = scenes[i].root.querySelector('.ch') || scenes[i].root; return Math.max(0, Math.round(docTop(h) - Math.min(72, innerHeight * .1))); };
+  // the glide to a chapter, checked once it comes to rest (a picture above may have loaded on the way): a few pixels out,
+  // it is set right; a finger or the wheel on the way stops the check, the page is theirs
+  function rdGo(i, o) { touched = true; scrollTo({ top: rdTop(i), behavior: o?.jump || reduced() ? 'auto' : 'smooth' });
+    clearTimeout(rd.goT); rd.goI = i; const t0 = performance.now();
+    const fix = () => { if (!reading() || rd.goI !== i) return; rd.goI = -1; const t = rdTop(i); if (Math.abs(scrollY - t) > 6) scrollTo({ top: t, behavior: 'instant' }); };
+    if ('onscrollend' in window) { const end = () => { removeEventListener('scrollend', end); clearTimeout(rd.goT); fix(); }; addEventListener('scrollend', end); rd.goT = setTimeout(end, 3000); }
+    else { let last = NaN, still = 0; const check = () => { const y = scrollY; still = Math.abs(y - last) < 1 ? still + 1 : 0; last = y;
+      if (still < 4 && performance.now() - t0 < 3000) { rd.goT = setTimeout(check, 120); return; } fix(); }; rd.goT = setTimeout(check, 240); } }
+  ['touchstart', 'wheel'].forEach((t) => addEventListener(t, () => { rd.goI = -1; clearTimeout(rd.goT); }, { passive: true }));
+  function rdSync() {
+    const y = scrollY, line = innerHeight * .38;
+    const box = (e) => { const t = docTop(e) - y; return { top: t, bottom: t + e.offsetHeight, height: e.offsetHeight }; };
+    let i = scenes.findIndex((s) => { const r = box(s.track); return r.top <= line && r.bottom > line; });
+    if (i < 0) i = box(scenes[scenes.length - 1].track).bottom <= line ? scenes.length - 1 : 0;
+    if (i !== rd.at) { rd.at = i; const s = scenes[i]; dvN.textContent = s.n; dvK.textContent = s.label;
+      dvList.querySelectorAll('button').forEach((b, j) => b.setAttribute('aria-current', j === i ? 'true' : 'false'));
+      scenes.forEach((x, j) => x.navBtn.setAttribute('aria-current', j === i ? 'step' : 'false'));
+      if (history.replaceState) history.replaceState(null, '', `${location.pathname}${location.search}#${s.id}`); }
+    // what a turn of the phone keeps in view: the chapter, and how far into it the reading line is
+    if (performance.now() > (rd.freeze || 0)) { const r = box(scenes[i].track); rd.anchor = { i, f: r.height ? (line - r.top) / r.height : 0 }; }
+    const d = y - rd.lastY; rd.lastY = y; const head = scenes[0].root.querySelector('.ch'), opening = y < (head ? docTop(head) + head.offsetHeight : 200);
+    // a head already passed (a jump down the page, a turn of the phone) is in, whether or not it was seen go by
+    const fin = document.querySelector('.finale'); if (fin && !fin.classList.contains('in') && box(fin).top < innerHeight * .8) fin.classList.add('in');
+    scenes.forEach((x) => { if (!x.root.classList.contains('arrive')) { const h = x.root.querySelector('.ch'); if (h && box(h).top < innerHeight * .94) x.root.classList.add('arrive'); } });
+    if (!dvList.hidden && Math.abs(d) > 2 && !rd.listGo) listOpen(false);
+    // the bar comes back once the reader has gone a little way up (not for a finger's wobble), and goes on the way down
+    rd.up = d < 0 ? (rd.up || 0) - d : 0;
+    if (opening) barShow(false); else if (d > 3) barShow(false); else if (rd.up > 40) barShow(true);
+  }
+
+  // sideways: a row of cards (03) and a drawing wider than the column (04) carry a pager of hairline marks, the rail's own
+  function pager(scroller, into, title, items, at) {
+    const pg = document.createElement('div'); pg.className = 'dv-pager'; pg.setAttribute('role', 'group'); pg.setAttribute('aria-label', title);
+    pg.innerHTML = items.map((t) => `<button type="button" aria-label="${t}"></button>`).join(''); into.append(pg);
+    const bs = [...pg.children], max = () => scroller.scrollWidth - scroller.clientWidth;
+    const now = () => { const m = max(); pg.hidden = m < 8; const a = at().map((v) => Math.max(0, Math.min(m, v))), x = scroller.scrollLeft; let k = 0; a.forEach((v, j) => { if (x >= v - 24) k = j; }); if (x >= m - 4) k = a.length - 1;
+      bs.forEach((b, j) => b.setAttribute('aria-current', j === k ? 'true' : 'false')); };
+    bs.forEach((b, k) => b.addEventListener('click', () => scroller.scrollTo({ left: Math.max(0, Math.min(max(), at()[k])), behavior: reduced() ? 'auto' : 'smooth' })));
+    let rq = 0; scroller.addEventListener('scroll', () => { cancelAnimationFrame(rq); rq = requestAnimationFrame(now); }, { passive: true });
+    new ResizeObserver(() => requestAnimationFrame(now)).observe(scroller); return now;
+  }
+  const leftIn = (scroller, el) => el.getBoundingClientRect().left - scroller.getBoundingClientRect().left + scroller.scrollLeft - (parseFloat(getComputedStyle(scroller).paddingLeft) || 0);
+  let rdBuilt = false;
+  function rdBuild() {   // once: Replay under each drawing that plays, the pagers, what is watched
+    if (rdBuilt) return; rdBuilt = true;
+    scenes.forEach((s, i) => { const fig = PLAYS[s.id] && s.root.querySelector(PLAYS[s.id]); if (!fig) return;
+      const foot = document.createElement('div'); foot.className = 'rd-foot'; s.root.append(foot); s.rdFoot = foot;
+      if (plays(s)) { foot.insertAdjacentHTML('beforeend', `<button type="button" class="rd-replay" aria-label="Play the drawing of ${s.n} ${s.label} again">${icon.replay}<span>Replay</span></button>`);
+        foot.querySelector('.rd-replay').addEventListener('click', () => { if (reading() && !reduced()) rdPlay(i); });
+        if (TAPS[s.id]) s.root.querySelectorAll(TAPS[s.id]).forEach((t) => t.addEventListener('click', (e) => { if (!reading() || reduced() || e.target.closest('button, a, input, video') || rd.state[i] !== 'done') return; rdPlay(i); }));
+        rdIO.observe(fig); } });
+    const K = scenes.find((s) => s.id === 'knowledge'), kfig = K && K.root.querySelector('.kb-fig');
+    if (kfig) { const hs = [...kfig.querySelectorAll('.kb-h')]; K.rdPager = pager(kfig, K.rdFoot, 'The four parts of the drawing', hs.map((h) => h.textContent.trim()), () => hs.map((h) => leftIn(kfig, h) - 4)); }
+    const C = scenes.find((s) => s.id === 'conclusion'), cfig = C && C.root.querySelector('.fig');
+    if (cfig) C.rdPager = pager(cfig, C.rdFoot, 'The drawing', ['Designer review', 'CAD block output'], () => [0, 1e6]);
+    scenes.forEach((s) => { const h = s.root.querySelector('.ch'); if (h) rdSeen.observe(h); });
+  }
+  function rdTools() {   // 03's tools as a row the finger swipes (tools.js layout); its pager once the row is there
+    const T = scenes.find((s) => s.id === 'tools'), row = T && T.root.querySelector('.tc-row'); if (!row || T.rdPager) return;
+    const cards = [...row.querySelectorAll('.tc-tool')]; T.rdPager = pager(row, row.parentElement, 'Tools', cards.map((c) => c.querySelector('.tc-name')?.textContent || ''), () => cards.map((c) => leftIn(row, c)));
+  }
+  // into reading (the first frame, or a turn from the board): every chapter open to the reader; those already read on
+  // their final board, those still ahead fresh (reduced motion: all final)
+  function rdEnterMode(fromBoard) {
+    const c = fromBoard ? Math.max(0, cur) : -1, p = status === 'playing';
+    if (p) { timer?.cancel(); timer = null; release(); scenes[cur]?.leave?.(); status = 'complete'; }
+    rdBuild(); scenes.forEach((s) => s.layout?.(true)); rdTools();
+    scenes.forEach((s, i) => { s.root.inert = false; s.root.removeAttribute('aria-hidden'); s.root.classList.add('on');
+      const done = reduced() || !plays(s) || i <= c; rd.state[i] = done ? 'done' : 'fresh'; if (done) rdFinal(s); else rdFirst(s);
+      s.reels = null; s.root.querySelectorAll('.reel').forEach((r) => { r.style.transform = ''; [...r.children].forEach((b) => { b.style.opacity = ''; }); }); });
+    cur = -1; rd.at = -1; rdMark();
+    if (fromBoard) { rd.freeze = performance.now() + 600; const go2 = () => scrollTo(0, rdTop(c)); requestAnimationFrame(go2); setTimeout(go2, 320); }
+  }
+  // out of reading (an iPad turned sideways): the board again, at the chapter that was being read
+  function rdLeaveMode() {
+    const p = rd.state.indexOf('playing'); if (p >= 0) rdFinish(p);
+    const c = Math.max(0, rd.at); listOpen(false); barShow(false);
+    scenes.forEach((s) => { s.layout?.(false); delete s.root.dataset.rd; s.root.inert = true; s.root.setAttribute('aria-hidden', 'true'); s.root.classList.remove('on'); });
+    cur = -1; remeasure();
+    const go2 = () => { scrollTo(0, stepY(scenes[c], 0)); sync(); }; requestAnimationFrame(go2); setTimeout(() => { if (!reading()) go2(); }, 320);
+  }
+  let rdWas = null;
+  function rdMode() {   // at the start, and whenever the device changes (a phone or an iPad turned, a window resized)
+    if (!scrolling()) { rdWas = null; return; }
+    const now = reading(), A = rd.anchor; fit();
+    if (now && rdWas !== true) rdEnterMode(rdWas === false);
+    else if (!now && rdWas === true) rdLeaveMode();
+    else if (now) { scenes.forEach((s) => s.layout?.(true)); rdTools();
+      // phone upright ↔ sideways: both read; the same place stays under the reading line
+      if (A) { rd.freeze = performance.now() + 600; const back = () => { const t = scenes[A.i].track; scrollTo(0, Math.round(t.offsetTop + A.f * t.offsetHeight - innerHeight * .38)); }; requestAnimationFrame(back); setTimeout(back, 320); } }
+    rdWas = now;
+  }
+  window.PIDevice?.on?.(() => rdMode());
+
   // a chapter's head comes in once, the first time the chapter is scrolled into view
   const seen = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; e.target.querySelector('.scene').classList.add('arrive'); seen.unobserve(e.target); }), { threshold: .18 });
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   if (scrolling()) {
     scenes.forEach((s) => { paintStep(s, 0); s.setStep?.(0, { instant: true }); seen.observe(s.stage); }); lay();
+    if (DEV() !== 'desktop') rdMode();
     // the browser's own jump to #id (the chapter inside its held stage) lands further down: go to the chapter's start again
-    const land = () => { scenes.forEach((s) => { s.stage.scrollTop = 0; s.stage.scrollLeft = 0; s.root.scrollTop = 0; }); if (at > 0 && !q.has('step') && !touched) { scrollTo(0, stepY(scenes[at], 0)); sync(); } }; land();
+    const land = () => { if (!reading()) scenes.forEach((s) => { s.stage.scrollTop = 0; s.stage.scrollLeft = 0; s.root.scrollTop = 0; }); if (at > 0 && (!q.has('step') || reading()) && !touched) { scrollTo(0, reading() ? rdTop(at) : stepY(scenes[at], 0)); sync(); } }; land();
+    // reading: the page below the fold settles a little later (the 04 board's size, the fonts); the link's chapter is found again
+    if (reading()) { setTimeout(land, 400); setTimeout(land, 1200); document.fonts?.ready.then(() => requestAnimationFrame(land)); }
     // the page may still be loading (the film, the pictures) when the reader starts: from then on it is theirs
     ['wheel', 'keydown', 'touchstart', 'pointerdown'].forEach((t) => addEventListener(t, () => { touched = true; }, { once: true, passive: true }));
     addEventListener('load', () => requestAnimationFrame(land), { once: true }); setTimeout(land, 60);
-    if (q.has('step')) { scrollTo(0, stepY(scenes[at], +q.get('step'))); }
-    sync(); if (cur < 0) enter(at);
+    if (q.has('step') && reading()) { const s = scenes[at], k = Math.max(0, Math.min(s.steps - 1, +q.get('step'))); rd.state[at] = 'done'; paintStep(s, k); s.setStep?.(k, { instant: true }); rdMark(); scrollTo(0, rdTop(at)); }
+    else if (q.has('step')) { scrollTo(0, stepY(scenes[at], +q.get('step'))); }
+    sync(); if (cur < 0 && !reading()) enter(at);
   } else enter(at);
   // PLAY (Kay, 2026-12-13): the reader may let the site move on by itself. A play button stands beside the cue on the
   // first screen, drawn like it; pressed, the page goes from stop to stop, each step held as long as its new sentence

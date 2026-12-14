@@ -1,0 +1,272 @@
+/* Planting Intelligence · About on phones and iPads (2026-12-14). Loaded last. The desktop is untouched: every rule here is
+   scoped to a device mode of assets/device.js.
+
+     tablet-l (iPad sideways)       html.scroll[data-dev="tablet-l"]   the scaled board, as on the desktop, made for a finger:
+                                    the rail, the ↓ cue and Play are 44 px targets; the rail's names show while a finger rests on it
+     phone-p · phone-l · tablet-p   html.rd (deck.js sets it there)    a READING page: the sheet is the window's width, never
+                                    scaled; each chapter in normal flow: its number and title, its sentences as paragraphs, its
+                                    drawing at the column's width (a drawing wider than the column is swiped sideways)
+
+   One language with the desktop: Instrument Sans, the same greens, greys and warm, hairlines, the large light numeral and its
+   small capital kicker. Sizes come from assets/device.css (--pi-t-*): the reading text is the device's body size plus one. */
+
+/* ============================================================================================ tablet-l: the board, by finger */
+html.scroll[data-dev="tablet-l"] .rail { right: max(6px, var(--pi-safe-r)); gap: 0; }
+html.scroll[data-dev="tablet-l"] .rail button { width: var(--pi-hit); height: var(--pi-hit); }
+html.scroll[data-dev="tablet-l"] .rail button span { right: 40px; font-size: 14px; padding: 4px 8px; }
+html.scroll[data-dev="tablet-l"] .rail.touching button span { opacity: 1; transform: none; }
+html.scroll[data-dev="tablet-l"][data-touch] .rail button:not([aria-current="step"]):hover::after { background: var(--faint); }
+html.scroll[data-dev="tablet-l"] .cue, html.scroll[data-dev="tablet-l"] body:is([data-top], [data-play]) .play { width: var(--pi-hit); height: var(--pi-hit); bottom: calc(12px + var(--pi-safe-b)); }
+html.scroll[data-dev="tablet-l"] .cue { margin-left: -22px; }
+html.scroll[data-dev="tablet-l"] body:is([data-top], [data-play]) .cue { margin-left: -50px; }
+html.scroll[data-dev="tablet-l"] body[data-last] .play { margin-left: -22px; }
+html.scroll[data-dev="tablet-l"] .play svg { width: var(--pi-hit); height: var(--pi-hit); }
+html.scroll[data-dev="tablet-l"] .play .pl-ring { transform-origin: 20px 20px; }
+html.scroll[data-dev="tablet-l"][data-touch] .cue:hover:not(:focus-visible) { opacity: .5 !important; color: var(--quiet); }
+html.scroll[data-dev="tablet-l"][data-touch] body[data-final] .cue:hover { opacity: 1 !important; color: var(--green); }
+html.scroll[data-dev="tablet-l"][data-touch] body:not([data-play]) .play:hover:not(:focus-visible) { opacity: .5 !important; color: var(--quiet); }
+/* the close's links and the Sources panel's close button, for a finger */
+html.scroll[data-dev="tablet-l"] .finale-foot button, html.scroll[data-dev="tablet-l"] .finale-foot a { min-height: var(--pi-hit); display: inline-flex; align-items: center; }
+html.scroll[data-dev="tablet-l"] .finale-foot { padding-top: 10px; padding-bottom: calc(18px + var(--pi-safe-b)); align-items: center; }
+html[data-dev]:not([data-dev="desktop"]) .notes .close { width: var(--pi-hit); height: var(--pi-hit); top: calc(4px + var(--pi-safe-t)); right: max(6px, var(--pi-safe-r)); }
+
+/* ============================================================================================ READING: the page */
+html.rd {
+  --rd-pad: 20px; --rd-body: calc(var(--pi-t-body) + 1px); --rd-n: 58px; --rd-h1: 27px; --rd-h2: 21px;
+  --rd-gap: 104px; --rd-max: 34em; --rd-l: max(var(--rd-pad), calc(var(--pi-safe-l) + 8px)); --rd-r: max(var(--rd-pad), calc(var(--pi-safe-r) + 8px));
+}
+html.rd[data-dev="phone-l"] { --rd-pad: 28px; --rd-n: 46px; --rd-h1: 23px; --rd-h2: 18px; --rd-gap: 76px; }
+html.rd[data-dev="tablet-p"] { --rd-pad: 56px; --rd-n: 88px; --rd-h1: 36px; --rd-h2: 25px; --rd-gap: 148px; --rd-max: 35em; }
+/* the sheet stands still as reading begins (reduced motion gives every property a .01 ms transition: the board's centring
+   transform would linger a frame, and with it every position on the page) */
+html.rd #deck { transition: none !important; }
+html.rd .track { height: auto; content-visibility: visible; contain-intrinsic-size: none; }
+html.rd .stage { position: relative; top: auto; height: auto; overflow: visible; will-change: auto; }
+html.rd .reel, html.rd #review .rr-bed { will-change: auto; }
+/* the long page holds some 45,000 drawn marks: a drawing off the screen is neither laid out nor painted (each one's box has
+   its size from its own proportions, so nothing moves when it comes in) */
+html.rd #workflow > .fig, html.rd #review .rv-bed, html.rd #llm .lm-sec, html.rd #conclusion .fig { content-visibility: auto; }
+html.rd .scene, html.rd :is(#workflow, #review, #tools, #knowledge, #llm, #demo, #conclusion) { position: relative; inset: auto; left: auto; top: auto; width: auto; height: auto; transform: none; overflow: visible;
+  display: flex; flex-direction: column; align-items: stretch; gap: 0; padding: var(--rd-gap) var(--rd-r) 0 var(--rd-l); }
+/* the board's furniture: no rail (the bar below names the chapter), no ↓ cue, no Play; the sentences never travel */
+html.rd .rail, html.rd .cue, html.rd .play, html.rd .adj-open { display: none !important; }
+
+/* the chapter's head: the light numeral, its small capital kicker, the title */
+html.rd .scene .ch { position: static; display: block; width: auto; margin: 0; padding: 0; }
+html.rd .scene .ch .ch-id { gap: 12px; flex-wrap: wrap; }
+html.rd .scene .ch .ch-n { font-size: var(--rd-n); }
+html.rd .scene .ch .ch-k { font-size: var(--pi-t-label); letter-spacing: .14em; }
+html.rd .scene .ch h1, html.rd #llm .ch.corner h1 { margin: 16px 0 0; font-size: var(--rd-h1); line-height: 1.12; white-space: normal; max-width: 19em; }
+/* the sentences: every one in ink, one after another, the terms the drawing shows still green or warm */
+html.rd .scene .beats { position: static; flex: none; height: auto; min-height: 0; margin: 22px 0 0; overflow: visible; -webkit-mask-image: none; mask-image: none; }
+html.rd .beats .reel { position: static; transform: none !important; }
+html.rd .beat { opacity: 1 !important; margin: 0; max-width: var(--rd-max); font-size: var(--rd-body); line-height: 1.58; color: var(--ink); }
+html.rd .beat + .beat { margin-top: .75em; }
+html.rd .ch-p, html.rd .tc-lede, html.rd #conclusion .cn-lede { max-width: var(--rd-max); font-size: var(--rd-body); line-height: 1.58; color: var(--ink); }
+html.rd .ch-p span { color: var(--ink); }
+/* under a drawing that plays: Replay, and where the drawing is swiped sideways, its pager */
+.rd-foot { display: none; }
+html.rd .rd-foot { order: 50; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: var(--pi-hit); margin-top: 4px; }
+html.rd .rd-replay { margin-left: auto; display: inline-flex; align-items: center; gap: 7px; min-height: var(--pi-hit); padding: 0 2px 0 12px; border: 0; background: none; font: inherit; font-size: var(--pi-t-label); color: var(--index); cursor: pointer; }
+html.rd .rd-replay svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; } html.rd .rd-replay svg .f { fill: currentColor; stroke: none; }
+html.rd .scene:not([data-rd="done"]) .rd-replay { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) { html.rd .rd-replay { display: none; } html.rd .scene:not(.arrive) .ch > *, html.rd .scene:not(.arrive) .beats, html.rd .scene:not(.arrive) .ch-p, html.rd .finale .reveal { opacity: 1; transform: none; }
+  html.rd .finale .fs-beds path { stroke-dashoffset: 0; fill-opacity: 1; } html.rd .finale .fs-plants { clip-path: none; } html.rd .scene .ch .ch-id, html.rd .scene .ch h1, html.rd .scene .beats, html.rd .scene .ch-p, html.rd .scene > .fig, html.rd .scene > .lm { animation: none !important; } }
+html.rd .dv-pager { display: flex; align-items: center; }
+html.rd .dv-pager[hidden] { display: none; }
+html.rd .dv-pager button { position: relative; display: flex; align-items: center; justify-content: flex-start; width: var(--pi-hit); height: var(--pi-hit); padding: 0; border: 0; background: none; cursor: pointer; }
+html.rd .dv-pager button::after { content: ""; width: 12px; height: 1.5px; background: var(--faint); transition: width .4s var(--ease), background .3s; }
+html.rd .dv-pager button[aria-current="true"]::after { width: 24px; background: var(--green); }
+/* a drawing that is drawn on as it plays: tap it to play it again */
+html.rd #workflow > .fig, html.rd #review .rv-bed, html.rd #review .fig.rv, html.rd #conclusion .fig { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+
+/* the bar: the site's name, and the chapter being read (it opens the chapters); away while reading on, back on the way up */
+.dv-bar, .dv-list { display: none; }
+html.rd .dv-bar { display: flex; position: fixed; z-index: 30; left: 0; right: 0; top: 0; height: calc(var(--pi-hit) + var(--pi-safe-t)); padding: var(--pi-safe-t) var(--rd-r) 0 var(--rd-l);
+  align-items: center; justify-content: space-between; gap: 12px; background: rgba(255, 255, 255, .97); border-bottom: 1px solid var(--line); transform: translateY(-101%); transition: transform .32s var(--pi-ease); }
+html.rd .dv-bar.on { transform: none; }
+html.rd .dv-brand { display: flex; align-items: center; min-height: var(--pi-hit); font-size: 15px; font-weight: 620; letter-spacing: -.02em; color: var(--ink); text-decoration: none; white-space: nowrap; }
+html.rd .dv-now { display: flex; align-items: center; gap: 8px; min-width: 0; min-height: var(--pi-hit); padding: 0 0 0 14px; border: 0; background: none; font: inherit; font-size: var(--pi-t-small); color: var(--quiet); cursor: pointer; }
+html.rd .dv-now .dv-n { color: var(--green); font-weight: 600; font-variant-numeric: tabular-nums; }
+html.rd .dv-now .dv-k { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html.rd .dv-now svg { flex: none; width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s var(--pi-ease); }
+html.rd .dv-bar.open .dv-now svg { transform: rotate(180deg); }
+html.rd .dv-list:not([hidden]) { display: block; position: fixed; z-index: 29; left: 0; right: 0; top: calc(var(--pi-hit) + var(--pi-safe-t)); max-height: calc(100% - var(--pi-hit) - var(--pi-safe-t)); overflow: auto;
+  padding: 4px var(--rd-r) 12px var(--rd-l); background: #fff; border-bottom: 1px solid var(--line); }
+html.rd .dv-list button { display: flex; align-items: center; gap: 16px; width: 100%; min-height: 48px; padding: 0; border: 0; border-bottom: 1px solid var(--line); background: none; font: inherit; font-size: var(--rd-body); color: var(--ink); text-align: left; cursor: pointer; }
+html.rd .dv-list button:last-child { border-bottom: 0; }
+html.rd .dv-list .n { width: 1.6em; font-size: var(--pi-t-small); color: var(--index); font-variant-numeric: tabular-nums; }
+html.rd .dv-list button[aria-current="true"] { color: var(--green); font-weight: 600; } html.rd .dv-list button[aria-current="true"] .n { color: var(--green); }
+
+/* ============================================================================================ READING: the chapters */
+/* 01 the site's name, the chapter, then its three drawings */
+html.rd #workflow { padding-top: calc(var(--pi-safe-t) + 22px); }
+html.rd #workflow .wordmark { position: static; order: 0; margin: 0 0 56px; font-size: 15px; }
+html.rd #workflow .ch-col { order: 1; width: auto; flex: none; display: block; padding-top: 0; }
+html.rd #workflow .beats { margin-top: 22px; }
+html.rd #workflow > .fig { order: 2; flex: none; width: 100%; aspect-ratio: 1000 / 730; margin: 32px 0 0; }
+
+/* 02 the chapter, its sentences, the bed and the review under it */
+html.rd #review .rv-top, html.rd #review .rv-low { display: contents; }
+html.rd #review .ch.corner { order: 1; width: auto; padding-top: 0; }
+html.rd #review .rv-low .beats { order: 2; flex: none; }
+html.rd #review .rv-top .rv-bed { order: 3; flex: none; width: 100%; height: auto; aspect-ratio: 1412 / 326; margin: 36px 0 0; }
+html.rd #review .fig.rv { order: 4; flex: none; width: 100%; padding: 0; margin: 14px 0 0; }
+html.rd #review .rv-q, html.rd #review .rv-row { grid-template-columns: 74px 26px repeat(8, minmax(0, 1fr)) 34px; }
+html.rd #review .rv-icons { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+html.rd #review .rv-q { margin-top: 0; padding-bottom: 8px; align-items: end; }
+html.rd #review .rv-q > span { justify-self: center; writing-mode: vertical-rl; transform: rotate(180deg); text-align: left; font-size: var(--pi-t-label) !important; line-height: 1; white-space: nowrap; }
+html.rd #review .rv-mode { grid-column: 1 / 3; align-self: end; font-size: var(--pi-t-body) !important; }
+html.rd #review .rv-dec { grid-column: 11 / 12; padding-left: 0; justify-self: center; writing-mode: vertical-rl; transform: rotate(180deg); font-size: var(--pi-t-label) !important; line-height: 1; white-space: nowrap; }
+html.rd #review .rv-row { height: 50px; }
+html.rd #review .rv-row > b { font-size: var(--pi-t-small) !important; }
+html.rd #review .rv-icons svg, html.rd #review .rv-again { width: 20px; height: 20px; }
+html.rd #review .rv-ok { width: 24px; height: 24px; }
+html.rd #review .rv-line { left: 6%; right: 6%; }
+
+/* 03 the chapter and its first sentence; the three tools as a row of cards swiped sideways; what is taken from them */
+html.rd #tools { padding-left: 0; padding-right: 0; }
+html.rd #tools .tc-reel { position: static; height: auto; display: block; transform: none !important; }
+html.rd #tools .tc-p { width: auto; height: auto; overflow: visible; display: block; padding: 0 var(--rd-r) 0 var(--rd-l); }
+html.rd #tools .tc-open-a { width: auto; }
+html.rd #tools .tc-lede { margin-top: 22px; }
+html.rd #tools .tc-index { display: none; }
+html.rd #tools .tc-swipe { margin-top: 36px; }
+html.rd #tools .tc-row { display: flex; gap: 18px; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; padding: 0 var(--rd-r) 4px var(--rd-l); scroll-padding: 0 var(--rd-r) 0 var(--rd-l); scrollbar-width: none; }
+html.rd #tools .tc-row::-webkit-scrollbar { display: none; }
+html.rd #tools .tc-row > .tc-tool { flex: 0 0 84%; scroll-snap-align: start; padding: 0; display: block; }
+html.rd #tools .tc-swipe .dv-pager { padding: 0 var(--rd-r) 0 var(--rd-l); }
+html.rd #tools .tc-media, html.rd #tools .tc-about { width: auto; flex: none; transform: none !important; opacity: 1 !important; }
+html.rd #tools .tc-about { margin-top: 18px; }
+html.rd #tools .tc-name { font-size: var(--rd-h2); }
+html.rd #tools .tc-cat { margin-top: 6px; font-size: var(--pi-t-small); }
+html.rd #tools .tc-about h3 { margin: 22px 0 10px; font-size: 11px; }
+html.rd #tools .tc-flow b, html.rd #tools .tc-flow span, html.rd #tools .tc-logic li { font-size: var(--pi-t-body); }
+html.rd #tools .tc-fig figcaption, html.rd #tools .tc-fig figcaption span { font-size: var(--pi-t-label) !important; }
+html.rd #tools .tc-p.tc-take { padding-top: 64px; }
+html.rd #tools .tc-take .tc-take-a { width: auto; }
+html.rd #tools .tc-take-a h2 { font-size: var(--rd-h1); }
+html.rd #tools .tc-groups { display: block; margin-top: 8px; }
+html.rd #tools .tc-take .tc-group { display: block; margin-top: 32px; opacity: 1 !important; transform: none !important; }
+html.rd #tools .tc-from { flex-direction: row; align-items: center; gap: 12px; margin: 0 0 12px; }
+html.rd #tools .tc-from-pic { width: 72px; flex: none; }
+html.rd #tools .tc-from figcaption { font-size: var(--pi-t-label); }
+html.rd #tools .tc-group h4 { padding-bottom: 10px; font-size: var(--pi-t-head); }
+html.rd #tools .tc-group li { padding: 11px 0; font-size: var(--rd-body); }
+
+/* 04 the chapter and its words first; the board after them, at a size that can be read, swiped sideways */
+html.rd #knowledge .kb-cap { order: 1; display: block; padding-top: 0; border-top: 0; }
+html.rd #knowledge .kb-cap .ch-p { max-width: var(--rd-max); margin-top: 22px; padding-top: 0; }
+html.rd #knowledge .kb-fig { --kb-s: .7; order: 2; flex: none; position: relative; margin: 36px calc(-1 * var(--rd-r)) 0 calc(-1 * var(--rd-l)); overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity; scroll-padding-left: var(--rd-l); scrollbar-width: none; }
+html.rd #knowledge .kb-fig::-webkit-scrollbar { display: none; }
+html.rd #knowledge .kb-fig::after { content: ""; position: absolute; left: 0; top: 0; width: var(--kb-sw, 0px); height: 1px; pointer-events: none; }
+html.rd #knowledge .kb-stage { left: var(--rd-l); }
+html.rd #knowledge .kb-h { scroll-snap-align: start; }
+
+/* 05 the chapter, the request, then the Knowledge Base and the Web Tool one under the other, then the two thoughts */
+html.rd #llm .ch.corner { position: static; width: auto; }
+html.rd #llm .lm { order: 2; flex: none; display: flex; flex-direction: column; gap: 0; margin: 30px 0 0; }
+html.rd #llm .lm-ask { padding-left: 0; min-height: 0; justify-content: flex-start !important; }
+html.rd #llm .lm-composer { width: 100%; min-width: 0; gap: 12px; padding: 12px 12px 12px 16px; border-radius: 14px; }
+html.rd #llm .lm-q { white-space: normal; font-size: var(--pi-t-head); line-height: 1.35; }
+html.rd #llm .lm-send { width: 32px; height: 32px; }
+html.rd #llm .lm-threads { display: none; }
+html.rd #llm .lm-know { order: 2; margin-top: 40px; }
+html.rd #llm .lm-tool { order: 3; margin-top: 44px; }
+html.rd #llm .lm-know::before { left: calc(-1 * min(14px, var(--rd-l) - 6px)); }
+html.rd #llm .lm-col header strong { font-size: var(--rd-h2) !important; }
+html.rd #llm .lm-rows { flex: none; grid-template-rows: none; }
+html.rd #llm .lm-w { padding: 8px 0; }
+html.rd #llm .lm-w .nm strong, html.rd #llm .lm-w .nm em { white-space: normal; }
+/* a phone upright, or a column of half the page: each plant's name, its four water cells under it at the column's width */
+html.rd #llm .lm-scalehead, html.rd #llm .lm-w { grid-template-columns: 30px minmax(0, 1fr) 18px; column-gap: 10px; row-gap: 6px; }
+html.rd #llm .lm-scalehead > span:nth-child(-n+2) { display: none; }
+html.rd #llm .lm-scalehead > div { grid-column: 2; }
+html.rd #llm .lm-scalehead > span:last-child { grid-column: 3; }
+html.rd #llm .lm-w .g { grid-column: 1; grid-row: 1 / 3; align-self: start; width: 28px; height: 28px; }
+html.rd #llm .lm-w .nm { grid-column: 2 / -1; grid-row: 1; }
+html.rd #llm .lm-w .strip { grid-column: 2; grid-row: 2; }
+html.rd #llm .lm-w .src { grid-column: 2 / -1; grid-row: 3; white-space: normal; }
+html.rd #llm .lm-w .src:empty { display: none; }
+html.rd #llm .lm-plan, html.rd #llm .lm-sec { flex: none; }
+html.rd #llm .lm-role b { white-space: normal; line-height: 1.25; }
+html.rd #llm .lm-plan svg, html.rd #llm .lm-sec svg { height: auto; }
+html.rd #llm .lm-sec { aspect-ratio: 500 / 190; }
+html.rd #llm .lm-op { grid-template-columns: minmax(0, 1fr); }
+html.rd #llm .lm-op .what { white-space: normal; flex-wrap: wrap; row-gap: 4px; }
+html.rd #llm .lm-op .acts { grid-column: 1; grid-row: auto; justify-content: flex-end; margin-top: 6px; }
+html.rd #llm .pill { min-height: var(--pi-hit); padding: 0 20px; }
+html.rd #llm .lm-tool .seg button { min-height: 36px; padding: 0 14px; position: relative; }
+html.rd #llm .lm-tool .seg button::after { content: ""; position: absolute; inset: -5px 0; }
+html.rd #llm .lm-note { order: 4; display: block; margin-top: 44px; padding-top: 22px; }
+html.rd #llm .lm-note section + section { margin-top: 26px; }
+html.rd #llm .lm-note h3 { font-size: var(--pi-t-head) !important; }
+html.rd #llm .lm-note p { font-size: var(--rd-body) !important; line-height: 1.58; max-width: var(--rd-max); }
+html.rd #llm .rd-foot { order: 3; }
+
+/* 06 the chapter, the film at the column's width, its words, the case and the two ways into the Tool */
+html.rd #demo .ch.line { margin-bottom: 0; }
+html.rd #demo .dm { flex: none; flex-direction: column; align-items: stretch; gap: 0; margin: 30px 0 0; }
+html.rd #demo .dm-main { flex: none; width: 100%; }
+html.rd #demo .dm-stage { flex: none; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+html.rd #demo .dm-text { width: auto; margin-top: 26px; }
+html.rd #demo .dm-case { margin-top: 30px; padding-top: 16px; }
+html.rd #demo .dm-case-n { font-size: var(--rd-body); }
+html.rd #demo .dm-case dl { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; }
+html.rd #demo .dm-case dt { font-size: var(--pi-t-label) !important; }
+html.rd #demo .dm-case dd { font-size: 24px; }
+html.rd .dm-cta, html.rd .finale-cta { flex-direction: column; align-items: stretch; gap: 10px; margin-top: 30px; }
+html.rd .dm-go { justify-content: center; min-height: 50px; padding: 0 20px; font-size: var(--rd-body); }
+
+/* 07 the chapter, its sentence, the drawing */
+html.rd #conclusion .ch.line { margin-bottom: 0; }
+html.rd #conclusion .cn-lede { position: static; margin: 22px 0 0; }
+/* the drawing is the desktop's full sheet wide: at the column's width its names would fall under 8 px, so it keeps a width
+   that can be read and is swiped sideways, from the designer's review to the CAD blocks, edge to edge of the window */
+html.rd #conclusion .fig { --cn-w: 820px; flex: none; position: relative; display: flex; height: auto; margin: 36px calc(-1 * var(--rd-r)) 0 calc(-1 * var(--rd-l)); overflow-x: auto; overflow-y: hidden;
+  overscroll-behavior-x: contain; scrollbar-width: none; }
+html.rd #conclusion .fig { height: calc(var(--cn-w) * .371) }
+/* on a phone sideways and an iPad upright the column is wide enough for the names (12–13 px): the drawing at its width */
+html.rd:is([data-dev="phone-l"], [data-dev="tablet-p"]) #conclusion .fig { --cn-w: calc(100vw - var(--rd-l) - var(--rd-r)); }
+html.rd #conclusion .fig::-webkit-scrollbar { display: none; }
+html.rd #conclusion .fig svg { position: static; flex: none; width: var(--cn-w); max-width: none; height: auto; margin: 0 var(--rd-r) 0 var(--rd-l); }
+
+/* the close of the site */
+html.rd .finale { min-height: 0; padding: 0 var(--rd-r) 0 var(--rd-l); }
+html.rd .finale-a { flex: none; justify-content: flex-start; padding: var(--rd-gap) 0 56px; }
+html.rd .finale-site { max-height: none; }
+html.rd .finale-b { display: block; margin-top: 40px; }
+html.rd .finale-p { max-width: var(--rd-max); font-size: calc(var(--rd-body) + 3px); line-height: 1.5; }
+html.rd .finale-r { margin-top: 48px; gap: 16px; }
+html.rd .finale-credit { font-size: var(--pi-t-small); }
+html.rd .finale-foot { flex-wrap: wrap; align-items: center; gap: 0 24px; padding: 6px 0 calc(18px + var(--pi-safe-b)); }
+html.rd .finale-foot button, html.rd .finale-foot a { display: inline-flex; align-items: center; min-height: var(--pi-hit); font-size: var(--pi-t-small); }
+html.rd .notes { width: 100%; padding: calc(var(--pi-safe-t) + 22px) var(--rd-r) calc(28px + var(--pi-safe-b)) var(--rd-l); }
+
+/* ============================================================================================ READING, sideways phone and iPad upright */
+/* a phone sideways is short (about 390 px): a drawing beside its words, never taller than the window */
+html.rd[data-dev="phone-l"] #knowledge .kb-fig { --kb-s: .56; }
+html.rd[data-dev="tablet-p"] #knowledge .kb-fig { --kb-s: .74; }
+html.rd[data-dev="phone-l"] #workflow { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); column-gap: 40px; align-items: start; }
+html.rd[data-dev="phone-l"] #workflow .wordmark { grid-column: 1 / -1; margin-bottom: 36px; }
+html.rd[data-dev="phone-l"] #workflow > .fig { grid-column: 1; grid-row: 2; margin: 0; }
+html.rd[data-dev="phone-l"] #workflow .ch-col { grid-column: 2; grid-row: 2 / 4; }
+html.rd[data-dev="phone-l"] #workflow .rd-foot { grid-column: 1; grid-row: 3; align-self: start; }
+html.rd[data-dev="phone-l"] #demo { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); column-gap: 40px; align-items: start; }
+html.rd[data-dev="phone-l"] #demo .ch.line { grid-column: 2; grid-row: 1; }
+html.rd[data-dev="phone-l"] #demo .dm { display: contents; }
+html.rd[data-dev="phone-l"] #demo .dm-main { grid-column: 1; grid-row: 1 / 3; position: sticky; top: 28px; }
+html.rd[data-dev="phone-l"] #demo .dm-text { grid-column: 2; grid-row: 2; margin-top: 22px; }
+html.rd[data-dev="phone-l"] #tools .tc-row > .tc-tool { flex-basis: 46%; }
+/* 05: the Knowledge Base and the Web Tool side by side, as on the desktop, under the request; the two thoughts side by side */
+html.rd:is([data-dev="phone-l"], [data-dev="tablet-p"]) #llm .lm { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 36px; align-items: start; }
+html.rd:is([data-dev="phone-l"], [data-dev="tablet-p"]) #llm .lm-ask { grid-column: 1 / -1; }
+html.rd:is([data-dev="phone-l"], [data-dev="tablet-p"]) #llm .lm-know { grid-column: 1; grid-row: 2; margin-top: 36px; }
+html.rd:is([data-dev="phone-l"], [data-dev="tablet-p"]) #llm .lm-tool { grid-column: 2; grid-row: 2; margin-top: 36px; }
+html.rd:is([data-dev="phone-l"], [data-dev="tablet-p"]) #llm .lm-note { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 36px; }
+html.rd:is([data-dev="phone-l"], [data-dev="tablet-p"]) #llm .lm-note section + section { margin-top: 0; }
+/* the close: its words and the ways in on the left, the Tool's picture and the credit on the right, as on the desktop */
+html.rd:is([data-dev="phone-l"], [data-dev="tablet-p"]) .finale-b { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .5fr); column-gap: 40px; align-items: start; }
+html.rd:is([data-dev="phone-l"], [data-dev="tablet-p"]) .finale-r { margin-top: 6px; }
+html.rd:is([data-dev="phone-l"], [data-dev="tablet-p"]) .finale-cta { margin-top: 26px; }

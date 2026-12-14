@@ -223,3 +223,27 @@ A sentence on a reel (`beats()` in `js/chapter.js`, `travel()` in `js/deck.js`) 
 are scrolled through, then the reel slides on to the next. A term the drawing shows is set in green, or warm for the
 designer's own work. Page 03 shows the vendors' own pictures where this machine has them (classroom only) and the redrawn
 figures elsewhere or with `?figures=drawn`.
+
+## Phones and iPads (2026-12-14)
+
+`assets/device.js` names the screen on `html[data-dev]`. The desktop is unchanged: every rule in `css/devices.css` and every
+new branch in `js/deck.js` asks for the device first.
+
+- **iPad sideways (`tablet-l`)** keeps the scaled board (fit ≈ 0.71–0.95). The rail marks, the ↓ cue and Play are 44 px
+  targets, and the rail's names show while a finger rests on the rail. One swipe moves one stop. While the finger is down,
+  the board follows it a little. A short, slow drag springs back to where it was. A swipe made during a glide counts from
+  where the glide is going. In 03 a sideways swipe turns the panels. Code: deck.js "TOUCH".
+- **Phones and iPad upright (`phone-p`, `phone-l`, `tablet-p`)** read as a normal page (`html.rd`). There is no `--fit`.
+  Each chapter shows its number and title, then its sentences as paragraphs, then its drawing. A drawing plays its whole
+  sequence once when it is well in view, then stays on its final board. Replay, or a tap on the drawing, plays it again.
+  Only one drawing plays at a time, and one scrolled away is finished at once. With reduced motion, every chapter shows
+  its final board. A thin bar at the top names the chapter and opens the list of chapters. It hides while you scroll down
+  and comes back when you scroll up. Code: deck.js "READING".
+  - 03: the three tools form a row of cards you swipe sideways, with hairline marks under it.
+  - 04: the board is kept at a size you can read (`--kb-s`) and is swiped sideways.
+  - 05: the Knowledge Base and the Web Tool are stacked on a phone held upright, and side by side elsewhere.
+  - 06: the film runs full width, then the words, the case study and the two ways into the Tool as full-width buttons.
+  - 07: on a phone held upright, the drawing keeps a readable width and is swiped sideways.
+  - Phone sideways: in 01 and 06 the drawing or film sits beside the words.
+- Heavy drawings that are off the screen skip layout and paint (`content-visibility`); their boxes keep their own
+  proportions, so nothing on the page shifts.

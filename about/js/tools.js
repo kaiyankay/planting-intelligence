@@ -179,8 +179,18 @@ export function mountTools(root) {
   // p: how far the page has been scrolled, in steps. Step k brings panel k in over its first 40 %, then holds it.
   function onScroll(p) { const k = Math.min(K - 1, Math.floor(p)), f = p - Math.floor(p), at = p >= K - 1 ? K - 1 : k === 0 ? 0 : k - 1 + ease(Math.min(1, f / .4));
     reel.style.transform = `translateX(${(-at * 1440).toFixed(1)}px)`; panels.forEach((el, j) => el.style.setProperty('--o', Math.max(-1, Math.min(1, j - at)).toFixed(3))); }
-  const mine = { onHand: null, onScroll, jump: null, setStep() {}, leave() {} };
-  root.querySelectorAll('[data-to]').forEach((b) => b.addEventListener('click', () => mine.jump?.(+b.dataset.to)));
+  // DEVICES (2026-12-14): where the site is read rather than scrolled through (a phone, an iPad upright), the three tools
+  // stand in a row of their own that the finger swipes sideways (css/devices.css; the deck calls layout(true) and, when the
+  // screen turns back to the board, layout(false), which puts them back in the reel)
+  let wrap = null, row = null;
+  function layout(read) {
+    const tools = panels.slice(1, K - 1);
+    if (read && !wrap?.isConnected) { if (!wrap) { wrap = document.createElement('div'); wrap.className = 'tc-swipe'; row = document.createElement('div'); row.className = 'tc-row'; wrap.append(row); }
+      panels[0].after(wrap); row.append(...tools); }
+    else if (!read && wrap?.isConnected) { panels[K - 1].before(...tools); wrap.remove(); }
+  }
+  const mine = { onHand: null, onScroll, jump: null, layout, setStep() {}, leave() {} };
+  root.querySelectorAll('[data-to]').forEach((b) => b.addEventListener('click', () => { if (wrap?.isConnected) { const c = panels[+b.dataset.to]; row.scrollTo({ left: c.offsetLeft - row.offsetLeft, behavior: 'smooth' }); return; } mine.jump?.(+b.dataset.to); }));
   onScroll(0);
   return mine;
 }

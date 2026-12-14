@@ -120,10 +120,17 @@ export async function mountKnowledge(root) {
   pBtns.forEach((b) => b.addEventListener('click', (e) => { plant = +b.dataset.plant; mine.onHand?.(); seq.stop(); swap(); if (e.detail) b.blur(); }));
   qBtns.forEach((b, i) => b.addEventListener('click', (e) => { focus = focus === i ? -1 : i; mine.onHand?.(); seq.stop(); light(); if (e.detail) b.blur(); }));
 
-  function fit() { const w = fig.clientWidth, h = fig.clientHeight; if (!w || !h) return; const s = Math.min(w / W, h / H); stage.style.transform = `translate(${r1((w - W * s) / 2)}px, ${r1((h - H * s) / 2)}px) scale(${s.toFixed(4)})`; }
+  function fit() {
+    // DEVICES (2026-12-14): where the site is read (a phone, an iPad upright) css/devices.css names the size the board is
+    // read at (--kb-s); the board keeps it, or the column's width if that is larger, and is swiped sideways where it is wider
+    const want = parseFloat(getComputedStyle(fig).getPropertyValue('--kb-s'));
+    if (want > 0) { const w0 = fig.clientWidth, ins = stage.offsetLeft; if (!w0) return; const s = Math.max(want, (w0 - 2 * ins) / W), hh = `${Math.ceil(H * s)}px`;
+      stage.style.transform = `scale(${s.toFixed(4)})`; if (fig.style.height !== hh) fig.style.height = hh; fig.style.setProperty('--kb-sw', `${Math.ceil(W * s + 2 * ins)}px`); return; }
+    if (fig.style.height) { fig.style.height = ''; fig.style.removeProperty('--kb-sw'); }
+    const w = fig.clientWidth, h = fig.clientHeight; if (!w || !h) return; const s = Math.min(w / W, h / H); stage.style.transform = `translate(${r1((w - W * s) / 2)}px, ${r1((h - H * s) / 2)}px) scale(${s.toFixed(4)})`; }
   new ResizeObserver(fit).observe(fig); fit(); paint(); document.fonts?.ready?.then(paint);
   const seq = sequence();
-  const mine = { onHand: null, counts: C, tail: 900 + APPS.length * 1500 + 700, leave() { seq.stop(); },
+  const mine = { onHand: null, counts: C, tail: 900 + APPS.length * 1500 + 700, leave() { seq.stop(); }, layout() { requestAnimationFrame(fit); },
     // step 2 reads the four design uses one after another, each lighting the sources it is answered from, then shows all
     setStep(i, { instant = false, from = 0 } = {}) { step = i; root.dataset.step = i; seq.stop(); focus = -1; light();
       if (i === 2 && !instant && !reduced() && from === 1) seq.run([...APPS.map((_, k) => [900 + k * 1500, () => { focus = k; light(); }]), [900 + APPS.length * 1500, () => { focus = -1; light(); }]]); } };
