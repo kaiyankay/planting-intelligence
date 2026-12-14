@@ -2,7 +2,7 @@
 
    One product on four screens. The desktop layout is untouched: every rule here is scoped to a device mode written by
    assets/device.js on <html> (data-dev = phone-p | phone-l | tablet-p | tablet-l; data-touch; data-pen). The shared values
-   (--pi-*) are in assets/device.css; the reasoning is in docs/DESIGN.md.
+   (--pi-*) are in assets/device.css.
 
      phone-p   a phone upright     one bar (the stage as a menu button, the project menu) over one scrolling tool row; panels
                                    rise as sheets from the bottom; the dock folds to its tab row

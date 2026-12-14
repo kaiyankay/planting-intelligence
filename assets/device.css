@@ -4,7 +4,7 @@
    values the device layouts share, so a phone and an iPad read as the same product as the desktop: the same Instrument
    Sans, the same greens and greys, the same hairlines, the same 8 px panels, only sized for a finger and a pencil.
 
-   The modes come from assets/device.js (html[data-dev], html[data-touch], html[data-pen]); see docs/DESIGN.md. */
+   The modes come from assets/device.js (html[data-dev], html[data-touch], html[data-pen]). */
 :root {
   --pi-font: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Arial, sans-serif;
   /* colour: one palette, named as both stylesheets already name it */
