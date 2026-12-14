@@ -7,7 +7,7 @@
 //   live beds    the beds are read from the Spatial Design output of a workspace that holds the Phase 02 DEMO DESIGN:
 //                three sample beds in five parts, hypothetical, not an existing planting. No test adds a bed to it.
 //   examples     the mixes are the hand-written starting points of Phase 03 (not AI). Where a mix lacked a number, it was
-//                completed the way a person would in Customize and the test says how (lab/place/main-mall-case.js)
+//                completed the way a person would in Customize and the test says how (tests/cases/main-mall-case.js)
 //   SYNTHETIC    a test so marked uses an outline, an obstacle, a plant size or an environment made up for one question
 //                (a hole, a bed narrower than a plant, a condition that fails). It tests the solver, not the site.
 // These tests show that the solvers keep to the geometry, the spacing, the shares and the recorded conditions. They say
@@ -16,7 +16,7 @@
 // Gates: K the placement kind belongs to the assignment (contract 0.4.0) · C contract and assignments · A area fill · P point pattern · R row · M the whole Main Mall composition ·
 //        S stale inputs · B boundary policy · E edits of a placed design · T trial, blocked and exhausted ·
 //        F the Composition file and the schedule · N no network, no model
-import { mainMallCase, threeMethods, axisLine, complete, keepStarter, demoWorkspace, mixEngine, CLOCK, X, PL } from '../lab/place/main-mall-case.js';
+import { mainMallCase, threeMethods, axisLine, complete, keepStarter, demoWorkspace, mixEngine, CLOCK, X, PL } from './cases/main-mall-case.js';
 
 const results = [];
 const run = async (gate, name, fn) => { const t0 = performance.now(); try { const ev = await fn(); results.push({ gate, name, ok: true, detail: '', evidence: ev === undefined ? null : ev, ms: Math.round(performance.now() - t0) }); } catch (e) { results.push({ gate, name, ok: false, detail: String((e && e.stack && e.stack.split('\n').slice(0, 3).join(' | ')) || e), evidence: null, ms: Math.round(performance.now() - t0) }); } };

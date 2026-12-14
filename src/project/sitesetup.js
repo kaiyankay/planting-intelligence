@@ -132,7 +132,7 @@ class SiteSetup {
         if (k === 'site') { const G = ui.model.doc.georef; body.append(h('table', { class: 'kv', 'data-site-frame': '' }, h('tr', {}, h('td', {}, 'Drawing frame'), h('td', {}, h('div', { class: 'v' }, G.frameId), h('small', {}, `Local metres (x east, y north). Projected reference ${G.projectedCrs}; coordinates here are local XY, not longitude and latitude.`))))); }
         if (k === 'contours') body.append(h('details', { class: 'srcmore', 'data-source-method': '', open: this.open.has('method') ? '' : null, ontoggle: (e) => { if (e.target.open) this.open.add('method'); else this.open.delete('method'); } }, h('summary', {}, 'Survey method'), h('p', { class: 'note' }, ui.model.doc.terrain.evidence.method)));
         const att = P.attachmentsOf('drawing', 'site-photo'); if (att.length) body.append(h('h3', {}, 'Attached by the designer', h('small', {}, String(att.length))), h('ul', { class: 'srclist' }, att.map((a) => h('li', {}, h('b', {}, a.name), h('small', {}, a.kind === 'drawing' ? 'drawing or model file · staged: kept as a reference, not read by this build' : 'site photo · kept with the project in this browser')))));
-        body.append(h('p', { class: 'note' }, h('a', { href: 'docs/main-mall/SOURCE_MANIFEST.md', target: '_blank', rel: 'noopener' }, 'Source manifest'), ' lists every record with its checksum and licence.'));
+        body.append(h('p', { class: 'note' }, h('a', { href: 'https://github.com/kaiyankay/planting-intelligence/blob/main/docs/main-mall/SOURCE_MANIFEST.md', target: '_blank', rel: 'noopener' }, 'Source manifest'), ' lists every record with its checksum and licence.'));
       }
     }
     // the next step stays in sight under whatever is read above it

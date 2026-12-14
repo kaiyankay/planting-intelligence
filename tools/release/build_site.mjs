@@ -58,7 +58,7 @@ const PRELOAD = [...MODULES.map((m) => `<link rel="modulepreload" href="${m}">`)
 const withPreload = (html) => { if (!/<\/script>\s*<\/head>/.test(html)) throw new Error('index.html: the import map is expected last in <head>'); return html.replace(/<\/head>/, `${PRELOAD}\n</head>`); };
 
 // ---- the Tool
-for (const p of ['index.html', 'src', 'assets', 'data', 'vendor', 'legacy', 'tests/fixtures']) copy(p);
+for (const p of ['index.html', 'src', 'assets', 'data', 'vendor', 'tests/fixtures']) copy(p);
 // the published Tool keeps its project under its own store namespace (space.js): the development previews on the same
 // github.io origin saved projects, mixes and palettes under the same keys, and the released Tool must not read them
 { const t = readFileSync(join(OUT, 'index.html'), 'utf8'), u = t.replace(/<html([^>]*)>/, (m, a) => `<html${a} data-store="pi">`); if (u === t) throw new Error('index.html: no <html> element'); write('index.html', withPreload(u)); }

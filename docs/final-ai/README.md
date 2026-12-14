@@ -5,7 +5,7 @@
 ## 1. 本机启动（Live AI 版本）
 
 1. 已经配置好：key 在仓库根目录的 `.env` 里（仅本人可读，git 忽略），`AI_LIVE_ENABLED=true`。key 不会显示在页面、日志或任何文件里。换电脑时：复制 `.env.example` 为 `.env`，填 key，把 `AI_LIVE_ENABLED` 设为 `true`。
-2. 每次使用：双击 **`Start Planting Intelligence (Live AI).command`**。它只在本机 `127.0.0.1:8805` 启动服务并打开页面：
+2. 每次使用：双击 **`tools/ai_backend/start-live-ai.command`**。它只在本机 `127.0.0.1:8805` 启动服务并打开页面：
    <http://127.0.0.1:8805/index.html?layers=public>
 3. 停止：关掉那个终端窗口（或 Ctrl+C）。页面里：命令栏左上的状态 → **Pause AI**，立刻停止一切请求。
 4. 彻底关闭 AI：`.env` 里 `AI_LIVE_ENABLED=false`。页面随即和公开网站一样离线工作。

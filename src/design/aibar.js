@@ -70,7 +70,7 @@ export function renderAiBar(ui) {
   A.infoEl.hidden = !A.info;
   if (A.info) A.infoEl.replaceChildren(h('p', { 'data-ai-detail': '' }, pv.detail || 'A local server is connected.'),
     h('p', { class: 'sm' }, pv.backend === 'local' ? `Local server: ${pv.keyPresent ? 'a key is configured' : 'no key configured'} · model setting ${pv.model || '—'} (${pv.modelVerified ? 'verified' : 'not verified against the account'}) · requests to a provider this session: 0` : pv.backend === 'fixture' ? 'Fixture replies are written by hand for tests. They are not AI output.' : 'Selecting, clicking a suggestion and typing never send anything.'),
-    h('p', { class: 'sm' }, h('a', { href: 'docs/phase-02-2/API_SETUP.md' }, 'How the AI connection is prepared and switched on')));
+    h('p', { class: 'sm' }, h('a', { href: 'https://github.com/kaiyankay/planting-intelligence/blob/main/docs/phase-02-2/API_SETUP.md', target: '_blank', rel: 'noopener' }, 'How the AI connection is prepared and switched on')));
   // context chips: step, scope, what was clicked; then the working-area limit, always with its way out
   const out = [h('span', { class: 'chip step', 'data-chip': 'step' }, step === 'beds' && S.zones ? 'Zones' : STEP_NAME[step])];
   const pc = ui.project ? ui.project.contextLine() : ''; if (pc) out.push(h('button', { class: 'chipbtn', 'data-chip': 'project', title: 'The project context from the Intro travels with the conversation. Click to read or change it.', onclick: () => ui.setStage('intro') }, h('span', { class: 'ct' }, pc)));      // R3.1: one conversation chain

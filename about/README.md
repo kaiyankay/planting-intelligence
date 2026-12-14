@@ -162,8 +162,7 @@ Both read only. `build_data.py` reads `data/knowledge/` of this repository and t
 ## Check
 
 `tools/check.mjs` (Playwright) was written for R1 and has not been run since: there is no Node.js on the machine used for
-R2, R3 and this round, and its step counts no longer match. This round was checked by hand in a browser; what was and was
-not looked at is listed in `CONTENT_HANDOFF.md`.
+R2, R3 and this round, and its step counts no longer match. This round was checked by hand in a browser.
 
 ## Boundaries kept
 
@@ -172,7 +171,6 @@ not looked at is listed in `CONTENT_HANDOFF.md`.
 - No live AI call, no key, no generated image. Page 04 is a replay written for the board and says so.
 - No measured saving, speed or ecological outcome is claimed anywhere.
 - No vendor image is in the repository or in a published preview.
-- What still needs the designer or a content pass is listed in `CONTENT_HANDOFF.md`.
 
 ## Design system, skills and sources used
 

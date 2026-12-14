@@ -5,7 +5,7 @@
 //   Must include  a requirement of the project, not above site fit or ecological constraints: said when left out, never added
 //   Exclude       an exclusion: the rule path leaves it out of every candidate; a model's submission naming it is refused
 // The designer's own choices are never changed by either path.
-import { mainMallCase, CLOCK, X } from '../lab/place/main-mall-case.js';
+import { mainMallCase, CLOCK, X } from './cases/main-mall-case.js';
 import { readPlantChoices, plantChoicesForModel, checkPlantChoices, checkProposalChoices, resolveMemberPlant, PLANT_CHOICE_RULES, FAVOURITES_KEY } from '../src/mix/prefs.js';
 import { buildCandidates } from '../src/mix/candidates.js';
 import { runMixTool } from '../src/mix/tools.js';

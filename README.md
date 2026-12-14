@@ -99,7 +99,7 @@ Third-party parts keep their own terms:
 | Plant knowledge | each source's own terms, recorded with every source in the layer files |
 | Site data (`data/main-mall/`) | the terms of the datasets it is made from (UBC Geodata ODC PDDL, City of Vancouver LiDAR OGL-Vancouver, NRCan HRDEM OGL-Canada, ECCC), see [SOURCE_MANIFEST.md](docs/main-mall/SOURCE_MANIFEST.md) |
 | The course *Generative Planting at Scale* (Rainer, Landau, Xun Liu), paraphrased in [SLIDES_TO_MODEL.md](docs/main-mall/SLIDES_TO_MODEL.md) | the course material belongs to its authors; the paraphrase is not covered by the licences above |
-| `legacy/generative-planting/` | MIT |
+| `archive/generative-planting/` | MIT |
 
 ## For developers
 
@@ -116,7 +116,7 @@ runs `.github/workflows/deploy-pages.yml` (`npm ci && npm run build`); `release.
 Browser storage: the Tool keeps its project under `pi::…`, the Example only the visitor's changes under
 `gp.space.mainmall::…` (Project ▾ → Reset Example discards them). All sites on kaiyankay.github.io share one storage.
 
-Live AI: copy `.env.example` to `.env` (git-ignored), add a key, and start `Start Planting Intelligence (Live AI).command`.
+Live AI: copy `.env.example` to `.env` (git-ignored), add a key, and double-click `tools/ai_backend/start-live-ai.command` (macOS) or run it in a terminal.
 It is gated, budgeted and off by default; read [docs/final-ai/README.md](docs/final-ai/README.md) first.
 
 | Path | What |
@@ -125,11 +125,9 @@ It is gated, budgeted and off by default; read [docs/final-ai/README.md](docs/fi
 | `data/` | site model (`main-mall/`), plant knowledge (`knowledge/`), the Example (`examples/ubc-main-mall/`) |
 | `about/` | the Introduction, served at `/about/` (the earlier address `/presentation/` forwards to it) |
 | `tools/` | knowledge-base builders (`kb/`), the site model pipeline (`main_mall/`), the local AI backend (`ai_backend/`), the Pages build (`release/`), test drivers |
-| `tests/` | browser tests |
+| `tests/` | browser tests; `tests/cases/` holds the Main Mall case the placement tests share |
 | `docs/` | the documents listed below |
-| `lab/place/` | the placement engine's review case, used by the browser tests; not published |
-| `legacy/` | the earlier Generative Planting prototype (Detroit, Knowledge workspace), linked from the Tool's footer |
-| `archive/site-v4.3/` | the V4.3 website, served at `/archive/v4.3/`; the October 2026 mid-review prototype at `/a2/` |
+| `archive/` | earlier work, not part of the Tool: the V4.3 website (`site-v4.3/`, served at `/archive/v4.3/`, with the October 2026 mid-review prototype at `/a2/`) and the Generative Planting prototype (`generative-planting/`, Detroit and the Knowledge workspace; not published) |
 
 | Document | About (most are in Chinese) |
 |---|---|
@@ -147,7 +145,7 @@ It is gated, budgeted and off by default; read [docs/final-ai/README.md](docs/fi
 
 The V1–V4.3 knowledge base and platform are kept in [planting-db](https://github.com/kaiyankay/planting-db). The Phase 01
 model and the Knowledge workspace (the former Generative-Planting repository) are kept here as a read-only snapshot in
-`legacy/generative-planting/`. Development from Phase 01 to release 1.0 ran in a separate repository,
+`archive/generative-planting/`. Development from Phase 01 to release 1.0 ran in a separate repository,
 Generative-Planting-Dev: its full history is part of this repository's `main`, and its stable checkpoints are tags under
 `dev/`. Both of those repositories, and the V5 trial repository, were removed on 2026-12-13, together with the process
 documents of each phase that were no longer needed; those documents remain in the git history.

@@ -8,7 +8,7 @@
 |---|---|---|---|---|
 | 24 | “Scalable modules”：一个模块被复制成网格 | 同一场地可取单块、多块、全部：7 个候选块有稳定 ID（`cp.mm.*`），`getDesignExtent(ids)` 接受块 / 草坪 / Section / all | 没有“模块”这个对象；候选块是现状草坪，不是种植单元 | Phase 02 的 bed / cell 以 id 引用候选块，可跨块 |
 | 25 | 剖面式图：树下的“Diverse, functional vegetative cover”与“Legible spatial framework” | 空间框架 = 真实的建筑、步道、红橡行列、草坪板块；Section 视图从同一模型出剖面 | 植被覆盖层不存在（本阶段不生成植物） | `futureLayers.plantInstances` |
-| 28–29 | Operationalizing plant functions：Spatial layers、Time、Curated databases | 站点 schema 里**不放**植物属性；树木只记录现状事实。Knowledge 在 `legacy/` 原样保留 | 环境层 ≠ 植物功能层，二者未连接 | Phase 03 通过 `querySiteAt` / `summarize` 的结果去匹配 Knowledge 中的耐受性 |
+| 28–29 | Operationalizing plant functions：Spatial layers、Time、Curated databases | 站点 schema 里**不放**植物属性；树木只记录现状事实。Knowledge 在 `archive/generative-planting/` 原样保留 | 环境层 ≠ 植物功能层，二者未连接 | Phase 03 通过 `querySiteAt` / `summarize` 的结果去匹配 Knowledge 中的耐受性 |
 | 30–34 | 草原与花园实例；“Substitute species, but maintain functional layers and roles”；四类系统的功能角色表 | 未实现（范围外）。保留 `futureLayers.plantingMix` 为空 | 当前无法表达功能角色 | Phase 03–04 |
 | 67 | “Design response to building shade”：建筑阴影下种植平面随之变化 | `sunExposure`：真实建筑屋面分区 + 树冠椭球，四个代表日，三种树冠假设，1 m 格；每个值带时间窗口与上下限 | 潜在直射小时，不含天气/散射；一天的数值不是长期适应性结论；有叶期是假设 | 可按日期、假设取 `sunPlane` 或逐点 `sunHours`，供分类使用 |
 | 69 | 一张 3D 图标出 Site / Topo / Paving / Planting / Performance，“Rhino > GH > Land Kit” | 统一几何：`sections`（site）、`terrain`（topo）、`hardscape`（paving）、`softscape` + `existingTrees`（现状 planting），各自可独立查询 | Performance 是未来输出；“看起来是 3D”不是完成标准，标准是每层可查询 | `summarize()` 是 performance 指标的落点 |

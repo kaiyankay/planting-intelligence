@@ -5,6 +5,8 @@ __pycache__/
 *.log
 tools/.cache/
 .claude/settings.local.json
+# the local AI assistant's project notes (.claude/skills/) stay on this computer
+.claude/
 # local secrets: .env, .env.local, .env.production, .env.backup ... are never tracked, at any depth
 .env*
 *.env

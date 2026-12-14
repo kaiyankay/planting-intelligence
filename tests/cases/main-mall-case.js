@@ -1,5 +1,5 @@
-// Phase 04 · the Main Mall case the solvers are reviewed on. Used by the tests (tests/placement-tests.js) and by the engine
-// preview (lab/place/index.html), so that both look at the same thing.
+// Phase 04 · the Main Mall case the solvers are reviewed on. Used by the tests (tests/placement-tests.js and
+// tests/designer-bias-tests.js), so that both look at the same thing.
 //
 // REAL      the Main Mall site model (data 1.1): lawns, kept elements, surveyed trees; the 1 m cells and their values;
 //           the knowledge seed that is public in this repository, and every size and condition read from it

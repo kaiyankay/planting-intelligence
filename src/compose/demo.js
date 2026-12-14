@@ -1,6 +1,6 @@
 // Phase 04 · the DEMO DESIGN, loaded on request and never by itself.
 //
-// It is the review case of the placement engine (lab/place/main-mall-case.js), made in the live workspace through the same
+// It is the review case of the placement engine (tests/cases/main-mall-case.js), made in the live workspace through the same
 // doors a designer uses: the three sample beds of Phase 02 are opened as the design, three hand-written example mixes of
 // Phase 03 are kept in the palette and completed the way Customize would (a recorded size chosen, the proposed spacing,
 // order and grid accepted and confirmed), a fourth is kept as it is (a concept: it shows what a mix without numbers does
