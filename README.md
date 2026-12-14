@@ -150,9 +150,7 @@ It is gated, budgeted and off by default; read [docs/final-ai/README.md](docs/fi
 
 ## History
 
-The V1–V4.3 knowledge base and platform are kept in [planting-db](https://github.com/kaiyankay/planting-db). The Phase 01
-model and the Knowledge workspace (the former Generative-Planting repository) are kept here as a read-only snapshot in
-`archive/generative-planting/`. Development from Phase 01 to release 1.0 ran in a separate repository,
-Generative-Planting-Dev: its full history is part of this repository's `main`, and its stable checkpoints are tags under
-`dev/`. Both of those repositories, and the V5 trial repository, were removed on 2026-12-13, together with the process
-documents of each phase that were no longer needed; those documents remain in the git history.
+Planting Intelligence grew out of earlier versions of the project. The V1–V4.3 knowledge base and platform are in
+[planting-db](https://github.com/kaiyankay/planting-db). The Phase 01 model and the Knowledge workspace are kept here as a
+read-only snapshot in `archive/generative-planting/`. The development from Phase 01 to release 1.0 is part of this
+repository's history, with its stable checkpoints tagged under `dev/`.
