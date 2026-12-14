@@ -1,4 +1,5 @@
-// Migrated unchanged from kaiyankay/Generative-Planting @ 9b63bd6 (src/geom.js, MIT).
+// Migrated from kaiyankay/Generative-Planting @ 9b63bd6 (src/geom.js, MIT). Changed since: the boundary test (ringNear) skips far
+// segments; its answers are the same.
 // Exact 2D predicates on GeoJSON-shaped geometry in local metres (no rendering, no DOM).
 // Semantics: geometries are CLOSED sets. Boundary contact counts as intersecting ("touch = intersects").
 // A point inside a polygon hole is outside the polygon; a point on a hole's edge is on the boundary (inside).
@@ -37,7 +38,15 @@ function ringRaw(ring, x, y) {
   }
   return inside;
 }
-function ringDist(ring, x, y) { let d = Infinity; for (let i = 0; i < ring.length - 1; i++) d = Math.min(d, segDist(x, y, ring[i][0], ring[i][1], ring[i + 1][0], ring[i + 1][1])); return d; }
+// is the point within e of the ring? (the same answer as min-distance <= e; a segment whose box, widened by 2e, does not hold the
+// point cannot be that near, so it is passed over without computing a distance)
+function ringNear(ring, x, y, e) {
+  const m = 2 * e;
+  for (let i = 0; i < ring.length - 1; i++) { const a = ring[i], b = ring[i + 1];
+    if ((x < a[0] - m && x < b[0] - m) || (x > a[0] + m && x > b[0] + m) || (y < a[1] - m && y < b[1] - m) || (y > a[1] + m && y > b[1] + m)) continue;
+    if (segDist(x, y, a[0], a[1], b[0], b[1]) <= e) return true; }
+  return false;
+}
 
 // polygons of a geometry as [[outer, hole...], ...]
 export function polysOf(g) { return !g ? [] : g.type === 'Polygon' ? [g.coordinates] : g.type === 'MultiPolygon' ? g.coordinates : []; }
@@ -49,10 +58,10 @@ function verticesOf(g) { return [...pointsOf(g), ...chainsOf(g).flat()]; }
 
 // point vs polygon: 1 inside, 0 on boundary, -1 outside (holes respected)
 export function pointInPoly(poly, x, y) {
-  if (ringDist(poly[0], x, y) <= EPS) return 0;
+  if (ringNear(poly[0], x, y, EPS)) return 0;
   if (!ringRaw(poly[0], x, y)) return -1;
   for (let k = 1; k < poly.length; k++) {
-    if (ringDist(poly[k], x, y) <= EPS) return 0;
+    if (ringNear(poly[k], x, y, EPS)) return 0;
     if (ringRaw(poly[k], x, y)) return -1;
   }
   return 1;
@@ -91,8 +100,8 @@ export function intersects(A, B) {
   for (const v of verticesOf(A)) if (pointInGeom(B, v[0], v[1])) return true;
   for (const v of verticesOf(B)) if (pointInGeom(A, v[0], v[1])) return true;
   // points against lines (point on a line)
-  for (const p of pointsOf(A)) for (const r of chainsOf(B)) if (ringDist(r, p[0], p[1]) <= EPS) return true;
-  for (const p of pointsOf(B)) for (const r of chainsOf(A)) if (ringDist(r, p[0], p[1]) <= EPS) return true;
+  for (const p of pointsOf(A)) for (const r of chainsOf(B)) if (ringNear(r, p[0], p[1], EPS)) return true;
+  for (const p of pointsOf(B)) for (const r of chainsOf(A)) if (ringNear(r, p[0], p[1], EPS)) return true;
   for (const p of pointsOf(A)) for (const q of pointsOf(B)) if (Math.hypot(p[0] - q[0], p[1] - q[1]) <= EPS) return true;
   // edges touching / crossing (covers thin objects crossing a selection with no vertex inside)
   return chainsTouch(A, B);

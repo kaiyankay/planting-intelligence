@@ -33,11 +33,34 @@ const walk = (dir) => readdirSync(dir).flatMap((n) => { const p = join(dir, n); 
 
 rmSync(OUT, { recursive: true, force: true }); mkdirSync(OUT);
 
+// ---- a faster first opening. The Tool is plain ES modules: a browser finds them one level of imports at a time, a round trip per
+// level (about 4 s on GitHub Pages before anything can run). Every module app.js imports statically is listed in the page as a
+// modulepreload, so they are all requested at once; the site files it reads first are preloaded too. Nothing else changes: the
+// same files, the same code, the same order of execution. A dynamic import() stays lazy.
+const IMPORTMAP = { three: 'vendor/three/three.module.js', 'three/addons/': 'vendor/three/addons/' };
+function moduleGraph(entry) {
+  const seen = new Set(), order = [], todo = [entry];
+  while (todo.length) { const f = todo.shift(); if (seen.has(f)) continue; seen.add(f); order.push(f);
+    const text = readFileSync(join(ROOT, f), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:'"`\\])\/\/[^\n]*/g, '$1');
+    for (const m of text.matchAll(/^[ \t]*(?:import|export)\s*(?:[\w$*{}\s,]*?\s*from\s*)?['"]([^'"\n]+)['"]/gm)) { const spec = m[1]; let to = null;      // a static import starts a line in this code
+      if (spec.startsWith('.')) to = join(dirname(f), spec).split(sep).join('/');
+      else if (spec in IMPORTMAP) to = IMPORTMAP[spec];
+      else { const k = Object.keys(IMPORTMAP).find((p) => p.endsWith('/') && spec.startsWith(p)); if (k) to = IMPORTMAP[k] + spec.slice(k.length); }
+      if (!to) throw new Error(`${f}: import of "${spec}" is not resolved by the build's import map`);
+      if (!existsSync(join(ROOT, to))) throw new Error(`${f}: imports ${spec}, and ${to} does not exist`);
+      if (!seen.has(to)) todo.push(to); } }
+  return order;
+}
+const MODULES = moduleGraph('src/site/app.js');
+const PRELOAD = [...MODULES.map((m) => `<link rel="modulepreload" href="${m}">`),
+  ...['data/main-mall/v1.1/site.json', 'data/main-mall/terrain.bin', 'data/main-mall/sun.bin'].map((d) => `<link rel="preload" href="${d}" as="fetch" crossorigin>`)].join('\n');
+const withPreload = (html) => { if (!/<\/script>\s*<\/head>/.test(html)) throw new Error('index.html: the import map is expected last in <head>'); return html.replace(/<\/head>/, `${PRELOAD}\n</head>`); };
+
 // ---- the Tool
 for (const p of ['index.html', 'src', 'assets', 'data', 'vendor', 'legacy', 'tests/fixtures']) copy(p);
 // the published Tool keeps its project under its own store namespace (space.js): the development previews on the same
 // github.io origin saved projects, mixes and palettes under the same keys, and the released Tool must not read them
-{ const t = readFileSync(join(OUT, 'index.html'), 'utf8'), u = t.replace(/<html([^>]*)>/, (m, a) => `<html${a} data-store="pi">`); if (u === t) throw new Error('index.html: no <html> element'); write('index.html', u); }
+{ const t = readFileSync(join(OUT, 'index.html'), 'utf8'), u = t.replace(/<html([^>]*)>/, (m, a) => `<html${a} data-store="pi">`); if (u === t) throw new Error('index.html: no <html> element'); write('index.html', withPreload(u)); }
 // the documents the Tool links or reads at runtime (footer, Site Setup, 02 templates, the AI notice, the 02 demo context)
 for (const p of ['docs/main-mall/SOURCE_MANIFEST.md', 'docs/phase-02/PLANTABLE_AUDIT.md', 'docs/phase-02/templates', 'docs/phase-02-1/CLASSIFICATION_STUDY.md',
   'docs/phase-02-1/demo/main-mall-demo-context.json', 'docs/phase-02-2/API_SETUP.md']) copy(p);
@@ -52,7 +75,7 @@ for (const p of ['docs/main-mall/SOURCE_MANIFEST.md', 'docs/phase-02/PLANTABLE_A
     .replace(/<head>/, '<head>\n<base href="../">')
     .replace(/<title>[^<]*<\/title>/, '<title>Planting Intelligence · UBC Main Mall Example</title>');
   if (!/data-space="mainmall"/.test(ex) || !/<base href="\.\.\/">/.test(ex)) throw new Error('index.html: the Example could not be made from it');
-  write('example/index.html', ex); }
+  write('example/index.html', withPreload(ex)); }
 
 // ---- the presentation: its own page, without its development material and without the vendor material
 { const P = join(ROOT, 'presentation');
@@ -89,4 +112,4 @@ for (const p of files) { const rel = relative(OUT, p);
   else if (/\.(html|js|mjs|json|md|css|csv|txt|geojson)$/i.test(rel) && /sk-ant-[A-Za-z0-9_-]{20,}/.test(readFileSync(p, 'utf8'))) bad.push(rel + ' (looks like an API key)'); }
 if (bad.length) { rmSync(OUT, { recursive: true, force: true }); throw new Error('refusing to build, these would be published:\n' + bad.join('\n')); }
 const mb = files.reduce((s, p) => s + statSync(p).size, 0) / 1048576;
-say(`dist/: ${files.length} files, ${mb.toFixed(1)} MB · Tool /, Example /example/, presentation /presentation/, archive /archive/v4.3/ · commit ${commit || '?'}`);
+say(`dist/: ${files.length} files, ${mb.toFixed(1)} MB · Tool /, Example /example/, presentation /presentation/, archive /archive/v4.3/ · ${MODULES.length} modules preloaded · commit ${commit || '?'}`);

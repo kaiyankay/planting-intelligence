@@ -12,26 +12,30 @@ const unknownDatum = (unit, why) => datum(null, unit, { status: 'unknown', ...(w
 
 // ---------------------------------------------------------------- nearest-boundary index
 // Uniform bucket grid over line segments; exact nearest distance by expanding rings.
+const cellKey = (gx, gy) => gx * 67108864 + gy;      // a grid cell as one number (cells are 8 m: far inside the safe range)
 class SegIndex {
   constructor(cell = 8) { this.cell = cell; this.b = new Map(); this.seg = []; this.owner = []; this.n = 0; }
   add(ax, ay, bx, by, owner) {
     const i = this.n++; this.seg.push(ax, ay, bx, by); this.owner.push(owner);
     const c = this.cell, x0 = Math.floor(Math.min(ax, bx) / c), x1 = Math.floor(Math.max(ax, bx) / c), y0 = Math.floor(Math.min(ay, by) / c), y1 = Math.floor(Math.max(ay, by) / c);
-    for (let gx = x0; gx <= x1; gx++) for (let gy = y0; gy <= y1; gy++) { const k = gx + ':' + gy; let a = this.b.get(k); if (!a) this.b.set(k, a = []); a.push(i); }
+    for (let gx = x0; gx <= x1; gx++) for (let gy = y0; gy <= y1; gy++) { const k = cellKey(gx, gy); let a = this.b.get(k); if (!a) this.b.set(k, a = []); a.push(i); }
     if (this.x0 === undefined) { this.x0 = x0; this.x1 = x1; this.y0 = y0; this.y1 = y1; } else { this.x0 = Math.min(this.x0, x0); this.x1 = Math.max(this.x1, x1); this.y0 = Math.min(this.y0, y0); this.y1 = Math.max(this.y1, y1); }
   }
   addGeom(g, owner) { for (const poly of polysOf(g)) for (const r of poly) for (let i = 0; i < r.length - 1; i++) this.add(r[i][0], r[i][1], r[i + 1][0], r[i + 1][1], owner); }
   nearest(x, y) {
     if (!this.n) return null;
-    const c = this.cell, cx = Math.floor(x / c), cy = Math.floor(y / c), s = this.seg;
+    const c = this.cell, cx = Math.floor(x / c), cy = Math.floor(y / c), s = this.seg, B = this.b, X0 = this.x0, X1 = this.x1, Y0 = this.y0, Y1 = this.y1;
     let best = Infinity, who = null;
+    const visit = (gx, gy) => { const a = B.get(cellKey(gx, gy)); if (a) for (const i of a) { const d = segDist(x, y, s[4 * i], s[4 * i + 1], s[4 * i + 2], s[4 * i + 3]); if (d < best) { best = d; who = this.owner[i]; } } };
     const maxR = Math.max(this.x1 - this.x0, this.y1 - this.y0) + Math.max(Math.abs(cx - this.x0), Math.abs(cx - this.x1), Math.abs(cy - this.y0), Math.abs(cy - this.y1)) + 2;
     for (let r = 0; r <= maxR; r++) {
       if (best <= (r - 1) * c) break;
-      for (let gx = cx - r; gx <= cx + r; gx++) for (let gy = cy - r; gy <= cy + r; gy++) {
-        if (Math.max(Math.abs(gx - cx), Math.abs(gy - cy)) !== r) continue;
-        const a = this.b.get(gx + ':' + gy); if (!a) continue;
-        for (const i of a) { const d = segDist(x, y, s[4 * i], s[4 * i + 1], s[4 * i + 2], s[4 * i + 3]); if (d < best) { best = d; who = this.owner[i]; } }
+      // only the cells of the ring itself that lie inside the index's extent, in the order a full scan of the square would
+      // meet them, so a tie keeps the same winner (the result is identical to that scan; it is only much faster far away)
+      const ya = cy - r, yb = cy + r;
+      for (let gx = Math.max(cx - r, X0), ge = Math.min(cx + r, X1); gx <= ge; gx++) {
+        if (gx === cx - r || gx === cx + r) { for (let gy = Math.max(ya, Y0), he = Math.min(yb, Y1); gy <= he; gy++) visit(gx, gy); }
+        else { if (ya >= Y0 && ya <= Y1) visit(gx, ya); if (yb >= Y0 && yb <= Y1) visit(gx, yb); }
       }
     }
     return { d: best, id: who };

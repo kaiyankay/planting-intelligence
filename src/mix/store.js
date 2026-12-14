@@ -90,8 +90,10 @@ export async function loadLayers(url = '/data/knowledge/layers.json', { fetchImp
   try { r = await f(url); } catch { return out; } if (!r.ok) return out;
   const doc = await r.json(); if (doc.format !== LAYERS_FORMAT) throw new MixError('BAD_LAYER', 'not a knowledge layer list');
   const dir = url.slice(0, url.lastIndexOf('/') + 1);
-  for (const e of doc.layers || []) { out.listed.push(e.id); let x = null; try { x = await f(dir + e.path); } catch { x = null; }
-    if (x && x.ok) out.layers.push(await x.json()); else if (e.optional) out.missing.push({ id: e.id, path: e.path, why: e.why || null }); else throw new MixError('NO_LAYER', `knowledge layer ${e.id} could not be read: ${e.path}`); }
+  // every layer file is requested at once; they are then taken in the list's order, so the result is the same as reading them one by one
+  const list = doc.layers || [], got = await Promise.all(list.map(async (e) => { let x = null; try { x = await f(dir + e.path); } catch { x = null; } return x && x.ok ? { j: await x.json() } : {}; }));
+  list.forEach((e, i) => { out.listed.push(e.id);
+    if (got[i].j) out.layers.push(got[i].j); else if (e.optional) out.missing.push({ id: e.id, path: e.path, why: e.why || null }); else throw new MixError('NO_LAYER', `knowledge layer ${e.id} could not be read: ${e.path}`); });
   return out;
 }
 
@@ -107,11 +109,15 @@ export class KnowledgeStore {
   }
   // the public seed, plus whatever optional layers are present beside it (layers.json in the same folder)
   static async load(url = '/data/knowledge/seed.json', opts = {}) {
-    const f = opts.fetchImpl || fetch.bind(globalThis), r = await f(url); if (!r.ok) throw new MixError('NO_SEED', 'knowledge seed could not be read: ' + url);
-    const seed = await r.json(), L = opts.layers === false ? { layers: [], missing: [] } : await loadLayers(opts.layersUrl || url.slice(0, url.lastIndexOf('/') + 1) + 'layers.json', { fetchImpl: opts.fetchImpl || null });
+    // the seed, the public layers and a space's own layers are requested together; a missing seed is still the first error reported
+    const f = opts.fetchImpl || fetch.bind(globalThis), quiet = (p) => (p && p.catch(() => {}), p);
+    const pL = quiet(opts.layers === false ? Promise.resolve({ layers: [], missing: [] }) : loadLayers(opts.layersUrl || url.slice(0, url.lastIndexOf('/') + 1) + 'layers.json', { fetchImpl: opts.fetchImpl || null }));
     // RELEASE 1.0 · a seeded project space (the UBC Main Mall Example) may list layers of its own, read after the public ones and
     // for that space only: the knowledge it was designed with. The Tool's own list is not changed by it.
-    if (opts.extraLayers && opts.layers !== false) { const X = await loadLayers(opts.extraLayers, { fetchImpl: opts.fetchImpl || null }); L.layers.push(...X.layers); L.missing.push(...X.missing); }
+    const pX = quiet(opts.extraLayers && opts.layers !== false ? loadLayers(opts.extraLayers, { fetchImpl: opts.fetchImpl || null }) : null);
+    const r = await f(url); if (!r.ok) throw new MixError('NO_SEED', 'knowledge seed could not be read: ' + url);
+    const seed = await r.json(), L = await pL;
+    if (pX) { const X = await pX; L.layers.push(...X.layers); L.missing.push(...X.missing); }
     const st = new KnowledgeStore(composeKnowledge(seed, L.layers), opts); st.layersMissing = L.missing; return st;
   }
   now() { return this._clock ? this._clock() : new Date().toISOString(); }
