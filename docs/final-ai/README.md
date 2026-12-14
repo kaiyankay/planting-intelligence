@@ -61,7 +61,7 @@
 
 ## 6. 公开网站
 
-<https://kaiyankay.github.io/Generative-Planting-Dev/> 是同一套代码的静态部署：没有服务器、没有 key、没有任何付费代理；命令栏显示 **AI not enabled**，示例标注为手写示例，四个阶段的手动功能完整可用。`localhost` 的接口只在你自己的电脑上存在。
+<https://kaiyankay.github.io/planting-intelligence/> 是同一套代码的静态部署（本轮测试时是已删除的 Generative-Planting-Dev 预览）：没有服务器、没有 key、没有任何付费代理；命令栏显示 **AI not enabled**，示例标注为手写示例，四个阶段的手动功能完整可用。`localhost` 的接口只在你自己的电脑上存在。
 
 若以后需要远程 Live AI：需要一台带身份验证的服务器（学校账号登录或访问口令）、按用户限额、以及学校对该 key 用于公开服务的许可；本轮没有开通任何云服务。
 

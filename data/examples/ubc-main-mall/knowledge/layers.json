@@ -8,7 +8,7 @@
    "path": "hapa_supplement.layer.json",
    "optional": false,
    "visibility": "public",
-   "why": "Eutrochium purpureum and Verbena bonariensis, two taxa of the final Main Mall design that the public knowledge base does not hold. Provisional: read from two public plant pages by an agent on 2026-12-08, not verified by a person. The Example was designed with this layer, so it is loaded with it."
+   "why": "Eutrochium purpureum and Verbena bonariensis, two taxa of the final Main Mall design that the public knowledge base does not hold. Read from two public plant pages by an agent on 2026-12-08; all 15 values checked against those pages by the designer on 2026-12-13. The Example was designed with this layer, so it is loaded with it."
   }
  ]
 }

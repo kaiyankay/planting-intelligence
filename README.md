@@ -70,10 +70,11 @@ layers it does not have.
 
 **The Example** is the checkpoint `cf_final_main_mall`, unchanged: 11 beds, 1,116.6 m², 4,781 plants, 25 species,
 35 placements, 21 mixes, 8 design intentions ([data/examples/ubc-main-mall/](data/examples/ubc-main-mall/README.md)).
-Two kinds of records in it are provisional:
+Two kinds of records in it come from outside the public knowledge layers:
 
 - *Eutrochium purpureum* and *Verbena bonariensis* come from a supplement loaded only for the Example: 15 facts from the
-  NC State Extension and RHS plant pages, read by an AI agent with a locator for each, **not yet checked by a person**.
+  NC State Extension and RHS plant pages, read by an AI agent with a locator for each, then checked against those pages
+  by the designer on 2026-12-13.
 - The height and spread of *Salvia nemorosa* 'Caradonna' are the designer's own records of the RHS size band
   (0.1–0.5 m): a band, not a measurement. The mixes use it as an operational size.
 
@@ -136,9 +137,9 @@ It is gated, budgeted and off by default; read [docs/final-ai/README.md](docs/fi
 
 ## History
 
-Earlier stages, kept as archives: [planting-db](https://github.com/kaiyankay/planting-db)
-(V1–V4.3 knowledge base and platform), [Generative-Planting](https://github.com/kaiyankay/Generative-Planting) (Phase 01
-model and Knowledge workspace) and [Generative-Planting-Dev](https://github.com/kaiyankay/Generative-Planting-Dev) (every
-phase up to release 1.0). The full history of Generative-Planting-Dev is part of this repository's `main`, and its stable
-checkpoints are tags under `dev/`. Process documents of each phase that are no longer needed were removed on
-2026-12-13; they remain in the git history.
+The V1–V4.3 knowledge base and platform are kept in [planting-db](https://github.com/kaiyankay/planting-db). The Phase 01
+model and the Knowledge workspace (the former Generative-Planting repository) are kept here as a read-only snapshot in
+`legacy/generative-planting/`. Development from Phase 01 to release 1.0 ran in a separate repository,
+Generative-Planting-Dev: its full history is part of this repository's `main`, and its stable checkpoints are tags under
+`dev/`. Both of those repositories, and the V5 trial repository, were removed on 2026-12-13, together with the process
+documents of each phase that were no longer needed; those documents remain in the git history.

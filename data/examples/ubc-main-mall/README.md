@@ -7,7 +7,7 @@ the build with `<html data-space="mainmall">` and `<base href="../">`); only its
 |---|---|
 | `project.json` | Checkpoint `cf_final_main_mall`, byte copy (sha1 `1caaebb8c9d665d077b5d3a5f1d5f5b93070fb9a`). Made by the product on 2026-12-10 in the Phase 04 continuity round (PI_Demo_Studio/Phase04_Continuity_Final_Capture), from `p04_handoff_start` with the final Phase 03 palette. It holds the seven browser keys the product saves: project, site design (beds, conditions, priorities), mixes and intentions, the designer's knowledge additions, composition (every plant with its position), plan palette. |
 | `knowledge/layers.json` | The layer list the Example reads after the public layers. |
-| `knowledge/hapa_supplement.layer.json` | Byte copy of the provisional supplement the design was made with (Eutrochium purpureum, Verbena bonariensis; 15 claims). Read from public plant pages by an agent, not verified by a person; its own `note` says so. Loaded only in the Example. |
+| `knowledge/hapa_supplement.layer.json` | The supplement the design was made with (Eutrochium purpureum, Verbena bonariensis; 15 claims). Read from public plant pages by an agent on 2026-12-08; all 15 values checked against those pages by the designer on 2026-12-13 (`review` in the file). Only its title and note changed then: values, claims and revision are those of 2026-12-08, so the knowledge revision still equals the checkpoint's. Loaded only in the Example. |
 
 Checked against the checkpoint (not set by hand):
 

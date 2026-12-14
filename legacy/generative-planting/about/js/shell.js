@@ -17,7 +17,7 @@ export function mountTop(el, page) {
     <div class="pi-sub"><nav class="pi-subnav" aria-label="About">${PAGES.map(([k, l, p]) => `<a href="${esc(url(p))}"${k === page ? ' aria-current="page"' : ''}>${esc(l)}</a>`).join('')}</nav></div>
     <div class="pi-right">${L.saved ? `<a class="pi-return" href="${esc(L.design)}" title="Your design is saved in this browser and opens where you left it"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg>Back to “${esc(L.saved.name || 'my design')}”</a>` : ''}</div>`;
 }
-export function footHtml() { return `<footer class="pi-foot"><span>Generative Planting · ARCH 540, UBC · research prototype</span>${PAGES.map(([, l, p]) => `<a href="${esc(url(p))}">${esc(l)}</a>`).join('')}<a href="https://github.com/kaiyankay/Generative-Planting" rel="noopener">Repository</a></footer>`; }
+export function footHtml() { return `<footer class="pi-foot"><span>Generative Planting · ARCH 540, UBC · research prototype</span>${PAGES.map(([, l, p]) => `<a href="${esc(url(p))}">${esc(l)}</a>`).join('')}<a href="https://github.com/kaiyankay/planting-intelligence/tree/main/legacy/generative-planting" rel="noopener">Repository</a></footer>`; }
 
 // the example. By default the pages read the stored run of the same engine (about/data/case.json, made by tools/about_build.py,
 // so a projector opens instantly); "Recompute in this browser" runs the engine again here and compares the fingerprints.

@@ -12,7 +12,7 @@
 //     and the page says so.
 //   - The designer's own project (the Tool) is another space and is never read or written by the Example.
 //   - Reset Example removes the visitor's changes; the checkpoint file is never written.
-//   - The knowledge layer the checkpoint was made with (a provisional supplement for two taxa) is read for this space only.
+//   - The knowledge layer the checkpoint was made with (a supplement for two taxa) is read for this space only.
 import { spaceOf, storageFor, registerBase } from './space.js';
 
 export const SEEDS = {

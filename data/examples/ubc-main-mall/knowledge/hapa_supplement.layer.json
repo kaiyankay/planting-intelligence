@@ -2,12 +2,22 @@
  "format": "planting-intelligence/knowledge-layer",
  "version": "1.0.0",
  "id": "rehearsal-hapa-supplement-2026-12-08",
- "title": "Rehearsal supplement 2026-12-08 (HAPA meadow taxa, provisional)",
+ "title": "Example supplement 2026-12-08 (HAPA meadow taxa)",
  "visibility": "public",
  "revision": "reh-hapa-01",
  "accessed": "2026-12-08",
  "licence": "Individual facts from two sources this project already uses (RHS plant pages; NC State Extension Gardener Plant Toolbox), written in this project's structure with a short locator each. No text, image or data structure of a source is reproduced.",
- "note": "PROVISIONAL and ISOLATED. Two taxa of the HAPA Ivy on the Park meadow schedule (sheet L-1.20) that the knowledge base did not hold. Served only by the rehearsal server (PI_Demo_Studio/Offline_Rehearsal/rehearsal_serve.py); not in data/knowledge, not in layers.json of the repository. Pages were read on 2026-12-08 by a fetch agent, locators are the wording it reported; no human verification. The brief named KPU and Missouri Botanical Garden for Eutrochium purpureum: both are reference-only under this project's source rule and are not a basis here (their statements are kept in RESULT.md as an unresolved disagreement). RHS H4 for Verbena is a UK rating and is not converted to a USDA zone, so no hardiness claim is recorded.",
+ "note": "Two taxa of the HAPA Ivy on the Park meadow schedule (sheet L-1.20) that the public knowledge base does not hold. Loaded only for the UBC Main Mall Example (data/examples/ubc-main-mall/knowledge/layers.json); the Tool does not read it. The pages were read on 2026-12-08 by a fetch agent, with the wording it found as each claim's locator; on 2026-12-13 the designer (Kaiyan Huang) checked all 15 values against the two source pages, and they match. Values, claims and revision are unchanged since 2026-12-08. The brief named KPU and Missouri Botanical Garden for Eutrochium purpureum: both are reference-only under this project's source rule and are not a basis here. RHS H4 for Verbena is a UK rating and is not converted to a USDA zone, so no hardiness claim is recorded.",
+ "review": {
+  "by": "designer (Kaiyan Huang)",
+  "date": "2026-12-13",
+  "claims": 15,
+  "against": [
+   "https://plants.ces.ncsu.edu/plants/eutrochium-purpureum/",
+   "https://www.rhs.org.uk/plants/42079/verbena-bonariensis/details"
+  ],
+  "result": "all 15 values match their source pages"
+ },
  "predicates": {},
  "sources": [],
  "plants": [

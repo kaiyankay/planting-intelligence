@@ -93,7 +93,7 @@
 >
 > ![Experiment A: the 15 main beds painted with two mixes](docs/screenshots/integrated/A02-filled-plan.png)
 
-**Live:** https://kaiyankay.github.io/Generative-Planting/
+**Live:** https://kaiyankay.github.io/planting-intelligence/legacy/generative-planting/ (a read-only snapshot; the original repository was removed on 2026-12-13)
 
 ![Site setup, canonical axonometric](docs/screenshots/phase-01-2/01-entry-axo.png)
 
