@@ -77,12 +77,12 @@ every claim names its page, and the page was checked for the stated words before
 ### How to rebuild (offline, from the cache)
 
 ```
-/Users/kay/miniconda3/bin/python3 -I tools/kb/verify_research.py --offline   # online without --offline: fetches uncached pages
-/Users/kay/miniconda3/bin/python3 -I tools/kb/build_research_layer.py
-/Users/kay/miniconda3/bin/python3 -I tools/kb/build_layer.py
-/Users/kay/miniconda3/bin/python3 -I tools/kb/build_research_layer.py        # again: the core layer it reads for R-5 changed
+python3 -I tools/kb/verify_research.py --offline   # online without --offline: fetches uncached pages
+python3 -I tools/kb/build_research_layer.py
+python3 -I tools/kb/build_layer.py
+python3 -I tools/kb/build_research_layer.py        # again: the core layer it reads for R-5 changed
 ../Generative-Planting-Dev/.venv/bin/python tools/phase03_1/jsrun.py tools/kb/audit_coverage.js <audit.json>
-/Users/kay/miniconda3/bin/python3 -I tools/kb/coverage_report.py <round1_audit.json> <audit.json> --md <md> --json <json>
+python3 -I tools/kb/coverage_report.py <round1_audit.json> <audit.json> --md <md> --json <json>
 ../Generative-Planting-Dev/.venv/bin/python tools/phase03_1/jsrun.py tools/kb/verify_product.js <out.json>
 ```
 
@@ -205,7 +205,7 @@ bypassed; WCVP read through GBIF instead), USACE National Wetland Plant List (da
 
 ## 4 · How to rebuild
 
-All with `/Users/kay/miniconda3/bin/python3 -I` (needs `pypdf` only for the NRCS step); the JS audits through the repo's headless runner.
+All with `python3 -I` (needs `pypdf` only for the NRCS step); the JS audits through the repo's headless runner.
 
 ```
 tools/kb/taxa.py                 # names -> GBIF/VASCAN -> data/knowledge/src/kb_taxa.json

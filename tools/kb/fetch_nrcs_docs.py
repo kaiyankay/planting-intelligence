@@ -5,7 +5,7 @@ profile already cached by fetch_usda.py, fetches each PDF once (raw bytes cached
 turns it into text with pypdf and writes tools/.cache/kb/nrcs_docs.json  {plantId: [{url, kind, symbol, text}]}.
 Values are read from that text by extract_nrcs.py; nothing here interprets the documents.
 
-Run:  /Users/kay/miniconda3/bin/python3 -I tools/kb/fetch_nrcs_docs.py      (needs pypdf)
+Run:  python3 -I tools/kb/fetch_nrcs_docs.py      (needs pypdf)
 """
 import json, sys, time, hashlib, urllib.parse, urllib.request
 from pathlib import Path

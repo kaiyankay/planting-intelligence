@@ -18,7 +18,7 @@ project's own structure, each with its page and the exact label line as its loca
 "Plant Diameter" is a size class of the site's search filter, not a stated width, so it is never read.
 A cultivar is read only from a page of that cultivar (slug genus-species-cultivar); a species never takes a cultivar's page.
 
-Run:  /Users/kay/miniconda3/bin/python3 -I tools/kb/read_ncstate.py   -> tools/.cache/kb/research/batch_ncs.json
+Run:  python3 -I tools/kb/read_ncstate.py   -> tools/.cache/kb/research/batch_ncs.json
 """
 import json, re, sys, unicodedata
 from pathlib import Path

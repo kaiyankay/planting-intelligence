@@ -2,7 +2,7 @@
 // Nothing here changes a value of the site model. querySiteAt, field and summarize in model.js stay the
 // source of every number; this module decides how a field is shown (class breaks, colours, lines) and
 // says at which resolution. Class breaks are drawing classes chosen from the value distribution of this
-// site (docs/main-mall/VISUAL_QA.md); they are not ecological thresholds and not a Phase 02 classification.
+// site (tools/main_mall/value_distributions.py); they are not ecological thresholds and not a Phase 02 classification.
 import { polysOf } from '../lib/geom.js';
 
 export const NODATA_FILL = '#E6E7E3';

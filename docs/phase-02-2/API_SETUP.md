@@ -14,7 +14,7 @@
 | 服务端工具白名单 | `tools/ai_backend/tool_schemas.json` | 由 `tools/phase02_2/export_tool_schemas.py` 从网页的工具定义生成；单元测试核对两边一致 |
 | 网页端 Provider | `src/design/provider.js`（`ClaudeProvider`） | 未启用时在**发出任何请求之前**拒绝 |
 | 会话与提案 | `src/design/session.js`（`AssistantSession`） | 读工具 → 结果 → 下一轮的有界循环；只在测试 harness 里用手写 fixture 运行 |
-| 发布保护 | `tools/deploy_preview.sh` | 提交里若跟踪了 `.env*`（示例除外）或出现形如 key 的字符串，拒绝发布 |
+| 发布保护 | `tools/release/build_site.mjs` | 构建结果里若有 `.env*`（示例除外）或形如 key 的字符串，拒绝发布 |
 
 启动（需要本地 AI 状态时用它代替 `tools/serve.py`；不需要时照旧用 `serve.py`）：
 

@@ -358,5 +358,5 @@ Points that cannot be confirmed offline:
   the installation, not of this code).
 
 Public deployment is a different matter: GitHub Pages is static and never holds the key or this backend.
-`tools/deploy_preview.sh` refuses to publish a commit that tracks a `.env*` file (other than `.env.example`) or
-contains a string that looks like an Anthropic key (`sk-ant-` followed by 20 or more key characters).
+The Pages build, `tools/release/build_site.mjs`, refuses to publish a `.env*` file (other than `.env.example`) or a
+file that contains a string that looks like an Anthropic key (`sk-ant-` followed by 20 or more key characters).

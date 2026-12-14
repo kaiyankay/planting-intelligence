@@ -1023,7 +1023,7 @@ class RepositoryChecks(GuardedCase):
     def test_no_key_like_string_in_the_files_of_this_change(self):
         sample = "sk-" + "ant-" + "A" * 24
         self.assertTrue(KEY_LIKE.search(sample))                                                 # the detector itself works
-        scanned = self.files("tools/ai_backend", "src", "tests", "index.html", ".env.example", "tools/deploy_preview.sh", "docs/phase-02-2")
+        scanned = self.files("tools/ai_backend", "src", "tests", "index.html", ".env.example", "tools/release", "docs/phase-02-2")
         self.assertTrue(len(scanned) > 10)
         self.assertEqual([os.path.relpath(p, REPO) for p in scanned if KEY_LIKE.search(self.read(p))], [])
 
@@ -1034,12 +1034,14 @@ class RepositoryChecks(GuardedCase):
         backend = [p for p in self.files("tools/ai_backend") if not p.endswith(".md")]
         self.assertEqual([os.path.relpath(p, REPO) for p in backend if VENDOR_HOST in self.read(p)], [os.path.join("tools", "ai_backend", "provider.py")])
 
-    def test_the_deploy_script_refuses_secrets(self):
-        script = self.read(os.path.join(REPO, "tools", "deploy_preview.sh"))
-        self.assertIn(r"(^|/)\.env($|\.)", script)
-        self.assertIn(r"grep -Ev '(^|/)\.env\.example$'", script)
-        self.assertIn("git grep -I -l -E 'sk-" + "ant-[A-Za-z0-9_-]{20,}'", script)
-        self.assertEqual(subprocess.run(["bash", "-n", os.path.join(REPO, "tools", "deploy_preview.sh")]).returncode, 0)
+    def test_the_pages_build_refuses_secrets(self):
+        # the Pages build (tools/release/build_site.mjs) is the only way this repository is published: it skips a
+        # secrets file while copying, and refuses to finish if a .env file or a key-like string would be published
+        script = self.read(os.path.join(REPO, "tools", "release", "build_site.mjs"))
+        self.assertIn(r"\.env[^\\/]*", script)
+        self.assertIn(r"(^|[\\/])\.env($|\.)", script)
+        self.assertIn("sk-" + "ant-[A-Za-z0-9_-]{20,}", script)
+        self.assertIn("refusing to build", script)
 
 
 def check_suite_totals():

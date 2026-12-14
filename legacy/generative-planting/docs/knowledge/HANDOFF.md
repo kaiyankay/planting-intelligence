@@ -57,7 +57,7 @@
 ## 运行
 
 ```bash
-cd /Users/kay/Desktop/ARCH540/Generative-Planting-knowledge-public
+cd Generative-Planting   # the root of the repository
 ```
 ```bash
 python3 -m http.server 8781 --bind 127.0.0.1

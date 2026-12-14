@@ -5,7 +5,7 @@ Uses exactly the sentence rules of extract_wikipedia.py (same measurement, organ
 read (a cultivar never takes a species document's size). Writes tools/.cache/kb/nrcs_values.json in the same shape as
 wikipedia_values.json: {plantId: [{mode, title, url, kind, readings}]}.
 
-Run:  /Users/kay/miniconda3/bin/python3 -I tools/kb/extract_nrcs.py
+Run:  python3 -I tools/kb/extract_nrcs.py
 """
 import json, re, sys
 from pathlib import Path

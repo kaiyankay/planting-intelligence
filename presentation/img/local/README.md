@@ -2,7 +2,7 @@
 
 This folder holds real material from the three tools compared on page 03A Method Transfer.
 Git ignores everything here except this note and `fetch.ps1`, so the files never reach the
-repository or the published preview. Where the files are absent, page 03A shows the three
+repository or the published site. Where the files are absent, page 03A shows the three
 redrawn figures instead (`?figures=drawn` shows that version on a machine that has the files).
 
 ## Conditions of use
@@ -14,6 +14,10 @@ redrawn figures instead (`?figures=drawn` shows that version on a machine that h
 | Pollinator Pathmaker | pollinator.art (About: How it Works, Living Artworks) | Images may not be reused without permission | Shown in the room with the source named. Not published |
 
 Before any of this material is published (website, portfolio, paper), ask each vendor for permission.
+
+This applies to the material in this folder. The three pictures that page 03 does publish come from other pages and
+are kept in `img/tools/`: they are used for commentary and review, with the source named, as `img/tools/SOURCES.md`
+records.
 
 ## Files and what is shown
 
@@ -40,21 +44,11 @@ left filled in. That part of the panel is never shown: keep it outside any new c
 
 The other files fetched by `fetch.ps1` were looked at and are not used on the page.
 
-## The three pictures on page 03 (Kay, 2026-12-12)
+## The three pictures on page 03
 
-Kay chose one picture per tool and gave the addresses. Each was downloaded once and kept unchanged
-(`*_original.jpg`); the page shows a copy cropped to 3 : 2 with no resizing, so all three have one frame.
-
-| File | Original | Source | Crop (x, y, w, h of the original) | Taken out |
-|---|---|---|---|---|
-| `vw_bim.jpg` | `vw_bim_original.jpg`, 1864 × 1088 | vectorworks.net/storage/media/lp/bim-for-landscape/extract-from-BIM-models.jpg (Vectorworks, BIM for Landscape page) | 844, 168, 1002, 668 | the window, toolbars and plant list; the plan only |
-| `lk_island.jpg` | `lk_island_original.jpg`, 1578 × 1016 | images.squarespace-cdn.com/content/v1/611ffd4b87c1b24b98fabb3e/1633891666209-TCSZ9YC12DAKSR1BU47W/ISLAND_NE____.png (Land Kit's own site, hosted by Squarespace) | 100, 96, 1377, 918 | empty grey ground and the edge of a path |
-| `pp_bozar.jpg` | `pp_bozar_original.jpg`, 1200 × 973 | fotoexpositie.nl/exposities_beelden/bozar_ecosystemen_3.jpg (a page on the exhibition at Bozar showing Pollinator Pathmaker by Alexandra Daisy Ginsberg) | 0, 104, 1200, 800 | the site's menu, title and player controls |
-
-Kay's judgement (2026-12-12): the three pictures are public and can be found and downloaded through Google, so Kay
-sees no copyright problem in using them. None of the three pages states a licence for reuse. They stay in this
-ignored folder, shown with the source named, until Kay decides to publish. The earlier pictures (`vw_area.png`, `lk_workflow.png`,
-`pp_garden.png`) are no longer on the page.
+Published, for commentary and review with the source named: see `img/tools/SOURCES.md` (Kay, 2026-12-13).
+Their unchanged originals (`vw_bim_original.jpg`, `lk_island_original.jpg`, `pp_bozar_original.jpg`) stay here in
+`tools/`. The earlier pictures (`vw_area.png`, `lk_workflow.png`, `pp_garden.png`) are no longer on the page.
 
 ## On another computer
 

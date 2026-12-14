@@ -8,7 +8,7 @@
 //
 // TWO VERSIONS OF THE FIGURES
 //   real       one picture per tool from its own public pages, cropped to 3 : 2, in img/tools/ and published with its
-//              source in the caption (Kay's decision, 2026-12-13). Where they come from: img/local/README.md. The rest
+//              source in the caption, for commentary and review (Kay, 2026-12-13). Sources: img/tools/SOURCES.md. The rest
 //              of the vendor material stays in img/local/tools/, which git ignores and the site build leaves out.
 //   drawn      the three figures REDRAWN for R3, shown if a picture fails to load, or with ?figures=drawn.
 // Every statement is taken from the vendor's own public pages (links in the Sources panel). The Design scope row is my

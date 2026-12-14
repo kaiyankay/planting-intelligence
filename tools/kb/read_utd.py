@@ -12,7 +12,7 @@ street / park tree (species, region, DBH, age, height, two crown diameters and t
 The value is an observation of planted urban trees, not a statement of mature size: min = median crown diameter of the
 largest quarter of the sample by DBH, max = the largest crown diameter measured. N, the DBH range and the city go into the claim.
 
-Run:  /Users/kay/miniconda3/bin/python3 -I tools/kb/read_utd.py
+Run:  python3 -I tools/kb/read_utd.py
 """
 import csv, io, json, statistics, sys, urllib.request, zipfile
 from pathlib import Path

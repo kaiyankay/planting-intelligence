@@ -1,90 +1,144 @@
 # Planting Intelligence
 
-A knowledge-driven planting design workbench for a real site, UBC Main Mall (Vancouver). One project goes from the
-existing site through spatial planning, planting strategy and planting layout to a design review, with every plant placed
-by an engine on real geometry and every choice traceable to its records. UBC MLA · ARCH 540.
+A planting design tool built on one real site, UBC Main Mall in Vancouver. A project goes from the existing site to
+planting beds, plant mixes, a planting laid out plant by plant, and a review of the design through the year. Every plant
+has a position, and every choice can be traced to the record it came from. The designer decides; knowledge, rules and
+an optional AI assistant support the decisions.
 
-| | Address |
+![The UBC Main Mall Example in early May](assets/demo/main-mall-render-may-1600.jpg)
+
+<sub>The UBC Main Mall Example in early May. A design visualisation, not a photograph of a built planting: only the beds
+were generated; every other pixel is the photograph "Main Mall, University of British Columbia, Canada" by Xicotencatl
+(Wikimedia Commons, CC BY-SA 4.0). This image is shared under the same licence.</sub>
+
+## Open it
+
+| | |
 |---|---|
-| **Planting Intelligence** · the Tool: start your own design | <https://kaiyankay.github.io/planting-intelligence/> |
-| **Planting Intelligence · UBC Main Mall Example**: the finished design, open to explore and edit | <https://kaiyankay.github.io/planting-intelligence/example/> |
-| **Planting Intelligence · Presentation**: the talk that comes before the Demo, seven boards (source in `presentation/`) | <https://kaiyankay.github.io/planting-intelligence/presentation/> |
+| **Introduction**: why the tool exists and how it works, in seven chapters | <https://kaiyankay.github.io/planting-intelligence/presentation/> |
+| **UBC Main Mall Example**: the finished design, open to explore and edit | <https://kaiyankay.github.io/planting-intelligence/example/> |
+| **The Tool**: start your own design | <https://kaiyankay.github.io/planting-intelligence/> |
 
-The Tool and the Example are the same application and the same code, and both open at the Intro. In the Example, the **Main Mall**
-card opens the finished design at 05 Design Review; in the Tool it starts a new project.
+It runs entirely in the browser. A project is kept in the visitor's own browser; nothing is uploaded. The Tool and the
+Example are the same application: the Example starts with the finished Main Mall design, the Tool starts empty.
 
-## What is in the Tool
+## The workflow
 
-Intro → **01 Site Setup** → **02 Spatial Planning** → **03 Planting Strategy** → **04 Planting Layout** → **05 Design Review**.
+| Step | What happens |
+|---|---|
+| **01 Site Setup** | The real site: buildings, paths, existing trees, terrain, sun and other condition layers, each with what is known about it. |
+| **02 Spatial Planning** | Conditions and beds (drawn or imported); planting zones derived from both; a design priority for the whole site or per bed. |
+| **03 Planting Strategy** | Design intentions, plant knowledge with its sources, candidates by planting system, editable mixes saved to My Palette. |
+| **04 Planting Layout** | Mixes placed on the beds by the placement engine (area, pattern, row): trial, apply, undo, local versions. |
+| **05 Design Review** | Plan and axonometric drawings through the year, a plant inspector, exports. In the Example, the Realistic View: the plant references are confirmed, then the render. |
 
-- 01 · the real site model: buildings, paths, existing trees, terrain, environmental layers; site presets and site import.
-- 02 · conditions, designer-drawn or imported beds, zones (conditions × beds), a global and a per-bed design priority.
-- 03 · Database, Intention, Discover, Customize and My Palette: plant knowledge with sources, design intentions, rule-built
-  candidates per planting system, species-level editing, reusable mixes.
-- 04 · Planting Composition: mixes placed on the beds by the placement engine (area, pattern, row), trial / apply / undo,
-  local versions, trims and recorded gaps.
-- 05 · Overview / Design Review: plan and axonometric drawings through the year, plant inspector, exports.
+## How it works
 
-Projects are kept in the visitor's own browser (localStorage). Nothing is uploaded.
+- **Knowledge with sources.** Every plant attribute is a claim tied to its source page. Where nothing is known, the Tool
+  says so instead of guessing.
+- **Rules and an engine.** Candidates come from planting systems and site conditions. The placement engine gives every
+  plant coordinates, and the plant schedule is counted from them.
+- **The designer decides.** Changes are tried before they are applied, and can be undone.
+- **AI, optional and local.** The published site has no model and no key: where a request would go it says
+  "AI offline", and every manual and rule-based function works. Model proposals already recorded in the Example are shown
+  as recorded and labelled. Live AI (Claude, in 03) needs the local backend on your own computer:
+  [docs/final-ai/README.md](docs/final-ai/README.md).
+- **Method.** The computational approach follows the course material *Generative Planting at Scale* (Thomas Rainer,
+  Chris Landau, Xun Liu); what was taken from it and how is in [docs/main-mall/SLIDES_TO_MODEL.md](docs/main-mall/SLIDES_TO_MODEL.md).
+  Chapter 03 of the Introduction reviews three existing tools: Vectorworks Landmark, Land Kit and Pollinator Pathmaker.
 
-## The UBC Main Mall Example
+## Data and sources
 
-The Example opens the final Main Mall design at 05 Design Review. Every stage can be visited and edited.
+**Site** (`data/main-mall/`): UBC Geodata (ODC PDDL 1.0), City of Vancouver LiDAR 2022 (Open Government Licence –
+Vancouver), NRCan HRDEM (Open Government Licence – Canada), ECCC climate normals (Open Government Licence – Canada).
+UBC's annotated site map was read as a reference and is not redistributed. Sources and processing:
+[docs/main-mall/SOURCE_MANIFEST.md](docs/main-mall/SOURCE_MANIFEST.md).
 
-- Source: checkpoint `cf_final_main_mall` (sha1 `1caaebb8…`), written by the product at the end of the Phase 04 continuity
-  round, stored as `data/examples/ubc-main-mall/project.json` without any change. See that folder's README.
-- Content, checked against the file: 11 planting beds (Floral Satoyama-inspired drift geometry), 1,116.6 m², 4,781 plants,
-  25 species, 35 placements, 21 mixes, 8 design intentions.
-- The finished design is read from that file on every opening; the browser keeps only the visitor's changes, in the
-  Example's own space (`gp.space.mainmall::…`). All sites on kaiyankay.github.io share one small browser storage (about
-  5.2 million characters in Chrome; the design alone is 3.8 million), so nothing large is copied into it. If even the
-  changes do not fit, they last for the open tab and the page says so.
-- The Tool keeps its project under its own prefix (`pi::…`), so it never reads what the development previews saved on the
-  same domain, and never reads or writes the Example.
-- **Project ▾ → Reset Example** discards the visitor's changes to the Example and opens the original design again.
-- Two plants of the design (Eutrochium purpureum, Verbena bonariensis) come from a provisional knowledge layer that is loaded
-  for the Example only (`data/examples/ubc-main-mall/knowledge/`).
+**Plant knowledge** (`data/knowledge/`), four public layers listed in `layers.json`:
 
-## Live AI
+- USDA PLANTS characteristics (public domain);
+- core traits from openly licensed sources (USDA, GBIF, VASCAN, WCVP, City of Vancouver open data, Wikipedia);
+- horticultural research: single facts read plant by plant from extension services, botanic gardens, trial reports and
+  nurseries, each with its page and a short locator; no text or image of a source is reproduced;
+- English common names (Wikidata, CC0) and photo references linked, not copied, from Wikimedia Commons.
 
-The published site is static (GitHub Pages). It has no server, no key and no model: it says "AI offline" where a request
-would be sent, and every manual and rule-based function works. Model proposals already recorded in the Example (for
-instance its design intentions) are shown as they were recorded and labelled as model proposals; nothing is generated again.
+Every source and its terms: [docs/knowledge-base/SOURCES.md](docs/knowledge-base/SOURCES.md).
 
-Live AI needs the local backend on your own computer: `tools/ai_backend` with a key in a git-ignored `.env` (template:
-`.env.example`), started with `Start Planting Intelligence (Live AI).command`. Read
-[docs/final-ai/README.md](docs/final-ai/README.md) first. It is gated, budgeted and off by default.
+**Not in this repository:** knowledge whose licence is not settled (Great Plant Picks and Grow Green Guide values), the
+notes of the designer survey, raw site files (LiDAR, PDFs) and any key. The Tool runs without them and names the
+layers it does not have.
 
-## Run it locally
+**The Example** is the checkpoint `cf_final_main_mall`, unchanged: 11 beds, 1,116.6 m², 4,781 plants, 25 species,
+35 placements, 21 mixes, 8 design intentions ([data/examples/ubc-main-mall/](data/examples/ubc-main-mall/README.md)).
+Two kinds of records in it are provisional:
+
+- *Eutrochium purpureum* and *Verbena bonariensis* come from a supplement loaded only for the Example: 15 facts from the
+  NC State Extension and RHS plant pages, read by an AI agent with a locator for each, **not yet checked by a person**.
+- The height and spread of *Salvia nemorosa* 'Caradonna' are the designer's own records of the RHS size band
+  (0.1–0.5 m): a band, not a measurement. The mixes use it as an operational size.
+
+## Credits and rights
+
+**Planting Intelligence** · Kaiyan Huang · Instructor: Xun Liu · ARCH 540 Studio
+
+Code, text and design © 2026 Kaiyan Huang. No open licence is granted for them yet. Third-party parts keep their own terms:
+
+| Part | Terms |
+|---|---|
+| three.js, polygon-clipping (`vendor/`) | MIT |
+| Instrument Sans (`assets/fonts/`, `presentation/fonts/`) | SIL Open Font License 1.1 |
+| Main Mall photograph by Xicotencatl and the render made from it (`assets/demo/`) | CC BY-SA 4.0, see [CREDITS.md](assets/demo/CREDITS.md) |
+| The three tool pictures in chapter 03 of the Introduction | © their owners; shown for commentary and review with their sources, see [SOURCES.md](presentation/img/tools/SOURCES.md) |
+| Plant knowledge | each source's own terms, recorded with every source in the layer files |
+| `legacy/generative-planting/` | MIT |
+
+## For developers
 
 ```bash
-python3 -I tools/serve.py --port 8801        # the source tree: http://127.0.0.1:8801/
+python3 -I tools/serve.py --port 8801        # the source tree: http://127.0.0.1:8801/  (tests: /tests/*.html)
 npm run build                                # the published site, exactly as Pages serves it, in dist/
 ```
 
-The Example exists only in the build (`dist/example/`): the build writes it from `index.html` with
-`<html data-space="mainmall">` and `<base href="../">`. Serve `dist/` under a folder named `planting-intelligence/` to
-reproduce the public paths.
+The build (`tools/release/build_site.mjs`) writes the Example to `dist/example/` from `index.html`, adds the
+Introduction and the archive, and refuses to finish if a private layer, a `.env` file or a key-like string would be
+published. Serve `dist/` under a folder named `planting-intelligence/` to reproduce the public paths. A push to `main`
+runs `.github/workflows/deploy-pages.yml` (`npm ci && npm run build`); `release.json` on the site names the live commit.
 
-## How this repository is organised
+Browser storage: the Tool keeps its project under `pi::…`, the Example only the visitor's changes under
+`gp.space.mainmall::…` (Project ▾ → Reset Example discards them). All sites on kaiyankay.github.io share one storage.
+
+Live AI: copy `.env.example` to `.env` (git-ignored), add a key, and start `Start Planting Intelligence (Live AI).command`.
+It is gated, budgeted and off by default; read [docs/final-ai/README.md](docs/final-ai/README.md) first.
 
 | Path | What |
 |---|---|
 | `index.html`, `src/`, `assets/`, `vendor/` | the application |
 | `data/` | site model (`main-mall/`), plant knowledge (`knowledge/`), the Example (`examples/ubc-main-mall/`) |
-| `tools/` | knowledge-base builders, the local AI backend, test drivers, `release/build_site.mjs` (the Pages build) |
-| `tests/`, `docs/` | tests, and the documentation of every phase ([docs/DEVELOPMENT_HISTORY.md](docs/DEVELOPMENT_HISTORY.md)) |
-| `legacy/` | the earlier Generative Planting prototype (Detroit, Knowledge workspace), linked from the footer |
-| `archive/site-v4.3/` | the V4.3 website published here until 2026-12-10, now at `/archive/v4.3/`; its old addresses forward there |
+| `presentation/` | the Introduction, served at `/presentation/` |
+| `tools/` | knowledge-base builders (`kb/`), the site model pipeline (`main_mall/`), the local AI backend (`ai_backend/`), the Pages build (`release/`), test drivers |
+| `tests/` | browser tests |
+| `docs/` | the documents listed below |
+| `lab/`, `labs/`, `trials/` | development sheets (plant forms, mix and placement labs, Plant Representation Lab); not published |
+| `legacy/` | the earlier Generative Planting prototype (Detroit, Knowledge workspace), linked from the Tool's footer |
+| `archive/site-v4.3/` | the V4.3 website, served at `/archive/v4.3/`; the October 2026 mid-review prototype at `/a2/` |
 
-Publishing: a push to `main` runs `.github/workflows/deploy-pages.yml` (`npm ci && npm run build`, publishes `dist/`).
-`release.json` on the site names the commit that is live.
+| Document | About (most are in Chinese) |
+|---|---|
+| [main-mall/SOURCE_MANIFEST.md](docs/main-mall/SOURCE_MANIFEST.md) | site data: sources, licences, processing (linked from the Tool) |
+| [main-mall/SLIDES_TO_MODEL.md](docs/main-mall/SLIDES_TO_MODEL.md) | the course material and what the model takes from it |
+| [phase-02/PLANTABLE_AUDIT.md](docs/phase-02/PLANTABLE_AUDIT.md), `phase-02/templates/` | the plantable-area audit; templates for importing conditions (linked from 02) |
+| [phase-02-1/CLASSIFICATION_STUDY.md](docs/phase-02-1/CLASSIFICATION_STUDY.md), [UX_STATE_MACHINE.md](docs/phase-02-1/UX_STATE_MACHINE.md) | how planting zones are classified; the states of the workspace |
+| [phase-02-2/API_SETUP.md](docs/phase-02-2/API_SETUP.md) | local AI configuration and its gates |
+| [phase-03-1/MIX_CONTRACT.md](docs/phase-03-1/MIX_CONTRACT.md), [ENGINE_METHOD.md](docs/phase-03-1/ENGINE_METHOD.md) | the mix format and the method of the mix engine |
+| [phase-04/LANDKIT_NOTES.md](docs/phase-04/LANDKIT_NOTES.md) | what the placement engine learned from Land Kit's components |
+| [knowledge-base/SOURCES.md](docs/knowledge-base/SOURCES.md), [KNOWLEDGE_HANDOFF.md](docs/knowledge-base/KNOWLEDGE_HANDOFF.md) | knowledge sources and their terms; how the layers are rebuilt |
+| [final-ai/](docs/final-ai/README.md) | Live AI: how to run it, architecture, the test with the real model |
 
 ## History
 
-Development ran in [kaiyankay/Generative-Planting-Dev](https://github.com/kaiyankay/Generative-Planting-Dev) (all phases,
-branches and previews, kept as an archive). Its full history up to the final product commit is part of this repository's
-`main`, and its stable checkpoints are kept here as tags under `dev/`. Earlier stages:
-[planting-db](https://github.com/kaiyankay/planting-db) (V1–V4.3 knowledge base and platform) and
-[Generative-Planting](https://github.com/kaiyankay/Generative-Planting) (Phase 01 model and Knowledge workspace).
-The October 2026 mid-review prototype stays at <https://kaiyankay.github.io/planting-intelligence/a2/>.
+Earlier stages, kept as archives: [planting-db](https://github.com/kaiyankay/planting-db)
+(V1–V4.3 knowledge base and platform), [Generative-Planting](https://github.com/kaiyankay/Generative-Planting) (Phase 01
+model and Knowledge workspace) and [Generative-Planting-Dev](https://github.com/kaiyankay/Generative-Planting-Dev) (every
+phase up to release 1.0). The full history of Generative-Planting-Dev is part of this repository's `main`, and its stable
+checkpoints are tags under `dev/`. Process documents of each phase that are no longer needed were removed on
+2026-12-13; they remain in the git history.

@@ -10,7 +10,7 @@ For every record in tools/.cache/kb/research/batch_*.json this script:
 It writes tools/.cache/kb/research/verified.json: each record with `check` = {status, how, note}. Only status `ok` goes
 into the layer. Pages that refuse automated reading are reported as `unreadable`, never worked around.
 
-Run:  /Users/kay/miniconda3/bin/python3 -I tools/kb/verify_research.py [--offline]
+Run:  python3 -I tools/kb/verify_research.py [--offline]
 """
 import hashlib, html, io, json, re, sys, time, urllib.error, urllib.request
 from pathlib import Path
