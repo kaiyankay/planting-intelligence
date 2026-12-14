@@ -38,7 +38,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 RAW = os.path.join(ROOT, "private-inputs", "main-mall", "raw")
 UBC = os.path.join(RAW, "ubc-geodata", "ubcv")
 OUT = os.path.join(ROOT, "data", "main-mall")
-# Data versions of the site model. 1.0 is the Phase 01 record (phase-01-stable-r2) and stays as it is.
+# Data versions of the site model. 1.0 is the Phase 01 record (commit 6871c9c) and stays as it is.
 # 1.1 corrects the plantable framework only (FRAMEWORK_RULE 2, see plantable_framework); it is written beside 1.0 and
 # shares the terrain and sun binaries with it when they are byte-identical.
 DATA_VERSIONS = {"1.0": {"frameworkRule": 1, "out": OUT, "semver": "1.0.0"},

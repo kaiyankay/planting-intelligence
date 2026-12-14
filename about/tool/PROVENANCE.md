@@ -1,7 +1,6 @@
 # tool/ · what is copied from the product
 
-`forms.js` is an unchanged copy of `src/mixui/forms.js` at product commit `6cab752`
-(tag `lock/round02b-product`, the accepted product behind `/preview/pi-final-implementation/`).
+`forms.js` is an unchanged copy of `src/mixui/forms.js` at product commit `6cab752`.
 
 It is copied, not imported, so that the narrative folder can be served and published alone. The narrative uses:
 
