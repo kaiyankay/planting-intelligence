@@ -16,7 +16,7 @@ exploration.
 The tool combines a structured plant database, computational design methods and large language models, allowing
 designers to access and expand planting knowledge, explore design strategies through natural language, and develop
 planting layouts from community to individual plant scale. Demonstrated through a design project at UBC Main Mall in
-Vancouver, the workflow extends from site analysis to seasonal visualization and export, allowing designers to bring the
+Vancouver, the workflow extends from site analysis to seasonal visualization and export, so that designers can bring the
 results back into their existing design workflows.
 
 ## Open it
