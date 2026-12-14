@@ -273,7 +273,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
    and the progress left, Confirm all right; the plant photos as cards (white, hairline, 9 px corner, as the palette cards), the
    most planted first; the render as one bar at the foot, as the Database's selection bar. The photo leads each card: it is what
    the designer checks. Its credit is one line (author, licence); a tag on the photo only when it is not the plant itself. */
-#ovwreal { display: flex; flex-direction: column; padding-top: 104px; }
+#ovwreal { display: flex; flex-direction: column; padding-top: var(--rtop, 104px); }
 #ovwreal .rwrap { flex: 1 0 auto; width: 100%; max-width: 1336px; margin: 0 auto; padding: 28px 40px 36px; }
 #ovwreal .rhead { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin: 0 0 22px; }
 #ovwreal .rhead h1 { margin: 0; font-size: 29px; font-weight: 500; line-height: 1.15; letter-spacing: -.02em; color: var(--ink); }

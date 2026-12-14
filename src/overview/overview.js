@@ -168,6 +168,8 @@ class OverviewUI {
   _dom() {
     const ui = this.ui, mk = (tag, id, label = null) => { const e = document.createElement(tag); e.id = id; e.className = 'ov'; e.hidden = true; if (label) e.setAttribute('aria-label', label); ui.app.append(e); return e; };
     this.top = mk('div', 'ovwtop'); this.left = mk('aside', 'ovwleft', 'Layers (read only)'); this.right = mk('aside', 'ovwright', 'Plants'); this.season = mk('div', 'ovwseason', 'The year'); this.noteEl = mk('div', 'ovwnote'); this.realEl = mk('section', 'ovwreal', 'Realistic rendering'); this.modalEl = mk('div', 'ovwmodal'); this.toastEl = mk('div', 'ovwtoast'); this.toastEl.setAttribute('role', 'status');
+    // the Realistic View starts under the bar, however tall it is: at narrow widths the stage bar wraps to two rows
+    if (typeof ResizeObserver === 'function') new ResizeObserver(() => { const h = this.top.offsetHeight; if (h > 0) this.realEl.style.setProperty('--rtop', h + 'px'); }).observe(this.top);
     const head = this.head = document.createElement('div'); head.className = 'ovhead';      // the one top bar of the product (src/project/flow.js), filled by renderBar
     this.bar = document.createElement('div'); this.bar.className = 'ovbar'; this.top.append(head, this.bar);
     this.season.innerHTML = `<div class="trow" data-ovw-tour></div><div class="srow"><button type="button" class="play" data-ov="play" data-ovw-play aria-label="Play the year">▶</button><input type="range" min="0" max="11" step="1" value="0" data-ovw-range aria-label="Month"><b data-ovw-month></b></div>
