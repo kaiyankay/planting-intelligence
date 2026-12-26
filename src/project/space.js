@@ -17,6 +17,10 @@ export const declaredSpace = () => { try { const v = document.documentElement.da
 export const spaceOf = (Q) => { const d = declaredSpace(); if (d) return d; const v = Q && Q.get ? Q.get('project') : null; return v && SPACES[v] ? v : null; };
 // where "My project" leads from inside a space: the Tool's own address (for a declared space, the folder its <base> names)
 export const storeNamespace = () => { try { const v = document.documentElement.dataset.store; return v && /^[a-z0-9-]{1,24}$/.test(v) ? v : null; } catch { return null; } };
+// A DEVELOPMENT PREVIEW declares itself: <html data-preview="dev"> (written by the build, PREVIEW=dev). It is served from the same
+// github.io origin as the released site and so shares its browser storage; with the mark, every key of the page, those of the
+// project spaces included, is kept under dev~…, and a design changed in a preview is never read by the released pages.
+export const previewScope = () => { try { const v = document.documentElement.dataset.preview; return v && /^[a-z0-9-]{1,24}$/.test(v) ? v + '~' : ''; } catch { return ''; } };
 export const homeHref = () => { if (declaredSpace()) { try { return new URL('.', document.baseURI).pathname; } catch { return '../'; } } return location.pathname; };
 // a page of the released site (the Tool or the Example) rather than the source tree served for development
 export const releasedPage = () => !!(declaredSpace() || storeNamespace());
@@ -49,9 +53,9 @@ function overlay(ls, space, pre) {
 }
 export function storageFor(Q) {
   let ls = null; try { ls = Q && Q.get && Q.get('store') === '0' ? null : window.localStorage; } catch { ls = null; }
-  const space = spaceOf(Q), ns = space ? null : storeNamespace();
-  if (space && BASES[space]) return overlay(ls, space, `gp.space.${space}::`);
-  if (!ls || (!space && !ns)) return ls; const pre = space ? `gp.space.${space}::` : `${ns}::`;
+  const space = spaceOf(Q), ns = space ? null : storeNamespace(), scope = previewScope();
+  if (space && BASES[space]) return overlay(ls, space, `${scope}gp.space.${space}::`);
+  if (!ls || (!space && !ns && !scope)) return ls; const pre = scope + (space ? `gp.space.${space}::` : `${ns || 'own'}::`);
   const keys = () => { const out = []; for (let i = 0; i < ls.length; i++) { const k = ls.key(i); if (k && k.startsWith(pre)) out.push(k.slice(pre.length)); } return out; };
   return { space, namespace: ns, getItem: (k) => ls.getItem(pre + k), setItem: (k, v) => ls.setItem(pre + k, v), removeItem: (k) => ls.removeItem(pre + k), key: (i) => keys()[i] ?? null, get length() { return keys().length; }, clear: () => { for (const k of keys()) ls.removeItem(pre + k); } };
 }

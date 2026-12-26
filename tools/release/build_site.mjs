@@ -19,6 +19,11 @@
 //   /archive/v4.3/  the V4.3 website that was published here until 2026-12-10 (archive/site-v4.3/), unchanged. Its old addresses
 //                (/plants/, /knowledge/, /about/ …) forward to it. /a2/ and /video.html stay where they were.
 //
+// A DEVELOPMENT PREVIEW · PREVIEW=dev node tools/release/build_site.mjs
+// The same build for another address on the same github.io origin (a preview repository). Every application page is marked
+// <html data-preview="dev">, so it keeps its projects apart from the released site in the browser's storage (space.js), and
+// is marked noindex. The V4.3 archive and any file over 50 MB (the film) are left out; preview.json says what was built.
+//
 // Never published, whatever is in the checkout: a private knowledge layer (data/knowledge/private/), a secrets file (.env*),
 // anything that looks like an API key. The public layer list leaves out every layer marked private.
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
@@ -27,6 +32,8 @@ import { execSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 
 const ROOT = process.cwd(), OUT = join(ROOT, 'dist');
+const PREVIEW = process.env.PREVIEW || null;
+if (PREVIEW && !/^[a-z0-9-]{1,24}$/.test(PREVIEW)) throw new Error('PREVIEW: a short name in a-z, 0-9 and - is expected');
 const say = (...a) => console.log(...a);
 const SKIP = (p) => /(^|[\\/])(\.DS_Store|__pycache__|\.env[^\\/]*|private)([\\/]|$)/.test(p) && !/\.env\.example$/.test(p);
 const copy = (from, to = from) => {
@@ -108,7 +115,7 @@ write('presentation/index.html', `<!doctype html>\n<html lang="en"><head><meta c
 
 // ---- the V4.3 website, archived; its addresses keep working
 const OLD = join(ROOT, 'archive/site-v4.3');
-if (existsSync(OLD)) {
+if (existsSync(OLD) && !PREVIEW) {
   for (const n of readdirSync(OLD)) if (!['a2', 'video.html', 'README.md', 'BUILD.md'].includes(n)) copy(join('archive/site-v4.3', n), join('archive/v4.3', n));
   copy('archive/site-v4.3/a2', 'a2'); copy('archive/site-v4.3/video.html', 'video.html');
   const stub = (to, target) => write(to, `<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><title>Moved · Planting Intelligence</title>\n<meta name="robots" content="noindex">\n<meta http-equiv="refresh" content="0; url=${target}">\n<script>location.replace(${JSON.stringify(target)} + location.search + location.hash);</script>\n</head><body><p>This page of the V4.3 website is archived at <a href="${target}">${target}</a>. The current Planting Intelligence is at <a href="${'../'.repeat(to.split('/').length - 1) || './'}">the Tool</a>.</p></body></html>\n`);
@@ -126,6 +133,15 @@ write('release.json', JSON.stringify({ product: 'Planting Intelligence', version
   tool: 'https://kaiyankay.github.io/planting-intelligence/', example: 'https://kaiyankay.github.io/planting-intelligence/example/',
   about: 'https://kaiyankay.github.io/planting-intelligence/about/',
   exampleCheckpoint: 'cf_final_main_mall (sha1 1caaebb8c9d665d077b5d3a5f1d5f5b93070fb9a)', liveAI: 'not available on this site: it needs the local backend (tools/ai_backend)' }, null, 1) + '\n');
+
+// ---- a development preview: marked, kept out of search, without the heavy files
+if (PREVIEW) { const pages = ['index.html', 'example/index.html', ...SITE_PAGES.map((p) => p.replace(/^\/|\/$/g, '') + '/index.html')], leftOut = [];
+  for (const f of pages) { const h0 = readFileSync(join(OUT, f), 'utf8'), h1 = h0.replace(/<html([^>]*)>/, (m, a) => `<html${a} data-preview="${PREVIEW}">`).replace(/<head>/, '<head>\n<meta name="robots" content="noindex">');
+    if (!h1.includes(`data-preview="${PREVIEW}"`) || !h1.includes('noindex')) throw new Error(f + ': the preview mark could not be written'); write(f, h1); }
+  for (const p of walk(OUT)) if (statSync(p).size > 50 * 1048576) { leftOut.push(relative(OUT, p).split(sep).join('/')); rmSync(p); }
+  let branch = null; try { branch = execSync('git rev-parse --abbrev-ref HEAD', { cwd: ROOT }).toString().trim(); } catch { /* not a checkout */ }
+  write('preview.json', JSON.stringify({ preview: PREVIEW, sourceCommit: commit, branch, built: new Date().toISOString(), pages: ['/', '/example/', ...SITE_PAGES],
+    leftOut: ['archive/v4.3 and its forwarding pages', ...leftOut], note: 'A development preview, not the released site. It keeps its projects apart from the released site in this browser.' }, null, 1) + '\n'); }
 
 // ---- what must never be published
 const files = walk(OUT), bad = [];
