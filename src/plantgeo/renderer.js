@@ -98,6 +98,8 @@ void main() {
     if (sharp > 0.2 && m < smoothstep(0.4, 0.96, vRim) * 0.86) discard;
     float t = mix(0.5, smoothstep(0.34, 0.66, m), sharp), deep = smoothstep(0.24, 0.4, m);
     lit = (0.76 + 0.34 * dot(n, uLight) + 0.1 * n.y) * mix(0.82, 1.13, t) * mix(1.0, mix(0.8, 1.0, deep), sharp) * (gl_FrontFacing ? 1.0 : 0.72);
+    // the shade behind the leaves of a tree's bough (6.25): deeper and quieter, so that the leaves over it carry the light
+    if (vA.x > 6.2) lit = mix(lit, 0.8, 0.45) * 0.78;
   } else { if (n.y < 0.0) n = -n; lit = 0.8 + 0.32 * dot(n, uLight); }
   gl_FragColor = vec4(mix(toned(vA.x, vLeaf, vFlower, vA.y, vA.z, lit), uPaper, vDim), 1.0);
   #include <colorspace_fragment>

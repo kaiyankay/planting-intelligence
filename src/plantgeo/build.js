@@ -62,6 +62,9 @@ export const SHAPE = {
   // a palmate leaf of five lobes about the top of its stalk: tips and the sinuses between them
   palmate: [[-0.12, 0.2], [-0.2, 0.62], [0.12, 0.34], [0.5, 0.78], [0.42, 0.22]],
   palmate3: [[-0.16, 0.6], [0.14, 0.36], [0.52, 0.74], [0.5, 0.2]],
+  // a nearly round leaf of seven short lobes (a vine maple), and a long oval leaf (a fringetree)
+  palmate7: [[-0.1, 0.18], [-0.24, 0.56], [-0.02, 0.36], [0.2, 0.86], [0.28, 0.44], [0.62, 0.72], [0.54, 0.24]],
+  elliptic: [[0.12, 0.6], [0.3, 0.92], [0.52, 1], [0.76, 0.78], [0.92, 0.4]],
   // a rounded leaf cut into five blunt lobes (a cranesbill)
   lobed: [[-0.14, 0.2], [-0.3, 0.52], [-0.14, 0.7], [0.12, 0.4], [0.32, 0.84], [0.58, 0.76], [0.46, 0.3], [0.84, 0.3], [1.0, 0.1]],
 };

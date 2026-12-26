@@ -59,10 +59,12 @@ void main() {
   gl_FragColor = vec4(mix(prev, vec2(vis, ao), uMix), 0.0, 1.0);
 }`;
 const OUT_F = /* glsl */`
-uniform sampler2D tColor; uniform sampler2D tTone; uniform vec3 uShade, uAoTint; uniform float uShadeK, uAoK; varying vec2 vUv;
+uniform sampler2D tColor; uniform sampler2D tTone; uniform vec3 uShade, uAoTint; uniform float uShadeK, uAoK, uDeep; varying vec2 vUv;
 void main() { vec3 c = texture2D(tColor, vUv).rgb; vec2 t = texture2D(tTone, vUv).rg;
-  // the drawing is kept as it is drawn (display values); the tone multiplies it
-  c *= mix(vec3(1.0), uShade, (1.0 - t.r) * uShadeK) * mix(vec3(1.0), uAoTint, (1.0 - t.g) * uAoK);
+  // the drawing is kept as it is drawn (display values); the tone multiplies it. What has colour of its own (foliage, a
+  // flower) holds a deeper shade than the white of the model: a leaf in shade is a darker leaf, paper in shade is pale blue.
+  float own = smoothstep(0.07, 0.3, max(c.r, max(c.g, c.b)) - min(c.r, min(c.g, c.b))), k = 1.0 + uDeep * own;
+  c *= max(vec3(0.0), mix(vec3(1.0), uShade, (1.0 - t.r) * uShadeK * k)) * max(vec3(0.0), mix(vec3(1.0), uAoTint, (1.0 - t.g) * uAoK * k));
   gl_FragColor = vec4(c, 1.0); }`;
 
 const tri = () => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute([-1, -1, 0, 3, -1, 0, -1, 3, 0], 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute([0, 0, 2, 0, 0, 2], 2)); return g; };
@@ -74,7 +76,7 @@ export class SunLight {
     this.float = r.extensions.has('EXT_color_buffer_float') || r.extensions.has('EXT_color_buffer_half_float');
     this.dir = new THREE.Vector3(-0.45, 0.72, 0.52).normalize();          // towards the sun, world
     this.soft = 0.045;                                                    // the sun as drawn: a little larger than the real disc, so a shadow softens as it falls
-    this.shade = new THREE.Color(0.86, 0.878, 0.915); this.aoTint = new THREE.Color(0.80, 0.825, 0.84); this.shadeK = 1; this.aoK = 0.6;
+    this.shade = new THREE.Color(0.86, 0.878, 0.915); this.aoTint = new THREE.Color(0.80, 0.825, 0.84); this.shadeK = 1; this.aoK = 0.6; this.deep = 1.1;
     this.cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1); this.cam.layers.set(CAST);
     const dt = new THREE.DepthTexture(MAP, MAP, THREE.UnsignedIntType); dt.minFilter = dt.magFilter = THREE.NearestFilter;
     this.map = new THREE.WebGLRenderTarget(MAP, MAP, { depthTexture: dt, generateMipmaps: false, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter });
@@ -83,7 +85,7 @@ export class SunLight {
     const mat = (fs, uniforms) => new THREE.ShaderMaterial({ vertexShader: VS, fragmentShader: fs, uniforms, depthTest: false, depthWrite: false, toneMapped: false });
     this.uT = { tDepth: { value: null }, tSun: { value: dt }, tPrev: { value: null }, uInvProj: { value: new THREE.Matrix4() }, uCamWorld: { value: new THREE.Matrix4() }, uSunMat: { value: this.sunMat }, uSunDir: { value: this.dir }, uEye: { value: new THREE.Vector3() }, uRes: { value: new THREE.Vector2(1, 1) },
       uSeed: { value: 0 }, uMix: { value: 1 }, uFast: { value: 1 }, uTexel: { value: 1 }, uSpan: { value: 1 }, uBias: { value: 0.1 }, uSoft: { value: this.soft }, uAoR: { value: 1 }, uAoPx: { value: 1 }, uOrtho: { value: 1 }, uMapPx: { value: MAP } };
-    this.uO = { tColor: { value: null }, tTone: { value: null }, uShade: { value: this.shade }, uAoTint: { value: this.aoTint }, uShadeK: { value: 1 }, uAoK: { value: 1 } };
+    this.uO = { tColor: { value: null }, tTone: { value: null }, uShade: { value: this.shade }, uAoTint: { value: this.aoTint }, uShadeK: { value: 1 }, uAoK: { value: 1 }, uDeep: { value: 1 } };
     this.toneQ = new THREE.Mesh(tri(), mat(TONE_F, this.uT)); this.outQ = new THREE.Mesh(tri(), mat(OUT_F, this.uO)); this.toneQ.frustumCulled = this.outQ.frustumCulled = false;
     this._settle = this._settle.bind(this); this._pts = Array.from({ length: 8 }, () => new THREE.Vector3()); this._a = new THREE.Vector3(); this._b = new THREE.Vector3();
   }
@@ -134,7 +136,7 @@ export class SunLight {
     u.uAoPx.value = ppm; u.uAoR.value = Math.max(0.42, Math.min(4.5, 15 * (this.h / (this.host.cssHeight() || this.h)) / at));
     const dst = this.tone[1 - this.cur]; r.setRenderTarget(dst); r.render(this.toneQ, this.fsCam); this.cur = 1 - this.cur;
   }
-  _out() { const u = this.uO, r = this.r; u.tColor.value = this.frame.texture; u.tTone.value = this.tone[this.cur].texture; u.uShadeK.value = this.shadeK; u.uAoK.value = this.aoK; r.setRenderTarget(null); r.render(this.outQ, this.fsCam); }
+  _out() { const u = this.uO, r = this.r; u.tColor.value = this.frame.texture; u.tTone.value = this.tone[this.cur].texture; u.uShadeK.value = this.shadeK; u.uAoK.value = this.aoK; u.uDeep.value = this.deep; r.setRenderTarget(null); r.render(this.outQ, this.fsCam); }
   _settle() { this._raf = 0; if (!this._camera || !this.frame) return; this.n++; this._tone(this._camera, false); this._out(); if (this.n < (this.float ? SETTLE : 10)) this._raf = requestAnimationFrame(this._settle); }
   // all of it at once (an export reads the canvas in the same task)
   finish() { cancelAnimationFrame(this._raf); clearTimeout(this._t); this._raf = 0; if (!this._camera || !this.frame) return; const N = this.float ? SETTLE : 10; while (this.n < N) { this.n++; this._tone(this._camera, false); } this._out(); }
