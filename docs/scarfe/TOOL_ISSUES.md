@@ -207,6 +207,43 @@ Parts:
   - *Not done.* A tree planted in 04 is still not a crown for the conditions (item 1). An existing tree cannot be
     added by hand or from a file; shrubs and ground cover are not recorded (item 35).
 
+### 37. A recorded case can only be attached for every site at once · Tool (data path, for review)
+
+- **Problem.** A planting system (Matrix based, True meadow, Maximal color, Under trees) may have recorded cases:
+  planting plans whose plants are tried first when the tool builds a candidate. The cases were named in one public
+  file (`data/knowledge/system_directions.json`) and had to be recipes of the public seed. A case could therefore not
+  be added for one study without changing what the Tool on Main Mall builds. *Under trees* had no case at all.
+- **Asked for (Kay, 2026-12-26).** Attach Dan Pearson's Laurent-Perrier Chatsworth Garden (RHS Chelsea 2015) as the
+  precedent of the Scarfe study, the way the Detroit garden stands behind the other three systems.
+- **Done, 2026-12-26.** Two small additions to existing paths, no new mechanism:
+  - a knowledge layer may also hold recorded recipes and name them cases of a system (`src/mix/store.js`,
+    `composeKnowledge`, `casesFor`). A case adds no plant and no claim, so the knowledge revision does not change;
+  - a site may come with knowledge layers of its own (`src/project/sites.js`, `knowledge`), read for its project space
+    only, the way the Main Mall Example already reads its supplement (`src/mixui/mixui.js`).
+  The case itself is data: `data/scarfe/knowledge/`. It holds the 9 plants of the published list (107 entries, names
+  only) that the knowledge base holds as the same plant; for one of them the record is the species of a listed
+  cultivar, and says so. 10 entries of 4 species are held only as another cultivar and are not members. 88 entries are
+  not held. The list is counted, not copied; the source is linked.
+- **Checked, and what it does NOT do.** On Existing bed D (80% under crowns) the three *Under trees* candidates now
+  name the garden under *Recorded cases consulted*. **None of its plants enters a candidate by this alone.** The
+  tool tries a plant with a regional record first, then a drought tolerant one where the soil moisture is unknown, and
+  only then a plant of a case. None of the nine has a regional record (sightings or origin only), so plants with one
+  (Iris tenax, Adiantum aleuticum, Berberis nervosa, Taxus canadensis) are chosen before them. The same order holds
+  for the Detroit cases on Main Mall. This order was not changed.
+- **What does bring the precedent in, with existing functions.** The designer marks the plants of the case *Must
+  include* (Database). On bed D the candidates then read: *Spreading carpet* = Brunnera macrophylla, Luzula sylvatica,
+  Cornus canadensis, Zizia aurea; *Field of clumps* = Brunnera macrophylla, Dryopteris filix-mas, Matteuccia
+  struthiopteris, Zizia aurea, Iris tenax; *Evergreen floor* = Brunnera macrophylla, Dryopteris filix-mas, Luzula
+  sylvatica, Berberis nervosa, Taxus canadensis, Zizia aurea. Iris fulva and Juncus effusus are recorded for full sun
+  only and are never placed under the trees; each plant left out is named with a reason
+  (`tests/knowledge-cases-tests.html`, 18 of 18).
+- **Open, for a decision.** (a) There is no one-step way to mark all plants of a case *Must include* or *Favorite*;
+  it is nine clicks in the Database. (b) 88 entries of the list have no record. Adding records is a source-by-source
+  decision (which pages, who checks them) and was not started. (c) Whether a case should be tried before a regional
+  record is a design rule of the tool and was left as it is.
+- **Main Mall.** No site but Scarfe lists a layer. The Tool and the Example load the same recipes, cases and revision
+  as before; the Example is the same 4,781 plants (`b4df3cd1`).
+
 ## 3. Generic changes already on this branch (first round), for the same review
 
 These were made before the boundary of this round was set. They are on `feature/scarfe-courtyard` only; the released

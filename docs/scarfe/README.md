@@ -78,13 +78,22 @@ is replaced by this case. It is in git at `de86f20`.
   (`tools/site/build_sun_base.py`) for the sun part; a site without one names sun exposure as outdated.
 - The condition cells are no longer cut by bands on sloping ground (a drawing fix; Main Mall's vertices are unchanged).
 
+**On 2026-12-26, a precedent for the study** ([TOOL_ISSUES.md](TOOL_ISSUES.md), item 37):
+
+- Dan Pearson's Laurent-Perrier Chatsworth Garden (RHS Chelsea 2015) is a recorded case of the planting system
+  *Under trees*, for this project space only (`data/scarfe/knowledge/`). It holds the 9 plants of the published list
+  (107 entries, names only) that the knowledge base holds. Generic: a knowledge layer may hold recorded cases, and a
+  site may come with layers of its own. The case is named where a candidate explains itself; its plants enter a
+  candidate when the designer marks them *Must include*. By itself it changes no candidate, because a plant with a
+  regional record is tried before a plant of a case. That rule was not changed.
+
 In the first round, generic functions were added so that a second site could exist at all: the site registry, the
 starting brief, single plants in 04, Statistics and Schemes in 05, a page per site in the release build, and one fix to
 the row solver. They are listed in [TOOL_ISSUES.md](TOOL_ISSUES.md), part 3, for review.
 
 ## Tests
 
-Run on 2026-12-26, all offline, after the two changes above.
+Run on 2026-12-26, all offline, after the changes above.
 
 | | |
 |---|---|
@@ -95,6 +104,7 @@ Run on 2026-12-26, all offline, after the two changes above.
 | `tests/designer-bias-tests.html` | 13 of 13 |
 | `tests/workspace21-tests.html`, `workspace22-tests.html` | 23 of 23, 20 of 20 |
 | `tests/sunlive-tests.html` (new: sun exposure after a tree is removed) | 19 of 19 |
+| `tests/knowledge-cases-tests.html` (new: a recorded case in a knowledge layer) | 18 of 18 |
 
 Main Mall regression against the published site (`main` at `ff6f276`):
 

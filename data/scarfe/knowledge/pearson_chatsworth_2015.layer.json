@@ -1,0 +1,174 @@
+{
+ "format": "planting-intelligence/knowledge-layer",
+ "version": "1.0.0",
+ "id": "scarfe-case-pearson-chatsworth-2015",
+ "title": "Recorded case: Dan Pearson, Laurent-Perrier Chatsworth Garden (Chelsea 2015)",
+ "visibility": "public",
+ "revision": "case-dp15-01",
+ "accessed": "2026-12-26",
+ "licence": "Which plants a published planting list names is recorded as fact, by reference to plant records this project already holds. The list itself is not reproduced: entries this knowledge base does not hold are counted, not copied. No text, image, plan or layout of the source is reproduced. Garden design © Dan Pearson Studio; list published by Chatsworth House Trust.",
+ "note": "A recorded CASE for the Neville Scarfe Courtyard study, read for that project space only (data/scarfe/knowledge/layers.json; src/project/sites.js). It adds one recorded recipe and names it a case of the planting system 'Under trees'. It adds no plant and no claim, so the knowledge revision is unchanged and no saved design is affected. The list was read from the published PDF on 2026-12-26 by the assistant working with the designer; matching to plant records is by scientific name and was not yet checked by the designer.",
+ "predicates": {},
+ "sources": [
+  {
+   "id": "S-DP-CHATSWORTH-2015",
+   "title": "RHS Chelsea Flower Show 2015, Laurent-Perrier Chatsworth Garden: planting list",
+   "url": "https://www.chatsworth.org/media/9431/garden-rhs-garden-planting-list.pdf",
+   "licence": "© Chatsworth House Trust / Dan Pearson Studio; plant names cited",
+   "type": "recorded planting list",
+   "layer": "Recorded case (Scarfe study)",
+   "origin": "layer"
+  }
+ ],
+ "plants": [],
+ "claims": [],
+ "recipes": [
+  {
+   "id": "system:case.pearson-chatsworth-2015",
+   "name": "Laurent-Perrier Chatsworth Garden (Dan Pearson, Chelsea 2015)",
+   "kind": "recorded_recipe",
+   "place": "place:uk",
+   "version": "planting-list-2015",
+   "style": null,
+   "sourceIds": [
+    "S-DP-CHATSWORTH-2015"
+   ],
+   "roles": [],
+   "members": [
+    {
+     "plantId": "brunnera-macrophylla",
+     "roleId": null,
+     "recordId": "rec:case.pearson-chatsworth-2015:000",
+     "legendCode": null,
+     "ecologicalRole": null,
+     "listedAs": "Brunnera macrophylla 'Betty Bowring'",
+     "match": "species_of_listed_cultivar",
+     "matchNote": "the list names the cultivar 'Betty Bowring'; the record held is the species"
+    },
+    {
+     "plantId": "cornus-canadensis",
+     "roleId": null,
+     "recordId": "rec:case.pearson-chatsworth-2015:001",
+     "legendCode": null,
+     "ecologicalRole": null,
+     "listedAs": "Cornus canadensis",
+     "match": "same"
+    },
+    {
+     "plantId": "deschampsia-cespitosa",
+     "roleId": null,
+     "recordId": "rec:case.pearson-chatsworth-2015:002",
+     "legendCode": null,
+     "ecologicalRole": null,
+     "listedAs": "Deschampsia cespitosa",
+     "match": "same"
+    },
+    {
+     "plantId": "dryopteris-filix-mas",
+     "roleId": null,
+     "recordId": "rec:case.pearson-chatsworth-2015:003",
+     "legendCode": null,
+     "ecologicalRole": null,
+     "listedAs": "Dryopteris filix-mas",
+     "match": "same"
+    },
+    {
+     "plantId": "taxon:iris-fulva",
+     "roleId": null,
+     "recordId": "rec:case.pearson-chatsworth-2015:004",
+     "legendCode": null,
+     "ecologicalRole": null,
+     "listedAs": "Iris fulva",
+     "match": "same"
+    },
+    {
+     "plantId": "taxon:juncus-effusus",
+     "roleId": null,
+     "recordId": "rec:case.pearson-chatsworth-2015:005",
+     "legendCode": null,
+     "ecologicalRole": null,
+     "listedAs": "Juncus effusus",
+     "match": "same"
+    },
+    {
+     "plantId": "luzula-sylvatica",
+     "roleId": null,
+     "recordId": "rec:case.pearson-chatsworth-2015:006",
+     "legendCode": null,
+     "ecologicalRole": null,
+     "listedAs": "Luzula sylvatica",
+     "match": "same"
+    },
+    {
+     "plantId": "matteuccia-struthiopteris",
+     "roleId": null,
+     "recordId": "rec:case.pearson-chatsworth-2015:007",
+     "legendCode": null,
+     "ecologicalRole": null,
+     "listedAs": "Matteuccia struthiopteris",
+     "match": "same"
+    },
+    {
+     "plantId": "taxon:zizia-aurea",
+     "roleId": null,
+     "recordId": "rec:case.pearson-chatsworth-2015:008",
+     "legendCode": null,
+     "ecologicalRole": null,
+     "listedAs": "Zizia aurea",
+     "match": "same"
+    }
+   ],
+   "proportions": null,
+   "listed": {
+    "entries": 107,
+    "asMembers": 9,
+    "otherCultivarHeld": 10,
+    "notHeld": 88,
+    "note": "Counted on the published list as written (107 entries, alphabetical, names only). A member is an entry whose own record this knowledge base holds; for one entry that is the species record of a listed cultivar, and the member says so. Entries not held are counted and not copied here: the full list is at the source."
+   },
+   "otherCultivarHeld": [
+    {
+     "listedAs": [
+      "Camassia leichtlinii 'Alba'"
+     ],
+     "held": "taxon:camassia-leichtlinii-semiplena",
+     "heldName": "Camassia leichtlinii 'Semiplena'"
+    },
+    {
+     "listedAs": [
+      "Lilium martagon Album",
+      "Lilium martagon 'Arabian Night'",
+      "Lilium martagon 'Guinea Gold'",
+      "Lilium martagon hansonii",
+      "Lilium martagon 'Maroon King'",
+      "Lilium martagon 'Scarlet Morning'",
+      "Lilium martagon 'Slates Morning'"
+     ],
+     "held": "taxon:lilium-martagon-claude-shride",
+     "heldName": "Lilium martagon 'Claude Shride'"
+    },
+    {
+     "listedAs": [
+      "Narcissus poeticus var. recurvus"
+     ],
+     "held": "taxon:narcissus-poeticus-actaea",
+     "heldName": "Narcissus poeticus 'Actaea'"
+    },
+    {
+     "listedAs": [
+      "Thalictrum aquilegifolium 'Album'"
+     ],
+     "held": "taxon:thalictrum-aquilegiifolium-thundercloud",
+     "heldName": "Thalictrum aquilegiifolium 'Thundercloud'"
+    }
+   ],
+   "note": "A show garden built for one week in May 2015 (RHS Chelsea Flower Show, London; Best in Show): a woodland stream after the trout stream of Chatsworth, Derbyshire. The published list gives plant names only: no quantities, no roles, no proportions and no plan, so this record holds none. Where this knowledge base holds only another cultivar of a listed species, that record is NOT a member (otherCultivarHeld names it). Evidence that these plants were shown together in one garden in England; not evidence that any of them suits Vancouver, and not a record of an established planting."
+  }
+ ],
+ "cases": {
+  "struct:under-trees": [
+   "system:case.pearson-chatsworth-2015"
+  ]
+ },
+ "casesNote": "Why 'Under trees': the garden is a woodland stream planting, and most of what the list names is woodland floor (ferns, woodrush, epimedium, lily of the valley). A design reading of this project, not a statement of the source."
+}

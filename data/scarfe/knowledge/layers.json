@@ -1,0 +1,14 @@
+{
+ "format": "planting-intelligence/knowledge-layers",
+ "version": "1.0.0",
+ "note": "Knowledge layers of the Neville Scarfe Courtyard project space only (src/project/sites.js, knowledge). Read after the public layers of data/knowledge/layers.json. The Tool on Main Mall and the Main Mall Example do not load them.",
+ "layers": [
+  {
+   "id": "scarfe-case-pearson-chatsworth-2015",
+   "path": "pearson_chatsworth_2015.layer.json",
+   "optional": false,
+   "visibility": "public",
+   "why": "The precedent this study refers to for planting under trees: which plants of Dan Pearson's Chatsworth garden (Chelsea 2015) the knowledge base holds, as a recorded case of the system 'Under trees'. A case only: no plant, no claim."
+  }
+ ]
+}

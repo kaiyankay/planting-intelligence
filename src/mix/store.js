@@ -75,13 +75,20 @@ export function composeKnowledge(seed, layers = []) {
     // a candidate NAME of the seed that a layer plant carries as its own name or alias is the same plant
     for (const p of L.plants || []) { const q = plants.get(p.id), names = new Set([q.name, q.scientificName && !q.cultivar ? q.scientificName : null, ...(q.aliases || [])].filter(Boolean).map(norm));
       for (const c of [...plants.values()]) if (c.id !== q.id && c.status === 'candidate' && c.profile === 'candidate' && names.has(norm(c.name))) { alias[c.id] = q.id; q.mergedIds = [...(q.mergedIds || []), c.id]; q.aliases = [...q.aliases, ...(c.aliases || []).filter((a) => !q.aliases.includes(a))]; plants.delete(c.id); } }
+    // A layer may also bring RECORDED CASES: planting plans that were made somewhere (recipes), and which planting system each is a
+    // case of (cases). A case says the plants were used together there. It adds no fact about a plant, so it changes no revision.
+    for (const r of L.recipes || []) { if (base.recipes.some((q) => q.id === r.id)) throw new MixError('BAD_LAYER', `layer ${L.id}: recipe id ${r.id} already exists`);
+      for (const m of r.members || []) if (!plants.has(alias[m.plantId] || m.plantId)) throw new MixError('BAD_LAYER', `layer ${L.id}: recipe ${r.id} names unknown plant ${m.plantId}`);
+      base.recipes.push({ ...clone(r), origin: 'layer', layer: L.title || L.id }); }
+    for (const [sys, ids] of Object.entries(L.cases || {})) { for (const id of ids) if (!base.recipes.some((q) => q.id === id)) throw new MixError('BAD_LAYER', `layer ${L.id}: case ${id} is not a recipe`);
+      base.cases = { ...(base.cases || {}), [sys]: [...((base.cases || {})[sys] || []), ...ids.filter((id) => !((base.cases || {})[sys] || []).includes(id))] }; }
     for (const c of L.claims || []) { if (claimIds.has(c.id)) throw new MixError('BAD_LAYER', `layer ${L.id}: claim id ${c.id} already exists`); if (!plants.has(c.subject)) throw new MixError('BAD_LAYER', `layer ${L.id}: claim on unknown plant ${c.subject}`); if (!sources.has(c.source.id)) throw new MixError('BAD_LAYER', `layer ${L.id}: claim with unknown source ${c.source.id}`); claimIds.add(c.id); base.claims.push(clone(c)); }
   }
   const fix = (id) => alias[id] || id;
   for (const c of base.claims) { if (alias[c.subject]) c.legacySubject = c.subject; c.subject = fix(c.subject); c.subjects = (c.subjects || [c.subject]).map(fix); c.objects = (c.objects || []).map(fix); }
   for (const r of base.relations) { r.a = fix(r.a); r.b = fix(r.b); } for (const r of base.recipes) for (const m of r.members) m.plantId = fix(m.plantId);
   base.plants = [...plants.values()].sort((a, b) => a.id.localeCompare(b.id)); base.sources = [...sources.values()].sort((a, b) => a.id.localeCompare(b.id)); base.claims.sort((a, b) => a.id.localeCompare(b.id)); base.idAliases = alias;
-  base.meta = { ...base.meta, publicRevision: seed.meta.knowledgeRevision, layers: layers.map((L) => ({ id: L.id, title: L.title || L.id, revision: L.revision, visibility: L.visibility || 'public', plants: (L.plants || []).length, claims: (L.claims || []).length })), knowledgeRevision: seed.meta.knowledgeRevision + layers.filter((L) => !annotationOnly(L)).map((L) => '+' + L.revision).join('') };      // names and photo links change no fact a design was checked against
+  base.meta = { ...base.meta, publicRevision: seed.meta.knowledgeRevision, layers: layers.map((L) => ({ id: L.id, title: L.title || L.id, revision: L.revision, visibility: L.visibility || 'public', plants: (L.plants || []).length, claims: (L.claims || []).length, recipes: (L.recipes || []).length })), knowledgeRevision: seed.meta.knowledgeRevision + layers.filter((L) => !annotationOnly(L)).map((L) => '+' + L.revision).join('') };      // names and photo links change no fact a design was checked against
   return base;
 }
 // Read the layer list and every layer file that is there. A layer marked optional that cannot be read is reported, not an error.
@@ -182,6 +189,10 @@ export class KnowledgeStore {
   place(id) { return this.places.get(id) || null; }
   get structures() { return this.seed.structures; }
   get recipes() { return this.recipeList; }
+  // which recorded recipes a knowledge layer names as cases of a planting system: { systemId: [recipeId] }. The public seed names none here
+  // (its own cases are in data/knowledge/system_directions.json); casesFor() puts the two together, the layer's cases last.
+  get cases() { return this.seed.cases || {}; }
+  casesFor(doc) { const out = { ...((doc && doc.cases) || {}) }; for (const [k, v] of Object.entries(this.cases)) out[k] = [...(out[k] || []), ...v.filter((id) => !(out[k] || []).includes(id))]; return out; }
   structure(id) { return this.seed.structures.find((s) => s.id === id) || null; }
   relationsAmong(ids, { activeOnly = true } = {}) { const set = new Set(ids); return this.relationList.filter((r) => set.has(r.a) && set.has(r.b) && (!activeOnly || (r.active !== false && !this.excluded.has(r.id)))); }
   relationsOf(id, { activeOnly = true } = {}) { return this.relationList.filter((r) => (r.a === id || r.b === id) && (!activeOnly || (r.active !== false && !this.excluded.has(r.id)))); }
