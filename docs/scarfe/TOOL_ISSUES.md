@@ -1,0 +1,162 @@
+# Tool Development Issues · found while designing the Scarfe case
+
+2026-12-25. Found by using the application as it is on a 30 m² bed (see [CASE_STUDY.md](CASE_STUDY.md)).
+
+**Nothing in this list was fixed.** No application code was changed in this round. Each item gives the problem, what it
+did to the Scarfe design, and one possible solution. Items marked **Tool** would change a generic function and wait for
+review. Items marked **Data** are records to add to the knowledge base or the site model.
+
+Three parts:
+
+1. Issues that shaped the design (read these first).
+2. Smaller issues, by stage.
+3. Generic changes already on this branch from the first round, listed for the same review.
+
+## 1. Issues that shaped the design
+
+### 1. A tree set in the design does not count as a tree for the mix under it · Tool
+
+- **Problem.** The checks of the *Under trees* fill say "No recorded crown over this planting". A mix that asks for a
+  crown above it is checked against the crowns of existing trees only. The vine maple set in the same bed is not seen.
+- **Impact.** The design that the case is about (a ground layer chosen for the tree above it) is reported as a ground
+  layer with no tree above. Sun hours come from the site model, which does not hold the new tree, so the plants under
+  it are checked against the sun of the open lawn.
+- **Possible solution.** Let a placed canopy plant count as a crown for the fills of its bed, at its recorded spread,
+  and say that it is a designed crown, not a measured one.
+
+### 2. The spacing rule between a tree and a shrub is not explained where it refuses · Tool
+
+- **Problem.** By the engine's layer rule (L-1) a lower plant may stand under a tree crown unless it is taller than half
+  the tree. A red-flowering currant (3.66 m on record) under a vine maple (6.1 m) therefore keeps the full distance, the
+  sum of both radii: 3.67 m. Replacing a huckleberry in place by the currant left the position empty. The panel said
+  only that the position is empty; the rule, the plant it conflicts with and the distance needed are not shown. The Move
+  tool refuses the same way: "Too close to a plant that is already there".
+- **Impact.** In a 30 m² bed under a 5.3 m crown almost no position is 3.67 m from the tree. The decision "a larger
+  shrub instead of a smaller one" could not be tried as a replacement; scheme C became "one shrub in the far corner".
+  The rule itself may be right. The designer could not see that it was this rule.
+- **Possible solution.** In the refusal, name the plant in the way, the distance there is and the distance needed, and
+  the rule ("taller than half the tree"). A second question for review: the height used is the top of the recorded
+  range, so every shrub is judged at its largest.
+
+### 3. A plant with no height passes the height rule silently · Tool
+
+- **Problem.** Evergreen huckleberry has six height records that differ (0.5 to 3 m). No value was chosen in
+  03, so its brush carries no height. The layer rule then lets it stand under the tree, because an unknown height
+  cannot be "taller than half the tree". 05 reports "1 species without a recorded height", which is not the cause: the
+  records exist, the choice is missing.
+- **Impact.** The three huckleberries of scheme A stand 2.5 to 3.4 m from the tree only because their height is
+  undecided. In 3D they are drawn at an estimate.
+- **Possible solution.** Ask for the height when sources differ, as is done for the spread. Report "height not chosen"
+  apart from "no height on record". Decide whether an unknown height should pass or hold the rule.
+
+### 4. Replacing a hand-set plant is hidden while it waits for a decision · Tool
+
+- **Problem.** *Replace…* is offered only for a plant in the state *placed*. The vine maple, whose crown reaches 0.43 m
+  over the bed edge, waits for "Keep where it is", and in that state the button is not there. Nothing says why.
+- **Impact.** To change the tree for scheme B the tree had to be deleted and a new one set at the same point by eye.
+- **Possible solution.** Offer Replace in every state, or show it disabled with the reason.
+
+### 5. Each hand-set plant is its own placement · Tool
+
+- **Problem.** Three huckleberries set by *Plant one* are three placements. They cannot be selected, replaced or deleted
+  together, and each deletion makes the fills solve again (122 → 139 → 155 → 167 plants).
+- **Impact.** Changing "the shrubs" is three operations, each with a full re-solve in between.
+- **Possible solution.** A group of single plants (select several, then replace or delete as one step).
+
+### 6. A trial can be left with no visible way out · Tool
+
+- **Problem.** After *Try* on changed shares, closing the Inspector leaves the trial running with only
+  *Original / Trial* on screen. Apply and Discard are in the Inspector, which does not reopen by clicking plants. Escape
+  discards. After selecting a plant inside a trial, the panel must be switched "← Back to the placement" to reach Apply.
+- **Impact.** One trial was lost and done again.
+- **Possible solution.** Put Apply and Discard on the trial bar itself.
+
+### 7. The fill report reads oddly around hand-set plants · Tool
+
+- **Problem.** The report gives "2.9 plants per m² on 23.4 m²" for a recipe of 6 per m², because the area includes the
+  ground held by shrubs and lines set before the fill. Ground shares are by crown area, so a species 1.37 m wide
+  (kinnikinnick) gets one plant in the bed and none in a 5.6 m² patch, and the patch is flagged "off the mix
+  proportions".
+- **Impact.** A correct fill looks underfilled. The patch needed a local version of the mix with kinnikinnick at zero.
+- **Possible solution.** Report density on the ground the fill could use. When a member cannot fit an area at all, say
+  that instead of flagging the proportions.
+
+### 8. The plan cannot show a tree and what is under it together · Tool
+
+- **Problem.** In the Individual plan the tree symbol covers the ground layer. The ground layer is seen only with the
+  tree's layer hidden.
+- **Impact.** The main drawing of this case needs two screenshots.
+- **Possible solution.** Draw canopy symbols as an outline with a light fill when lower layers are shown.
+
+### 9. Existing trees are thin in 04 and 05 · Tool
+
+- **Problem.** Existing trees appear as outlines and trunk lines in 3D, and the statistics say "Crowns of existing trees
+  are not counted".
+- **Impact.** A courtyard whose character is its existing trees reads as empty ground around one new bed.
+- **Possible solution.** Draw existing trees as forms in 3D at their measured height and crown; give cover both with and
+  without them.
+
+## 2. Smaller issues, by stage
+
+### Start and 02 Spatial Planning
+
+| # | Problem | Impact here | Possible solution | |
+|---|---|---|---|---|
+| 10 | The brief chip in 02 appears only if the Start page was shown in the session | Opening 02 directly after a reload shows no brief | Load the brief with the project, not with the Start page | Tool |
+| 11 | Values of a custom field are cut at 24 characters; a brief condition that is skipped is not reported clearly | The brief's values had to be shortened | Raise the limit or say it at entry; list skipped conditions | Tool |
+| 12 | Zone classifications give one class for a 30 m² bed | Zones add nothing at this scale (a finding, not a fault) | Say "one class: the bed is uniform at this resolution" | Tool |
+| 13 | With the assistant offline there is no place to write a spatial requirement in words; the freehand tool needs a drag, and the outline is faceted | The bed's intent ("lawn kept to every path") lives only in the brief | A note field on the bed | Tool |
+| 14 | Undo and redo overlap the title of the bed panel at about 1,200 px width | Cosmetic | Layout | Tool |
+| 15 | The legend of a field that came from the brief says "defined by the designer in this project" | The source of the assumption is hidden | Name the brief as the source | Tool |
+
+### 03 Planting Strategy
+
+| # | Problem | Impact here | Possible solution | |
+|---|---|---|---|---|
+| 16 | Origin status is missing for 4 to 5 species of each scheme, among them red-flowering currant and small camas, both native to the region by general botanical knowledge (to confirm in VASCAN) | "Species native on record" is a lower bound: scheme C counts 5 of 11 although it adds a regional native | Add VASCAN origin records for the species the base added later | Data |
+| 17 | No flowering months for five species (seaside fleabane, crevice alumroot, toughleaf iris, Douglas aster, the fescue) | The flowering calendar undercounts in all three schemes | Add the records | Data |
+| 18 | No price record for any plant; no soil record for the site | Cost and fit stay unknown | Add records; one soil observation on site | Data |
+| 19 | *Festuca roemeri* is shown as "Idaho fescue" | A misleading common name in the schedule (Idaho fescue usually means *F. idahoensis*; this species is Roemer's fescue) | Reorder its common names | Data |
+| 20 | The Plant knowledge panel shows one moisture word where sources differ, and no drought tolerance; Palette Compare has no spread, drought or origin | The tree comparison in the case was read from single records, not from one view | Show "sources differ" as the spread does; add the three rows to Compare | Tool |
+| 21 | Site compatibility is worded differently in the Database and in Customize; huckleberry and the fescue read "Not assessed" | 15 plants count as "light unknown" | One wording; check which exposure records the assessment reads | Tool |
+| 22 | A single specimen is made as a one-plant "community" with role "Unassigned"; its panel says "3.6 plants per m² on 0.3 m²" | A tree reads as a tiny mix | Word single plants as single plants | Tool |
+| 23 | Discover's rule-built candidates are meadow and matrix systems; none is a small tree with shrubs and ground layer; *Related* offers four replacements | The layered structure of the case was assembled by hand from six brushes | A candidate type for one tree and its company | Tool |
+| 24 | A mix cannot be renamed from an obvious control | Names like "Under trees · Erigeron glaucus + Heuchera micrantha" stay | Rename in My Palette | Tool |
+
+### 04 Planting Layout
+
+| # | Problem | Impact here | Possible solution | |
+|---|---|---|---|---|
+| 25 | 04 opens with every site layer off; with lawns on, the bed outline is faint | The bed is first seen without its courtyard | Remember layers per project; a stronger outline | Tool |
+| 26 | *Draw line* makes straight two-click segments | The edge of fescue is two straight rows, not one curve | A polyline or curve in one placement | Tool |
+| 27 | *Move* works by two clicks; a drag pans the plan | Looks as if the tool does nothing | Accept a drag as well | Tool |
+| 28 | *Try*, opening a scheme and changing tools reset the plan camera | The zoom on a small bed is lost many times | Keep the camera | Tool |
+| 29 | Opening a scheme clears the History | No undo across schemes | Say so before opening | Tool |
+
+### 05 Design Review
+
+| # | Problem | Impact here | Possible solution | |
+|---|---|---|---|---|
+| 30 | Schemes can be exported one by one only | The three schemes of the site were written to `data/scarfe/schemes.json` from the page's own export function through the developer console | "Export all schemes" | Tool |
+| 31 | The comparison marks cells that differ from the working design only | Differences between two saved schemes are not marked | Choose the column to compare against | Tool |
+| 32 | A scheme file holds the whole project state (about 0.5 MB each) | `schemes.json` is 1.4 MB for 397 plants | A slimmer scheme format | Tool |
+
+## 3. Generic changes already on this branch (first round), for the same review
+
+These were made before the boundary of this round was set. They are on `feature/scarfe-courtyard` only; the released
+site (`main`) does not have them. Main Mall was checked against the released site after them: the same 4,781 plants,
+position for position.
+
+| Change | Where | Needed by the Scarfe case as it is now |
+|---|---|---|
+| Site registry: a site is an entry and a data folder | `src/project/sites.js`, `space.js`, `src/site/app.js` | yes |
+| Site pipeline: build a site model from a definition | `tools/site/` | yes (data only) |
+| Starting brief that a site may come with | `src/project/brief.js`, `src/intro/intro.js` | yes |
+| Single plants in 04: *Plant one*, select, move, replace, delete | `src/place/assignment.js`, `project.js`, `src/compose/*` | yes, the centre of the case |
+| Statistics in 05 | `src/overview/stats.js`, `overview.js` | yes |
+| Schemes: save, open, export, import, compare | `src/project/schemes.js`, `src/overview/review.js` | yes |
+| Row solver: on a bent line two plants could stand up to 1.3 mm too close | `src/place/solvers.js` | no (fix found in round one) |
+| 3D bearing and axis wording read from the site | `src/design/camera.js`, `ui.js` | yes |
+| Release build makes a page per site; preview scope for storage | `tools/release/build_site.mjs`, `space.js` | yes |
+
+If any of these should not stay, it can be taken out before a merge. Nothing here is merged or published.

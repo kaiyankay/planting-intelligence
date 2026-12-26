@@ -1,5 +1,10 @@
 // NEVILLE SCARFE COURTYARD · the preliminary planting design and its alternative, as a script.
 //
+// SUPERSEDED (2026-12-25). The designs the site comes with (data/scarfe/schemes.json) are no longer the two this script
+// builds. They are three small-scale schemes made by hand in the application on one 30 m² bed: docs/scarfe/CASE_STUDY.md.
+// The script is kept as the record of the first round (four beds, 532 and 545 plants; its output is in git at de86f20).
+// Running it does not reproduce the shipped schemes.
+//
 // A DEVELOPMENT TOOL, not part of the application (tools/ is never published). It is the design of ONE site, written down so
 // that it can be made again: every step goes through a door the product gives a designer (the Intro, the bed tools of
 // Spatial Planning, the recipes of Planting Strategy, the brushes of Planting Layout, the Schemes of Design Review). It
