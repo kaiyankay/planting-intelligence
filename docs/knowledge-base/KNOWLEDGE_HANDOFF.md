@@ -1,5 +1,106 @@
 # Knowledge Base — handoff
 
+## Round 3 (2026-12-26): records for the plants of the two design cases
+
+No plant was added. Design Review could not say when 18 of the 33 species of the two worked
+cases (UBC Main Mall and a second case that is not released yet) flower, whether 12 keep their leaves, or where 15 come from. This round fills
+what a public page states and leaves the rest unknown. Product paid AI API requests: **0**. No value comes from a model's
+memory or estimate.
+
+### What is where
+
+| Path | What | Tracked / public |
+|---|---|---|
+| `data/knowledge/design_case_records.layer.json` | **the new layer**: 41 claims on 20 plants (19 flowering-month records on 12 plants, 9 evergreen-or-deciduous on 6, 13 origin on 13), 17 sources, 43 cited pages; listed last in `data/knowledge/layers.json`, `optional: true` | tracked, public |
+| `data/examples/ubc-main-mall/knowledge/case_records.layer.json` | the same for *Eutrochium purpureum* and *Verbena bonariensis*, which live in the Example's own layer: 7 claims (4 flowering-month, 1 deciduous, 2 origin), 6 sources | tracked, public |
+| `data/knowledge/src/design_case_plants.json` | the plants of the two cases and what each lacked on 2026-12-26; `hold` = found and not written, with the reason | tracked |
+| `tools/kb/build_case_layer.py` | verified records → the two layers, rules C-1..C-7; writes `tools/kb/out/case_qc.json` | tracked |
+| `tests/knowledge-layer-tests.html` | when a layer puts a design out of date (16 tests) | tracked |
+| `tools/.cache/kb/research/batch_case_*.json` | the three research batches, `verified.json`, the page cache | **git-ignored, never pushed** |
+
+### The one rule of the Tool that changed (`src/mix/store.js`, commit `cd6a7db`)
+
+A placement keeps the knowledge revision it was solved with, and every new layer moved that revision. One added flowering
+record marked all 35 placements of the Main Mall Example as out of date; the Tool's own re-check would then have re-placed
+12 of the 35. A mix and a placement are checked against sizes, the niche, hardiness, a listed restriction and the records
+that tie a plant to the region. They never read when a plant flowers, whether it keeps its leaves, or where it is native.
+
+`displayOnly(layer)`: a layer that holds nothing but `origin_status` claims and `seasonal_interest` claims stated for no
+region of its own (`place:global`, `place:north_america`) is left out of the knowledge revision, as names and photo links
+already are. A seasonal record stated for a region still counts, because `regionalEvidence` reads it as a regional
+description. One record of another kind, or one plant added or changed, and the layer counts as before.
+
+Consequence for this layer (rule C-4): records from the regional sources (OSU, WSU, Great Plant Picks, …) and records
+placed in the Pacific Northwest are refused here. They belong in a layer that counts, followed by a re-check of the designs.
+
+### Rules of the build
+
+- C-1 only what `design_case_plants.json` lists as missing; C-2 only records whose page was fetched and whose locator was
+  found on it (`verify_research.py`), from a registered OPEN / CITE-FACTS source, never a restricted host; species
+  statements never onto a cultivar and the reverse; C-3 months only where the page names months (a season is not turned
+  into months); C-5 "semi-evergreen" is neither evergreen nor deciduous; C-7 publishers that contradict each other on a
+  yes-or-no fact leave it unknown (`hold`).
+- C-6 origin in British Columbia: VASCAN's provincial list (the provinces sit on the lowest taxa, so for a species with
+  varieties in Canada the varieties are read); else the WCVP native range already in the knowledge; else, where VASCAN
+  lists the species for other provinces only, "not native". A cultivar gets no origin.
+- Not fetched: Flora of North America (its robots.txt disallows AI agents by name) and efloras.org, which serves the same flora. Beth Chatto asks
+  `Crawl-delay: 10`; `verify_research.py` now waits as long as a source's `crawlDelay` says.
+
+### How to rebuild
+
+```
+python3 -I tools/kb/verify_research.py     # every record against its page (cached after the first read)
+python3 -I tools/kb/build_case_layer.py    # the two layers, both layers.json files, tools/kb/out/case_qc.json
+```
+
+Do **not** run `tools/kb/build_research_layer.py` for this: it rebuilds the round 2 layer from a `verified.json` that no
+longer holds the round 2 records.
+
+### Numbers
+
+| | lacked it on 2026-12-26 | filled | still unknown |
+|---|---|---|---|
+| flowering months | 18 | 14 | 4 |
+| evergreen or deciduous | 12 | 7 | 5 |
+| origin in British Columbia | 15 | 15 | 0 |
+
+38 researched records, all 38 found on their pages by `verify_research.py`; 34 written, 4 held back (C-7). Origin: 6 from
+VASCAN's provincial list (5 native, 1 introduced), 1 from VASCAN listing the species for other provinces only, 8 read from
+the WCVP native range already held.
+
+Read through the product, before → after. The counts were read on the development line, whose Design Review has a
+Statistics panel; the released build has no such panel and shows the same records plant by plant.
+
+| | Main Mall (4 781 plants, 25 species) | Second case, not released (124 plants, 11 species) |
+|---|---|---|
+| species without flowering months | 16 → 4 (one is a fern) | 5 → 2 |
+| species with unknown origin | 16 → 4 (the four cultivars); plants 3 547 → 1 255 | 5 → 0 |
+| species with no evergreen-or-deciduous record | 10 → 4 | 3 → 1 |
+| plants, placements, out of date | 4 781, 35, 0 → the same | 124, 0 out of date → the same |
+| fingerprint of every plant (id, species, x, y, radius, height) | `ace9d25e` → `ace9d25e` | `8f455516` → `8f455516` |
+| knowledge revision | unchanged | unchanged |
+
+Tests: `tests/knowledge-layer-tests.html` 16/16; the eight other test pages of this build pass as before (45, 45, 42, 55, 15, 23, 20, 13).
+
+### Still open
+
+- **No page names it** (left unknown): flowering months of `cand:aster-subspicata`, `carex-oshimensis`, `carex-pansa`, `festuca-roemeri` (the pages read
+  give a season, or only cultivars); evergreen or deciduous of `cand:aster-subspicata`, `geranium-macrorrhizum`, `taxon:carex-sprengelii`, `taxon:deschampsia-cespitosa-goldtau`, `tellima-grandiflora`
+  (semi-evergreen, or publishers contradict each other: `tools/kb/out/case_qc.json` and the `hold` notes).
+- **USDA NRCS could not be read** from this machine on 2026-12-26 (`plants.usda.gov` timed out, `nrcs.usda.gov` answered 403);
+  nothing was worked around. Its fact sheets may hold months for Roemer's fescue and Douglas aster.
+- **Salvia nemorosa 'Caradonna'** is the designer's own plant in the Main Mall Example (user events): a layer cannot hold
+  claims for it. Its flowering months are a record for the designer to add in the Example.
+- **Regional records were refused** (C-4). Most good pages for Pacific Northwest natives are regional sources; using them
+  means a layer that counts and a re-check of both designs.
+- **Fit stays unconfirmed for every plant** of both cases, and no record of a plant can change that: the site's soil
+  moisture, drainage and pH were never stated in 02 Spatial Planning. That is the designer's statement about the site.
+- **Cost stays unknown**: there is no price record, and `src/overview/stats.js` has `costPerPlant: null`. It needs a rule
+  (container size, date, currency) before any price is read.
+- Design Review's stored flowering relations of a mix (`mix.relationships`) are derived when a mix is derived; the Example's
+  mixes keep theirs until a mix is opened and derived again. The calendar, the statistics and the drawing read the records
+  directly and show the new months now.
+
 ## Round 2 (2026-12-06): plant-by-plant horticultural research
 
 Branch `feature/knowledge-base-expansion`, on top of round 1 (`8e491b7`). No plant was added (413). No UI, Method, Recipe

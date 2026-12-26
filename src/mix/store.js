@@ -22,6 +22,20 @@ export const DELTA_VERSION = '1.0.0';
 export const LAYER_FORMAT = 'planting-intelligence/knowledge-layer';
 const ANNOTATION = new Set(['commonNames', 'commonNameBasis', 'references']);
 const annotationOnly = (L) => !(L.claims || []).length && (L.plants || []).every((p) => Object.keys(p).every((k) => k === 'id' || ANNOTATION.has(k)));
+// WHAT A DESIGN IS CHECKED AGAINST. A mix and a placement read a plant's sizes, its niche (light, water, soil, tolerances), its
+// hardiness, a listed restriction, and whether a record ties it to the region (facts.js regionalEvidence, validate.js, niche.js,
+// member.js). When any of that moves, what was checked is out of date and has to be solved again. A record of something no
+// check reads does not: when a plant flowers, whether it keeps its leaves, the colour of the flower, where it is native.
+//   seasonal_interest   read by the season view, the year in Design Review and the drawing; never by a check. It counts here only
+//                       when it is stated for no region of its own (worldwide or the continent): a record stated FOR a region
+//                       is also a regional description, which the regional check does read.
+//   origin_status       an origin is not a suitability: it is shown and counted, and never lets a regional check pass.
+// A layer of nothing but such records is left out of the knowledge revision, as names and photo links are. One record of any
+// other kind, or one plant added or changed, and the layer counts as before.
+export const DISPLAY_FIELDS = ['seasonal_interest', 'origin_status'];
+export const NO_REGION_PLACES = ['place:global', 'place:north_america'];
+export const displayClaim = (c) => DISPLAY_FIELDS.includes(c.field) && (c.field === 'origin_status' || NO_REGION_PLACES.includes(c.place));
+export const displayOnly = (L) => (L.claims || []).length > 0 && (L.claims || []).every(displayClaim) && (L.plants || []).every((p) => Object.keys(p).every((k) => k === 'id' || ANNOTATION.has(k)));
 export const LAYERS_FORMAT = 'planting-intelligence/knowledge-layers';
 export const EVENT_TYPES = ['add_plant', 'add_claim', 'add_observation', 'add_preference', 'add_source', 'add_recipe', 'add_relation', 'accept_claim', 'annotate_plant', 'exclude', 'include', 'batch'];
 // annotate_plant (2026-12-09): what an incremental merge may add to a plant the USER added. It FILLS what is not recorded (a growth
@@ -88,7 +102,7 @@ export function composeKnowledge(seed, layers = []) {
   for (const c of base.claims) { if (alias[c.subject]) c.legacySubject = c.subject; c.subject = fix(c.subject); c.subjects = (c.subjects || [c.subject]).map(fix); c.objects = (c.objects || []).map(fix); }
   for (const r of base.relations) { r.a = fix(r.a); r.b = fix(r.b); } for (const r of base.recipes) for (const m of r.members) m.plantId = fix(m.plantId);
   base.plants = [...plants.values()].sort((a, b) => a.id.localeCompare(b.id)); base.sources = [...sources.values()].sort((a, b) => a.id.localeCompare(b.id)); base.claims.sort((a, b) => a.id.localeCompare(b.id)); base.idAliases = alias;
-  base.meta = { ...base.meta, publicRevision: seed.meta.knowledgeRevision, layers: layers.map((L) => ({ id: L.id, title: L.title || L.id, revision: L.revision, visibility: L.visibility || 'public', plants: (L.plants || []).length, claims: (L.claims || []).length, recipes: (L.recipes || []).length })), knowledgeRevision: seed.meta.knowledgeRevision + layers.filter((L) => !annotationOnly(L)).map((L) => '+' + L.revision).join('') };      // names and photo links change no fact a design was checked against
+  base.meta = { ...base.meta, publicRevision: seed.meta.knowledgeRevision, layers: layers.map((L) => ({ id: L.id, title: L.title || L.id, revision: L.revision, visibility: L.visibility || 'public', plants: (L.plants || []).length, claims: (L.claims || []).length, recipes: (L.recipes || []).length, ...(displayOnly(L) ? { displayOnly: true } : {}) })), knowledgeRevision: seed.meta.knowledgeRevision + layers.filter((L) => !annotationOnly(L) && !displayOnly(L)).map((L) => '+' + L.revision).join('') };      // names, photo links and display records change no fact a design was checked against
   return base;
 }
 // Read the layer list and every layer file that is there. A layer marked optional that cannot be read is reported, not an error.

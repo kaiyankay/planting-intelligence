@@ -1,0 +1,368 @@
+{
+"format": "planting-intelligence/knowledge-layer",
+"version": "1.0.0",
+"id": "example-case-records-2026-12-26",
+"title": "Design case records · Main Mall Example plants",
+"visibility": "public",
+"revision": "case-357aa9167f75",
+"accessed": "2026-12-26",
+"licence": "Facts researched plant by plant and written in this project's own structure. Each claim names its source page and keeps a short locator so a reader can check it; no descriptive text, image or data structure of a source is reproduced. VASCAN is CC0; WCVP is CC BY 4.0. Terms of each source: tools/kb/research_sources.json and docs/knowledge-base/SOURCES.md.",
+"note": "Display records only (src/mix/store.js displayOnly): flowering months, evergreen or deciduous, origin in British Columbia. No check of a design reads them, so this layer is left out of the knowledge revision. Built by tools/kb/build_case_layer.py from records checked by tools/kb/verify_research.py against the cited pages, from VASCAN, and from the WCVP native ranges already held. The plants and what was missing for each: data/knowledge/src/design_case_plants.json. This file holds the two plants that live in the Example's own layer.",
+"predicates": {},
+"sources": [
+{
+"id": "beth_chatto",
+"title": "Beth Chatto's Plants & Gardens",
+"url": "https://www.bethchatto.co.uk/",
+"type": "nursery_spec",
+"licence": "Terms and conditions cover sales only; no clause on reuse of facts or automated reading. Copyright notice on site text and images only; no terms page forbidding reuse of facts, data compilation or automated reading was found (checked 2026-12-06). Individual facts cited per plant with the page; text not reproduced."
+},
+{
+"id": "digging_dog",
+"title": "Digging Dog Nursery",
+"url": "https://www.diggingdog.com/",
+"type": "nursery_spec",
+"licence": "Copyright notice on site text and images only; no terms page forbidding reuse of facts, data compilation or automated reading was found (checked 2026-12-06). Individual facts cited per plant with the page; text not reproduced."
+},
+{
+"id": "prairie_moon",
+"title": "Prairie Moon Nursery plant pages",
+"url": "https://www.prairiemoon.com/",
+"type": "nursery_spec",
+"licence": "\"© Prairie Moon Nursery All Rights Reserved\"; no terms on data. A grower's specification, cited per fact."
+},
+{
+"id": "prairie_nursery",
+"title": "Prairie Nursery plant pages",
+"url": "https://www.prairienursery.com/",
+"type": "nursery_spec",
+"licence": "Copyright notice on site text and images only; no terms page forbidding reuse of facts, data compilation or automated reading was found (checked 2026-12-06). Individual facts cited per plant with the page; text not reproduced."
+},
+{
+"id": "rhs",
+"title": "Royal Horticultural Society plant pages",
+"url": "https://www.rhs.org.uk/plants",
+"type": "botanic_garden",
+"licence": "\"© The Royal Horticultural Society\"; no general data terms on plant pages. UK database right: individual facts only, never a substantial part."
+},
+{
+"id": "vascan",
+"title": "VASCAN, the Database of Vascular Plants of Canada",
+"url": "https://data.canadensys.net/vascan/",
+"licence": "CC0 1.0 (Brouillet L., Desmet P., Coursol F., Meades S.J., Favreau M., Anions M., Bélisle P., Gendreau C., Shorthouse D. and contributors. Database of Vascular Plants of Canada).",
+"type": "database"
+}
+],
+"plants": [],
+"claims": [
+{
+"id": "eutrochium-purpureum:seasonal_interest:case01",
+"subject": "eutrochium-purpureum",
+"subjects": [
+"eutrochium-purpureum"
+],
+"objects": [],
+"field": "seasonal_interest",
+"value": {
+"kind": "qualitative",
+"data": {
+"evergreen": false
+}
+},
+"statement": "Royal Horticultural Society plant pages: Eutrochium purpureum — deciduous.",
+"place": "place:global",
+"context": {
+"text": "horticultural specification from Royal Horticultural Society plant pages",
+"time": [],
+"conditions": [],
+"cultivar": null,
+"scope": "source"
+},
+"source": {
+"id": "rhs",
+"type": "botanic_garden",
+"url": "https://www.rhs.org.uk/plants/248229/eutrochium-purpureum/details",
+"accessed": "2026-12-26",
+"also": [],
+"locator": [
+"Foliage Deciduous"
+],
+"checked": "exact"
+},
+"evidenceStatus": "unverified",
+"active": true,
+"knowledgeKind": "horticultural_specification",
+"confidence": 0.65,
+"origin": "layer",
+"layer": "Design case records · Main Mall Example plants",
+"basis": "recorded"
+},
+{
+"id": "eutrochium-purpureum:seasonal_interest:case02",
+"subject": "eutrochium-purpureum",
+"subjects": [
+"eutrochium-purpureum"
+],
+"objects": [],
+"field": "seasonal_interest",
+"value": {
+"kind": "qualitative",
+"data": {
+"resolution": "month",
+"flowering_months": [
+7,
+8,
+9
+]
+}
+},
+"statement": "Prairie Moon Nursery plant pages: Eutrochium purpureum — flowers Jul, Aug, Sep.",
+"place": "place:north_america",
+"context": {
+"text": "horticultural specification from Prairie Moon Nursery plant pages",
+"time": [],
+"conditions": [],
+"cultivar": null,
+"scope": "source"
+},
+"source": {
+"id": "prairie_moon",
+"type": "nursery_spec",
+"url": "https://www.prairiemoon.com/eutrochium-purpureum-sweet-joe-pye-weed",
+"accessed": "2026-12-26",
+"also": [],
+"locator": [
+"blooms from July to September"
+],
+"checked": "exact"
+},
+"evidenceStatus": "unverified",
+"active": true,
+"knowledgeKind": "horticultural_specification",
+"confidence": 0.65,
+"origin": "layer",
+"layer": "Design case records · Main Mall Example plants",
+"basis": "recorded"
+},
+{
+"id": "eutrochium-purpureum:seasonal_interest:case03",
+"subject": "eutrochium-purpureum",
+"subjects": [
+"eutrochium-purpureum"
+],
+"objects": [],
+"field": "seasonal_interest",
+"value": {
+"kind": "qualitative",
+"data": {
+"resolution": "month",
+"flowering_months": [
+8,
+9
+]
+}
+},
+"statement": "Prairie Nursery plant pages: Eutrochium purpureum — flowers Aug, Sep.",
+"place": "place:north_america",
+"context": {
+"text": "horticultural specification from Prairie Nursery plant pages",
+"time": [],
+"conditions": [],
+"cultivar": null,
+"scope": "source"
+},
+"source": {
+"id": "prairie_nursery",
+"type": "nursery_spec",
+"url": "https://www.prairienursery.com/sweet-joe-pye-weed-eupatorium-purpureum.html",
+"accessed": "2026-12-26",
+"also": [],
+"locator": [
+"Bloom Time Aug, Sep"
+],
+"checked": "exact"
+},
+"evidenceStatus": "unverified",
+"active": true,
+"knowledgeKind": "horticultural_specification",
+"confidence": 0.65,
+"origin": "layer",
+"layer": "Design case records · Main Mall Example plants",
+"basis": "recorded"
+},
+{
+"id": "verbena-bonariensis:seasonal_interest:case01",
+"subject": "verbena-bonariensis",
+"subjects": [
+"verbena-bonariensis"
+],
+"objects": [],
+"field": "seasonal_interest",
+"value": {
+"kind": "qualitative",
+"data": {
+"resolution": "month",
+"flowering_months": [
+7,
+8,
+9
+]
+}
+},
+"statement": "Beth Chatto's Plants & Gardens: Verbena bonariensis — flowers Jul, Aug, Sep.",
+"place": "place:global",
+"context": {
+"text": "horticultural specification from Beth Chatto's Plants & Gardens",
+"time": [],
+"conditions": [],
+"cultivar": null,
+"scope": "source"
+},
+"source": {
+"id": "beth_chatto",
+"type": "nursery_spec",
+"url": "https://www.bethchatto.co.uk/a-z/s-z/verbena/verbena-bonariensis.htm",
+"accessed": "2026-12-26",
+"also": [],
+"locator": [
+"Flowering Period Jul | Aug | Sep"
+],
+"checked": "exact"
+},
+"evidenceStatus": "unverified",
+"active": true,
+"knowledgeKind": "horticultural_specification",
+"confidence": 0.65,
+"origin": "layer",
+"layer": "Design case records · Main Mall Example plants",
+"basis": "recorded"
+},
+{
+"id": "verbena-bonariensis:seasonal_interest:case02",
+"subject": "verbena-bonariensis",
+"subjects": [
+"verbena-bonariensis"
+],
+"objects": [],
+"field": "seasonal_interest",
+"value": {
+"kind": "qualitative",
+"data": {
+"resolution": "month",
+"flowering_months": [
+6,
+7,
+8,
+9,
+10
+]
+}
+},
+"statement": "Digging Dog Nursery: Verbena bonariensis — flowers Jun, Jul, Aug, Sep, Oct.",
+"place": "place:north_america",
+"context": {
+"text": "horticultural specification from Digging Dog Nursery",
+"time": [],
+"conditions": [],
+"cultivar": null,
+"scope": "source"
+},
+"source": {
+"id": "digging_dog",
+"type": "nursery_spec",
+"url": "https://diggingdog.com/plant/P-1720",
+"accessed": "2026-12-26",
+"also": [],
+"locator": [
+"Blooms June–October"
+],
+"checked": "exact"
+},
+"evidenceStatus": "unverified",
+"active": true,
+"knowledgeKind": "horticultural_specification",
+"confidence": 0.65,
+"origin": "layer",
+"layer": "Design case records · Main Mall Example plants",
+"basis": "recorded"
+},
+{
+"id": "eutrochium-purpureum:origin_status:vascan01",
+"subject": "eutrochium-purpureum",
+"subjects": [
+"eutrochium-purpureum"
+],
+"objects": [],
+"field": "origin_status",
+"value": {
+"kind": "categorical",
+"data": {
+"status": "not native",
+"occurrence": "absent"
+}
+},
+"statement": "VASCAN, the checklist of the vascular plants of Canada by province, lists Eutrochium purpureum for Manitoba (native), Ontario (native) and gives no British Columbia record.",
+"place": "place:bc",
+"context": {
+"text": "VASCAN provincial distribution; an origin, not a suitability",
+"time": [],
+"conditions": [],
+"cultivar": null,
+"scope": "source"
+},
+"source": {
+"id": "vascan",
+"type": "database",
+"url": "https://data.canadensys.net/vascan/taxon/3167",
+"accessed": "2026-12-26",
+"also": []
+},
+"evidenceStatus": "unverified",
+"active": true,
+"knowledgeKind": "attribute",
+"confidence": 0.8,
+"origin": "layer",
+"layer": "Design case records · Main Mall Example plants",
+"basis": "derived"
+},
+{
+"id": "verbena-bonariensis:origin_status:vascan01",
+"subject": "verbena-bonariensis",
+"subjects": [
+"verbena-bonariensis"
+],
+"objects": [],
+"field": "origin_status",
+"value": {
+"kind": "categorical",
+"data": {
+"status": "introduced",
+"occurrence": "ephemeral"
+}
+},
+"statement": "VASCAN lists Verbena bonariensis as introduced in British Columbia (occurrence status: ephemeral).",
+"place": "place:bc",
+"context": {
+"text": "VASCAN provincial distribution; an origin, not a suitability",
+"time": [],
+"conditions": [],
+"cultivar": null,
+"scope": "source"
+},
+"source": {
+"id": "vascan",
+"type": "database",
+"url": "https://data.canadensys.net/vascan/taxon/9459",
+"accessed": "2026-12-26",
+"also": []
+},
+"evidenceStatus": "unverified",
+"active": true,
+"knowledgeKind": "attribute",
+"confidence": 0.85,
+"origin": "layer",
+"layer": "Design case records · Main Mall Example plants",
+"basis": "recorded"
+}
+]
+}

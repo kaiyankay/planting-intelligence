@@ -9,6 +9,13 @@
    "optional": false,
    "visibility": "public",
    "why": "Eutrochium purpureum and Verbena bonariensis, two taxa of the final Main Mall design that the public knowledge base does not hold. Read from two public plant pages by an agent on 2026-12-08; all 15 values checked against those pages by the designer on 2026-12-13. The Example was designed with this layer, so it is loaded with it."
+  },
+  {
+   "id": "example-case-records-2026-12-26",
+   "path": "case_records.layer.json",
+   "optional": true,
+   "visibility": "public",
+   "why": "flowering months and evergreen or deciduous for the two plants of the Example's own layer; display records only"
   }
  ]
 }

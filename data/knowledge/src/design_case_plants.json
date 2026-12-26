@@ -1,0 +1,310 @@
+{
+ "format": "planting-intelligence/design-case-plants",
+ "version": "1.0.0",
+ "note": "The plants of the two worked design cases (UBC Main Mall, 25; a second case that is not released yet, 13; five in both) and what Design Review could not say about each on 2026-12-26, read through the product's own path (KnowledgeStore.load -> plantFacts): no flowering months, no evergreen-or-deciduous record, no origin record. tools/kb/build_case_layer.py fills only what is listed here, and only from a page that states it. A plant of the Main Mall Example that lives in the Example's own layer (space 'example') gets its records in the Example's folder. Salvia nemorosa 'Caradonna' is the designer's own plant in the Example (a personal record) and is not touched.",
+ "plants": [
+  {
+   "id": "heuchera-micrantha",
+   "cases": [
+    "main-mall",
+    "case-2"
+   ],
+   "needs": [
+    "flowering_months",
+    "evergreen",
+    "origin"
+   ]
+  },
+  {
+   "id": "hakonechloa-macra",
+   "cases": [
+    "main-mall"
+   ],
+   "needs": [
+    "flowering_months",
+    "origin"
+   ]
+  },
+  {
+   "id": "taxon:carex-sprengelii",
+   "cases": [
+    "main-mall"
+   ],
+   "needs": [
+    "flowering_months",
+    "evergreen"
+   ]
+  },
+  {
+   "id": "taxon:achillea-moonshine",
+   "cases": [
+    "main-mall"
+   ],
+   "needs": []
+  },
+  {
+   "id": "sesleria-autumnalis",
+   "cases": [
+    "main-mall"
+   ],
+   "needs": [
+    "flowering_months",
+    "origin"
+   ]
+  },
+  {
+   "id": "taxon:deschampsia-cespitosa-goldtau",
+   "cases": [
+    "main-mall"
+   ],
+   "needs": [
+    "flowering_months",
+    "evergreen"
+   ],
+   "hold": {
+    "evergreen": "publishers split two and two on 'Goldtau': RHS and Beth Chatto say evergreen, North Creek Nurseries and Digging Dog say semi-evergreen (read 2026-12-26); left unknown"
+   }
+  },
+  {
+   "id": "carex-oshimensis",
+   "cases": [
+    "main-mall"
+   ],
+   "needs": [
+    "flowering_months",
+    "evergreen",
+    "origin"
+   ]
+  },
+  {
+   "id": "achillea-millefolium",
+   "cases": [
+    "main-mall",
+    "case-2"
+   ],
+   "needs": []
+  },
+  {
+   "id": "carex-pansa",
+   "cases": [
+    "main-mall"
+   ],
+   "needs": [
+    "flowering_months",
+    "evergreen"
+   ]
+  },
+  {
+   "id": "iris-tenax",
+   "cases": [
+    "main-mall",
+    "case-2"
+   ],
+   "needs": [
+    "flowering_months",
+    "origin"
+   ]
+  },
+  {
+   "id": "tellima-grandiflora",
+   "cases": [
+    "main-mall"
+   ],
+   "needs": [
+    "flowering_months",
+    "evergreen"
+   ]
+  },
+  {
+   "id": "camassia-quamash",
+   "cases": [
+    "main-mall",
+    "case-2"
+   ],
+   "needs": [
+    "origin"
+   ]
+  },
+  {
+   "id": "lupinus-polyphyllus",
+   "cases": [
+    "main-mall"
+   ],
+   "needs": [
+    "flowering_months",
+    "evergreen",
+    "origin"
+   ]
+  },
+  {
+   "id": "rudbeckia-fulgida",
+   "cases": [
+    "main-mall"
+   ],
+   "needs": [
+    "flowering_months",
+    "origin"
+   ]
+  },
+  {
+   "id": "geranium-macrorrhizum",
+   "cases": [
+    "main-mall"
+   ],
+   "needs": [
+    "flowering_months",
+    "evergreen"
+   ]
+  },
+  {
+   "id": "eutrochium-purpureum",
+   "cases": [
+    "main-mall"
+   ],
+   "space": "example",
+   "needs": [
+    "flowering_months",
+    "evergreen",
+    "origin"
+   ]
+  },
+  {
+   "id": "verbena-bonariensis",
+   "cases": [
+    "main-mall"
+   ],
+   "space": "example",
+   "needs": [
+    "flowering_months",
+    "origin"
+   ]
+  },
+  {
+   "id": "taxon:persicaria-amplexicaulis-firetail",
+   "cases": [
+    "main-mall"
+   ],
+   "needs": []
+  },
+  {
+   "id": "vancouveria-hexandra",
+   "cases": [
+    "main-mall"
+   ],
+   "needs": [
+    "flowering_months"
+   ]
+  },
+  {
+   "id": "campanula-rotundifolia",
+   "cases": [
+    "main-mall"
+   ],
+   "needs": [
+    "evergreen"
+   ]
+  },
+  {
+   "id": "astrantia-major",
+   "cases": [
+    "main-mall"
+   ],
+   "needs": [
+    "origin"
+   ]
+  },
+  {
+   "id": "asarum-caudatum",
+   "cases": [
+    "main-mall"
+   ],
+   "needs": [
+    "origin"
+   ]
+  },
+  {
+   "id": "arctostaphylos-uva-ursi",
+   "cases": [
+    "main-mall",
+    "case-2"
+   ],
+   "needs": []
+  },
+  {
+   "id": "polystichum-munitum",
+   "cases": [
+    "main-mall"
+   ],
+   "needs": []
+  },
+  {
+   "id": "erigeron-glaucus",
+   "cases": [
+    "case-2"
+   ],
+   "needs": [
+    "flowering_months",
+    "evergreen",
+    "origin"
+   ]
+  },
+  {
+   "id": "festuca-roemeri",
+   "cases": [
+    "case-2"
+   ],
+   "needs": [
+    "flowering_months"
+   ]
+  },
+  {
+   "id": "cand:aster-subspicata",
+   "cases": [
+    "case-2"
+   ],
+   "needs": [
+    "flowering_months",
+    "evergreen"
+   ]
+  },
+  {
+   "id": "berberis-nervosa",
+   "cases": [
+    "case-2"
+   ],
+   "needs": []
+  },
+  {
+   "id": "vaccinium-ovatum",
+   "cases": [
+    "case-2"
+   ],
+   "needs": []
+  },
+  {
+   "id": "taxon:chionanthus-virginicus",
+   "cases": [
+    "case-2"
+   ],
+   "needs": [
+    "origin"
+   ]
+  },
+  {
+   "id": "cand:acer-circinatum",
+   "cases": [
+    "case-2"
+   ],
+   "needs": []
+  },
+  {
+   "id": "ribes-sanguineum",
+   "cases": [
+    "case-2"
+   ],
+   "needs": [
+    "origin"
+   ]
+  }
+ ]
+}

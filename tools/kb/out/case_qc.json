@@ -1,0 +1,102 @@
+[
+{
+"plantId": "taxon:deschampsia-cespitosa-goldtau",
+"attribute": "evergreen",
+"value": true,
+"raw": "A compact, evergreen, mound-forming grass with narrow, arching mid-green foliage",
+"source": {
+"name": "Deschampsia cespitosa 'Goldtau' | tufted hair grass 'Goldtau'",
+"publisher": "Royal Horticultural Society",
+"url": "https://www.rhs.org.uk/plants/114437/deschampsia-cespitosa-goldtau/details",
+"type": "botanic_garden",
+"accessed": "2026-12-26"
+},
+"kind": "cultivar_specific",
+"appliesTo": "Goldtau",
+"conditions": "",
+"place": "global",
+"placeWhy": "UK horticultural society; page of the cultivar 'Goldtau' (its Foliage field also reads Evergreen)",
+"termsNote": "",
+"check": {
+"status": "ok",
+"how": "exact",
+"note": ""
+},
+"refused": "C-7 held: publishers split two and two on 'Goldtau': RHS and Beth Chatto say evergreen, North Creek Nurseries and Digging Dog say semi-evergreen (read 2026-12-26); left unknown"
+},
+{
+"plantId": "taxon:deschampsia-cespitosa-goldtau",
+"attribute": "evergreen",
+"value": true,
+"raw": "A dense, tufted evergreen grass with narrow, rough dark-green leaves.",
+"source": {
+"name": "Deschampsia cespitosa 'Goldtau'",
+"publisher": "Beth Chatto's Plants & Gardens",
+"url": "https://www.bethchatto.co.uk/conditions/plants-for-general-conditions/deschampsia-cespitosa-goldtau.htm",
+"type": "nursery_spec",
+"accessed": "2026-12-26"
+},
+"kind": "cultivar_specific",
+"appliesTo": "Goldtau",
+"conditions": "archived product page (no longer on sale)",
+"place": "global",
+"placeWhy": "UK nursery; page of the cultivar 'Goldtau'",
+"termsNote": "",
+"check": {
+"status": "ok",
+"how": "exact",
+"note": ""
+},
+"refused": "C-7 held: publishers split two and two on 'Goldtau': RHS and Beth Chatto say evergreen, North Creek Nurseries and Digging Dog say semi-evergreen (read 2026-12-26); left unknown"
+},
+{
+"plantId": "tellima-grandiflora",
+"attribute": "evergreen",
+"value": false,
+"raw": "Foliage Deciduous",
+"source": {
+"name": "Tellima grandiflora | fringe cups",
+"publisher": "Royal Horticultural Society",
+"url": "https://www.rhs.org.uk/plants/18039/tellima-grandiflora/details",
+"type": "botanic_garden",
+"accessed": "2026-12-26"
+},
+"kind": "horticultural_specification",
+"appliesTo": "species",
+"conditions": "",
+"place": "global",
+"placeWhy": "UK horticultural society plant page",
+"termsNote": "",
+"check": {
+"status": "ok",
+"how": "exact",
+"note": ""
+},
+"refused": "C-7 held: publishers contradict each other (Royal Horticultural Society plant pages: deciduous; Las Pilitas Nursery: evergreen); left unknown"
+},
+{
+"plantId": "tellima-grandiflora",
+"attribute": "evergreen",
+"value": true,
+"raw": "Foliage of Tellima grandiflora is evergreen.",
+"source": {
+"name": "Tellima grandiflora, Fringe cup.",
+"publisher": "Las Pilitas Nursery",
+"url": "https://www.laspilitas.com/nature-of-california/plants/673--tellima-grandiflora",
+"type": "nursery_spec",
+"accessed": "2026-12-26"
+},
+"kind": "horticultural_specification",
+"appliesTo": "species",
+"conditions": "",
+"place": "north_america",
+"placeWhy": "California native plant nursery; not a Pacific Northwest source",
+"termsNote": "",
+"check": {
+"status": "ok",
+"how": "exact",
+"note": ""
+},
+"refused": "C-7 held: publishers contradict each other (Royal Horticultural Society plant pages: deciduous; Las Pilitas Nursery: evergreen); left unknown"
+}
+]

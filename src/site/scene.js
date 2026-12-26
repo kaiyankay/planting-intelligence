@@ -10,10 +10,25 @@ import { polysOf } from '../lib/geom.js';
 import { treeLobes, rng } from './trees.js';
 import { FILL, LINE, TREE_OUTLINE, POINT, PAPER, ACCENT, NODATA_RGBA } from './style.js';
 import { paintClassed } from './analysis.js';
+import { SunLight, CAST } from './light.js';
 
 const GROUND_STEP = 2;          // m, display mesh (queries use the 1 m grid)
 const LIFT = 0.04;              // m, lines above the surface they lie on
 const DEG = Math.PI / 180;
+// THE CUT-AWAY OF THE CROWNS (setReveal). Where a crown stands between the eye and ground that is being shown (the planted
+// beds of Design Review), it is not drawn: its outline ends there and what grows under it is seen. The crown is still there
+// for the sun, so its shade lies on the planting. tReveal: R = how much the ground at a place is shown (feathered), G = its
+// height; the place is where the line of sight through the crown meets the ground.
+const REVEAL_GLSL = `uniform sampler2D tReveal; uniform mat3 uRevealMat; uniform vec4 uRevealV; uniform vec3 uRevealEye; uniform vec3 uRevealK; uniform vec4 uRevealCol[4]; uniform vec4 uRevealColY;
+float revealAt(vec3 wp) { if (uRevealK.x < 0.5) return 0.0; vec3 d = uRevealV.w > 0.5 ? uRevealV.xyz : normalize(wp - uRevealEye); float r = 0.0;
+  // what stands tall in the design (a tree): the line of sight passes through its column
+  float dd = dot(d.xz, d.xz); for (int i = 0; i < 4; i++) { vec4 c = uRevealCol[i]; if (c.z <= 0.0) continue; vec2 o = c.xy - wp.xz; float s = dd > 1e-6 ? max(0.0, dot(o, d.xz) / dd) : 0.0, y = wp.y + d.y * s - uRevealColY[i];
+    r = max(r, (1.0 - smoothstep(c.z, c.z + 1.4, length(o - d.xz * s))) * step(-0.6, y) * (1.0 - smoothstep(c.w, c.w + 1.2, y))); }
+  // the ground that is shown: the line of sight ends on it
+  if (d.y > -0.03) return r;
+  float y = uRevealK.y + 0.5 * uRevealK.z; vec4 t = vec4(0.0); for (int i = 0; i < 2; i++) { vec3 g = wp + d * ((y - wp.y) / d.y); t = texture2D(tReveal, (uRevealMat * vec3(g.xz, 1.0)).xy); y = uRevealK.y + t.g * uRevealK.z; } return max(r, t.r); }`;
+const REVEAL_PX = 2, REVEAL_GROW = 1.0, REVEAL_FEATHER = 2.4;      // px per metre of the map · metres a shown bed reaches beyond its edge · metres of feather
+const CROWN_LIT = 0.9;              // how solid a crown is drawn while the drawing is lit
 const LENS_MIN = 3.2, LENS_EYE = 1.6;      // the perspective lens: metres between the eye and the point looked at, and the least height of the eye above the ground
 export const VIEW_PRESETS = { axo: { az: 292, el: 38 }, plan: { az: 0, el: 90 } };
 
@@ -37,6 +52,7 @@ export class SiteScene {
     this.lineMats = []; this.layers = {}; this.frames = 0; this._raf = 0; this._tween = null; this.onRender = null;
     this.treeMode = 'veil'; this.view = 'axo'; this.fills = { ...FILL }; this.crownK = 1; this._paintCache = new Map();
     this.vis = { buildings: true, hardscape: true, softscape: true, existingTrees: true, fixedElements: true, candidatePlantable: true, contours: true, sections: false, baseFills: true };
+    this.lit = false; this.sun = null; this.sunCasters = new Set(); this.leafOn = 1;
     this._build();
     this.resize();
   }
@@ -151,7 +167,7 @@ export class SiteScene {
     const m = this.m, g = this._group('buildings'), pos = [], col = [], idx = [], owner = [];
     const roof = new THREE.Color(FILL.roof), wl = new THREE.Color(FILL.wallLight), wd = new THREE.Color(FILL.wallDark), tmp = new THREE.Color();
     const main = [], vert = [], base = []; const light = [Math.cos(215 * DEG), Math.sin(215 * DEG)];   // fixed drawing light, plan direction only
-    const pushV = (x, y, z, c) => { const o = pos.length; pos.length += 3; this.w3(x, y, z, pos, o); col.push(c.r, c.g, c.b); return o / 3; };
+    const wn = [], pushV = (x, y, z, c, nx = 0, ny = 0) => { const o = pos.length; pos.length += 3; this.w3(x, y, z, pos, o); col.push(c.r, c.g, c.b); wn.push(nx, ny); return o / 3; };
     this.bldTop = new Map();
     for (const b of m.buildings) {
       const parts = b.displayParts || b.parts; let best = null;
@@ -170,7 +186,7 @@ export class SiteScene {
               const a = ring[i], c = ring[i + 1], dx = c[0] - a[0], dy = c[1] - a[1], len = Math.hypot(dx, dy) || 1;
               const t = 0.5 + 0.5 * out * ((dy / len) * light[0] - (dx / len) * light[1]);
               tmp.copy(wd).lerp(wl, Math.max(0, Math.min(1, t)));
-              const v0 = pushV(a[0], a[1], low, tmp), v1 = pushV(c[0], c[1], low, tmp), v2 = pushV(c[0], c[1], top, tmp), v3 = pushV(a[0], a[1], top, tmp);
+              const ox = (out * dy) / len, oy = (-out * dx) / len, v0 = pushV(a[0], a[1], low, tmp, ox, oy), v1 = pushV(c[0], c[1], low, tmp, ox, oy), v2 = pushV(c[0], c[1], top, tmp, ox, oy), v3 = pushV(a[0], a[1], top, tmp, ox, oy);
               idx.push(v0, v1, v2, v0, v2, v3);
               let o = main.length; main.length += 6; this.w3(a[0], a[1], top, main, o); this.w3(c[0], c[1], top, main, o + 3);
               // wall corner: only where the plan really turns and the faces are not pixel steps
@@ -187,7 +203,7 @@ export class SiteScene {
     }
     const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); geo.setIndex(idx);
     this.bldMesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 2 }));
-    this.bldMesh.userData.owner = owner; g.add(this.bldMesh);
+    this.bldMesh.userData.owner = owner; this.bldMesh.layers.enable(CAST); this.bldWall = new Float32Array(wn); g.add(this.bldMesh);
     this._lines(g, 'bldBase', base); this._lines(g, 'bldVert', vert); this._lines(g, 'bldMain', main, { order: 6 });
   }
 
@@ -216,15 +232,26 @@ export class SiteScene {
     const hullMat = new THREE.ShaderMaterial({ side: THREE.BackSide, transparent: true, uniforms: { uW: { value: 0.1 }, uBias: { value: 1.1 }, uColor: { value: new THREE.Color(TREE_OUTLINE.color) } },
       // outline = back faces pushed out by a constant screen width; their depth is pushed back by about one lobe radius,
       // so a lobe's rim is hidden where another lobe of the crown lies behind it and only the outline of the whole crown is drawn
-      vertexShader: 'uniform float uW; uniform float uBias; void main(){ mat3 m3 = mat3(instanceMatrix); vec3 s2 = vec3(dot(m3[0],m3[0]), dot(m3[1],m3[1]), dot(m3[2],m3[2])); vec3 nW = normalize(mat3(modelMatrix) * (m3 * (normal / s2))); vec4 wp = modelMatrix * instanceMatrix * vec4(position, 1.0); wp.xyz += nW * uW; gl_Position = projectionMatrix * viewMatrix * wp; gl_Position.z += uBias * sqrt(s2.x) * (-projectionMatrix[2][2]); }',
-      fragmentShader: 'uniform vec3 uColor; void main(){ gl_FragColor = vec4(uColor, 1.0); \n#include <colorspace_fragment>\n }' });
+      vertexShader: 'uniform float uW; uniform float uBias; varying vec3 vRevW; void main(){ mat3 m3 = mat3(instanceMatrix); vec3 s2 = vec3(dot(m3[0],m3[0]), dot(m3[1],m3[1]), dot(m3[2],m3[2])); vec3 nW = normalize(mat3(modelMatrix) * (m3 * (normal / s2))); vec4 wp = modelMatrix * instanceMatrix * vec4(position, 1.0); vRevW = wp.xyz; wp.xyz += nW * uW; gl_Position = projectionMatrix * viewMatrix * wp; gl_Position.z += uBias * sqrt(s2.x) * (-projectionMatrix[2][2]); }',
+      fragmentShader: 'uniform vec3 uColor; varying vec3 vRevW;\n' + REVEAL_GLSL + '\nvoid main(){ if (revealAt(vRevW) > 0.46) discard; gl_FragColor = vec4(uColor, 1.0); \n#include <colorspace_fragment>\n }' });
+    this.revealU = { tReveal: { value: null }, uRevealMat: { value: new THREE.Matrix3() }, uRevealV: { value: new THREE.Vector4(0, -1, 0, 1) }, uRevealEye: { value: new THREE.Vector3() }, uRevealK: { value: new THREE.Vector3(0, 0, 1) }, uRevealCol: { value: [0, 1, 2, 3].map(() => new THREE.Vector4()) }, uRevealColY: { value: new THREE.Vector4() } };
+    Object.assign(hullMat.uniforms, this.revealU);
     this.hullMat = hullMat;
     this.crownDepth = new THREE.MeshBasicMaterial({ colorWrite: false, transparent: true });
+    this.crownDepth.onBeforeCompile = (sh) => { Object.assign(sh.uniforms, this.revealU);
+      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vRevW;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvRevW = (modelMatrix * instanceMatrix * vec4(transformed, 1.0)).xyz;');
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vRevW;\n' + REVEAL_GLSL).replace('#include <color_fragment>', '#include <color_fragment>\nif (revealAt(vRevW) > 0.5) discard;'); };
     this.crownFill = new THREE.MeshBasicMaterial({ color: '#FFFFFF', transparent: true, opacity: 0.6, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 });
+    // lit (setLit): a crown is a pale body in the sun, toned on the side turned away from it; a deciduous crown with its leaves
+    // down is drawn fainter. Unlit (uSunK 0) it is the flat veil it always was.
+    this.crownSun = { uSun: { value: new THREE.Vector3(0, 1, 0) }, uSunK: { value: 0 }, uSunShade: { value: new THREE.Color(1, 1, 1) }, uLeaf: { value: 1 } };
+    this.crownFill.onBeforeCompile = (sh) => { Object.assign(sh.uniforms, this.crownSun, this.revealU);
+      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float aDecid; varying vec3 vSunN; varying float vDecid; varying vec3 vRevW;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvRevW = (modelMatrix * instanceMatrix * vec4(transformed, 1.0)).xyz;\n{ mat3 m3 = mat3(instanceMatrix); vec3 s2 = vec3(dot(m3[0], m3[0]), dot(m3[1], m3[1]), dot(m3[2], m3[2])); vSunN = normalize(mat3(modelMatrix) * (m3 * (normal / s2))); vDecid = aDecid; }');
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vSunN; varying float vDecid; varying vec3 vRevW; uniform vec3 uSun, uSunShade; uniform float uSunK, uLeaf;\n' + REVEAL_GLSL).replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.a *= 1.0 - smoothstep(0.06, 0.5, revealAt(vRevW));\n{ float l = smoothstep(-0.3, 0.5, dot(normalize(vSunN), uSun)); diffuseColor.rgb *= mix(vec3(1.0), mix(uSunShade, vec3(1.0), l), uSunK); diffuseColor.a *= mix(1.0, mix(1.0, mix(0.3, 1.0, uLeaf), vDecid), uSunK); }'); };
     const mat4 = new THREE.Matrix4(), q = new THREE.Quaternion(), col = new THREE.Color();
     const make = (geo, list, kind) => {
       if (!list.length) return [];
-      const out = [];
+      const out = [], dec = new Float32Array(list.length); list.forEach((l, i) => { const t = m.byId.get(this.treeOf[kind][i]); dec[i] = t && t.leafHabit && t.leafHabit.value === 'evergreen' ? 0 : 1; }); geo.setAttribute('aDecid', new THREE.InstancedBufferAttribute(dec, 1));
       for (const [mat, order] of [[this.crownDepth, 20], [this.crownFill, 21], [hullMat, 22]]) {
         const im = new THREE.InstancedMesh(geo, mat, list.length); im.frustumCulled = false; im.renderOrder = order; im.userData.kind = kind;
         list.forEach((l, i) => {
@@ -238,8 +265,15 @@ export class SiteScene {
     };
     const coneGeo = new THREE.ConeGeometry(1, 1, 14, 1, false), cp = coneGeo.attributes.position, cn = coneGeo.attributes.normal;
     for (let i = 0; i < cp.count; i++) if (cn.getY(i) < -0.9) { const r = Math.hypot(cp.getX(i), cp.getZ(i)); if (r > 0.5) cn.setXYZ(i, cp.getX(i) / r, 0, cp.getZ(i) / r); }   // base rim pushes outwards, so a cone keeps its outline in plan
-    this.crownMeshes = [...make(new THREE.IcosahedronGeometry(1, 2), sph, 'sphere'), ...make(coneGeo, cone, 'cone')];
+    this.crownMeshes = [...make(new THREE.IcosahedronGeometry(1, 3), sph, 'sphere'), ...make(coneGeo, cone, 'cone')];
     this.pickCrowns = this.crownMeshes.filter((o) => o.material === this.crownDepth);
+    for (const o of this.pickCrowns) o.layers.enable(CAST);
+    // what a crown casts: not a solid. Light falls through it in patches the size of its boughs, and through a deciduous
+    // crown almost freely while its leaves are down (uLeaf: 0 bare .. 1 in full leaf).
+    this.crownCast = new THREE.ShaderMaterial({ uniforms: { uLeaf: { value: 1 }, uDense: { value: 0.74 } }, side: THREE.BackSide,      // the far side casts: the side in the sun never shades itself
+     
+      vertexShader: 'attribute float aDecid; varying vec3 vW; varying float vD; void main(){ vec4 wp = modelMatrix * instanceMatrix * vec4(position, 1.0); vW = wp.xyz; vD = aDecid; gl_Position = projectionMatrix * viewMatrix * wp; }',
+      fragmentShader: 'uniform float uLeaf, uDense; varying vec3 vW; varying float vD; float h31(vec3 p){ p = fract(p * 0.3183099 + vec3(0.71, 0.113, 0.419)); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); } float vn(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f); return mix(mix(mix(h31(i), h31(i + vec3(1,0,0)), f.x), mix(h31(i + vec3(0,1,0)), h31(i + vec3(1,1,0)), f.x), f.y), mix(mix(h31(i + vec3(0,0,1)), h31(i + vec3(1,0,1)), f.x), mix(h31(i + vec3(0,1,1)), h31(i + vec3(1,1,1)), f.x), f.y), f.z); } void main(){ float n = 0.6 * vn(vW * 0.9) + 0.4 * vn(vW * 2.3 + 7.0); float keep = uDense * mix(1.0, mix(0.2, 1.0, uLeaf), vD); if (smoothstep(0.28, 0.72, n) > keep) discard; gl_FragColor = vec4(1.0); }' });
   }
 
   // the existing trees drawn again after the set of standing trees changed (01: a tree removed or put back). The group is
@@ -345,7 +379,9 @@ export class SiteScene {
   setQuiet(on) { on = !!on; if (!!this.quiet === on) return; this.quiet = on; const g = this.layers.ground; if (g) for (const c of g.children) if (c !== this.ground && c !== this.overlay) c.visible = !on; this.paintGround(); }
   setTreeMode(mode) { // solid | veil | outline
     this.treeMode = mode; const f = this.crownFill;
-    f.opacity = mode === 'solid' ? 1 : mode === 'veil' ? (this.view === 'plan' ? 0.26 : 0.5) * this.crownK : 0; f.visible = mode !== 'outline'; f.needsUpdate = true; this.requestRender();
+    f.opacity = mode === 'solid' ? 1 : mode === 'veil' ? (this.view === 'plan' ? 0.26 : 0.5) * this.crownK : 0; f.visible = mode !== 'outline';
+    if (this.lit && this.view !== 'plan') { f.opacity = CROWN_LIT; f.visible = true; }      // in the light a crown is a body, whatever the emphasis
+    f.needsUpdate = true; this.requestRender();
   }
 
   // display emphasis: line weights, line colours and ground fills. Geometry and data are not touched.
@@ -424,6 +460,17 @@ export class SiteScene {
     this.dCanvas = document.createElement('canvas'); this.dCanvas.width = Math.round((u1 - u0) * this.dk); this.dCanvas.height = Math.round((v1 - v0) * this.dk);
     this.dTex = new THREE.CanvasTexture(this.dCanvas); this.dTex.colorSpace = THREE.SRGBColorSpace; this.dTex.anisotropy = this.renderer.capabilities.getMaxAnisotropy(); this.dTex.generateMipmaps = true; this.dTex.minFilter = THREE.LinearMipmapLinearFilter;
     this.dMesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: this.dTex, transparent: true, depthWrite: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 2 }));
+    // THE GRAIN OF SOIL (setGrain): where a stage paints soil on this surface, it is crumbed and flecked in metres of the ground,
+    // at any zoom (the painted canvas alone is a blur close up). Off, the surface is exactly what is painted.
+    this.grainU = { uGrain: { value: new THREE.Vector3(0, (u1 - u0), (v1 - v0)) } };
+    this.dMesh.material.onBeforeCompile = (sh) => { sh.uniforms.uGrain = this.grainU.uGrain;
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>
+uniform vec3 uGrain;
+float gh21(vec2 p) { vec3 q = fract(vec3(p.xyx) * vec3(0.1031, 0.1030, 0.0973)); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
+float gvn(vec2 x) { vec2 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f); return mix(mix(gh21(i), gh21(i + vec2(1.0, 0.0)), f.x), mix(gh21(i + vec2(0.0, 1.0)), gh21(i + vec2(1.0, 1.0)), f.x), f.y); }`).replace('#include <map_fragment>', `#include <map_fragment>
+  if (uGrain.x > 0.0) { vec2 gm = vMapUv * uGrain.yz; float gw = max(fwidth(gm.x), fwidth(gm.y)), k1 = clamp(1.5 - gw * 18.0, 0.0, 1.0), k2 = clamp(1.5 - gw * 52.0, 0.0, 1.0);
+    float crumb = 0.55 * gvn(gm * 8.0) + 0.45 * gvn(gm * 21.0 + 7.3), speck = gvn(gm * 58.0 + 3.1);
+    diffuseColor.rgb *= 1.0 + uGrain.x * ((crumb - 0.5) * 0.34 * k1 + (0.2 * smoothstep(0.66, 0.9, speck) - 0.3 * smoothstep(0.64, 0.9, 1.0 - speck)) * k2); }`); };
     this.dMesh.renderOrder = 11; this.dMesh.visible = false; this.layers.ground.add(this.dMesh);
     this.designG = this._group('design'); this.dLines = new Map();
   }
@@ -547,11 +594,68 @@ export class SiteScene {
     const z = this.camera.zoom;
     this.hullMat.uniforms.uW.value = TREE_OUTLINE.px / z;
     if (this.veins) this.veins.visible = z > 3.2;                   // level of detail: arcs only when a crown is large on screen
+    if (this.revealU.uRevealK.value.x) { const c = this.drawCamera, d = this._rv || (this._rv = new THREE.Vector3()); c.getWorldDirection(d); this.revealU.uRevealV.value.set(d.x, d.y, d.z, c.isOrthographicCamera ? 1 : 0); this.revealU.uRevealEye.value.setFromMatrixPosition(c.matrixWorld); }
     if (this.onBefore) this.onBefore();      // what must follow the camera before a frame is drawn (the plant geometry of Overview: what is in view, at which detail)
-    this.renderer.render(this.scene, this.drawCamera); this.frames++;
+    if (this.lit && this.sun) this.sun.render(this.scene, this.drawCamera); else this.renderer.render(this.scene, this.drawCamera);
+    this.frames++;
     if (this.onRender) this.onRender();
   }
-  renderNow() { if (this._raf) { cancelAnimationFrame(this._raf); this._raf = 0; } this._render(); }
+  // settled: the light is brought to rest in this call (what an export reads from the canvas)
+  renderNow(settled = false) { if (this._raf) { cancelAnimationFrame(this._raf); this._raf = 0; } this._render(); if (settled && this.lit && this.sun) this.sun.finish(); }
+  // ---------------------------------------------------------------- the light of the drawing (src/site/light.js): a way of drawing, on or off
+  // The frame is drawn as before and toned by the sun: cast shadows, a soft shade where surfaces meet. Off, nothing of it runs.
+  setLit(on) {
+    on = !!on; if (on === this.lit) return; if (on && !this.sun) { try { this.sun = new SunLight({ renderer: this.renderer, bounds: () => this.worldBounds(), casting: (c, texel) => this._casting(c, texel), cssHeight: () => this.h }); } catch (e) { console.warn('light', e); this.sun = null; on = false; } }
+    this.lit = on && !!this.sun; if (!this.lit && this.sun) this.sun.stop(); this._walls(this.lit && this.sunAz !== undefined ? this.sunAz : 235); this.crownSun.uSunK.value = this.lit ? 1 : 0; this.setTreeMode(this.treeMode); if (this.onLit) this.onLit(this.lit); this.requestRender();
+  }
+  // where the sun stands: azimuth clockwise from grid north and elevation above the horizon, in degrees
+  setSun(azDeg, elDeg) {
+    const a = azDeg * DEG, e = Math.max(3, Math.min(89, elDeg)) * DEG, d = new THREE.Vector3(Math.sin(a) * Math.cos(e), Math.sin(e), -Math.cos(a) * Math.cos(e)); this.sunDir = d; this.sunAz = azDeg; this.sunEl = elDeg;
+    // a low sun is a weak sun: its shadows are long, so they are paler and softer (the drawing is never one dark stripe)
+    if (this.sun) { const k = Math.max(0, Math.min(1, (elDeg - 12) / 30)), s = k * k * (3 - 2 * k); this.sun.shadeK = 0.42 + 0.58 * s; this.sun.soft = 0.085 - 0.04 * s; }
+    if (this.lit) this._walls(azDeg); this.crownSun.uSun.value.copy(d); if (this.sun) { this.sun.setSun(d); const c = this.sun.shade; this.crownSun.uSunShade.value.setRGB(Math.pow(c.r, 2.2), Math.pow(c.g, 2.2), Math.pow(c.b, 2.2)); } if (this.onLit) this.onLit(this.lit); this.requestRender();
+  }
+  // the walls of the massing are lighter towards the light: the sun while the drawing is lit, else the fixed drawing light (from 235 degrees)
+  _walls(azDeg) {
+    const col = this.bldMesh.geometry.attributes.color, wn = this.bldWall, wl = new THREE.Color(FILL.wallLight), wd = new THREE.Color(FILL.wallDark), t = new THREE.Color(), lx = Math.sin(azDeg * DEG), ly = Math.cos(azDeg * DEG);
+    for (let i = 0; i < col.count; i++) { const nx = wn[i * 2], ny = wn[i * 2 + 1]; if (!nx && !ny) continue; t.copy(wd).lerp(wl, Math.max(0, Math.min(1, 0.5 + 0.5 * (nx * lx + ny * ly)))); col.setXYZ(i, t.r, t.g, t.b); } col.needsUpdate = true;
+  }
+  // leaves on the deciduous crowns of the site, 0 (bare) to 1 (full): only how much light their shadow lets through
+  setLeaf(k) { k = Math.max(0, Math.min(1, k)); if (k === this.leafOn) return; this.leafOn = k; this.crownCast.uniforms.uLeaf.value = k; this.crownSun.uLeaf.value = k; this.requestRender(); }
+  worldBounds() {
+    if (!this._wb) { const b = new THREE.Box3(); for (const q of this.sitePoints(true)) b.expandByPoint(this.W(q[0], q[1], q[2])); b.min.y = Math.min(b.min.y, this.zBase - this.z0); b.max.y += 2; b.expandByVector(new THREE.Vector3(6, 0, 6)); this._wb = b; }
+    return this._wb;
+  }
+  // THE CUT-AWAY: the ground that is being shown (geometries in local metres), or null. A crown between the eye and it is not drawn.
+  // the grain of soil on the design surface: 0 (none, the default) .. 1
+  setGrain(k) { const u = this.grainU && this.grainU.uGrain.value; if (!u || u.x === k) return; u.x = k; this.requestRender(); }
+  // what stands tall in the shown design: up to four columns [{ x, y (site metres), r, top (m) }], or none. A crown in front of one opens too.
+  setRevealColumns(list) {
+    const U = this.revealU, C = U.uRevealCol.value, Y = U.uRevealColY.value, key = (list || []).map((q) => [q.x, q.y, q.r, q.top].join(',')).join('|'); if (key === this._revealCols) return; this._revealCols = key;
+    for (let i = 0; i < 4; i++) { const q = list && list[i]; if (q) { C[i].set(q.x - this.cx, -(q.y - this.cy), q.r, q.top); Y.setComponent(i, this.zAt(q.x, q.y) - this.z0); } else C[i].set(0, 0, 0, 0); } this.requestRender();
+  }
+  setReveal(geoms, key = '') {
+    const U = this.revealU; if (!geoms || !geoms.length) { if (U.uRevealK.value.x) { U.uRevealK.value.x = 0; this._revealKey = ''; this.requestRender(); } return; }
+    if (key && key === this._revealKey) { if (!U.uRevealK.value.x) { U.uRevealK.value.x = 1; this.requestRender(); } return; } this._revealKey = key;
+    const m = this.m, b = this.uvBox, k = REVEAL_PX, W = Math.max(2, Math.round((b[2] - b[0]) * k)), H = Math.max(2, Math.round((b[3] - b[1]) * k));
+    if (!this.rCanvas) { this.rCanvas = document.createElement('canvas'); this.rCanvas.width = W; this.rCanvas.height = H; this.rTex = new THREE.CanvasTexture(this.rCanvas); this.rTex.generateMipmaps = false; this.rTex.minFilter = this.rTex.magFilter = THREE.LinearFilter; U.tReveal.value = this.rTex;
+      // the height of the ground, once (G), and where a place of the scene lies in the map
+      const zs = new Float32Array(W * H); let lo = Infinity, hi = -Infinity; for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) { const [x, y] = m.xy(b[0] + (i + 0.5) / k, b[3] - (j + 0.5) / k), z = this.zAt(x, y); zs[j * W + i] = z; if (z < lo) lo = z; if (z > hi) hi = z; }
+      const im = new ImageData(W, H); for (let q = 0; q < W * H; q++) { im.data[q * 4 + 1] = Math.round(((zs[q] - lo) / (hi - lo || 1)) * 255); im.data[q * 4 + 3] = 255; } this._revealBase = im; U.uRevealK.value.set(1, lo - this.z0, hi - lo || 1);
+      const at = (X, Z) => { const [u, v] = m.uv(X + this.cx, this.cy - Z); return [(u - b[0]) / (b[2] - b[0]), (v - b[1]) / (b[3] - b[1])]; }, o = at(0, 0), ax = at(1, 0), az = at(0, 1);
+      U.uRevealMat.value.set(ax[0] - o[0], az[0] - o[0], o[0], ax[1] - o[1], az[1] - o[1], o[1], 0, 0, 1); }
+    const g = this.rCanvas.getContext('2d'); g.globalCompositeOperation = 'source-over'; g.filter = 'none'; g.putImageData(this._revealBase, 0, 0);
+    g.globalCompositeOperation = 'lighter'; g.fillStyle = g.strokeStyle = '#ff0000'; g.lineJoin = 'round';
+    const paths = geoms.map((geo) => this._path(geo, k));
+    if (typeof g.filter === 'string') { g.filter = `blur(${(REVEAL_FEATHER * k) / 2}px)`; g.lineWidth = (REVEAL_GROW + REVEAL_FEATHER / 2) * 2 * k; for (const p of paths) { g.fill(p, 'evenodd'); g.stroke(p); } g.filter = 'none'; }
+    else { for (const p of paths) g.fill(p, 'evenodd'); const N = 6; g.globalAlpha = 1 / N; for (let i = 1; i <= N; i++) { g.lineWidth = (REVEAL_GROW + (REVEAL_FEATHER * i) / N) * 2 * k; for (const p of paths) g.stroke(p); } g.globalAlpha = 1; }
+    g.globalCompositeOperation = 'source-over'; this.rTex.needsUpdate = true; U.uRevealK.value.x = 1; this.requestRender();
+  }
+  // the sun's own look at the scene: crowns let light through, and whoever draws plants hands them over as casters
+  _casting(on, texel) {
+    for (const o of this.pickCrowns) o.material = on ? this.crownCast : this.crownDepth;
+    for (const f of this.sunCasters) f(on, texel);
+  }
   project(x, y, z) { const v = this.W(x, y, z).project(this.drawCamera); return [(v.x * 0.5 + 0.5) * this.w, (-v.y * 0.5 + 0.5) * this.h, v.z]; }
   // AN OPTIONAL LENS (05 Overview, Axo). The orthographic camera and its controls stay the one camera of the site: place,
   // direction and scale are read and set there as before. With the lens on, the frame is drawn through a perspective
@@ -604,6 +708,6 @@ export class SiteScene {
     return best;
   }
   stats() { const i = this.renderer.info; return { frames: this.frames, calls: i.render.calls, triangles: i.render.triangles, lines: this.lineMats.length, geometries: i.memory.geometries, textures: i.memory.textures, zoom: this.camera.zoom }; }
-  dispose() { this._cancelTween(); if (this._raf) cancelAnimationFrame(this._raf); this.controls.dispose(); this.renderer.dispose(); }
+  dispose() { this._cancelTween(); if (this._raf) cancelAnimationFrame(this._raf); if (this.sun) this.sun.dispose(); this.controls.dispose(); this.renderer.dispose(); }
 }
 export { ACCENT };

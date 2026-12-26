@@ -175,15 +175,33 @@ export function groundcover(H, S, seed, lod, state, p) {
 // ------------------------------------------------------------------------------------------------ shrub and tree
 // The wood is grown by the skeleton of woody.js (after EZ-Tree), in the units of its options, then set to the size of
 // the plant; leaves are then hung on it in metres.
+// THE BOUGHS OF A CROWN: the shoot tips of the skeleton, gathered into `k` groups that lie near one another (seeds taken
+// farthest apart, then moved to the middle of what is nearest to them). `tier` > 1 counts a step in height as longer than
+// a step sideways, so the groups come out as layers. Nothing is random: the same skeleton gives the same boughs.
+// -> [{ c: [x, y, z], n, sh, sv }]   middle, tips in it, and how far they spread sideways and in height (root mean square)
+function boughs(pts, k, tier = 1) {
+  if (!pts.length) return []; k = Math.min(k, pts.length);
+  const d2 = (a, b) => (a[0] - b[0]) ** 2 + ((a[1] - b[1]) * tier) ** 2 + (a[2] - b[2]) ** 2, far = pts.map((q) => d2(q, pts[0])); let cen = [pts[0].slice()];
+  while (cen.length < k) { let bi = 0; for (let i = 1; i < pts.length; i++) if (far[i] > far[bi]) bi = i; cen.push(pts[bi].slice()); for (let i = 0; i < pts.length; i++) far[i] = Math.min(far[i], d2(pts[i], pts[bi])); }
+  const own = new Array(pts.length).fill(0);
+  for (let it = 0; it < 4; it++) { const acc = cen.map(() => [0, 0, 0, 0]);
+    for (let i = 0; i < pts.length; i++) { let b = 0, bd = Infinity; for (let j = 0; j < cen.length; j++) { const d = d2(pts[i], cen[j]); if (d < bd) { bd = d; b = j; } } own[i] = b; const a = acc[b]; a[0] += pts[i][0]; a[1] += pts[i][1]; a[2] += pts[i][2]; a[3]++; }
+    cen = cen.map((c, j) => (acc[j][3] ? [acc[j][0] / acc[j][3], acc[j][1] / acc[j][3], acc[j][2] / acc[j][3]] : c)); }
+  return cen.map((c, j) => { let sh = 0, sv = 0, n = 0; for (let i = 0; i < pts.length; i++) if (own[i] === j) { sh += (pts[i][0] - c[0]) ** 2 + (pts[i][2] - c[2]) ** 2; sv += (pts[i][1] - c[1]) ** 2; n++; } return { c, n, sh: n ? Math.sqrt(sh / n) : 0, sv: n ? Math.sqrt(sv / n) : 0 }; }).filter((b) => b.n > 0);
+}
 function woody(H, S, seed, lod, state, p, isTree) {
   const g = new Geo(), r = rng(seed), R = S / 2, rest = state === 'rest', sk = growSkeleton(p.wood, r);
   let my = 1e-6, mr = 1e-6; for (const b of sk.branches) for (const q of b.pts) { if (q[1] > my) my = q[1]; const d = Math.hypot(q[0], q[2]); if (d > mr) mr = d; }
-  const ky = (H * (rest ? 1 : 0.95)) / my, kr = (R * (rest ? 1 : 0.9)) / mr, fit = (q) => [q[0] * kr, q[1] * ky, q[2] * kr], L = p.wood.levels;
+  // a ROUNDED crown (habit · crown.round): the boughs low on the stem and those at the top reach less far than the ones
+  // between them, as the share `round` at the foot of the crown. The stem keeps its place; height and reach are met as before.
+  const rd = isTree && p.crown && p.crown.round ? p.crown.round : 0, c0 = p.leaf.clear ?? 0.26, env = (y) => { if (!rd) return 1; const u = clamp((y / my - c0 * 0.8) / (1 - c0 * 0.8), 0, 1); return rd + (1 - rd) * Math.pow(Math.sin(Math.PI * (0.08 + 0.74 * u)), 0.8); };
+  if (rd) { mr = 1e-6; for (const b of sk.branches) for (const q of b.pts) mr = Math.max(mr, Math.hypot(q[0], q[2]) * env(q[1])); }
+  const ky = (H * (rest ? 1 : 0.95)) / my, kr = (R * (rest ? 1 : 0.9)) / mr, fit = (q) => { const e = env(q[1]); return [q[0] * kr * e, q[1] * ky, q[2] * kr * e]; }, L = p.wood.levels;
   for (const b of sk.branches) { if (lod === 0 && b.level >= L && L > 1 && !rest) continue;
     const pts = b.pts.map(fit); if (!rest && b.level >= L && pts[pts.length - 1][1] < H * (p.leaf.clear ?? 0)) continue;   // no bare twigs under a crown in leaf
     const radii = b.radii.map((x) => Math.max(0.0016, (x / p.wood.radius[0]) * p.trunk * H)), thick = radii[0] > 0.011;
     g.stroke(pts, radii, { role: 2, rails: thick, centre: !thick, weight: thick ? 1 : 0.7, vary: r.s() * 0.5 }); }
-  if (!rest) { const F = p.leaf, stride = [F.stride[0], F.stride[1], 1][lod], size = F.len * [F.grow[0], F.grow[1], 1][lod], shape = SHAPE[[F.far || 'blob', F.mid || F.shape, F.shape][lod]], per = [F.spray[0], F.spray[1], F.spray[2]][lod];
+  if (!rest) { const F = p.leaf, stride = [F.stride[0], F.stride[1], 1][lod], size = F.len * [F.grow[0], F.grow[1], 1][lod] * (state === 'full' && p.fringe ? Math.sqrt(p.fringe.leaf ?? 1) : 1), shape = SHAPE[[F.far || 'blob', F.mid || F.shape, F.shape][lod]], per = [F.spray[0], F.spray[1], F.spray[2]][lod];
     for (let i = 0; i < sk.tips.length; i += stride) { const t = sk.tips[i], o = fit(t.o); if (o[1] < H * (F.clear ?? 0)) continue;   // a clear stem below the crown
       const up = frameUp(t.q), out = V.norm([up[0] * kr, up[1] * ky, up[2] * kr]);
       for (let k = 0; k < per; k++) { const a = r() * 6.2832, d = V.norm([out[0] * F.along + Math.cos(a) * F.splay, out[1] * F.along * 0.6 - F.hang + r.s() * 0.15, out[2] * F.along + Math.sin(a) * F.splay]), nu = V.norm([r.s() * F.tilt, 1, r.s() * F.tilt]), base = per > 1 ? V.add(o, [r.s() * size * 0.35, r.s() * size * 0.2, r.s() * size * 0.35]) : o;
@@ -191,12 +209,42 @@ function woody(H, S, seed, lod, state, p, isTree) {
       // a hanging raceme of small bells at some shoot tips (salal)
       if (state === 'full' && p.raceme && lod > 0 && i % (7 * stride) === 0) { const pts = arch(o, V.norm([out[0], 0.1, out[2]]), size * 1.1, 0.5, 3); g.line(pts, { role: 1, weight: 0.6 }); for (let j = 1; j <= 3; j++) g.disc(V.add(pts[j], [0, -size * 0.07, 0]), [0, 1, 0], size * 0.07, 5, { role: 3, edges: lod === 2 ? 'all' : 'none', weight: 0.6 }); }
     } }
-  // the crown as bodies of foliage: one about the middle and several about it, each lumpy, none reaching past the plant
-  const LV = (n) => ({ n, len: p.leaf.len * [2.6, 1.9, 1.35][lod], wid: Math.min(1.15, p.leaf.wid), shape: SHAPE[lod === 2 ? p.leaf.shape : p.leaf.mid || p.leaf.shape], droop: p.leaf.hang ?? 0.1, up: 0.25, curl: p.leaf.curl ?? 0.12 });
-  if (!rest) { const m = massRng(seed), y0 = isTree ? H * Math.max(0.3, (p.leaf.clear ?? 0.26) + 0.06) : H * 0.1, ch = H * 0.96 - y0, nb = isTree ? [4, 6, 8][lod] : [3, 4, 5][lod];
-    g.mass([0, y0 + ch * (isTree ? 0.18 : 0), 0], R * (isTree ? 0.56 : 0.62), ch * (isTree ? 0.8 : 0.96), N_MASS[lod] + (isTree ? [2, 4, 7][lod] : 0), R_MASS[lod] + (isTree ? [0, 1, 3][lod] : 0), m, { prof: isTree ? PROF.crown : PROF.mound, lump: isTree ? 0.17 : 0.22, smooth: isTree ? [0.5, 0.7, 0.9][lod] : SM[lod], tone: isTree ? 0.45 : 0.8, cell: cl(lod, p.leaf.len * (isTree ? 1.1 : 0.85)), leaves: LV(isTree ? [0, 90, 200][lod] : [0, 30, 64][lod]) });
-    for (let i = 0; i < nb; i++) { const a = (i / nb) * 6.2832 + m() * 0.7, d = R * (isTree ? 0.46 + 0.14 * m() : 0.36 + 0.14 * m()), rr = R * (isTree ? 0.34 + 0.1 * m() : 0.36 + 0.1 * m()), yy = y0 + ch * (isTree ? 0.02 + 0.42 * m() : 0.0 + 0.18 * m()), hh = Math.min(ch * (isTree ? 0.5 + 0.2 * m() : 0.62 + 0.24 * m()), H * 0.97 - yy);
-      g.mass([Math.cos(a) * d, yy, Math.sin(a) * d], Math.min(rr, R * 0.97 - d), hh, N_MASS[Math.max(0, lod - 1)] + (isTree ? [1, 3, 5][lod] : 0), R_MASS[Math.max(0, lod - 1)] + (isTree ? [0, 1, 2][lod] : 0), m, { prof: isTree ? PROF.crown : PROF.mound, lump: isTree ? 0.19 : 0.24, smooth: isTree ? [0.5, 0.7, 0.9][lod] : SM[lod], tone: isTree ? 0.45 : 0.8, cell: cl(lod, p.leaf.len * (isTree ? 1.1 : 0.85)), leaves: LV(isTree ? [0, 40, 90][lod] : [0, 16, 36][lod]) }); } }
+  // A TREE carries its foliage on its boughs: about each group of shoot tips a body of shade, wider than high, and over it
+  // the leaves themselves, lying out from its middle and catching the light on top. The crown is then built of masses with
+  // shade and air between them, it follows the branching of the species, and its outline is leaves. A smaller body stands
+  // behind them about the stem and gives the crown its depth. All of it stays inside the height and the reach of the plant.
+  if (!rest && isTree) { const m = massRng(seed), C = p.crown || {}, F = p.leaf, clear = H * (F.clear ?? 0.26), y0 = H * Math.max(0.3, (F.clear ?? 0.26) + 0.06), ch = H * 0.96 - y0, pads = [];
+    const tips = sk.tips.map((t) => fit(t.o)).filter((q) => q[1] >= clear), B = boughs(tips, (C.pads || [8, 14, 20])[lod], C.tier ?? 1.25), body = { prof: PROF.crown, lump: 0.2, cell: cl(lod, F.len * 1.1), role: lod ? 6.25 : 6 };   /* 6.25: a body that is the shade behind leaves (renderer.js) */
+    /* seen small, a body about the stem closes the crown; seen larger, leaves alone stand there and the far side shows between the boughs */ if (!lod) g.mass([0, y0 + ch * 0.1, 0], R * (C.core ?? 0.36), ch * 0.66, 7, 3, m, { ...body, lump: 0.16 }); pads.push({ c: [0, y0 + ch * 0.08, 0], rr: R * (C.core ?? 0.36), hh: ch * 0.6, core: true });
+    for (const b of B) { const rr = Math.min(clamp(b.sh * 1.35 + F.len * 0.6, R * 0.17, R * 0.42) * (0.92 + 0.16 * m()), R * 0.6), hh = clamp(b.sv * 2.6 + F.len, rr * 0.62, rr * 1.3) * (C.flat ?? 0.9);
+      const d = Math.hypot(b.c[0], b.c[2]), k = d + rr > R * 0.98 ? Math.max(0, R * 0.98 - rr) / Math.max(d, 1e-6) : 1, c = [b.c[0] * k, clamp(b.c[1] - hh * 0.47, clear * 0.92, Math.max(clear * 0.92, H * 0.975 - hh)), b.c[2] * k];
+      g.mass([c[0], c[1] + hh * 0.08, c[2]], rr * (lod ? 0.82 : 1), hh * (lod ? 0.84 : 1), [7, 9, 11][lod], [3, 4, 5][lod], m, body); pads.push({ c, rr, hh }); }
+    const on = (q, v, a, k) => { const rr = q.rr * Math.max(0.05, PROF.crown(v)) * k; return [q.c[0] + Math.cos(a) * rr, q.c[1] + q.hh * v, q.c[2] + Math.sin(a) * rr]; }, w = (q) => q.rr * q.rr * (q.core ? 0.45 : 1), area = pads.reduce((s, q) => s + w(q), 0) || 1, young = state === 'full' && p.fringe ? p.fringe.leaf ?? 1 : 1;
+    // the leaves: as many as cover the boughs at the size of the species' leaf (fewer and larger where the tree is seen small)
+    if (lod > 0) { const size = F.len * [0, 1.6, 1.1][lod] * Math.sqrt(young), shape = SHAPE[lod === 2 ? F.shape : F.mid || F.shape], cover = (C.cover ?? 1) * [0, 1.05, 1.3][lod] * young, total = Math.min([0, 2400, 7000][lod], Math.round((cover * area * 9.5) / (size * size * Math.max(0.3, Math.min(1.2, F.wid)))));
+      for (const q of pads) { const n = Math.round(total * w(q) / area);
+        for (let i = 0; i < n; i++) { const v = 0.06 + 0.92 * Math.pow(m(), 0.72), a = m() * 6.2832, o = on(q, v, a, 0.74 + 0.34 * m()), ox = Math.cos(a), oz = Math.sin(a);
+          const dir = V.norm([ox + m.s() * 0.7, (v - 0.4) * 0.5 - (F.hang ?? 0.1) + m.s() * 0.3, oz + m.s() * 0.7]), nu = V.norm([ox * 0.4 + m.s() * (F.tilt ?? 0.4), 1, oz * 0.4 + m.s() * (F.tilt ?? 0.4)]);
+          g.poly(o, dir, nu, size * (0.72 + 0.56 * m()), size * F.wid, { shape, role: 7, vary: m.s(), edges: 'none', curl: F.curl ?? 0.12 }); } } }
+    // IN FLOWER (white fringetree): drooping panicles of narrow strap petals hang all over the crown, each drawn as a few
+    // strands of its length. Only in the months a source records the flowering (the state says so; nothing here decides it).
+    if (state === 'full' && p.fringe) { const Fr = p.fringe, strands = [2, 3, 5][lod], big = [2.4, 1.45, 1][lod], total = Math.round([140, 1500, 4200][lod] * (Fr.cover ?? 1));
+      for (const q of pads) { if (q.core) continue; const n = Math.round(total * w(q) / area);
+        for (let i = 0; i < n; i++) { const v = 0.05 + 0.9 * Math.pow(m(), 0.8), a = m() * 6.2832, o = on(q, v, a, 0.98 + 0.12 * m()), L = Fr.len * (0.7 + 0.6 * m()) * big, od = Math.hypot(o[0], o[2]), ok = od > R * 0.93 ? (R * 0.93) / od : 1; o[0] *= ok; o[2] *= ok; o[1] = Math.min(o[1], H * 0.97);   /* a flower never measures the plant: it stays inside its reach */
+          for (let s = 0; s < strands; s++) { const sa = a + m.s() * 1.6, sp = Fr.splay * (0.35 + m()), dir = V.norm([Math.cos(sa) * sp, -1, Math.sin(sa) * sp]);
+            g.poly([o[0] + m.s() * L * 0.22, o[1] + m.s() * L * 0.14, o[2] + m.s() * L * 0.22], dir, V.norm([Math.cos(a), 0.25, Math.sin(a)]), L * (0.6 + 0.5 * m()), L * Fr.wid, { shape: SHAPE.lance, role: 3, vary: m.s(), edges: lod === 2 ? 'half' : 'none', weight: 0.45, curl: -0.25 }); } } } } }
+  // A SHRUB is one mound and several about it. Seen small it is those bodies; seen larger, each is the shade behind its
+  // leaves, which stand over it and are its outline (as the boughs of a tree above).
+  if (!rest && !isTree) { const m = massRng(seed), F = p.leaf, y0 = H * 0.1, ch = H * 0.96 - y0, nb = [3, 4, 5][lod], pads = [], k = lod ? 0.86 : 1;
+    const body = (lump) => ({ prof: PROF.mound, lump, cell: cl(lod, F.len * 0.85), role: lod ? 6.25 : 6 });
+    g.mass([0, y0, 0], R * 0.62 * k, ch * 0.96 * k, N_MASS[lod], R_MASS[lod], m, body(0.22)); pads.push({ c: [0, y0, 0], rr: R * 0.62, hh: ch * 0.96 });
+    for (let i = 0; i < nb; i++) { const a = (i / nb) * 6.2832 + m() * 0.7, d = R * (0.36 + 0.14 * m()), rr = Math.min(R * (0.36 + 0.1 * m()), R * 0.97 - d), yy = y0 + ch * 0.18 * m(), hh = Math.min(ch * (0.62 + 0.24 * m()), H * 0.97 - yy), c = [Math.cos(a) * d, yy, Math.sin(a) * d];
+      g.mass(c, rr * k, hh * k, N_MASS[Math.max(0, lod - 1)], R_MASS[Math.max(0, lod - 1)], m, body(0.24)); pads.push({ c, rr, hh }); }
+    if (lod > 0) { const size = F.len * [0, 2.7, 1.5][lod], shape = SHAPE[lod === 2 ? F.shape : F.mid || F.shape], area = pads.reduce((s, q) => s + q.rr * (q.rr + q.hh), 0) || 1, total = Math.min([0, 260, 1500][lod], Math.round(([0, 0.9, 1.15][lod] * area * 4.2) / (size * size * Math.max(0.3, Math.min(1.2, F.wid)))));
+      for (const q of pads) { const n = Math.round(total * q.rr * (q.rr + q.hh) / area);
+        for (let i = 0; i < n; i++) { const v = 0.05 + 0.93 * Math.pow(m(), 0.8), a = m() * 6.2832, rr = q.rr * Math.max(0.05, PROF.mound(v)) * (0.8 + 0.26 * m()), o = [q.c[0] + Math.cos(a) * rr, q.c[1] + q.hh * v, q.c[2] + Math.sin(a) * rr], ox = Math.cos(a), oz = Math.sin(a);
+          const dir = V.norm([ox + m.s() * 0.6, 0.25 + 1.0 * (v - 0.35) - (F.hang ?? 0.05) + m.s() * 0.35, oz + m.s() * 0.6]), nu = V.norm([ox * 0.5 + m.s() * 0.35, 0.85, oz * 0.5 + m.s() * 0.35]);
+          g.poly(o, dir, nu, size * (0.7 + 0.6 * m()), size * F.wid, { shape, role: 7, vary: m.s(), edges: 'none', curl: F.curl ?? 0.16 }); } } } }
   return g.finish(H, R, { y0: isTree ? H * 0.28 : 0 });
 }
 export const shrub = (H, S, seed, lod, state, p) => woody(H, S, seed, lod, state, p, false);
