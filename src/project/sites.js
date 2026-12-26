@@ -28,6 +28,7 @@ export const SITES = {
     axis: { word: 'Building aligned', of: 'the building', tip: 'Building aligned: the long side of the Neville Scarfe Building horizontal. Camera only.' },
     brief: 'data/scarfe/brief.json',      // a starting brief for the site (brief.js); this one is hypothetical and says so
     schemes: 'data/scarfe/schemes.json',  // the schemes this site comes with (schemes.js): made in the tool, written by tools/site/designs
+    sunBase: 'data/scarfe/sun-base.json', // the shade base of the site (tools/site/build_sun_base.py): with it, sun exposure is recomputed when an existing tree is removed in 01 (trees.js)
   },
 };
 // the site of the page: that of its project space, else the default

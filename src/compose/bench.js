@@ -246,7 +246,7 @@ export function installBench(ComposeUI) {
       const P = this.P, rev = P.rev, w = this._solver(), page = () => { const t0 = performance.now(), pv = P.preview(spec, { overlap }); return { pv, ms: Math.round(performance.now() - t0), thread: 'page', rev }; };
       if (!w) return new Promise((res) => setTimeout(() => res(page()), 30));
       const msg = { id: ++this._wkSeq, spec, overlap };
-      if (!this._wkBasis) { msg.init = { out: P.out, palette: P.palette, siteDoc: this.ui.model.doc }; this._wkBasis = 1; this._wkRev = null; }
+      if (!this._wkBasis) { msg.init = { out: P.out, palette: P.palette, siteDoc: this.ui.model.placementDoc }; this._wkBasis = 1; this._wkRev = null; }
       if (this._wkRev !== rev) { msg.state = P.export(); this._wkRev = rev; }
       return new Promise((res, rej) => { this._wkJobs.set(msg.id, { res, rej }); try { w.postMessage(msg); } catch (e) { this._wkJobs.delete(msg.id); rej(e); } })
         .then((d) => ({ pv: d.pv, ms: d.ms, thread: 'worker', rev }), () => { this._wkBasis = null; return page(); });

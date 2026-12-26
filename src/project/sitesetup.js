@@ -2,12 +2,15 @@
 //   Geometry     what the site model holds: counts, areas, heights, the frame it is drawn in. Read only.
 //   Properties   what the designer states about it. Editable; what is not stated is shown as unknown, never guessed.
 //   Source       where the geometry comes from: the records of the site model (data/main-mall), with licence and date.
-// A statement that would change an analysis (a tree to be removed, a building to be changed, proposed grading) does not
-// change any computed value here: the analyses it outdates are NAMED as outdated, in 01 and again where they are read in 02.
-// Nothing is recomputed that this build cannot recompute, and nothing is shown as if it had been.
+// A statement that would change an analysis (a building to be changed, proposed grading) does not change any computed value
+// here: the analyses it outdates are NAMED as outdated, in 01 and again where they are read in 02. Nothing is recomputed that
+// this build cannot recompute, and nothing is shown as if it had been.
+// ONE STATEMENT IS ACTED ON: an existing tree stated as "Remove" (trees.js). It is taken out of what the model computes with:
+// crown cover at once, and sun exposure on a site that has a shade base. Where it has none, sun exposure is named as outdated.
 
 import { LAYER_EFFECT, removeAssembly } from './assembly.js';
 import { siteOf } from './sites.js';
+import { syncTrees, removedOf } from './trees.js';
 const AREA = (g) => { if (!g) return 0; const polys = g.type === 'Polygon' ? [g.coordinates] : g.type === 'MultiPolygon' ? g.coordinates : []; let a = 0; for (const p of polys) p.forEach((r, i) => { let s = 0; for (let k = 0; k < r.length - 1; k++) s += r[k][0] * r[k + 1][1] - r[k + 1][0] * r[k][1]; a += (i ? -1 : 1) * Math.abs(s) / 2; }); return a; };
 const YNU = [['yes', 'Yes'], ['no', 'No'], ['', 'Unknown']];
 // the designer statements of each object: [key, label, kind, options | placeholder]
@@ -37,11 +40,21 @@ class SiteSetup {
   props(k) { const S = this.P.d.site; return S.props[k] || (S.props[k] = {}); }
   set(k, key, v) { const p = this.props(k); if (v === '' || v == null) delete p[key]; else p[key] = v; if (k === 'contours' && key === 'grading') this.P.d.site.terrain = v || 'existing'; this._stale(); this.P.touch('site'); }
   treeStatus(id) { return this.P.d.site.treeStatus[id] || ''; }
-  setTreeStatus(id, v) { const T = this.P.d.site.treeStatus; if (!v) delete T[id]; else T[id] = v; this._stale(); this.P.touch('site'); this.ui.applyAll(); }
+  setTreeStatus(id, v) { const T = this.P.d.site.treeStatus; if (!v) delete T[id]; else T[id] = v; this.syncTrees(); this._stale(); this.P.touch('site'); this.ui.applyAll(); }
+  // The trees the project removes, taken into the site model (trees.js). Called before every redraw: cheap while nothing changed.
+  // When the set of standing trees changes, the trees are drawn again and the design reads its conditions again.
+  syncTrees() {
+    const ui = this.ui, m = ui.model, again = () => { if (ui.scene && ui.scene.rebuildTrees) ui.scene.rebuildTrees(); if (ui.ws && ui.ws.siteChanged) ui.ws.siteChanged({ trees: m.removedKey }); };
+    const changed = syncTrees(m, removedOf(this.P.d.site), () => { again(); this._stale(); ui.applyAll(); });
+    if (changed) again(); return changed;
+  }
+  // what the removed trees did to the analyses: { removed, state, counted, ms } (state as in trees.js)
+  treeEffect() { const m = this.ui.model, t = m.treeSun || { state: 'published' }; return { removed: m.removedTrees.size, state: t.state, counted: t.counted ?? null, ms: t.ms ?? null }; }
   // which analyses a statement outdates: [{ field, why }]. The values themselves are left exactly as they were computed.
   stale() {
-    const S = this.P.d.site, out = [], rm = Object.values(S.treeStatus).filter((v) => v === 'remove').length;
-    if (rm) for (const f of ['sunExposure', 'underCrown']) out.push({ field: f, why: `${rm} existing tree${rm === 1 ? ' is' : 's are'} marked for removal` });
+    const S = this.P.d.site, out = [], rm = Object.values(S.treeStatus).filter((v) => v === 'remove').length, te = this.treeEffect();
+    // a removed tree: crown cover is always computed again; sun exposure is outdated only where the page could not compute it again
+    if (rm && te.state !== 'recomputed') out.push({ field: 'sunExposure', why: `${rm} existing tree${rm === 1 ? ' is' : 's are'} removed${te.state === 'loading' ? ' and the new analysis is being read' : ', and this site has no shade base to compute the sun again from'}` });
     if ((S.props.contours || {}).grading === 'proposed') for (const f of ['slope', 'sunExposure']) out.push({ field: f, why: 'proposed grading is stated, but no proposed terrain has been imported' });
     if ((S.props.buildings || {}).status === 'change') out.push({ field: 'sunExposure', why: 'buildings are stated to change' });
     return out;
@@ -49,11 +62,13 @@ class SiteSetup {
   _stale() { this.P.d.site.stale = [...new Set(this.stale().map((s) => s.field))]; }
   // a sentence for the place where an analysis is read (02 Conditions), or null when nothing outdates it
   staleNote(field) { const s = this.stale().filter((x) => !field || x.field === field); if (!s.length) return null; return `Computed for the site as recorded. Since then: ${[...new Set(s.map((x) => x.why))].join('; ')}. Not recomputed in this build; read the values as the existing condition.`; }
+  // a sentence for the same place when the values WERE computed again without the removed trees, or null
+  recomputedNote(field) { const te = this.treeEffect(); if (!te.removed || (field && field !== 'sunExposure' && field !== 'underCrown')) return null; const n = te.removed, trees = `${n} existing tree${n === 1 ? '' : 's'} removed in 01`; if (field === 'underCrown') return `Computed without ${trees}.`; return te.state === 'recomputed' ? `Computed again without ${trees}: same method, same grid, the crowns that still stand. Buildings-only values do not depend on a tree.` : null; }
   // the status of one tree, for the tree read that opens when a tree is clicked
   treeControls(tree) {
     const h = this.ui.h, cur = this.treeStatus(tree.id);
     return h('div', { class: 'treestat', 'data-tree-status': tree.id }, h('span', { class: 'cap2' }, 'Design status'), h('div', { class: 'seg', role: 'group', 'aria-label': 'Design status of this tree' }, TREE_STATUS.map(([v, label]) => h('button', { 'aria-pressed': String(cur === v), 'data-tree-set': v || 'unknown', onclick: () => this.setTreeStatus(tree.id, v) }, label))),
-      cur === 'remove' ? h('small', {}, 'Sun exposure and canopy coverage were computed with this tree standing: they are marked as outdated, not recomputed.') : null);
+      cur === 'remove' ? h('small', { 'data-tree-effect': this.treeEffect().state }, this.treeEffect().state === 'recomputed' ? 'Removed from the design: it is no longer drawn, and sun exposure and crown cover are computed without it. The record keeps the tree; Retain puts it back.' : this.treeEffect().state === 'loading' ? 'Removed from the design: crown cover is computed without it; the sun analysis without it is being read.' : 'Removed from the design: it is no longer drawn and crown cover is computed without it. Sun exposure was computed with this tree standing and is marked as outdated: this site has no shade base to compute it again from.') : null);
   }
 
   // one record of the site model: name, licence and date as the row; the full record folded under it
@@ -108,7 +123,7 @@ class SiteSetup {
         const eff = LAYER_EFFECT[k], asm = ui.model.doc.terrain.assembly, lost = ui.model.assemblyState && ui.model.assemblyState.missing;
         if (eff) body.append(h('p', { class: 'effect', 'data-site-effect': k }, h('b', {}, 'For planting · ' + eff[0]), h('span', {}, eff[1])));
         body.append(t);
-        if (k === 'site') { const src = (key) => (key === 'contours' && asm ? ui.model.doc.terrain.survey.label : ((ui.model.doc.sources.find((x) => x.id === (SOURCES[key] || [])[0]) || {}).title || 'site record').split(/[,(·]/)[0].trim()), stat = (key) => (key === 'contours' && asm ? ['user_defined', 'assembled'] : stale.some((x) => (x.field === 'slope' && key === 'contours') || (x.field === 'underCrown' && key === 'existingTrees')) ? ['estimated', 'changed'] : ['source', 'recorded']);
+        if (k === 'site') { const src = (key) => (key === 'contours' && asm ? ui.model.doc.terrain.survey.label : ((ui.model.doc.sources.find((x) => x.id === (SOURCES[key] || [])[0]) || {}).title || 'site record').split(/[,(·]/)[0].trim()), stat = (key) => (key === 'contours' && asm ? ['user_defined', 'assembled'] : (stale.some((x) => x.field === 'slope' && key === 'contours') || (key === 'existingTrees' && ui.model.removedTrees.size > 0)) ? ['estimated', 'changed'] : ['source', 'recorded']);
           // FINAL REFINEMENT: Layers (left) switches what is drawn; this list says what each part of the model is made of. One line a part:
           // what it gives the planting, and whether it is the record, assembled by the designer, or changed by a statement. A click reads the part.
           body.append(h('h3', {}, 'What the model is made of'), h('ul', { class: 'asmlist', 'data-site-assembly': '' }, Object.keys(LAYER_EFFECT).map((key) => { const [cls, word] = stat(key); return h('li', {}, h('button', { class: 'asmrow one', 'data-assembly-layer': key, title: `${src(key)} · ${LAYER_EFFECT[key][1]}`, onclick: () => { ui.siteObj = key; ui.applyAll(); } }, h('b', {}, NAMES[key]), h('small', { class: 'for' }, LAYER_EFFECT[key][0]), h('span', { class: 'st ' + cls }, word))); })));

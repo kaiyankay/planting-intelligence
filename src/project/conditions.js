@@ -65,6 +65,7 @@ export function rawSection(ui) {
     S.unknownM2 > 0.05 ? h('p', { class: 'note warn', 'data-raw-unknown': '' }, `${Math.round((1 - S.knownFraction) * 100)} % has no value. Unknown stays unknown: it is hatched on the map and never read as a favourable value.`) : null,
     h('p', { class: 'note', 'data-raw-source': '' }, h('b', {}, 'Source  '), d.source),
     ui.site && ui.site.staleNote(id) ? h('p', { class: 'note warn', 'data-raw-stale': '' }, ui.site.staleNote(id)) : null,
+    ui.site && ui.site.recomputedNote(id) ? h('p', { class: 'note', 'data-raw-recomputed': '' }, ui.site.recomputedNote(id)) : null,
     d.type === 'number' && d.breaks.length ? h('p', { class: 'note' }, `Drawn in groups split at ${d.breaks.map((b) => num(b) + u).join(' and ')}${d.fromRule ? ' (the limits of the current classification rule)' : ''}. `, h('button', { class: 'link', 'data-raw-rule': '', onclick: () => ui.openTool('classify') }, 'Adjust limits')) : null,
     h('div', { class: 'acts wrap' }, !d.custom && (id === 'soilMoisture' || id === 'soilPH') ? h('button', { class: 'btn', 'data-raw-fill': '', onclick: () => ui.openTool('fill') }, 'Manual input') : null, !d.custom && (id === 'soilMoisture' || id === 'soilPH') ? h('button', { class: 'btn', 'data-raw-import': '', onclick: () => ui.openTool('import') }, 'Import data') : null,
       h('button', { class: 'link', 'data-raw-off': '', onclick: () => ui.pickRawField(id) }, 'Back to the classification')));

@@ -7,7 +7,7 @@ import { EnvGrid, AXES, DEFAULT_RULE, normalizeRule, ruleKey, classify, compareS
 import { normalField, fieldAxis, checkFieldValue, FIELD_TYPES } from './fields.js';
 import { BedTools, TOOL_SCHEMAS, CONFLICT_EPS_M2 } from './beds.js';
 import { bedFragments, closure, conditionStats } from './overlay.js';
-import { toMP, fromMP, areaMP, intersection, difference, union, validateMP, pointInMP, snapMP, polyArea, labelPoint, bboxMP, bboxHit, areaTol } from './geomops.js';
+import { toMP, fromMP, areaMP, intersection, difference, union, validateMP, pointInMP, snapMP, polyArea, labelPoint, bboxMP, bboxHit, areaTol, hash8 } from './geomops.js';
 
 export const DESIGN_SCHEMA = 'generative-planting/design-context';
 export const DESIGN_SCHEMA_VERSION = '0.1.0';
@@ -91,6 +91,9 @@ export class DesignWorkspace {
     }
     this.condSeq++; this._regions.clear(); this._classKey = null; this._rescheme();
   }
+  // the site model changed under the design (01: an existing tree removed or put back): cells, classes and the classes of every
+  // bed are computed again from it. Beds, records and the rule are the designer's and are not touched.
+  siteChanged(what = {}) { this.grid.invalidate(); this.condSeq++; this._regions.clear(); this._classKey = null; this._rescheme(); this.emit('conditions', { site: what }); }
   setScenario(id) { if (!this.scenarios[id]) throw new DesignError('NO_SCENARIO', 'no scenario ' + id); if (id === this.activeScenarioId) return; this.activeScenarioId = id; this._sync(); this.emit('conditions', { scenario: id }); }
 
   // ---------------------------------------------------------------- cells and classes (computed on demand, cached)
@@ -383,7 +386,7 @@ export class DesignWorkspace {
     const sc = (s) => ({ id: s.id, label: s.label, kind: s.kind, assumption: !!s.assumption, description: s.description, revision: s.revision, records: clone(s.records.map((r) => ({ ...r, areaM2: r.areaM2 ?? r4(areaMP(toMP(r.geometry))) }))), points: clone(s.points) });
     return {
       schema: DESIGN_SCHEMA, schemaVersion: DESIGN_SCHEMA_VERSION, apiVersion: DESIGN_API_VERSION, exportedAt: this.now(), phase: '02 spatial design and environmental overlay',
-      site: { id: m.id, name: D.site.name, siteSchemaVersion: D.schemaVersion, dataVersion: D.site.dataVersion || '1.0.0', modelVersions: this.modelVersions },
+      site: { id: m.id, name: D.site.name, siteSchemaVersion: D.schemaVersion, dataVersion: (D.site.dataVersion || '1.0.0') + (m.removedKey ? '+trees.' + hash8(m.removedKey) : ''), modelVersions: this.modelVersions },      // existing trees removed in 01 are a different site to design on: what was checked against the other one is out of date
       frame: { name: 'UBC-MM-LOCAL-2026', units: 'metres', crs: D.georef.crs || 'EPSG:26910', definition: 'x = grid east, y = grid north of EPSG:26910 minus the origin; z = orthometric height', originEN: D.georef.origin || D.georef.originEN || null, originLonLat: D.georef.originLonLat, mallAxis: D.georef.mallAxis, verticalDatum: D.terrain.verticalDatum },
       units: { length: 'm', area: 'm2', sunExposure: 'h/day of potential direct sun (clear sky)', slope: '%', soilPH: 'pH', soilDepth: 'm' },
       grid: { ...g.spec, version: g.version },

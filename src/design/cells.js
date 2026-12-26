@@ -76,6 +76,8 @@ export class EnvGrid {
     }
     this._base = true;
   }
+  // the site model changed under the grid (a tree removed or put back): every cached condition is read again when next needed
+  invalidate() { this._base = false; this._dynKey = null; }
   // Conditions that follow the date, the canopy assumption and the soil scenario (the site model's overrides).
   refresh(day, variant, stamp) {
     this.ensureBase(); const key = day + '|' + variant + '|' + stamp; if (key === this._dynKey) return false; const m = this.m;

@@ -2,8 +2,9 @@
 
 2026-12-25. Found by using the application as it is on a 30 m² bed (see [CASE_STUDY.md](CASE_STUDY.md)).
 
-**Nothing in this list was fixed.** No application code was changed in this round. Each item gives the problem, what it
-did to the Scarfe design, and one possible solution. Items marked **Tool** would change a generic function and wait for
+**Two items were acted on, on 2026-12-26, at Kay's request: 33 (fixed) and the first part of 36 (a removed tree changes
+the conditions).** Everything else is as found. Each item gives the problem, what it did to the Scarfe design, and one
+possible solution. Items marked **Tool** would change a generic function and wait for
 review. Items marked **Data** are records to add to the knowledge base or the site model.
 
 Parts:
@@ -156,6 +157,11 @@ Parts:
   there.
 - **Possible solution.** Draw the paint surface above the ground surfaces in plan (no depth test, or a finer mesh with
   a small lift). To be checked on Main Mall in plan and 3D before it is kept.
+- **Fixed, 2026-12-26.** The cause was narrower than first written. The paint surface is meant to use the vertices of
+  the ground mesh, and assumed the ground mesh has a 2 m step. The ground mesh divides its box into a whole number of
+  steps: the 91 m box of this site is cut into 46 steps of 1.978 m, so the two surfaces were different surfaces and cut
+  through each other on a slope. The paint surface now takes the ground's own vertices (`_buildDesign` in
+  `src/site/scene.js`). Main Mall's box is 240 by 164 m, a multiple of 2 m: its vertices are the same numbers as before.
 
 ### 34. 02 opens with the whole site painted by class · Tool (a default)
 
@@ -186,6 +192,20 @@ Parts:
 - **Possible solution.** Let the three tree decisions feed the conditions: a removed tree stops counting as crown and
   obstacle; a planted tree counts at its recorded size, marked as designed; sun exposure is computed again for the
   changed set of trees. The last part is the largest and needs an estimate before it is started.
+- **Done for a removed tree, 2026-12-26.** *Remove* in 01 now takes the tree out of what the model computes with
+  (`src/project/trees.js`). It is no longer drawn; crown cover and crown distance are computed without it; its trunk is
+  no longer an obstacle in 04; sun exposure is computed again in the page for the trees that stand
+  (`src/site/sunlive.js`), from a shade base the site pipeline writes (`tools/site/build_sun_base.py`,
+  `data/scarfe/sun-base.*`, 0.6 MB). The record keeps the tree and *Retain* puts it back. Mixes and placements made
+  before the removal are marked out of date by the tool's existing rule, because the site they were checked against
+  changed.
+  - *Checked.* With every tree standing the page computes the published analysis again: 12 planes, 7,826 cells,
+    identical. Removing the 13.9 m willow takes about 0.2 s; on the lawn under it 9.9 m² move from under 3 h to 3–6 h
+    of sun in the open, and 4.9 m² are no longer under a crown (`tests/sunlive-tests.html`, 19 of 19).
+  - *Main Mall.* It has no shade base (it would be 2.6 MB). A tree removed there leaves crown cover and obstacles
+    as above, and sun exposure is named as outdated, as before. Its data files and its Example are unchanged.
+  - *Not done.* A tree planted in 04 is still not a crown for the conditions (item 1). An existing tree cannot be
+    added by hand or from a file; shrubs and ground cover are not recorded (item 35).
 
 ## 3. Generic changes already on this branch (first round), for the same review
 

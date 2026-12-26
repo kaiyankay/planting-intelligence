@@ -71,7 +71,7 @@ export class SiteModel {
     this.iFixed = new SegIndex(); for (const f of this.fixed) if (f.geometry.type !== 'Point') this.iFixed.addGeom(f.geometry, f.id);
     this.iWater = new SegIndex(); for (const f of this.fixed) if (f.kind === 'waterFeature') this.iWater.addGeom(f.geometry, f.id);
     this.fixedPts = this.fixed.filter((f) => f.geometry.type === 'Point');
-    this.liveTrees = this.trees.filter((t) => t.present);
+    this.liveTrees = this.trees.filter((t) => t.present); this.removedTrees = new Set(); this.removedKey = '';
     const S = doc.environment.sunExposure;
     this.sun = S; this.sunBuf = sunBuf ? new Uint8Array(sunBuf) : null;
     this.sunDays = new Map((S.days || []).map((d) => [d.id, d]));
@@ -140,6 +140,31 @@ export class SiteModel {
   }
   sunPlane(day, variant) { // Uint8 view (hours x 10, 255 = no data), lattice order
     const d = this.sunDays.get(day); if (!d) return null; const n = this.sun.storage.planeSize, o = d.planes[variant] * n; return this.sunBuf.subarray(o, o + n);
+  }
+
+  // ---------------------------------------------------------------- existing trees the designer removes
+  // A statement of the project (01 Site Setup, tree status "Remove"), never a change of the record: `trees` keeps every
+  // tree of the site model; `liveTrees` is what stands, and it is what crown cover, crown distance, the section and the
+  // drawing read. Returns false when the set is the one already held.
+  setRemovedTrees(ids) {
+    const next = [...new Set(ids || [])].filter((id) => this.byId.has(id)).sort(), key = next.join(',');
+    if (key === this.removedKey) return false;
+    this.removedKey = key; this.removedTrees = new Set(next); this._placementDoc = null;
+    this.liveTrees = this.trees.filter((t) => t.present && !this.removedTrees.has(t.id));
+    return true;
+  }
+  // Sun planes computed for the trees that stand (src/site/sunlive.js), with the tag that tells them from the published
+  // analysis; null puts the published analysis back. The published buffer is never written.
+  setSunPlanes(buf, tag) {
+    if (!this.sunPublished) this.sunPublished = { buf: this.sunBuf, version: this.sun.analysisVersion };
+    this.sunBuf = buf || this.sunPublished.buf; this.sun.analysisVersion = buf ? `${this.sunPublished.version}+${tag}` : this.sunPublished.version;
+  }
+  get sunRecomputed() { return !!this.sunPublished && this.sunBuf !== this.sunPublished.buf; }
+  // the site document as the placement engine reads it (src/place/environment.js): the same document while no tree is
+  // removed, otherwise the same without the removed trees, so that their trunks are no longer obstacles
+  get placementDoc() {
+    if (!this.removedTrees.size) return this.doc;
+    return this._placementDoc || (this._placementDoc = { ...this.doc, layers: { ...this.doc.layers, existingTrees: this.doc.layers.existingTrees.filter((t) => !this.removedTrees.has(t.id)) } });
   }
 
   // ---------------------------------------------------------------- proximity

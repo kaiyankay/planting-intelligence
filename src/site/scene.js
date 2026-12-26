@@ -195,7 +195,7 @@ export class SiteScene {
     const m = this.m, g = this._group('existingTrees'), sph = [], cone = [], trunk = [], vein = [];
     this.treeOf = { sphere: [], cone: [] }; this.treeHead = new Map();
     for (const t of m.trees) {
-      if (!t.present) continue; const c = t.geometry.coordinates; if (!this.inBox(c[0], c[1], 0)) continue;
+      if (!t.present || m.removedTrees.has(t.id)) continue; const c = t.geometry.coordinates; if (!this.inBox(c[0], c[1], 0)) continue;      // a tree the designer removes (01) is not drawn; the record keeps it
       const L = treeLobes(t); if (!L) continue;
       const gz = t.groundZ, h = t.heightM.value;
       let o = trunk.length; trunk.length += 6; this.w3(c[0], c[1], gz, trunk, o); this.w3(c[0], c[1], gz + L.cb + (t.form === 'conifer' ? 0 : L.ch * 0.3), trunk, o + 3);
@@ -240,6 +240,15 @@ export class SiteScene {
     for (let i = 0; i < cp.count; i++) if (cn.getY(i) < -0.9) { const r = Math.hypot(cp.getX(i), cp.getZ(i)); if (r > 0.5) cn.setXYZ(i, cp.getX(i) / r, 0, cp.getZ(i) / r); }   // base rim pushes outwards, so a cone keeps its outline in plan
     this.crownMeshes = [...make(new THREE.IcosahedronGeometry(1, 2), sph, 'sphere'), ...make(coneGeo, cone, 'cone')];
     this.pickCrowns = this.crownMeshes.filter((o) => o.material === this.crownDepth);
+  }
+
+  // the existing trees drawn again after the set of standing trees changed (01: a tree removed or put back). The group is
+  // built anew from the model; the theme and the tree mode are applied again by the caller's next restyle.
+  rebuildTrees() {
+    const g = this.layers.existingTrees, pos = g ? g.position.clone() : null, vis = g ? g.visible : true;
+    if (g) { for (const o of [...g.children]) { g.remove(o); if (o.geometry) o.geometry.dispose(); if (o.material && o.material.isLineMaterial) { const i = this.lineMats.indexOf(o.material); if (i >= 0) this.lineMats.splice(i, 1); o.material.dispose(); } } this.scene.remove(g); for (const mt of [this.hullMat, this.crownDepth, this.crownFill]) if (mt) mt.dispose(); }
+    this._buildTrees(); const n = this.layers.existingTrees; if (pos) n.position.copy(pos); n.visible = vis;
+    this._themeKey = null; this.setTreeMode(this.treeMode); this.resize(); this.requestRender();
   }
 
   _buildFixed() {
@@ -401,11 +410,15 @@ export class SiteScene {
   _buildDesign() {
     const m = this.m, B = this.uvBox; let b = [Infinity, Infinity, -Infinity, -Infinity];
     for (const c of m.candidates) for (const r of this._ringsOf(c.geometry)) for (const q of r) { const [u, v] = m.uv(q[0], q[1]); b = [Math.min(b[0], u), Math.min(b[1], v), Math.max(b[2], u), Math.max(b[3], v)]; }
-    const S = GROUND_STEP, lo = (v, o) => o + Math.floor((v - 3 - o) / S) * S, hi = (v, o) => o + Math.ceil((v + 3 - o) / S) * S;
-    const u0 = Math.max(B[0], lo(b[0], B[0])), v0 = Math.max(B[1], lo(b[1], B[1])), u1 = Math.min(B[2], hi(b[2], B[0])), v1 = Math.min(B[3], hi(b[3], B[1])), nu = Math.round((u1 - u0) / S), nv = Math.round((v1 - v0) / S);
+    // The ground mesh divides its box into a whole number of steps, so its step is GROUND_STEP only where the box is a multiple of
+    // it (a 91 m box is cut into 46 steps of 1.978 m). The vertices here are taken at the ground's own indices, with the ground's
+    // own expression, so the two surfaces are the same surface on every site. Where the step is exactly GROUND_STEP nothing differs.
+    const NU = Math.round((B[2] - B[0]) / GROUND_STEP), NV = Math.round((B[3] - B[1]) / GROUND_STEP), su = (B[2] - B[0]) / NU, sv = (B[3] - B[1]) / NV, gu = (i) => B[0] + (i * (B[2] - B[0])) / NU, gv = (j) => B[1] + (j * (B[3] - B[1])) / NV;
+    const i0 = Math.max(0, Math.floor((b[0] - 3 - B[0]) / su)), i1 = Math.min(NU, Math.ceil((b[2] + 3 - B[0]) / su)), j0 = Math.max(0, Math.floor((b[1] - 3 - B[1]) / sv)), j1 = Math.min(NV, Math.ceil((b[3] + 3 - B[1]) / sv));
+    const u0 = gu(i0), v0 = gv(j0), u1 = gu(i1), v1 = gv(j1), nu = i1 - i0, nv = j1 - j0;
     this.dBox = [u0, v0, u1, v1]; this.dk = Math.min(24, 4096 / (u1 - u0));
     const pos = new Float32Array((nu + 1) * (nv + 1) * 3), uv = new Float32Array((nu + 1) * (nv + 1) * 2), idx = [];
-    for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) { const [x, y] = m.xy(u0 + i * S, v0 + j * S), k = j * (nu + 1) + i; this.w3(x, y, this.zAt(x, y), pos, k * 3); uv[k * 2] = i / nu; uv[k * 2 + 1] = j / nv; }
+    for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) { const [x, y] = m.xy(gu(i0 + i), gv(j0 + j)), k = j * (nu + 1) + i; this.w3(x, y, this.zAt(x, y), pos, k * 3); uv[k * 2] = i / nu; uv[k * 2 + 1] = j / nv; }
     for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++) { const a = j * (nu + 1) + i, bb = a + 1, c = a + nu + 1, d = c + 1; idx.push(a, bb, d, a, d, c); }
     const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); geo.setIndex(idx);
     this.dCanvas = document.createElement('canvas'); this.dCanvas.width = Math.round((u1 - u0) * this.dk); this.dCanvas.height = Math.round((v1 - v0) * this.dk);

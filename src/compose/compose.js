@@ -109,7 +109,7 @@ class ComposeUI {
   // ---------------------------------------------------------------- the project: read what the other stages hold now
   sync() {
     const s = this.s, ui = this.ui; if (!s) return false; s.refresh(); const out = s.out, palette = s.exportPalette();
-    if (!this.P) { this.P = new CompositionProject({ out, palette, siteDoc: ui.model.doc }); this.restore(); } else this.P.refresh({ out, palette, siteDoc: ui.model.doc });
+    if (!this.P) { this.P = new CompositionProject({ out, palette, siteDoc: ui.model.placementDoc }); this.restore(); } else this.P.refresh({ out, palette, siteDoc: ui.model.placementDoc });      // the site as the designer leaves it: without the trees removed in 01
     this._styles.clear(); this._roleMap.clear(); const P = this.P, mixes = this.mixes(), beds = out.beds;
     if (!mixes.some((m) => m.id === this.mixId)) this.mixId = null;      // the mix in hand is picked up by the designer, never chosen for them
     if (!beds.some((b) => b.bedId === this.bedId)) this.bedId = null;

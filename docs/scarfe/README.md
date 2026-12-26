@@ -67,8 +67,16 @@ is replaced by this case. It is in git at `de86f20`.
 
 ## What changed in the application
 
-**In this round: nothing.** The files changed are case data (`data/scarfe/brief.json`, `data/scarfe/schemes.json`) and
-these documents.
+**In the case-study round: nothing.** The files changed were case data (`data/scarfe/brief.json`,
+`data/scarfe/schemes.json`) and these documents.
+
+**On 2026-12-26, two changes Kay asked for** ([TOOL_ISSUES.md](TOOL_ISSUES.md), items 33 and 36):
+
+- An existing tree stated as *Remove* in 01 is taken out of the conditions: it is no longer drawn, crown cover is
+  computed without it, its trunk is no longer an obstacle in 04, and sun exposure is computed again in the page for the
+  trees that stand. The record keeps the tree; *Retain* puts it back. Generic: a site needs a shade base
+  (`tools/site/build_sun_base.py`) for the sun part; a site without one names sun exposure as outdated.
+- The condition cells are no longer cut by bands on sloping ground (a drawing fix; Main Mall's vertices are unchanged).
 
 In the first round, generic functions were added so that a second site could exist at all: the site registry, the
 starting brief, single plants in 04, Statistics and Schemes in 05, a page per site in the release build, and one fix to
@@ -76,7 +84,7 @@ the row solver. They are listed in [TOOL_ISSUES.md](TOOL_ISSUES.md), part 3, for
 
 ## Tests
 
-Run on 2026-12-25, all offline, after the case data was replaced.
+Run on 2026-12-26, all offline, after the two changes above.
 
 | | |
 |---|---|
@@ -86,6 +94,7 @@ Run on 2026-12-25, all offline, after the case data was replaced.
 | `tests/names-tests.html` | 15 of 15 |
 | `tests/designer-bias-tests.html` | 13 of 13 |
 | `tests/workspace21-tests.html`, `workspace22-tests.html` | 23 of 23, 20 of 20 |
+| `tests/sunlive-tests.html` (new: sun exposure after a tree is removed) | 19 of 19 |
 
 Main Mall regression against the published site (`main` at `ff6f276`):
 

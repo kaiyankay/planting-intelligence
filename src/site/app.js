@@ -7,6 +7,7 @@ import { initDesign } from '../design/ui.js';
 import '../lib/select.js';   // one dropdown for every <select> of the product
 import './devices.js';       // phones and tablets: the stage menu, sheets and the dock grip (layout itself is in devices.css)
 import { restoreAssembly } from '../project/assembly.js';
+import { restoreTrees } from '../project/trees.js';
 import { seedSpace, seedFailed } from '../project/seed.js';
 import { releasedPage, storageFor } from '../project/space.js';
 import { Schemes, loadSiteSchemes } from '../project/schemes.js';
@@ -49,6 +50,7 @@ async function main() {
   try { const SC = new Schemes(storageFor(Q), { siteId: SITE.id }); if (SC.pending) { if (SC.pending.startsWith('site.')) await loadSiteSchemes(SITE); SC.applyPending(); } } catch (e) { console.warn('scheme', e); }
   model = await SiteModel.load(DATA[Q.get('data')] || Q.get('data') || SITE.data); model.siteInfo = SITE;
   model.assemblyState = await restoreAssembly(model, Q);      // R3.2: a terrain the project assembled from an input drawing is in the model before anything is drawn or analysed
+  await restoreTrees(model, Q);                               // the existing trees this project removes are out of the model, and the sun analysis is the one without them, before anything is drawn or analysed
   if (Q.get('ui') === '0') app.dataset.ui = '0';
   scene = new SiteScene($('#c3d'), model, { noMotion: Q.get('motion') === '0', preserve: Q.has('preserve') });
   { const pre = model.sectionPresets(); if (model.doc.site.defaultCut) S.cutPreset = model.doc.site.defaultCut; S.cut = (pre.find((p) => p.id === S.cutPreset) || pre[0]).cut; if (!pre.some((p) => p.id === S.cutPreset)) S.cutPreset = pre[0].id; }
@@ -142,6 +144,7 @@ function siteFly(view, k1, { ms = 640, onEnd } = {}) {
 
 // ---------------------------------------------------------------- state -> everything
 function applyAll(first) {
+  if (design && design.site) design.site.syncTrees();      // the project's removed trees and the model agree before anything is drawn (a new project, a cleared statement)
   app.dataset.view = S.view; app.dataset.layers = S.layersOpen ? '1' : '0';
   for (const b of document.querySelectorAll('#orient button')) b.setAttribute('aria-pressed', String((b.dataset.orient === 'north') === S.planNorth));
   $('#sectionPane').hidden = S.view !== 'section';

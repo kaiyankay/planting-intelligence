@@ -48,6 +48,11 @@ function conditionsHead(ui) {
 function conditions(ui, el) {
   if (ui.rawField) { const r = rawSection(ui); if (r) put(el, r); }
   else classes(ui, el, ui.scopeIds());      // the legend of what is on the map comes first; the single conditions follow
+  // existing trees removed in 01 change what is read here: said once, where the conditions are read, with the way back to the trees
+  { const te = ui.site ? ui.site.treeEffect() : null; if (te && te.removed) { const n = te.removed, t = `${n} existing tree${n === 1 ? '' : 's'} removed in 01`;
+    put(el, ui.h('p', { class: 'note treesout' + (te.state === 'recomputed' ? '' : ' warn'), 'data-trees-removed': String(n), 'data-trees-sun': te.state },
+      te.state === 'recomputed' ? `Read without ${t}: sun exposure and crown cover are computed for the trees that stand. ` : te.state === 'loading' ? `Read without ${t}: crown cover is computed for the trees that stand; the sun analysis is being read. ` : `${t[0].toUpperCase() + t.slice(1)}: crown cover is computed for the trees that stand; sun exposure is still the one with every tree standing. `,
+      ui.h('button', { class: 'link', 'data-trees-open': '', onclick: () => { ui.siteObj = 'existingTrees'; ui.setStep('site'); } }, 'Existing trees'))); } }
   const h = ui.h, ws = ui.ws, ids = ui.scopeIds(), cells = ws._cells(ids), g = ws.grid, items = cells.map((c) => ({ cell: c, areaM2: c.areaM2 })), st = conditionStats(g, items), cov = ws.coverage(ids), total = st.areaM2 || 1;
   const num = (f, d = 1, unit = '') => { const s = st.numeric[f]; return s && s.mean != null ? { text: `${ui.fmt(s.mean, d)}${unit}`, sub: `${ui.fmt(s.min, d)}–${ui.fmt(s.max, d)}` } : null; };
   const catText = (by) => Object.entries(by).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([k, a]) => `${k} ${pct(a / total)}\u00a0%`).join(' · ');
