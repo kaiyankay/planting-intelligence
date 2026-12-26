@@ -24,6 +24,9 @@ python3 -I tools/serve.py --port 8831
 - `http://localhost:8831/?project=scarfe` opens the Scarfe project (published form: `/scarfe/`).
 - On a browser with no saved Scarfe project, the Start page offers *Open “Scarfe Courtyard example”*. It opens in 05,
   and every step before it can be opened and changed.
+- On a browser that already holds a Scarfe project, the Start page offers *Continue saved project* instead. The example
+  is then opened from 05 Design Review › Statistics › Schemes · compare › *Open* (it asks before it replaces the
+  working design).
 - "Start from a hypothetical brief" on the Start page begins the case from 01 with an empty design.
 - `http://localhost:8831/` is the Tool on Main Mall as before; `?project=mainmall` is the Main Mall Example.
 

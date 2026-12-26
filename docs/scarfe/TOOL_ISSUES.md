@@ -301,6 +301,16 @@ a decision.
 - **Possible solution.** Apply the role's criteria in the Replace list of 03 as 04 does, or ask for the role after a
   replacement.
 
+### 43. A returning browser does not see a new design of the site · Tool (small)
+
+- **Problem.** The Start page offers the designs a site comes with only while the browser holds no project of that
+  site. A browser that opened the earlier schemes sees *Continue saved project* and nothing about the new example. The
+  schemes of a site file are numbered by position (`site.001`, …), so the panel in 05 also says the old working design
+  was "changed since Scarfe Courtyard example", which it never came from.
+- **Impact.** Someone who looked at the preview before has to know to go to 05 › Statistics › Schemes · compare › Open.
+- **Possible solution.** Keep the line of designs on the Start page for a started project too (opening already asks
+  before it replaces the working design), and give a shipped scheme an id of its own instead of its position.
+
 ## 3. Generic changes already on this branch (first round), for the same review
 
 These were made before the boundary of this round was set. They are on `feature/scarfe-courtyard` only; the released
