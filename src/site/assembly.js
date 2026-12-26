@@ -3,6 +3,9 @@
 // A designer brings the ground as CONTOURS (lines with a height) or as a MESH (a triangulated surface). Both go the same way:
 //
 //   read      the file into layers of entities, in the file's own units and coordinates         readInput()
+//             a layer holds lines (with `closed`, a height, and a thickness `h` where the file gives one), faces, and
+//             points (a point, a block reference, or a circle with its radius `r`): the last are read for a site
+//             drawing (src/site/sitebuild.js: buildings, paths, lawns, beds, trees) and are not terrain
 //   recognise what each layer is, from its name and what it holds; the designer can change it   recognise()
 //   unify     units and coordinate system into the site frame (local metres, z up)              frameGuess(), toSite()
 //   build     one terrain surface on the lattice of the site model                              assembleTerrain()
@@ -47,13 +50,31 @@ export function readInput(name, text) {
   else if (ext === 'dxf') out = readDxf(text);
   else if (ext === 'geojson' || ext === 'json') out = readGeoJson(text);
   else throw new AssemblyError('FORMAT_NOT_READ', `.${ext || '?'} is not a format this build reads. Terrain is read from ${Object.values(READS).join(', ')}.`);
-  out.name = name; out.layers = out.layers.filter((L) => L.lines.length || L.faces.length);
+  out.name = name; out.layers = out.layers.filter((L) => L.lines.length || L.faces.length || L.points.length);
   if (!out.layers.length) throw new AssemblyError('NO_GEOMETRY', 'No line or face was found in the file.');
   return out;
 }
-function layerSet() { const m = new Map(); return { get: (n) => { n = String(n || '0'); let L = m.get(n); if (!L) m.set(n, L = { name: n, lines: [], faces: [] }); return L; }, list: () => [...m.values()] }; }
+function layerSet() { const m = new Map(); return { get: (n) => { n = String(n || '0'); let L = m.get(n); if (!L) m.set(n, L = { name: n, lines: [], faces: [], points: [] }); return L; }, list: () => [...m.values()] }; }
 
-// ASCII DXF: LWPOLYLINE (elevation 38), POLYLINE + VERTEX (2D with elevation, 3D), LINE, 3DFACE. $INSUNITS states the unit.
+// ASCII DXF: LWPOLYLINE (elevation 38, thickness 39, arcs by bulge 42), POLYLINE + VERTEX (2D with elevation, 3D), LINE, ARC,
+// SPLINE (evaluated from its knots and control points, else by its fit points), 3DFACE; CIRCLE, POINT and INSERT as points.
+// $INSUNITS states the unit.
+// the points of an arc between two polyline vertices, given by its bulge (tan of a quarter of the angle; + = counter-clockwise)
+function bulgePts(a, b, bulge, z) {
+  const th = 4 * Math.atan(bulge), dx = b[0] - a[0], dy = b[1] - a[1], c = Math.hypot(dx, dy); if (!(c > 0) || Math.abs(th) < 1e-9) return [];
+  const r = c / (2 * Math.sin(th / 2)), k = (r * Math.cos(th / 2)) / c, cx = (a[0] + b[0]) / 2 - dy * k, cy = (a[1] + b[1]) / 2 + dx * k, a0 = Math.atan2(a[1] - cy, a[0] - cx), n = Math.max(2, Math.ceil(Math.abs(th) / (Math.PI / 12))), out = [];
+  for (let q = 1; q < n; q++) { const t = a0 + (th * q) / n; out.push([cx + Math.abs(r) * Math.cos(t), cy + Math.abs(r) * Math.sin(t), z]); }
+  return out;
+}
+// a B-spline curve (rational where weights are given) as a polyline: eight points on every knot span (de Boor)
+function splinePts(deg, knots, ctrl, weights) {
+  const n = ctrl.length; if (n < 2 || deg < 1 || knots.length !== n + deg + 1) return null;
+  const W = weights.length === n ? weights : null, at = (t, i) => { const d = []; for (let j = 0; j <= deg; j++) { const c = ctrl[i - deg + j], w = W ? W[i - deg + j] : 1; d.push([c[0] * w, c[1] * w, (c[2] ?? 0) * w, w]); }
+    for (let r = 1; r <= deg; r++) for (let j = deg; j >= r; j--) { const lo = knots[j + i - deg], hi = knots[j + 1 + i - r], al = hi > lo ? (t - lo) / (hi - lo) : 0; for (let q = 0; q < 4; q++) d[j][q] = (1 - al) * d[j - 1][q] + al * d[j][q]; }
+    const p = d[deg]; return [p[0] / p[3], p[1] / p[3], ctrl[0][2] === null ? null : p[2] / p[3]]; };
+  const out = []; for (let i = deg; i < n; i++) { const a = knots[i], b = knots[i + 1]; if (!(b > a)) continue; for (let q = 0; q < 8; q++) out.push(at(a + ((b - a) * q) / 8, i)); }
+  if (!out.length) return null; out.push(ctrl[n - 1].slice()); return out;
+}
 const INSUNITS = { 1: 'in', 2: 'ft', 4: 'mm', 5: 'cm', 6: 'm' };
 export function readDxf(text) {
   const raw = text.split(/\r?\n/), pairs = []; for (let i = 0; i + 1 < raw.length; i += 2) { const c = parseInt(raw[i], 10); if (Number.isNaN(c)) { if (!raw[i].trim()) { i--; continue; } throw new AssemblyError('BAD_DXF', `Not an ASCII DXF: line ${i + 1} is not a group code.`); } pairs.push([c, raw[i + 1].trim()]); }
@@ -65,10 +86,21 @@ export function readDxf(text) {
     if (section !== 'ENTITIES' || c !== 0) continue;
     const body = []; let j = i + 1; while (j < pairs.length && pairs[j][0] !== 0) body.push(pairs[j++]);
     const one = (code) => { const p = body.find((b) => b[0] === code); return p ? p[1] : null; }, layer = one(8);
-    if (v === 'LWPOLYLINE') { const z = num(one(38)), pts = []; let x = null; for (const [bc, bv] of body) { if (bc === 10) x = num(bv); else if (bc === 20 && x !== null) { pts.push([x, num(bv), z]); x = null; } } if (pts.length > 1) L.get(layer).lines.push({ pts, closed: (parseInt(one(70) || '0', 10) & 1) === 1 }); }
+    if (v === 'LWPOLYLINE') { const z = num(one(38)), vs = [], closed = (parseInt(one(70) || '0', 10) & 1) === 1; let x = null, arcs = false;
+      for (const [bc, bv] of body) { if (bc === 10) x = num(bv); else if (bc === 20 && x !== null) { vs.push([x, num(bv), z, 0]); x = null; } else if (bc === 42 && vs.length) { vs[vs.length - 1][3] = num(bv) || 0; if (vs[vs.length - 1][3]) arcs = true; } }
+      let pts = vs.map((q) => [q[0], q[1], q[2]]);
+      if (arcs) { pts = []; for (let q = 0; q < vs.length; q++) { pts.push([vs[q][0], vs[q][1], z]); const nx = q + 1 < vs.length ? vs[q + 1] : closed ? vs[0] : null; if (nx && vs[q][3]) pts.push(...bulgePts(vs[q], nx, vs[q][3], z)); } }
+      if (pts.length > 1) L.get(layer).lines.push({ pts, closed, ...(num(one(39)) ? { h: Math.abs(num(one(39))) } : {}) }); }
     else if (v === 'POLYLINE') { const flags = parseInt(one(70) || '0', 10), z0 = num(one(30)), pts = []; let k = j; while (k < pairs.length && pairs[k][1] === 'VERTEX') { const vb = []; let q = k + 1; while (q < pairs.length && pairs[q][0] !== 0) vb.push(pairs[q++]); const g = (code) => { const p = vb.find((b) => b[0] === code); return p ? num(p[1]) : null; }; if (g(10) !== null && g(20) !== null) pts.push([g(10), g(20), (flags & 8) ? g(30) : (z0 ?? g(30))]); k = q; } if (pts.length > 1 && !(flags & 80)) L.get(layer).lines.push({ pts, closed: (flags & 1) === 1 }); j = k; }
     else if (v === 'LINE') { const a = [num(one(10)), num(one(20)), num(one(30))], b = [num(one(11)), num(one(21)), num(one(31))]; if (a[0] !== null && b[0] !== null) L.get(layer).lines.push({ pts: [a, b], closed: false }); }
     else if (v === '3DFACE') { const p = [[10, 20, 30], [11, 21, 31], [12, 22, 32], [13, 23, 33]].map((k) => k.map((code) => num(one(code)))); if (p.slice(0, 3).every((q) => q.every((n) => n !== null))) { L.get(layer).faces.push([p[0], p[1], p[2]]); if (p[3].every((n) => n !== null) && (p[3][0] !== p[2][0] || p[3][1] !== p[2][1] || p[3][2] !== p[2][2])) L.get(layer).faces.push([p[0], p[2], p[3]]); } }
+    else if (v === 'CIRCLE') { const c = [num(one(10)), num(one(20)), num(one(30))], r = num(one(40)); if (c[0] !== null && c[1] !== null && r > 0) L.get(layer).points.push({ x: c[0], y: c[1], z: c[2], r, ...(num(one(39)) ? { h: Math.abs(num(one(39))) } : {}) }); }
+    else if (v === 'POINT' || v === 'INSERT') { const c = [num(one(10)), num(one(20)), num(one(30))]; if (c[0] !== null && c[1] !== null) L.get(layer).points.push({ x: c[0], y: c[1], z: c[2], ...(v === 'INSERT' && one(2) ? { block: one(2) } : {}) }); }
+    else if (v === 'ARC') { const c = [num(one(10)), num(one(20)), num(one(30))], r = num(one(40)), a0 = num(one(50)), a1 = num(one(51)); if (c[0] !== null && r > 0 && a0 !== null && a1 !== null) { const sw = (((a1 - a0) % 360) + 360) % 360 || 360, n = Math.max(2, Math.ceil(sw / 15)), pts = []; for (let q = 0; q <= n; q++) { const t = ((a0 + (sw * q) / n) * Math.PI) / 180; pts.push([c[0] + r * Math.cos(t), c[1] + r * Math.sin(t), c[2]]); } L.get(layer).lines.push({ pts, closed: false }); } }
+    else if (v === 'SPLINE') { const flags = parseInt(one(70) || '0', 10), deg = parseInt(one(71) || '3', 10), knots = [], ctrl = [], fit = [], wts = []; let cx = null, cy = null, fx = null, fy = null;
+      for (const [bc, bv] of body) { if (bc === 40) knots.push(num(bv)); else if (bc === 41) wts.push(num(bv)); else if (bc === 10) cx = num(bv); else if (bc === 20) cy = num(bv); else if (bc === 30 && cx !== null) { ctrl.push([cx, cy, num(bv)]); cx = null; } else if (bc === 11) fx = num(bv); else if (bc === 21) fy = num(bv); else if (bc === 31 && fx !== null) { fit.push([fx, fy, num(bv)]); fx = null; } }
+      const pts = splinePts(deg, knots, ctrl, wts) || (fit.length > 1 ? fit : null);
+      if (pts) L.get(layer).lines.push({ pts, closed: (flags & 1) === 1 || (pts.length > 3 && Math.hypot(pts[0][0] - pts[pts.length - 1][0], pts[0][1] - pts[pts.length - 1][1]) < 1e-6), curve: true }); else skipped.set(v, (skipped.get(v) || 0) + 1); }
     else if (!['VERTEX', 'SEQEND', 'ENDSEC', 'EOF'].includes(v)) skipped.set(v, (skipped.get(v) || 0) + 1);
     i = j - 1;
   }
@@ -94,9 +126,11 @@ export function readGeoJson(text) {
   if (!feats) throw new AssemblyError('BAD_GEOJSON', 'The file is not GeoJSON.');
   const L = layerSet(); let noZ = 0;
   for (const f of feats) { const g = f.geometry, P = f.properties || {}; if (!g) continue; const zk = Z_KEYS.find((k) => num(P[k]) !== null), zp = zk ? num(P[zk]) : null, layer = P.layer || P.Layer || P.LAYER || (zk ? 'contours' : g.type);
-    const add = (ring, closed) => { const pts = ring.map((c) => [c[0], c[1], num(c[2]) ?? zp]); if (pts.some((p) => p[2] === null)) noZ++; if (pts.length > 1) L.get(layer).lines.push({ pts, closed }); };
+    const add = (ring, closed, hole = false) => { const pts = ring.map((c) => [c[0], c[1], num(c[2]) ?? zp]); if (pts.some((p) => p[2] === null)) noZ++; if (pts.length > 1) L.get(layer).lines.push({ pts, closed, props: P, ...(hole ? { hole: true } : {}) }); };
+    if (g.type === 'Point') { const c = g.coordinates; if (num(c[0]) !== null && num(c[1]) !== null) L.get(layer).points.push({ x: c[0], y: c[1], z: num(c[2]), props: P }); continue; }
+    if (g.type === 'MultiPoint') { for (const c of g.coordinates) if (num(c[0]) !== null && num(c[1]) !== null) L.get(layer).points.push({ x: c[0], y: c[1], z: num(c[2]), props: P }); continue; }
     if (g.type === 'LineString') add(g.coordinates, false); else if (g.type === 'MultiLineString') g.coordinates.forEach((r) => add(r, false));
-    else if (g.type === 'Polygon') g.coordinates.forEach((r) => add(r, true)); else if (g.type === 'MultiPolygon') g.coordinates.forEach((p) => p.forEach((r) => add(r, true))); }
+    else if (g.type === 'Polygon') g.coordinates.forEach((r, k) => add(r, true, k > 0)); else if (g.type === 'MultiPolygon') g.coordinates.forEach((p) => p.forEach((r, k) => add(r, true, k > 0))); }
   const name = doc.crs && doc.crs.properties && doc.crs.properties.name ? String(doc.crs.properties.name) : null, crs = name ? (/26910/.test(name) ? 'EPSG:26910' : /4326|CRS84/i.test(name) ? 'EPSG:4326' : null) : null;
   return { format: 'geojson', layers: L.list(), unit: null, crs, notes: noZ ? [`${noZ} line(s) carry no height and cannot be terrain.`] : [] };
 }
@@ -142,11 +176,11 @@ export function frameGuess(model, input, roles) {
 }
 
 // ---------------------------------------------------------------- build
-// -> { z: Int16Array (the model's own storage), stats, provenance }. `mapping` = { layerName: role }.
-export function assembleTerrain(model, input, { mapping, crs, unit, zUnit = unit, grading = 'existing' } = {}) {
-  const g = model.tg, base = model.tzBase || model.tz, nx = g.nx, ny = g.ny, cell = g.cellM, f = toLocal(model, crs), k = crs === 'EPSG:4326' ? 1 : UNIT_M[unit], kz = UNIT_M[zUnit];
-  if (!k || !kz) throw new AssemblyError('NO_UNIT', 'State the unit of the drawing.');
-  const P = (p) => { const q = f(p[0] * k, p[1] * k); return [q[0], q[1], p[2] === null || p[2] === undefined ? null : p[2] * kz]; };
+// the surface that the terrain layers of an input give on a lattice g = { x0, y0, cellM, nx, ny }. P puts a point of the file
+// into site metres. -> { Z: Float32Array, NaN where the input says nothing; method; detail; used }. Shared by the terrain
+// assembled into an open site model (below) and by a site built from a drawing (src/site/sitebuild.js).
+export function latticeSurface(g, input, mapping, P) {
+  const nx = g.nx, ny = g.ny, cell = g.cellM;
   const meshL = input.layers.filter((L) => mapping[L.name] === 'mesh' && L.faces.length), contL = input.layers.filter((L) => mapping[L.name] === 'contours' && L.lines.length);
   if (!meshL.length && !contL.length) throw new AssemblyError('NO_TERRAIN_LAYER', 'No layer is mapped to terrain. Map the contour or mesh layer first.');
   const Z = new Float32Array(nx * ny).fill(NaN); let method, detail, used = 0;
@@ -177,6 +211,14 @@ export function assembleTerrain(model, input, { mapping, crs, unit, zUnit = unit
       if (dist[o] > reach) continue; Z[j * nx + i] = (z[o] * (1 - tx) + z[o + ox] * tx) * (1 - ty) + (z[o2] * (1 - tx) + z[o2 + ox] * tx) * ty; }
     method = 'contours'; detail = `${used} contour lines; between them the smoothest surface that passes through them (harmonic), on a ${cs} m lattice`;
   }
+  return { Z, method, detail, used };
+}
+// -> { z: Int16Array (the model's own storage), stats, provenance }. `mapping` = { layerName: role }.
+export function assembleTerrain(model, input, { mapping, crs, unit, zUnit = unit, grading = 'existing' } = {}) {
+  const g = model.tg, base = model.tzBase || model.tz, nx = g.nx, ny = g.ny, cell = g.cellM, f = toLocal(model, crs), k = crs === 'EPSG:4326' ? 1 : UNIT_M[unit], kz = UNIT_M[zUnit];
+  if (!k || !kz) throw new AssemblyError('NO_UNIT', 'State the unit of the drawing.');
+  const P = (p) => { const q = f(p[0] * k, p[1] * k); return [q[0], q[1], p[2] === null || p[2] === undefined ? null : p[2] * kz]; };
+  const { Z, method, detail, used } = latticeSurface(g, input, mapping, P);
   // into the model's storage; where the input says nothing the surface the model had stays; compared with it inside the site
   const out = new Int16Array(nx * ny), sc = g.zScale ?? 0.01; let covered = 0, inCtx = 0, covCtx = 0, se = 0, maxAbs = 0, lo = Infinity, hi = -Infinity, sumZ = 0;
   for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const o = j * nx + i, zb = g.zOffsetM + base[o] * sc, has = !Number.isNaN(Z[o]), zz = has ? Z[o] : zb; out[o] = Math.max(-32768, Math.min(32767, Math.round((zz - g.zOffsetM) / sc))); if (has) covered++;
