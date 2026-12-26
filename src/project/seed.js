@@ -1,4 +1,4 @@
-// A SEEDED PROJECT SPACE · Release 1.0, the UBC Main Mall Example.
+// A SEEDED PROJECT SPACE · Release 1.0, the UBC Main Mall Example; since 2026-12-26 also the Scarfe Courtyard Example (SEEDS).
 //
 // The Example is the same application as the Tool. What differs is where it keeps its project (its own space, space.js) and
 // how that space starts: not empty, but from a finished checkpoint of the real project, written by the product itself during
@@ -23,6 +23,14 @@ export const SEEDS = {
     version: 'cf_final_main_mall@1caaebb8',      // changes only when a new checkpoint is published; the visitor's changes to an older one are then dropped
     open: 'overview',                             // where the Main Mall card of the Example's Intro, and Reset Example, lead: 05 Design Review
   },
+  // THE SCARFE COURTYARD EXAMPLE. Its checkpoint is the design the site comes with (data/scarfe/schemes.json, written by the
+  // product's own Schemes export): one record, read here as the base of the example's space and in 05 as a scheme of the
+  // site. Its version is the hash of that design, so a republished example replaces a visitor's changes to the older one.
+  'scarfe-example': {
+    url: 'data/scarfe/schemes.json', scheme: 'site.001',
+    checkpoint: 'scarfe_courtyard_example',
+    open: 'overview',
+  },
 };
 const MARK = 'gp.seed';
 export const seedOf = (Q) => SEEDS[spaceOf(Q)] || null;
@@ -33,12 +41,15 @@ export async function seedSpace(Q) {
   let D = null;
   try { const r = await fetch(S.url, { cache: 'no-cache' }); if (!r.ok) throw new Error(`${r.status} ${r.statusText}`); D = await r.json(); }
   catch (e) { return { state: 'failed', seed: S, error: 'the example project could not be read (' + ((e && e.message) || e) + ')' }; }
+  // a seed may name one scheme of a site's schemes file (schemes.js): its keys are the same browser keys a checkpoint holds
+  if (S.scheme) { const sc = D && Array.isArray(D.schemes) ? D.schemes.find((x) => x && x.id === S.scheme) : null; D = sc && sc.keys ? { localStorage: sc.keys, checkpoint: S.checkpoint, at: sc.at || null, hash: sc.hash || null } : null; }
   if (!D || !D.localStorage || !D.localStorage['gp.project.r31.v1']) return { state: 'failed', seed: S, error: 'the example file holds no project' };
+  const version = S.version || `${S.checkpoint}@${D.hash || ''}`;
   registerBase(spaceOf(Q), D.localStorage, () => fullNote());
   const st = storageFor(Q); let mark = null; try { mark = JSON.parse((st && st.rawGet && st.rawGet(MARK)) || 'null'); } catch { mark = null; }
-  if (!mark || mark.version !== S.version) {       // a first opening, or changes made to an older checkpoint: start from this one
+  if (!mark || mark.version !== version) {         // a first opening, or changes made to an older checkpoint: start from this one
     if (st && st.clear) st.clear();
-    if (st && st.rawSet) st.rawSet(MARK, JSON.stringify({ version: S.version, checkpoint: D.checkpoint || S.checkpoint, madeAt: D.at || null, openedAt: new Date().toISOString() }));
+    if (st && st.rawSet) st.rawSet(MARK, JSON.stringify({ version, checkpoint: D.checkpoint || S.checkpoint, madeAt: D.at || null, openedAt: new Date().toISOString() }));
     return { state: 'seeded', seed: S };
   }
   return { state: 'kept', seed: S, mark };

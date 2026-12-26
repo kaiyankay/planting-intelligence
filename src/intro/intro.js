@@ -1,9 +1,10 @@
-// R3.1 · INTRO. Where a project begins: words, pictures, a site. Three ways in:
-//   Main Mall        the verified site model of this repository (data/main-mall). Its photograph stays in assets/demo with
-//                    its credit; it is not shown here and not attached to a new project.
-//   Import a site    drawings, a model, terrain, references: kept with the project. This build reads none of the CAD
-//                    formats into a site model; such files are STAGED (named, kept as references) and said to be so.
-//   Create a site    not in this build; said so, not simulated.
+// R3.1 · INTRO. Where a project begins: words, pictures, a site. Three ways in (2026-12-26):
+//   Import a site    the designer's own site, from drawings: terrain, references. This build reads contours or a mesh into
+//                    the terrain of the model (assembly.js); every other file is STAGED (named, kept) and said to be so.
+//   Choose a site    the designer's own site, chosen by place. Not in this build; said so, not simulated.
+//   Open an example  the finished designs of the build, one per site that has one (sites.js `example`): a picture each,
+//                    which opens the design in its own example space. A site of the build is an example, not a way in of
+//                    its own; a quiet line under each picture still starts an empty project on that site.
 // "Interpret" does not call a model. With the assistant offline it saves the words and files as the project context
 // and says that nothing was interpreted. The manual way on is always there.
 import { ExampleBuilder } from '../project/example.js';
@@ -11,9 +12,8 @@ import { AssemblyDesk } from '../project/assembly.js';
 import { topBar } from '../project/flow.js';
 import { seedOf } from '../project/seed.js';
 import { releasedPage } from '../project/space.js';
-import { SITES, siteOf, siteHref } from '../project/sites.js';
+import { SITES, siteOf, siteHref, exampleHref } from '../project/sites.js';
 import { loadBrief } from '../project/brief.js';
-import { Schemes, loadSiteSchemes } from '../project/schemes.js';
 
 // the photograph of the demo site: kept with its credit (assets/demo/CREDITS.md) for the demo story, not shown and not attached here
 export const DEMO_PHOTO = { id: 'demo-photo', name: 'UBC-Main-Mall.jpg', kind: 'demo-photo', mime: 'image/jpeg', url: 'assets/demo/ubc-main-mall.jpg', staged: false, credit: 'Photo: Xicotencatl, CC BY-SA 4.0, Wikimedia Commons', creditUrl: 'https://commons.wikimedia.org/wiki/File:UBC-Main-Mall.jpg' };
@@ -35,6 +35,10 @@ class Intro {
     this.msg = null; this.dialog = false; this.grading = 'existing'; this.assembling = null; this._key = null; this.confirmNew = null;
     // a new project chosen on the page before this one: it starts as soon as the workspace is there
     try { this._auto = sessionStorage.getItem('gp.intro.start'); sessionStorage.removeItem('gp.intro.start'); } catch { this._auto = null; } if (this._auto && !P.started) this.open = true;
+    // the address may ask the same of this page: "Start empty on this site" under an example leads here from another site's page.
+    // The mark is taken out of the address at once, so a reload or a shared link does not ask again.
+    if (Q.get('start') === 'site') { this._ask = true; this.open = true; try { const u = new URL(location.href); u.searchParams.delete('start'); history.replaceState(null, '', u.pathname + u.search + u.hash); } catch { /* the address stays as it is */ } }
+    this.examples = Q.get('examples') === '1';      // the examples of the build shown in place of the three ways in
     this.el = ui.h('section', { id: 'intro', 'aria-label': 'Intro', hidden: true }); this.dlg = ui.h('div', { id: 'siteinput', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Import / input', hidden: true }); this.chip = ui.h('div', { id: 'assemble', role: 'status', hidden: true });
     ui.app.append(this.el, this.dlg, this.chip);
   }
@@ -52,14 +56,14 @@ class Intro {
   }
   start(entry) {
     const P = this.P, ui = this.ui;
-    if (entry === 'create') { this.confirmNew = null; this.msg = { kind: 'warn', text: 'Creating a site from dimensions is not available in this build: the analysis needs a surveyed site model, and none is made up. Main Mall opens a real one; Import keeps your own drawings with the project.' }; this.render(true); return; }
+    if (entry === 'choose' || entry === 'create') { this.confirmNew = null; this.msg = { kind: 'warn', text: 'Choosing a site of your own is not available in this build yet: the analysis needs a site model built from surveyed or published data, and none is made up. Import a site keeps your own drawings with the project; Open an example opens a site that is ready.' }; this.render(true); return; }
     if (entry === 'import') { if (P.started) { this.confirmNew = 'import'; this.msg = null; this.render(true); return; } this.confirmNew = null; this.siteInput(); return; }
     // a project is already saved here: opening the demo again would be a second project, so that is asked, never done silently
     // RELEASE · in the UBC Main Mall Example, Main Mall IS the finished design: it opens at 05 Design Review, nothing is replaced
     if (entry === 'demo' && seedOf(ui.Q) && P.started) { this.confirmNew = null; this.msg = null; ui.setStage(seedOf(ui.Q).open); return; }
     if (P.started) { this.confirmNew = entry; this.msg = null; this.render(true); return; }
     if ((P.d.intro.text || '').trim() && !P.d.intro.kept) P.d.intro.kept = P.d.intro.text.trim();
-    P.start('demo', siteOf(ui.Q)); this.open = false; this.msg = null; ui.siteObj = null; if (ui.S.step !== 'site') ui.setStep('site'); this.assemble();
+    P.start('demo', siteOf(ui.Q)); this.open = false; this.examples = false; this.msg = null; ui.siteObj = null; if (ui.S.step !== 'site') ui.setStep('site'); this.assemble();
   }
   continueProject() { this.confirmNew = null; this.msg = null; this.open = false; this.ui.applyAll(); }
   // the saved project is removed and the page starts again on the chosen way in; the words on the page go with the new project
@@ -90,9 +94,10 @@ class Intro {
   render(force = false) {
     const ui = this.ui, h = ui.h, P = this.P, d = P.d;
     if (this._auto) { const e = this._auto; this._auto = null; try { const t = sessionStorage.getItem('gp.intro.text'); sessionStorage.removeItem('gp.intro.text'); if (t) d.intro.text = t; } catch { /* nothing carried */ } if (!P.started && e === 'demo') { setTimeout(() => this.start('demo'), 0); return; } if (!P.started && e === 'import') setTimeout(() => this.siteInput(), 0); }
+    if (this._ask) { this._ask = false; setTimeout(() => this.start('demo'), 0); }
     this.chip.hidden = !this.assembling; if (this.assembling) this.chip.textContent = `Assembling the site model · ${this.assembling}`;
     this.renderDialog();
-    const key = JSON.stringify([this.open, d.entry, d.intro.kept, d.attachments, this.msg, P.urls.size, this.confirmNew]); if (!force && key === this._key) return; this._key = key;
+    const key = JSON.stringify([this.open, d.entry, d.intro.kept, d.attachments, this.msg, P.urls.size, this.confirmNew, this.examples]); if (!force && key === this._key) return; this._key = key;
     this.el.hidden = !this.open; ui.app.dataset.intro = this.open ? '1' : '0'; if (!this.open) { this.el.replaceChildren(); return; }
     // THE CONFIRMED PAGE: one centred column. A title, the composer with its three attachments and Interpret, then the three
     // ways in as rows. Nothing else stands here by default; what a way in cannot do is said when it is chosen.
@@ -115,25 +120,32 @@ class Intro {
         hasBrief ? h('button', { class: 'link', type: 'button', 'data-intro-clear': '', title: 'Removes the words and the files attached here; a saved design is not touched', onclick: clear }, 'Clear') : null,
         h('button', { class: 'btn send', type: 'button', 'data-interpret': '', 'aria-label': live ? 'Interpret the brief' : 'Save the brief', title: live ? 'Reads your words and files into the project brief' : 'Keeps your words and files as the project brief. Optional: a site can be opened without it.', onclick: () => this.interpret() }, '↑')));
     const note = this.msg ? h('p', { class: 'msg ' + this.msg.kind, 'data-intro-msg': this.msg.kind, role: 'status' }, this.msg.text) : d.intro.kept ? h('p', { class: 'msg context', 'data-intro-context': '' }, 'Project brief: ' + d.intro.kept, ' ', h('button', { class: 'link', onclick: () => { d.intro.kept = null; P.touch('intro'); this.render(true); } }, 'Edit')) : null;
-    const ex = !!seedOf(ui.Q);      // RELEASE · the UBC Main Mall Example: its Main Mall card opens the finished design; no "continue" link, no link to itself
-    const card = (id, icon, title) => h('button', { class: 'way', type: 'button', 'data-start': id, 'data-start-card': id, onclick: () => this.start(id) }, h('span', { class: 'icon', 'aria-hidden': 'true' }, icon), h('h2', {}, title), ex && id === 'demo' ? h('small', { class: 'newp', 'data-example-design': '' }, 'The finished design') : started && id !== 'create' ? h('small', { class: 'newp' }, 'New project') : null);
-    // one card per site model of the build (sites.js). The site of this page starts or opens its project; another site is a link to
-    // that site's own project space, so the two projects never share a key. Then the two ways that bring a site of your own.
-    const here = siteOf(ui.Q), other = (s) => h('a', { class: 'way sitelink', href: siteHref(s), 'data-start-card': 'site:' + s.id, 'data-site-open': s.id, title: `${s.name}: its own project, kept apart from this one in this browser` }, h('span', { class: 'icon', 'aria-hidden': 'true' }, '◎'), h('h2', {}, s.card), h('small', { class: 'newp' }, s.space ? 'Design project' : 'The Tool'));
-    const siteCards = Object.values(SITES).map((s) => (s.id === here.id ? card('demo', '◎', s.card) : ex ? null : other(s))).filter(Boolean);
-    // THE SCHEMES A SITE COMES WITH (schemes.js): a design already made on this site can be opened instead of starting empty.
-    // Offered only while this project holds no design of its own, so opening one never replaces work.
-    if (this._shipped === undefined) { this._shipped = []; loadSiteSchemes(here).then((L) => { this._shipped = L; if (L.length) this.render(true); }); }
-    const openScheme = (s) => { try { new Schemes(P.storage, { siteId: here.id }).requestOpen(s.id); } catch (e) { this.msg = { kind: 'warn', text: (e && e.message) || String(e) }; this.render(true); return; } const u = new URL(location.href); u.searchParams.set('step', 'overview'); location.replace(u.pathname + u.search); };
-    const shipped = this._shipped.length && !started ? h('p', { class: 'msg context', 'data-intro-schemes': String(this._shipped.length) }, `Designs made on this site: `, ...this._shipped.flatMap((s, i) => [i ? ' · ' : '', h('button', { class: 'link', type: 'button', 'data-intro-scheme': s.id, title: s.note || '', onclick: () => openScheme(s) }, `Open “${s.name}”`)])) : null;
-    const stackNote = offer || shipped ? h('div', { class: 'stacknotes' }, offer, shipped) : null;
-    const stack = h('div', { class: 'ways', 'data-intro-entries': '', 'data-ways': String(siteCards.length + 2) }, ...siteCards, card('import', '⇧', 'Import a site'), card('create', '＋', 'Create a site'));
+    const ex = !!seedOf(ui.Q);      // an example space (seed.js): its own picture opens the finished design; no "continue" link
+    const card = (id, icon, title, attrs = {}, onclick = () => this.start(id)) => h('button', { class: 'way', type: 'button', 'data-start-card': id, ...attrs, onclick }, h('span', { class: 'icon', 'aria-hidden': 'true' }, icon), h('h2', {}, title), started && id === 'import' ? h('small', { class: 'newp' }, 'New project') : null);
+    const here = siteOf(ui.Q);
+    const stackNote = offer ? h('div', { class: 'stacknotes' }, offer) : null;
+    // THE THREE WAYS IN. The first two bring a site of the designer's own; the third opens the examples of the build.
+    const ways = h('div', { class: 'ways', 'data-intro-entries': '', 'data-ways': '3' }, card('import', '⇧', 'Import a site', { 'data-start': 'import' }), card('choose', '⊕', 'Choose a site', { 'data-start': 'choose' }),
+      card('examples', '◎', 'Open an example', { 'data-intro-examples-open': '' }, () => { this.examples = true; this.msg = null; this.confirmNew = null; this.render(true); }));
+    // THE EXAMPLES OF THE BUILD (sites.js `example`): one picture per finished design. A picture opens the design in its own
+    // example space, on its own page, so nothing the visitor started on that site is read or replaced. In an example space the
+    // picture of that example opens its 05 Design Review. Under each, the quiet way to an empty project on the same site: here
+    // when this page is that site's project, else that site's page asked to start at once (siteHref).
+    const tile = (s) => { const E = s.example, mine = s.id === here.id, inside = ex && mine;
+      const body = [h('span', { class: 'pic' }, h('img', { src: E.image, alt: E.alt || '', width: 1200, height: 750, decoding: 'async' })), h('h2', {}, E.name), h('small', { class: 'newp' }, inside ? 'The finished design' : E.line)];
+      const open = inside ? h('button', { class: 'extile', type: 'button', 'data-start': 'demo', 'data-start-card': 'demo', 'data-example-design': '', onclick: () => this.start('demo') }, ...body)
+        : h('a', { class: 'extile', href: exampleHref(s), 'data-start-card': 'example', 'data-example-open': s.id, title: `The finished ${E.name} design, open to explore and edit. It keeps its own project in this browser and never changes yours.` }, ...body);
+      const empty = mine && !ex ? h('button', { class: 'link', type: 'button', 'data-start': 'demo', 'data-site-start': s.id, title: `An empty project on ${s.name}: the site as it is, nothing planted`, onclick: () => this.start('demo') }, 'Start empty on this site')
+        : h('a', { class: 'link', href: siteHref(s, 'site'), 'data-site-open': s.id, 'data-site-start': s.id, title: `An empty project on ${s.name}, kept apart from this one in this browser` }, 'Start empty on this site');
+      return h('div', { class: 'excard', 'data-example': s.id }, open, empty); };
+    const withExample = Object.values(SITES).filter((s) => s.example);
+    const shown = h('div', { class: 'examples', 'data-intro-examples': String(withExample.length) }, h('div', { class: 'exhead' }, h('h2', {}, 'Examples'), h('button', { class: 'link', type: 'button', 'data-intro-examples-back': '', onclick: () => { this.examples = false; this.confirmNew = null; this.render(true); } }, '← Import or choose a site')),
+      h('div', { class: 'exgrid' }, withExample.map(tile)));
+    const stack = this.examples ? shown : ways;
     const links = h('div', { class: 'links' },
       started && !ex ? h('button', { class: 'link go', type: 'button', 'data-intro-continue': '', 'data-intro-resume': '', title: [d.name || siteOf(ui.Q).line, P.contextLine()].filter(Boolean).join(' · '), onclick: () => this.continueProject() }, 'Continue saved project →') : h('span'),
-      // RELEASE 1.0: the published Example (example/), the same application in its own project space; beside it the introduction
-      // (what the project is and how it works), so the three ways in link to each other
-      h('span', { class: 'right' }, h('a', { class: 'link go about', href: new URL('about/', document.baseURI).pathname, 'data-intro-about': '', title: 'What Planting Intelligence is, how it works and why it was made' }, 'About this project →'),
-        ex ? null : h('a', { class: 'link go example', href: new URL('example/', document.baseURI).pathname, 'data-start-card': 'example', 'data-example-open': '', title: 'The finished UBC Main Mall design, open to explore and edit. It keeps its own project in this browser and never changes yours.' }, 'UBC Main Mall Example →')));
+      // the introduction (what the project is and how it works). The examples are the third way in above.
+      h('span', { class: 'right' }, h('a', { class: 'link go about', href: new URL('about/', document.baseURI).pathname, 'data-intro-about': '', title: 'What Planting Intelligence is, how it works and why it was made' }, 'About this project →')));
     // a way in while a project is saved: said plainly what each choice does; Import may also add to the saved project
     const imp = this.confirmNew === 'import';
     const ask = this.confirmNew ? h('div', { class: 'msg warn confirm', 'data-intro-confirm': this.confirmNew, role: 'alertdialog', 'aria-label': imp ? 'Import a site' : 'Start a new project' }, h('p', {}, imp ? 'A project is saved in this browser. Add the files to it, or start a new project: a new project removes its beds, condition records, mixes and placements here (your own plant knowledge is kept).' : 'A project is saved in this browser. A new project removes its beds, condition records, mixes and placements here. Your own plant knowledge is kept. Export the design file first (Project menu) if you need it again.'),

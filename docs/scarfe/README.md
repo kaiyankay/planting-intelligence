@@ -21,17 +21,18 @@ beds are taken as they are, and the design is what is planted in them.
 python3 -I tools/serve.py --port 8831
 ```
 
-- `http://localhost:8831/?project=scarfe` opens the Scarfe project (published form: `/scarfe/`).
-- On a browser with no saved Scarfe project, the Start page offers *Open “Scarfe Courtyard example”*. It opens in 05,
-  and every step before it can be opened and changed.
-- On a browser that already holds a Scarfe project, the Start page offers *Continue saved project* instead. The example
-  is then opened from 05 Design Review › Statistics › Schemes · compare › *Open* (it asks before it replaces the
-  working design).
-- "Start from a hypothetical brief" on the Start page begins the case from 01 with an empty design.
-- `http://localhost:8831/` is the Tool on Main Mall as before; `?project=mainmall` is the Main Mall Example.
+- The Start page shows three ways in: *Import a site*, *Choose a site*, *Open an example*. The first two are for a
+  site of the designer's own. Main Mall and Scarfe are the examples of the build.
+- *Open an example* shows a picture of each finished design. The Scarfe picture opens the example at 05 Design Review,
+  and every step before it can be opened and changed (`?project=scarfe-example`; published form `/scarfe-example/`).
+  The Main Mall picture opens the UBC Main Mall Example (`?project=mainmall`; published `/example/`).
+- Under each picture, *Start empty on this site* starts an empty project on that site: for Scarfe
+  `?project=scarfe` (published `/scarfe/`), where "Start from a hypothetical brief" fills in the brief of this study.
 
-Each project keeps its own state in the browser under its own prefix (`gp.space.scarfe::…`), so the two never read each
-other's beds, mixes, placements or saved versions.
+Each project keeps its own state in the browser under its own prefix (`gp.space.scarfe::…`,
+`gp.space.scarfe-example::…`), so an example, a project started on the same site and the Tool never read each other's
+beds, mixes, placements or saved versions. An example is read from its file on every opening; the browser keeps only
+what the visitor changed in it, and *Project › Reset Example* removes that.
 
 ## The site model
 
@@ -141,6 +142,19 @@ The earlier designs are kept: the three schemes of the case-study round in
   candidate when the designer marks them *Must include*. By itself it changes no candidate, because a plant with a
   regional record is tried before a plant of a case. That rule was not changed.
 
+**On 2026-12-26, the Start page, as Kay asked** ([TOOL_ISSUES.md](TOOL_ISSUES.md), item 43):
+
+- Three ways in instead of one card per site: *Import a site* and *Choose a site* for a site of the designer's own,
+  *Open an example* for the finished designs of the build. Neither of the first two builds a site model yet: Import
+  reads contours or a mesh into the terrain of the model that is open and keeps every other file as a reference;
+  Choose a site says that it is not in this build. Making both real is the next piece of work and is not started.
+- A site may come with one example (`src/project/sites.js`, `example`). It opens in a project space of its own, filled
+  from the design the site comes with (`src/project/seed.js`; for Scarfe the same record as `data/scarfe/schemes.json`,
+  not a copy), on a page of its own written by the release build. Opening it never touches a project the visitor
+  started on the same site. Generic: a further site with an example is an entry in the registry and a picture.
+- The Main Mall Example is the same page, the same space and the same checkpoint as before; only the way to it moved
+  from a link under the cards into *Open an example*.
+
 In the first round, generic functions were added so that a second site could exist at all: the site registry, the
 starting brief, single plants in 04, Statistics and Schemes in 05, a page per site in the release build, and one fix to
 the row solver. They are listed in [TOOL_ISSUES.md](TOOL_ISSUES.md), part 3, for review.
@@ -159,12 +173,13 @@ Run on 2026-12-26, all offline, after the changes above.
 | `tests/workspace21-tests.html`, `workspace22-tests.html` | 23 of 23, 20 of 20 |
 | `tests/sunlive-tests.html` (new: sun exposure after a tree is removed) | 19 of 19 |
 | `tests/knowledge-cases-tests.html` (new: a recorded case in a knowledge layer) | 18 of 18 |
+| `tests/start-tests.html` (new: the three ways in, the examples and their spaces) | 19 of 19 |
 
 Main Mall regression against the published site (`main` at `ff6f276`):
 
 - Main Mall Example: 4,781 plants, the same hash over every plant's id, species, position and radius (`b4df3cd1`); 12 of 12 checks.
-- Scarfe, opened from the Start page on a browser with no saved state: the example, 500 plants (`611ba9f8` by the same
-  hash), 12 of 12 checks, nothing stale.
+- Scarfe Courtyard Example, opened from *Open an example*: 500 plants (`611ba9f8` by the same hash), 12 of 12 checks,
+  nothing stale.
 
 No request was made to a language model. The assistant stays offline unless the local backend is started.
 

@@ -310,6 +310,10 @@ a decision.
 - **Impact.** Someone who looked at the preview before has to know to go to 05 › Statistics › Schemes · compare › Open.
 - **Possible solution.** Keep the line of designs on the Start page for a started project too (opening already asks
   before it replaces the working design), and give a shipped scheme an id of its own instead of its position.
+- **Done on 2026-12-26, another way, at Kay's request.** The Start page now has three ways in, and the third, *Open an
+  example*, shows a picture of each finished design. The Scarfe example opens in a project space of its own, as the
+  Main Mall Example does, so it is offered to every browser and opening it replaces nothing. The line of designs on the
+  Start page is gone. The schemes of a site are still numbered by position; in 05 the panel is unchanged.
 
 ## 3. Generic changes already on this branch (first round), for the same review
 

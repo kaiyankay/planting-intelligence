@@ -12,6 +12,8 @@
 //   /<folder>/   every further site of the build (src/project/sites.js: a site with a project space and a folder, such as
 //                /scarfe/): index.html again, with <html data-space="…"> and <base href="../">, its own site files preloaded.
 //                A site added to the registry is published by this loop; nothing here names one.
+//   /<example>/  the example of such a site (sites.js `example`, such as /scarfe-example/): index.html once more, in the example's
+//                own project space, which seed.js fills from the design the site comes with.
 //   /about/      the introduction (about/, made from the Narrative): its own page, its own files. It was served at /presentation/
 //                until 2026-12-13; that address forwards here, query and #chapter kept.
 //                Its development material (tools/, the .md notes) is not published, and neither is img/local/, the vendor
@@ -103,6 +105,25 @@ for (const s of Object.values(SITES)) { if (!s.space || !s.folder) continue;
   write(folder + '/index.html', withPreload(page, ['site.json', 'terrain.bin', 'sun.bin'].map((f) => s.data + f)));
   if (s.sources) copy(s.sources);
   SITE_PAGES.push('/' + folder + '/'); }
+
+// ---- the example of a site: the same page again, in the example's own project space (sites.js `example`, seed.js). Main Mall's is
+// example/, written above; every other one is written here. The build stops when an example names a space, a seed, a checkpoint
+// file or a picture that is not there, so a published Start page never offers an example that cannot open.
+{ const { SEEDS } = await import(pathToFileURL(join(ROOT, 'src/project/seed.js')).href), { SPACES } = await import(pathToFileURL(join(ROOT, 'src/project/space.js')).href);
+  for (const s of Object.values(SITES)) { const E = s.example; if (!E) continue;
+    const folder = String(E.folder || '').replace(/\/+$/, ''), seed = SEEDS[E.space];
+    if (!/^[a-z0-9-]+$/.test(folder) || !/^[a-z0-9-]+$/.test(E.space || '')) throw new Error(`sites.js: the example of ${s.id} has a folder or a space the build cannot write`);
+    if (!SPACES[E.space] || !seed) throw new Error(`sites.js: the example of ${s.id} names the space "${E.space}", which space.js or seed.js does not know`);
+    if (!existsSync(join(ROOT, seed.url))) throw new Error(`seed.js: ${seed.url} (the example of ${s.id}) does not exist`);
+    if (!E.image || !existsSync(join(ROOT, E.image))) throw new Error(`sites.js: the picture of the example of ${s.id} (${E.image}) does not exist`);
+    if (folder === 'example') continue;      // the UBC Main Mall Example, written above
+    const html = readFileSync(join(ROOT, 'index.html'), 'utf8');
+    const page = html.replace(/<html([^>]*)>/, (m, a) => `<html${a} data-space="${E.space}">`)
+      .replace(/<head>/, '<head>\n<base href="../">')
+      .replace(/<title>[^<]*<\/title>/, `<title>Planting Intelligence · ${SPACES[E.space]}</title>`);
+    if (!page.includes(`data-space="${E.space}"`) || !/<base href="\.\.\/">/.test(page)) throw new Error(`index.html: the example page of ${s.id} could not be made from it`);
+    write(folder + '/index.html', withPreload(page, ['site.json', 'terrain.bin', 'sun.bin'].map((f) => s.data + f)));
+    SITE_PAGES.push('/' + folder + '/'); } }
 
 // ---- the introduction: its own page, without its development material and without the vendor material
 { const P = join(ROOT, 'about');

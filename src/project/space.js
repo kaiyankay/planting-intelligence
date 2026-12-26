@@ -12,7 +12,7 @@
 // Every site on kaiyankay.github.io shares one browser storage, so without it the released Tool would read the projects, mixes
 // and palettes that the development previews saved there under the same keys. With it, the Tool keeps its project under
 // pi::<key> and starts clean. The source tree served locally declares none and keeps the keys it always had.
-export const SPACES = { example: 'Main Mall · Composition Example', mainmall: 'UBC Main Mall Example', scarfe: 'Neville Scarfe Courtyard' };
+export const SPACES = { example: 'Main Mall · Composition Example', mainmall: 'UBC Main Mall Example', scarfe: 'Neville Scarfe Courtyard', 'scarfe-example': 'Scarfe Courtyard Example' };
 export const declaredSpace = () => { try { const v = document.documentElement.dataset.space; return v && SPACES[v] ? v : null; } catch { return null; } };
 export const spaceOf = (Q) => { const d = declaredSpace(); if (d) return d; const v = Q && Q.get ? Q.get('project') : null; return v && SPACES[v] ? v : null; };
 // where "My project" leads from inside a space: the Tool's own address (for a declared space, the folder its <base> names)

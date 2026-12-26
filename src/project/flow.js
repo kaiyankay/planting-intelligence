@@ -1,4 +1,4 @@
-import { SPACES, homeHref } from './space.js';
+import { SPACES, homeHref, spaceOf } from './space.js';
 import { siteOf } from './sites.js';
 import { seedOf, resetSpace } from './seed.js';
 // R3.1 · the project stages, one list for every page of the workspace. Intro, 01 Site Setup, 02 Spatial Design,
@@ -33,7 +33,7 @@ export function topBar(ui, current = stageOf(ui), ...right) {
   const space = ui.example && ui.example.space ? ui.example.space : null; if (space) { sm.textContent = SPACES[space]; el.dataset.space = space; }
   const side = document.createElement('div'); side.className = 'side'; let pv = null; try { pv = ui.provider.describe(); } catch { pv = null; }
   const st = document.createElement('span'); st.className = 'aistate'; st.dataset.aiState = pv && pv.live ? 'live' : 'offline'; st.textContent = pv && pv.live ? 'AI connected' : 'AI offline'; st.title = (pv && (pv.detail || pv.label)) || 'No model is connected. Nothing is sent anywhere.';
-  if (space) { const back = document.createElement('a'); back.className = 'spaceback'; back.href = homeHref(); back.dataset.spaceBack = ''; const own = !!siteOf(ui.Q).space; back.title = own ? 'Back to the Tool and its other projects. This project stays saved in this browser, apart from them.' : 'Leave the example. Your own project is as you left it: the example is kept apart from it.'; back.textContent = own ? 'Other projects' : 'My project'; side.append(back); }
+  if (space) { const back = document.createElement('a'); back.className = 'spaceback'; back.href = homeHref(); back.dataset.spaceBack = ''; const own = !!siteOf(ui.Q).space && !seedOf(ui.Q); back.title = own ? 'Back to the Tool and its other projects. This project stays saved in this browser, apart from them.' : 'Leave the example. Your own project is as you left it: the example is kept apart from it.'; back.textContent = own ? 'Other projects' : 'My project'; side.append(back); }
   brand.title = `Planting Intelligence · ${sm.textContent} · Start`; const pm = projectMenu(ui, current); if (pm) pm.querySelector('.pmbtn').title = sm.textContent;
   // GATE B · F09: "AI offline" is said where a request would be sent (the composer of Start, the bars of 02 and 03, Ask AI in 04),
   // not in the header of every stage. A connected model stays marked here: requests may then cost.
@@ -79,7 +79,7 @@ function projectMenu(ui, current = null) {
     // what starts again: kept apart, last
     sep(),
     // RELEASE 1.0 · the UBC Main Mall Example: back to the finished design as it was published; your own project is another space
-    ...(seedOf(ui.Q) ? [item('Reset Example', 'Discards your changes to this example in this browser and opens the original design again', () => { if (window.confirm('Reset the UBC Main Mall Example?\n\nYour changes to the example in this browser are discarded and the original design opens again. Your own project is not touched.')) resetSpace(ui.Q); }, 'reset-example')] : []),
+    ...(seedOf(ui.Q) ? [item('Reset Example', 'Discards your changes to this example in this browser and opens the original design again', () => { if (window.confirm(`Reset the ${SPACES[spaceOf(ui.Q)] || 'example'}?\n\nYour changes to the example in this browser are discarded and the original design opens again. Your own project is not touched.`)) resetSpace(ui.Q); }, 'reset-example')] : []),
     item('Reset design', 'Removes beds, your condition records and fields. Can be undone until you reload.', () => { ui.ws.resetAll(); ui.selBed = null; ui.mode = 'idle'; ui.hint('Design reset to the existing site.', 'info', { label: 'Undo', run: () => ui.undo() }); ui.refresh(); }, 'reset'),
     item('New project…', 'Back to Start. A saved project is only replaced after you confirm.', () => ui.setStage('intro'), 'new'),
     mk('p', 'pmnote', ui.ws && ui.ws.storage ? 'Saved in this browser as you work; not uploaded.' : 'This window does not store the design: export it to keep it.'));

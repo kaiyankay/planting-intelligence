@@ -10,7 +10,8 @@
 // placement engine.
 //
 //   run it   serve the checkout (tools/serve.py), open  http://localhost:8833/?project=scarfe  on a clean project space;
-//            on the Start page choose "Start from a hypothetical brief", then the Scarfe Courtyard card; then in the page:
+//            on the Start page choose "Start from a hypothetical brief", then Open an example and, under the Scarfe picture,
+//            "Start empty on this site"; then in the page:
 //            const D = await import('/tools/site/designs/scarfe-example.design.js'); const R = await D.build(GP.design.ui.instance());
 //   result   the working design is the example; Design Review › Statistics › Schemes holds it. D.siteFile(ui) returns the
 //            text of data/scarfe/schemes.json.
