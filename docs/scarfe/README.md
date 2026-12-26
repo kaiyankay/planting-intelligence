@@ -29,6 +29,10 @@ python3 -I tools/serve.py --port 8831
 - Under each picture, *Start empty on this site* starts an empty project on that site: for Scarfe
   `?project=scarfe` (published `/scarfe/`), where "Start from a hypothetical brief" fills in the brief of this study.
 
+![The Start page: three ways in](screenshots/example/00_start_three_ways_in.jpg)
+
+![Open an example: the two finished designs of the build](screenshots/example/00_start_open_an_example.jpg)
+
 Each project keeps its own state in the browser under its own prefix (`gp.space.scarfe::…`,
 `gp.space.scarfe-example::…`), so an example, a project started on the same site and the Tool never read each other's
 beds, mixes, placements or saved versions. An example is read from its file on every opening; the browser keeps only
