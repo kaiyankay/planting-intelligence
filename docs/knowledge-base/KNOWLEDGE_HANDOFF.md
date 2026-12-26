@@ -2,8 +2,8 @@
 
 ## Round 3 (2026-12-26): records for the plants of the two design cases
 
-Branch `feature/3d-light`. No plant was added. Design Review could not say when 18 of the 33 species of the two worked
-cases (UBC Main Mall, UBC Scarfe Courtyard) flower, whether 12 keep their leaves, or where 15 come from. This round fills
+No plant was added. Design Review could not say when 18 of the 33 species of the two worked
+cases (UBC Main Mall and a second case that is not released yet) flower, whether 12 keep their leaves, or where 15 come from. This round fills
 what a public page states and leaves the rest unknown. Product paid AI API requests: **0**. No value comes from a model's
 memory or estimate.
 
@@ -68,9 +68,10 @@ longer holds the round 2 records.
 VASCAN's provincial list (5 native, 1 introduced), 1 from VASCAN listing the species for other provinces only, 8 read from
 the WCVP native range already held.
 
-Read through the product (Design Review → Statistics), before → after:
+Read through the product, before → after. The counts were read on the development line, whose Design Review has a
+Statistics panel; the released build has no such panel and shows the same records plant by plant.
 
-| | Main Mall (4 781 plants, 25 species) | Scarfe Courtyard (124 plants, 11 species) |
+| | Main Mall (4 781 plants, 25 species) | Second case, not released (124 plants, 11 species) |
 |---|---|---|
 | species without flowering months | 16 → 4 (one is a fern) | 5 → 2 |
 | species with unknown origin | 16 → 4 (the four cultivars); plants 3 547 → 1 255 | 5 → 0 |
@@ -79,7 +80,7 @@ Read through the product (Design Review → Statistics), before → after:
 | fingerprint of every plant (id, species, x, y, radius, height) | `ace9d25e` → `ace9d25e` | `8f455516` → `8f455516` |
 | knowledge revision | unchanged | unchanged |
 
-Tests: `tests/knowledge-layer-tests.html` 16/16; the nine other test pages pass as before (45, 45, 42, 59, 15, 23, 20, 13, 19).
+Tests: `tests/knowledge-layer-tests.html` 16/16; the eight other test pages of this build pass as before (45, 45, 42, 55, 15, 23, 20, 13).
 
 ### Still open
 

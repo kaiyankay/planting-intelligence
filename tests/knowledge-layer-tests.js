@@ -40,14 +40,14 @@ await T('S · the records are in the knowledge all the same: the plant now has i
   if (Fa.floweringMonths) return 'the seed already holds months for the test plant: choose another'; eq(Fb.floweringMonths, [7, 8], 'months'); eq(a.revision, b.revision, 'store revision');
 });
 
-// the real layers, with the real region of the two cases
+// the real layers, with the real region of every site this build ships
+const REGIONS = ['../data/main-mall/region.json'];
 const L = await loadLayers('../data/knowledge/layers.json'), CASE = L.layers.find((x) => /^design-case-records-/.test(x.id));
 const REGION = await J('../data/main-mall/region.json');
 await T('R · the design-case layer is shipped and is a display layer', () => { if (!CASE) return 'no design-case layer in data/knowledge/layers.json'; if (!displayOnly(CASE)) return 'not display-only: ' + CASE.claims.filter((c) => !displayClaim(c)).slice(0, 3).map((c) => c.id + ' ' + c.field + ' ' + c.place).join('; '); });
 await T('R · with it the knowledge revision is what it was without it', () => { const w = L.layers.filter((x) => x !== CASE); eq(composeKnowledge(SEED, L.layers).meta.knowledgeRevision, composeKnowledge(SEED, w).meta.knowledgeRevision, 'revision'); });
 await T('R · no region of this build reads a "no region" place as its own', async () => {
-  // every site this build ships: a site that is not in this build (its region file is not there) has nothing to check
-  for (const f of ['../data/main-mall/region.json', '../data/scarfe/region.json']) { const res = await fetch(f, { cache: 'no-cache' }); if (!res.ok) continue; const r = await res.json(), own = [...(r.places.tiers.direct || []), ...(r.places.tiers.regional || [])]; const hit = NO_REGION_PLACES.filter((p) => own.includes(p)); if (hit.length) return `${f}: ${hit.join(', ')} is a direct or regional place`; }
+  for (const f of REGIONS) { const r = await J(f), own = [...(r.places.tiers.direct || []), ...(r.places.tiers.regional || [])]; const hit = NO_REGION_PLACES.filter((p) => own.includes(p)); if (hit.length) return `${f}: ${hit.join(', ')} is a direct or regional place`; }
 });
 await T('R · every plant it touches: sizes, niche, hardiness, restriction and regional support read the same with and without it', async () => {
   if (!CASE) return 'no layer'; const region = REGION;

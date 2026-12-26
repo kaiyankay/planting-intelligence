@@ -62,13 +62,16 @@ Vancouver), NRCan HRDEM (Open Government Licence – Canada), ECCC climate norma
 UBC's annotated site map was read as a reference and is not redistributed. Sources and processing:
 [docs/main-mall/SOURCE_MANIFEST.md](docs/main-mall/SOURCE_MANIFEST.md).
 
-**Plant knowledge** (`data/knowledge/`), four public layers listed in `layers.json`:
+**Plant knowledge** (`data/knowledge/`), five public layers listed in `layers.json`:
 
 - USDA PLANTS characteristics (public domain);
 - core traits from openly licensed sources (USDA, GBIF, VASCAN, WCVP, City of Vancouver open data, Wikipedia);
 - horticultural research: single facts read plant by plant from extension services, botanic gardens, trial reports and
   nurseries, each with its page and a short locator; no text or image of a source is reproduced;
-- English common names (Wikidata, CC0) and photo references linked, not copied, from Wikimedia Commons.
+- English common names (Wikidata, CC0) and photo references linked, not copied, from Wikimedia Commons;
+- records for the plants of the worked design cases (2026-12-26): flowering months, evergreen or deciduous, and origin
+  in British Columbia, read the same way (a page and a short locator for each; origin from VASCAN, or else from the
+  WCVP native range). They are display records: no design check reads them, so a design made before stays current.
 
 Every source and its terms: [docs/knowledge-base/SOURCES.md](docs/knowledge-base/SOURCES.md).
 
@@ -82,7 +85,9 @@ Two kinds of records in it come from outside the public knowledge layers:
 
 - *Eutrochium purpureum* and *Verbena bonariensis* come from a supplement loaded only for the Example: 15 facts from the
   NC State Extension and RHS plant pages, read by an LLM agent with a locator for each, then checked against those pages
-  by the designer on 2026-12-13.
+  by the designer on 2026-12-13. A second file (2026-12-26) gives the same two plants 7 display records: flowering months
+  and deciduous foliage from five nursery and RHS pages, read by an LLM agent with a locator that a script found on each
+  page, and origin in British Columbia from VASCAN. The designer has not checked these 7.
 - The height and spread of *Salvia nemorosa* 'Caradonna' are the designer's own records of the RHS size band
   (0.1–0.5 m): a band, not a measurement. The mixes use it as an operational size.
 

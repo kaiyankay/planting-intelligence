@@ -1,13 +1,13 @@
 {
  "format": "planting-intelligence/design-case-plants",
  "version": "1.0.0",
- "note": "The plants of the two worked design cases (UBC Main Mall, 25; UBC Scarfe Courtyard with its three schemes, 13; five in both) and what Design Review could not say about each on 2026-12-26, read through the product's own path (KnowledgeStore.load -> plantFacts): no flowering months, no evergreen-or-deciduous record, no origin record. tools/kb/build_case_layer.py fills only what is listed here, and only from a page that states it. A plant of the Main Mall Example that lives in the Example's own layer (space 'example') gets its records in the Example's folder. Salvia nemorosa 'Caradonna' is the designer's own plant in the Example (a personal record) and is not touched.",
+ "note": "The plants of the two worked design cases (UBC Main Mall, 25; a second case that is not released yet, 13; five in both) and what Design Review could not say about each on 2026-12-26, read through the product's own path (KnowledgeStore.load -> plantFacts): no flowering months, no evergreen-or-deciduous record, no origin record. tools/kb/build_case_layer.py fills only what is listed here, and only from a page that states it. A plant of the Main Mall Example that lives in the Example's own layer (space 'example') gets its records in the Example's folder. Salvia nemorosa 'Caradonna' is the designer's own plant in the Example (a personal record) and is not touched.",
  "plants": [
   {
    "id": "heuchera-micrantha",
    "cases": [
     "main-mall",
-    "scarfe"
+    "case-2"
    ],
    "needs": [
     "flowering_months",
@@ -80,7 +80,7 @@
    "id": "achillea-millefolium",
    "cases": [
     "main-mall",
-    "scarfe"
+    "case-2"
    ],
    "needs": []
   },
@@ -98,7 +98,7 @@
    "id": "iris-tenax",
    "cases": [
     "main-mall",
-    "scarfe"
+    "case-2"
    ],
    "needs": [
     "flowering_months",
@@ -119,7 +119,7 @@
    "id": "camassia-quamash",
    "cases": [
     "main-mall",
-    "scarfe"
+    "case-2"
    ],
    "needs": [
     "origin"
@@ -226,7 +226,7 @@
    "id": "arctostaphylos-uva-ursi",
    "cases": [
     "main-mall",
-    "scarfe"
+    "case-2"
    ],
    "needs": []
   },
@@ -240,7 +240,7 @@
   {
    "id": "erigeron-glaucus",
    "cases": [
-    "scarfe"
+    "case-2"
    ],
    "needs": [
     "flowering_months",
@@ -251,7 +251,7 @@
   {
    "id": "festuca-roemeri",
    "cases": [
-    "scarfe"
+    "case-2"
    ],
    "needs": [
     "flowering_months"
@@ -260,7 +260,7 @@
   {
    "id": "cand:aster-subspicata",
    "cases": [
-    "scarfe"
+    "case-2"
    ],
    "needs": [
     "flowering_months",
@@ -270,21 +270,21 @@
   {
    "id": "berberis-nervosa",
    "cases": [
-    "scarfe"
+    "case-2"
    ],
    "needs": []
   },
   {
    "id": "vaccinium-ovatum",
    "cases": [
-    "scarfe"
+    "case-2"
    ],
    "needs": []
   },
   {
    "id": "taxon:chionanthus-virginicus",
    "cases": [
-    "scarfe"
+    "case-2"
    ],
    "needs": [
     "origin"
@@ -293,14 +293,14 @@
   {
    "id": "cand:acer-circinatum",
    "cases": [
-    "scarfe"
+    "case-2"
    ],
    "needs": []
   },
   {
    "id": "ribes-sanguineum",
    "cases": [
-    "scarfe"
+    "case-2"
    ],
    "needs": [
     "origin"
