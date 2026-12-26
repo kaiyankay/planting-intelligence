@@ -6,10 +6,11 @@
 did to the Scarfe design, and one possible solution. Items marked **Tool** would change a generic function and wait for
 review. Items marked **Data** are records to add to the knowledge base or the site model.
 
-Three parts:
+Parts:
 
 1. Issues that shaped the design (read these first).
 2. Smaller issues, by stage.
+- Found in review: three more, with the cause of the broken-looking condition grid.
 3. Generic changes already on this branch from the first round, listed for the same review.
 
 ## 1. Issues that shaped the design
@@ -140,6 +141,37 @@ Three parts:
 | 30 | Schemes can be exported one by one only | The three schemes of the site were written to `data/scarfe/schemes.json` from the page's own export function through the developer console | "Export all schemes" | Tool |
 | 31 | The comparison marks cells that differ from the working design only | Differences between two saved schemes are not marked | Choose the column to compare against | Tool |
 | 32 | A scheme file holds the whole project state (about 0.5 MB each) | `schemes.json` is 1.4 MB for 397 plants | A slimmer scheme format | Tool |
+
+## Found in review (Kay, 2026-12-25)
+
+### 33. The condition cells look broken on sloping ground · Tool (drawing only)
+
+- **Problem.** In 02 the classified 1 m cells are drawn with white diagonal bands through them, so the grid does not
+  seem to match the ground.
+- **Cause, checked.** The cells themselves are right: read from the lattice, each piece of ground is a contiguous block
+  of whole cells. The colour is painted on a surface that follows the terrain on a 2 m mesh
+  (`src/site/scene.js`, `designPaint`). Where the ground slopes, the ground surfaces drawn over the terrain cut through
+  it in bands. With the depth test of that one surface switched off in the browser, the picture is clean.
+- **Impact.** The first screen of 02 on this site reads as noise. Main Mall's lawns are nearly flat, so it did not show
+  there.
+- **Possible solution.** Draw the paint surface above the ground surfaces in plan (no depth test, or a finer mesh with
+  a small lift). To be checked on Main Mall in plan and 3D before it is kept.
+
+### 34. 02 opens with the whole site painted by class · Tool (a default)
+
+- **Problem.** On entering 02 the Habitat classification is on for every piece of ground, over the site drawing.
+- **Impact.** On a small site with seven pieces and eight classes the site itself cannot be read first.
+- **Possible solution.** Open 02 with the site only and the classification off, per site (an entry in the site
+  registry), so Main Mall opens as it does now. Or for every site, if preferred.
+
+### 35. Existing planting other than trees cannot be recorded · Tool and Data
+
+- **Problem.** The site model holds existing trees (species, height, crown). It has no record for existing shrubs,
+  perennials or groundcover, and none was surveyed.
+- **Impact.** In a courtyard that is already planted the designer cannot mark "this stays", "this is failing" or
+  "this is replaced". The case so far avoided the question by planting a piece of lawn.
+- **Possible solution.** A survey of the existing beds on site, recorded first as conditions in 02 (the tool has manual
+  input and custom fields); later a layer of existing plants with keep / remove / replace.
 
 ## 3. Generic changes already on this branch (first round), for the same review
 
