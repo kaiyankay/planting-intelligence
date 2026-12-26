@@ -24,7 +24,8 @@
   "plants.skh.com",
   "dutchbulbs.com",
   "brecks.com",
-  "ebben.nl"
+  "ebben.nl",
+  "boethingtreeland.com"
  ],
  "sources": [
   {
@@ -333,6 +334,7 @@
    "class": "CITE-FACTS",
    "country": "UK",
    "regional": false,
+   "crawlDelay": 10,
    "licence": "Terms and conditions cover sales only; no clause on reuse of facts or automated reading. Copyright notice on site text and images only; no terms page forbidding reuse of facts, data compilation or automated reading was found (checked 2026-12-06). Individual facts cited per plant with the page; text not reproduced."
   },
   {
@@ -922,6 +924,7 @@
    "class": "CITE-FACTS",
    "country": "UK",
    "regional": false,
+   "crawlDelay": 10,
    "licence": "Copyright notice on site content; no explicit ban on scraping, data mining or database incorporation seen (footer / terms glance, 2026-12-06). Individual facts cited per plant; no text or image reproduced."
   },
   {

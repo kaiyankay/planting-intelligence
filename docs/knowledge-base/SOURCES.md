@@ -1,5 +1,49 @@
 # Knowledge Base — sources, terms and how each was used
 
+## Round 3 (2026-12-26): records for the plants of the two design cases
+
+Layers `data/knowledge/design_case_records.layer.json` and `data/examples/ubc-main-mall/knowledge/case_records.layer.json`:
+41 + 7 claims. No new source: every record rests on a source already registered in round 2 under the
+terms quoted below, on a page read on 2026-12-26, with the page's own words for the value kept as the locator.
+
+| Source | id | class | claims |
+|---|---|---|---|
+| World Checklist of Vascular Plants (via GBIF distributions) | `wcvp` | OPEN | 8 |
+| VASCAN, the Database of Vascular Plants of Canada | `vascan` | OPEN | 7 |
+| Royal Horticultural Society plant pages | `rhs` | CITE-FACTS | 6 |
+| Digging Dog Nursery | `digging_dog` | CITE-FACTS | 4 |
+| Beth Chatto's Plants & Gardens | `beth_chatto` | CITE-FACTS | 3 |
+| Chicago Botanic Garden plant evaluation reports | `chicago_botanic` | CITE-FACTS | 3 |
+| Prairie Nursery plant pages | `prairie_nursery` | CITE-FACTS | 3 |
+| California Flora Nursery plant pages | `calflora_nursery` | CITE-FACTS | 2 |
+| Las Pilitas Nursery | `las_pilitas` | CITE-FACTS | 2 |
+| Prairie Moon Nursery plant pages | `prairie_moon` | CITE-FACTS | 2 |
+| US Perennials | `us_perennials` | CITE-FACTS | 2 |
+| Clemson Cooperative Extension Home & Garden Information Center | `clemson_hgic` | CITE-FACTS | 1 |
+| Farmyard Nurseries plant pages | `farmyard_nurseries` | CITE-FACTS | 1 |
+| Minnesota Wildflowers field guide | `minnesota_wildflowers` | CITE-FACTS | 1 |
+| North Creek Nurseries plant library | `north_creek` | CITE-FACTS | 1 |
+| US National Park Service | `nps` | CITE-FACTS | 1 |
+| The Watershed Nursery Cooperative | `watershed_nursery` | CITE-FACTS | 1 |
+
+Read and not used:
+
+- **Flora of North America** (floranorthamerica.org): not fetched. Its robots.txt disallows AI agents by name and states
+  `ai-train=no, use=reference`. efloras.org, which serves the same flora, was not fetched either.
+- **Boething Treeland Farms** (boethingtreeland.com): its Legal Info says the content "may not be reproduced or
+  distributed, copied, or otherwise used, except with the prior express permission". Added to `restricted_hosts`.
+- **Plants For A Future**: stays unused (© PFAF, no open licence, as in round 2). Seven readings an agent checked were
+  left out of the batch.
+- **Montana Field Guide**: its Data Use Terms forbid automated extraction; not used.
+- **USDA NRCS / PLANTS**: public domain, and not reachable from this machine on 2026-12-26 (timeouts, 403). Not worked
+  around; no archive copy was fetched.
+- Not readable and not worked around: calscape.org (403), Jepson eFlora (bot challenge), Theodore Payne (captcha),
+  Mt. Cuba Center (403), promessedefleurs.ie (timeout), the University of Minnesota Digital Conservancy (403).
+- **Crawl delays**: Beth Chatto and Farmyard Nurseries ask `Crawl-delay: 10` in robots.txt. Both are now recorded as
+  `crawlDelay` in `tools/kb/research_sources.json` and `tools/kb/verify_research.py` waits that long between two requests
+  to one host. On 2026-12-26, before reading the robots.txt, the research agents made five requests to Beth Chatto at
+  once and five to Farmyard Nurseries about three seconds apart.
+
 ## Round 2 (2026-12-06): plant-by-plant horticultural research
 
 Layer `data/knowledge/horticultural_research.layer.json` (public, optional, listed after the core layer in `layers.json`):

@@ -1,0 +1,1939 @@
+{
+"format": "planting-intelligence/knowledge-layer",
+"version": "1.0.0",
+"id": "design-case-records-2026-12-26",
+"title": "Design case records (flowering, foliage, origin)",
+"visibility": "public",
+"revision": "case-ad9780c38ce0",
+"accessed": "2026-12-26",
+"licence": "Facts researched plant by plant and written in this project's own structure. Each claim names its source page and keeps a short locator so a reader can check it; no descriptive text, image or data structure of a source is reproduced. VASCAN is CC0; WCVP is CC BY 4.0. Terms of each source: tools/kb/research_sources.json and docs/knowledge-base/SOURCES.md.",
+"note": "Display records only (src/mix/store.js displayOnly): flowering months, evergreen or deciduous, origin in British Columbia. No check of a design reads them, so this layer is left out of the knowledge revision. Built by tools/kb/build_case_layer.py from records checked by tools/kb/verify_research.py against the cited pages, from VASCAN, and from the WCVP native ranges already held. The plants and what was missing for each: data/knowledge/src/design_case_plants.json.",
+"predicates": {},
+"sources": [
+{
+"id": "beth_chatto",
+"title": "Beth Chatto's Plants & Gardens",
+"url": "https://www.bethchatto.co.uk/",
+"type": "nursery_spec",
+"licence": "Terms and conditions cover sales only; no clause on reuse of facts or automated reading. Copyright notice on site text and images only; no terms page forbidding reuse of facts, data compilation or automated reading was found (checked 2026-12-06). Individual facts cited per plant with the page; text not reproduced."
+},
+{
+"id": "calflora_nursery",
+"title": "California Flora Nursery plant pages",
+"url": "https://www.calfloranursery.com/",
+"type": "nursery_spec",
+"licence": "\"All images and text copyright© 2026 California Flora Nursery. All Rights Reserved.\"; no data terms. Facts cited per plant; text not reproduced."
+},
+{
+"id": "chicago_botanic",
+"title": "Chicago Botanic Garden plant evaluation reports",
+"url": "https://www.chicagobotanic.org/",
+"type": "trial_report",
+"licence": "Published research reports; measured trial facts cited per cultivar."
+},
+{
+"id": "clemson_hgic",
+"title": "Clemson Cooperative Extension Home & Garden Information Center",
+"url": "https://hgic.clemson.edu/",
+"type": "extension",
+"licence": "Copyright notice on site content; no explicit ban on scraping, data mining or database incorporation seen (footer / terms glance, 2026-12-06). Individual facts cited per plant; no text or image reproduced."
+},
+{
+"id": "digging_dog",
+"title": "Digging Dog Nursery",
+"url": "https://www.diggingdog.com/",
+"type": "nursery_spec",
+"licence": "Copyright notice on site text and images only; no terms page forbidding reuse of facts, data compilation or automated reading was found (checked 2026-12-06). Individual facts cited per plant with the page; text not reproduced."
+},
+{
+"id": "farmyard_nurseries",
+"title": "Farmyard Nurseries plant pages",
+"url": "https://farmyardnurseries.co.uk/",
+"type": "nursery_spec",
+"licence": "Copyright notice on site content; no explicit ban on scraping, data mining or database incorporation seen (footer / terms glance, 2026-12-06). Individual facts cited per plant; no text or image reproduced."
+},
+{
+"id": "las_pilitas",
+"title": "Las Pilitas Nursery",
+"url": "https://www.laspilitas.com/",
+"type": "nursery_spec",
+"licence": "Copyright notice on site text and images only; no terms page forbidding reuse of facts, data compilation or automated reading was found (checked 2026-12-06). Individual facts cited per plant with the page; text not reproduced."
+},
+{
+"id": "minnesota_wildflowers",
+"title": "Minnesota Wildflowers field guide",
+"url": "https://minnesotawildflowers.info/",
+"type": "academic",
+"licence": "Copyright notice on site content; no explicit ban on scraping, data mining or database incorporation seen (footer / terms glance, 2026-12-06). Individual facts cited per plant; no text or image reproduced."
+},
+{
+"id": "north_creek",
+"title": "North Creek Nurseries plant library",
+"url": "https://www.northcreeknurseries.com/",
+"type": "nursery_spec",
+"licence": "Terms cover sales only; \"© North Creek Nurseries. All Rights Reserved\". A grower's specification, cited per fact."
+},
+{
+"id": "nps",
+"title": "US National Park Service",
+"url": "https://nps.gov/",
+"type": "government",
+"licence": "US public domain (federal government work)."
+},
+{
+"id": "prairie_moon",
+"title": "Prairie Moon Nursery plant pages",
+"url": "https://www.prairiemoon.com/",
+"type": "nursery_spec",
+"licence": "\"© Prairie Moon Nursery All Rights Reserved\"; no terms on data. A grower's specification, cited per fact."
+},
+{
+"id": "prairie_nursery",
+"title": "Prairie Nursery plant pages",
+"url": "https://www.prairienursery.com/",
+"type": "nursery_spec",
+"licence": "Copyright notice on site text and images only; no terms page forbidding reuse of facts, data compilation or automated reading was found (checked 2026-12-06). Individual facts cited per plant with the page; text not reproduced."
+},
+{
+"id": "rhs",
+"title": "Royal Horticultural Society plant pages",
+"url": "https://www.rhs.org.uk/plants",
+"type": "botanic_garden",
+"licence": "\"© The Royal Horticultural Society\"; no general data terms on plant pages. UK database right: individual facts only, never a substantial part."
+},
+{
+"id": "us_perennials",
+"title": "US Perennials",
+"url": "https://www.usperennials.com/",
+"type": "nursery_spec",
+"licence": "Copyright notice on site text and images only; no terms page forbidding reuse of facts, data compilation or automated reading was found (checked 2026-12-06). Individual facts cited per plant with the page; text not reproduced."
+},
+{
+"id": "vascan",
+"title": "VASCAN, the Database of Vascular Plants of Canada",
+"url": "https://data.canadensys.net/vascan/",
+"licence": "CC0 1.0 (Brouillet L., Desmet P., Coursol F., Meades S.J., Favreau M., Anions M., Bélisle P., Gendreau C., Shorthouse D. and contributors. Database of Vascular Plants of Canada).",
+"type": "database"
+},
+{
+"id": "watershed_nursery",
+"title": "The Watershed Nursery Cooperative",
+"url": "https://watershednursery.com/",
+"type": "nursery_spec",
+"licence": "Copyright notice on site text and images only; no terms page forbidding reuse of facts, data compilation or automated reading was found (checked 2026-12-06). Individual facts cited per plant with the page; text not reproduced."
+},
+{
+"id": "wcvp",
+"title": "World Checklist of Vascular Plants (via GBIF distributions)",
+"url": "https://doi.org/10.15468/6h8ucr",
+"licence": "CC BY 4.0 (Govaerts R. et al., WCVP, Royal Botanic Gardens, Kew). Read from the GBIF species distributions service; POWO itself refused automated access (bot challenge), so it was not read.",
+"type": "database"
+}
+],
+"plants": [],
+"claims": [
+{
+"id": "campanula-rotundifolia:seasonal_interest:case01",
+"subject": "campanula-rotundifolia",
+"subjects": [
+"campanula-rotundifolia"
+],
+"objects": [],
+"field": "seasonal_interest",
+"value": {
+"kind": "qualitative",
+"data": {
+"evergreen": false
+}
+},
+"statement": "Royal Horticultural Society plant pages: Campanula rotundifolia — deciduous.",
+"place": "place:global",
+"context": {
+"text": "horticultural specification from Royal Horticultural Society plant pages",
+"time": [],
+"conditions": [],
+"cultivar": null,
+"scope": "source"
+},
+"source": {
+"id": "rhs",
+"type": "botanic_garden",
+"url": "https://www.rhs.org.uk/plants/2969/campanula-rotundifolia/details",
+"accessed": "2026-12-26",
+"also": [],
+"locator": [
+"Foliage Deciduous"
+],
+"checked": "exact"
+},
+"evidenceStatus": "unverified",
+"active": true,
+"knowledgeKind": "horticultural_specification",
+"confidence": 0.65,
+"origin": "layer",
+"layer": "Design case records (flowering, foliage, origin)",
+"basis": "recorded"
+},
+{
+"id": "carex-oshimensis:seasonal_interest:case01",
+"subject": "carex-oshimensis",
+"subjects": [
+"carex-oshimensis"
+],
+"objects": [],
+"field": "seasonal_interest",
+"value": {
+"kind": "qualitative",
+"data": {
+"evergreen": true
+}
+},
+"statement": "Clemson Cooperative Extension Home & Garden Information Center: Carex oshimensis — evergreen (in South Carolina; said of Carex oshimensis and Carex morrowii together).",
+"place": "place:north_america",
+"context": {
+"text": "horticultural specification from Clemson Cooperative Extension Home & Garden Information Center; in South Carolina; said of Carex oshimensis and Carex morrowii together",
+"time": [],
+"conditions": [
+"in South Carolina; said of Carex oshimensis and Carex morrowii together"
+],
+"cultivar": null,
+"scope": "source"
+},
+"source": {
+"id": "clemson_hgic",
+"type": "extension",
+"url": "https://hgic.clemson.edu/japanese-sedges/",
+"accessed": "2026-12-26",
+"also": [],
+"locator": [
+"These plants are evergreen in South Carolina, adding year-round interest to the landscape."
+],
+"checked": "exact"
+},
+"evidenceStatus": "unverified",
+"active": true,
+"knowledgeKind": "horticultural_specification",
+"confidence": 0.65,
+"origin": "layer",
+"layer": "Design case records (flowering, foliage, origin)",
+"basis": "recorded"
+},
+{
+"id": "carex-oshimensis:seasonal_interest:case02",
+"subject": "carex-oshimensis",
+"subjects": [
+"carex-oshimensis"
+],
+"objects": [],
+"field": "seasonal_interest",
+"value": {
+"kind": "qualitative",
+"data": {
+"evergreen": true
+}
+},
+"statement": "Royal Horticultural Society plant pages: Carex oshimensis — evergreen.",
+"place": "place:global",
+"context": {
+"text": "horticultural specification from Royal Horticultural Society plant pages",
+"time": [],
+"conditions": [],
+"cultivar": null,
+"scope": "source"
+},
+"source": {
+"id": "rhs",
+"type": "botanic_garden",
+"url": "https://www.rhs.org.uk/plants/54557/carex-oshimensis/details",
+"accessed": "2026-12-26",
+"also": [],
+"locator": [
+"Durable, densely tufted, clump-forming, evergreen perennial sedge"
+],
+"checked": "exact"
+},
+"evidenceStatus": "unverified",
+"active": true,
+"knowledgeKind": "horticultural_specification",
+"confidence": 0.65,
+"origin": "layer",
+"layer": "Design case records (flowering, foliage, origin)",
+"basis": "recorded"
+},
+{
+"id": "carex-pansa:seasonal_interest:case01",
+"subject": "carex-pansa",
+"subjects": [
+"carex-pansa"
+],
+"objects": [],
+"field": "seasonal_interest",
+"value": {
+"kind": "qualitative",
+"data": {
+"evergreen": true
+}
+},
+"statement": "California Flora Nursery plant pages: Carex pansa — evergreen (in mild climates).",
+"place": "place:north_america",
+"context": {
+"text": "horticultural specification from California Flora Nursery plant pages; in mild climates",
+"time": [],
+"conditions": [
+"in mild climates"
+],
+"cultivar": null,
+"scope": "source"
+},
+"source": {
+"id": "calflora_nursery",
+"type": "nursery_spec",
+"url": "https://www.calfloranursery.com/plants/carex-pansa/",
+"accessed": "2026-12-26",
+"also": [],
+"locator": [
+"The foliage is evergreen in mild climates"
+],
+"checked": "exact"
+},
+"evidenceStatus": "unverified",
+"active": true,
+"knowledgeKind": "horticultural_specification",
+"confidence": 0.65,
+"origin": "layer",
+"layer": "Design case records (flowering, foliage, origin)",
+"basis": "recorded"
+},
+{
+"id": "erigeron-glaucus:seasonal_interest:case01",
+"subject": "erigeron-glaucus",
+"subjects": [
+"erigeron-glaucus"
+],
+"objects": [],
+"field": "seasonal_interest",
+"value": {
+"kind": "qualitative",
+"data": {
+"evergreen": true
+}
+},
+"statement": "Las Pilitas Nursery: Erigeron glaucus — evergreen.",
+"place": "place:north_america",
+"context": {
+"text": "horticultural specification from Las Pilitas Nursery",
+"time": [],
+"conditions": [],
+"cultivar": null,
+"scope": "source"
+},
+"source": {
+"id": "las_pilitas",
+"type": "nursery_spec",
+"url": "https://www.laspilitas.com/nature-of-california/plants/839--erigeron-glaucus",
+"accessed": "2026-12-26",
+"also": [],
+"locator": [
+"Foliage of Erigeron glaucus has color green and is evergreen."
+],
+"checked": "exact"
+},
+"evidenceStatus": "unverified",
+"active": true,
+"knowledgeKind": "horticultural_specification",
+"confidence": 0.65,
+"origin": "layer",
+"layer": "Design case records (flowering, foliage, origin)",
+"basis": "recorded"
+},
+{
+"id": "erigeron-glaucus:seasonal_interest:case02",
+"subject": "erigeron-glaucus",
+"subjects": [
+"erigeron-glaucus"
+],
+"objects": [],
+"field": "seasonal_interest",
+"value": {
+"kind": "qualitative",
+"data": {
+"evergreen": true
+}
+},
+"statement": "Royal Horticultural Society plant pages: Erigeron glaucus — evergreen.",
+"place": "place:global",
+"context": {
+"text": "horticultural specification from Royal Horticultural Society plant pages",
+"time": [],
+"conditions": [],
+"cultivar": null,
+"scope": "source"
+},
+"source": {
+"id": "rhs",
+"type": "botanic_garden",
+"url": "https://www.rhs.org.uk/plants/95608/erigeron-glaucus/details",
+"accessed": "2026-12-26",
+"also": [],
+"locator": [
+"Foliage Evergreen"
+],
+"checked": "exact"
+},
+"evidenceStatus": "unverified",
+"active": true,
+"knowledgeKind": "horticultural_specification",
+"confidence": 0.65,
+"origin": "layer",
+"layer": "Design case records (flowering, foliage, origin)",
+"basis": "recorded"
+},
+{
+"id": "erigeron-glaucus:seasonal_interest:case03",
+"subject": "erigeron-glaucus",
+"subjects": [
+"erigeron-glaucus"
+],
+"objects": [],
+"field": "seasonal_interest",
+"value": {
+"kind": "qualitative",
+"data": {
+"resolution": "month",
+"flowering_months": [
+4,
+5,
+6,
+7,
+8
+]
+}
+},
+"statement": "US National Park Service: Erigeron glaucus — flowers Apr, May, Jun, Jul, Aug (at the Presidio of San Francisco, California).",
+"place": "place:north_america",
+"context": {
+"text": "botanical description from US National Park Service; at the Presidio of San Francisco, California",
+"time": [],
+"conditions": [
+"at the Presidio of San Francisco, California"
+],
+"cultivar": null,
+"scope": "source"
+},
+"source": {
+"id": "nps",
+"type": "government",
+"url": "https://www.nps.gov/prsf/learn/nature/seaside-daisy.htm",
+"accessed": "2026-12-26",
+"also": [],
+"locator": [
+"Blooms April to August."
+],
+"checked": "exact"
+},
+"evidenceStatus": "unverified",
+"active": true,
+"knowledgeKind": "recorded_botanical",
+"confidence": 0.7,
+"origin": "layer",
+"layer": "Design case records (flowering, foliage, origin)",
+"basis": "recorded"
+},
+{
+"id": "geranium-macrorrhizum:seasonal_interest:case01",
+"subject": "geranium-macrorrhizum",
+"subjects": [
+"geranium-macrorrhizum"
+],
+"objects": [],
+"field": "seasonal_interest",
+"value": {
+"kind": "qualitative",
+"data": {
+"resolution": "month",
+"flowering_months": [
+5,
+6
+]
+}
+},
+"statement": "Chicago Botanic Garden plant evaluation reports: Geranium macrorrhizum — flowers May, Jun (bloom period observed in the Chicago Botanic Garden trial, 1997 to 2002, USDA Zone 5b; table row of the species, not a cultivar).",
+"place": "place:north_america",
+"context": {
+"text": "trial measurement from Chicago Botanic Garden plant evaluation reports; bloom period observed in the Chicago Botanic Garden trial, 1997 to 2002, USDA Zone 5b; table row of the species, not a cultivar",
+"time": [],
+"conditions": [
+"bloom period observed in the Chicago Botanic Garden trial, 1997 to 2002, USDA Zone 5b; table row of the species, not a cultivar"
+],
+"cultivar": null,
+"scope": "source"
+},
+"source": {
+"id": "chicago_botanic",
+"type": "trial_report",
+"url": "https://www.chicagobotanic.org/downloads/planteval_notes/no22_geraniums.pdf",
+"accessed": "2026-12-26",
+"also": [],
+"locator": [
+"macrorrhizum magenta 1 in. mid May-mid Jun"
+],
+"checked": "exact"
+},
+"evidenceStatus": "unverified",
+"active": true,
+"knowledgeKind": "trial_measurement",
+"confidence": 0.7,
+"origin": "layer",
+"layer": "Design case records (flowering, foliage, origin)",
+"basis": "recorded"
+},
+{
+"id": "geranium-macrorrhizum:seasonal_interest:case02",
+"subject": "geranium-macrorrhizum",
+"subjects": [
+"geranium-macrorrhizum"
+],
+"objects": [],
+"field": "seasonal_interest",
+"value": {
+"kind": "qualitative",
+"data": {
+"resolution": "month",
+"flowering_months": [
+5,
+6,
+7
+]
+}
+},
+"statement": "Farmyard Nurseries plant pages: Geranium macrorrhizum — flowers May, Jun, Jul.",
+"place": "place:global",
+"context": {
+"text": "horticultural specification from Farmyard Nurseries plant pages",
+"time": [],
+"conditions": [],
+"cultivar": null,
+"scope": "source"
+},
+"source": {
+"id": "farmyard_nurseries",
+"type": "nursery_spec",
+"url": "https://farmyardnurseries.co.uk/product/geranium-macrorrhizum/",
+"accessed": "2026-12-26",
+"also": [],
+"locator": [
+"Flowers May-July"
+],
+"checked": "exact"
+},
+"evidenceStatus": "unverified",
+"active": true,
+"knowledgeKind": "horticultural_specification",
+"confidence": 0.65,
+"origin": "layer",
+"layer": "Design case records (flowering, foliage, origin)",
+"basis": "recorded"
+},
+{
+"id": "hakonechloa-macra:seasonal_interest:case01",
+"subject": "hakonechloa-macra",
+"subjects": [
+"hakonechloa-macra"
+],
+"objects": [],
+"field": "seasonal_interest",
+"value": {
+"kind": "qualitative",
+"data": {
+"resolution": "month",
+"flowering_months": [
+9,
+10
+]
+}
+},
+"statement": "Beth Chatto's Plants & Gardens: Hakonechloa macra — flowers Sep, Oct.",
+"place": "place:global",
+"context": {
+"text": "horticultural specification from Beth Chatto's Plants & Gardens",
+"time": [],
+"conditions": [],
+"cultivar": null,
+"scope": "source"
+},
+"source": {
+"id": "beth_chatto",
+"type": "nursery_spec",
+"url": "https://www.bethchatto.co.uk/a-z/e-h/hakonechloa/hakonechloa-macra.htm",
+"accessed": "2026-12-26",
+"also": [
+"https://www.bethchatto.co.uk/a-z-plants/hakonechloa-macra.htm"
+],
+"locator": [
+"Flowering Period Sep | Oct"
+],
+"checked": "exact"
+},
+"evidenceStatus": "unverified",
+"active": true,
+"knowledgeKind": "horticultural_specification",
+"confidence": 0.65,
+"origin": "layer",
+"layer": "Design case records (flowering, foliage, origin)",
+"basis": "recorded"
+},
+{
+"id": "hakonechloa-macra:seasonal_interest:case02",
+"subject": "hakonechloa-macra",
+"subjects": [
+"hakonechloa-macra"
+],
+"objects": [],
+"field": "seasonal_interest",
+"value": {
+"kind": "qualitative",
+"data": {
+"resolution": "month",
+"flowering_months": [
+7,
+8
+]
+}
+},
+"statement": "Chicago Botanic Garden plant evaluation reports: Hakonechloa macra — flowers Jul, Aug (archived Plant Finder page: captured before February 2022, no longer updated).",
+"place": "place:north_america",
+"context": {
+"text": "horticultural specification from Chicago Botanic Garden plant evaluation reports; archived Plant Finder page: captured before February 2022, no longer updated",
+"time": [],
+"conditions": [
+"archived Plant Finder page: captured before February 2022, no longer updated"
+],
+"cultivar": null,
+"scope": "source"
+},
+"source": {
+"id": "chicago_botanic",
+"type": "trial_report",
+"url": "https://www.chicagobotanic.org/plant-information/plant-finder/hakonechloa-macra-japanese-forest-grass",
+"accessed": "2026-12-26",
+"also": [],
+"locator": [
+"Bloom Time: July - August"
+],
+"checked": "exact"
+},
+"evidenceStatus": "unverified",
+"active": true,
+"knowledgeKind": "horticultural_specification",
+"confidence": 0.65,
+"origin": "layer",
+"layer": "Design case records (flowering, foliage, origin)",
+"basis": "recorded"
+},
+{
+"id": "heuchera-micrantha:seasonal_interest:case01",
+"subject": "heuchera-micrantha",
+"subjects": [
+"heuchera-micrantha"
+],
+"objects": [],
+"field": "seasonal_interest",
+"value": {
+"kind": "qualitative",
+"data": {
+"evergreen": true
+}
+},
+"statement": "Las Pilitas Nursery: Heuchera micrantha — evergreen.",
+"place": "place:north_america",
+"context": {
+"text": "horticultural specification from Las Pilitas Nursery",
+"time": [],
+"conditions": [],
+"cultivar": null,
+"scope": "source"
+},
+"source": {
+"id": "las_pilitas",
+"type": "nursery_spec",
+"url": "https://www.laspilitas.com/nature-of-california/plants/343--heuchera-micrantha",
+"accessed": "2026-12-26",
+"also": [],
+"locator": [
+"Foliage of Heuchera micrantha has color reddish-green and is evergreen."
+],
+"checked": "exact"
+},
+"evidenceStatus": "unverified",
+"active": true,
+"knowledgeKind": "horticultural_specification",
+"confidence": 0.65,
+"origin": "layer",
+"layer": "Design case records (flowering, foliage, origin)",
+"basis": "recorded"
+},
+{
+"id": "heuchera-micrantha:seasonal_interest:case02",
+"subject": "heuchera-micrantha",
+"subjects": [
+"heuchera-micrantha"
+],
+"objects": [],
+"field": "seasonal_interest",
+"value": {
+"kind": "qualitative",
+"data": {
+"evergreen": true
+}
+},
+"statement": "Royal Horticultural Society plant pages: Heuchera micrantha — evergreen.",
+"place": "place:global",
+"context": {
+"text": "horticultural specification from Royal Horticultural Society plant pages",
+"time": [],
+"conditions": [],
+"cultivar": null,
+"scope": "source"
+},
+"source": {
+"id": "rhs",
+"type": "botanic_garden",
+"url": "https://www.rhs.org.uk/plants/8715/heuchera-micrantha/details",
+"accessed": "2026-12-26",
+"also": [],
+"locator": [
+"Foliage Evergreen"
+],
+"checked": "exact"
+},
+"evidenceStatus": "unverified",
+"active": true,
+"knowledgeKind": "horticultural_specification",
+"confidence": 0.65,
+"origin": "layer",
+"layer": "Design case records (flowering, foliage, origin)",
+"basis": "recorded"
+},
+{
+"id": "heuchera-micrantha:seasonal_interest:case03",
+"subject": "heuchera-micrantha",
+"subjects": [
+"heuchera-micrantha"
+],
+"objects": [],
+"field": "seasonal_interest",
+"value": {
+"kind": "qualitative",
+"data": {
+"resolution": "month",
+"flowering_months": [
+5,
+6,
+7
+]
+}
+},
+"statement": "The Watershed Nursery Cooperative: Heuchera micrantha — flowers May, Jun, Jul.",
+"place": "place:north_america",
+"context": {
+"text": "horticultural specification from The Watershed Nursery Cooperative",
+"time": [],
+"conditions": [],
+"cultivar": null,
+"scope": "source"
+},
+"source": {
+"id": "watershed_nursery",
+"type": "nursery_spec",
+"url": "https://www.watershednursery.com/nursery/plant-finder/heuchera-micrantha/",
+"accessed": "2026-12-26",
+"also": [],
+"locator": [
+"Flowers from May to July."
+],
+"checked": "exact"
+},
+"evidenceStatus": "unverified",
+"active": true,
+"knowledgeKind": "horticultural_specification",
+"confidence": 0.65,
+"origin": "layer",
+"layer": "Design case records (flowering, foliage, origin)",
+"basis": "recorded"
+},
+{
+"id": "iris-tenax:seasonal_interest:case01",
+"subject": "iris-tenax",
+"subjects": [
+"iris-tenax"
+],
+"objects": [],
+"field": "seasonal_interest",
+"value": {
+"kind": "qualitative",
+"data": {
+"resolution": "month",
+"flowering_months": [
+4,
+5,
+6
+]
+}
+},
+"statement": "Digging Dog Nursery: Iris tenax — flowers Apr, May, Jun.",
+"place": "place:north_america",
+"context": {
+"text": "horticultural specification from Digging Dog Nursery",
+"time": [],
+"conditions": [],
+"cultivar": null,
+"scope": "source"
+},
+"source": {
+"id": "digging_dog",
+"type": "nursery_spec",
+"url": "https://www.diggingdog.com/plant/P-2184",
+"accessed": "2026-12-26",
+"also": [],
+"locator": [
+"Blooms April–mid-June"
+],
+"checked": "exact"
+},
+"evidenceStatus": "unverified",
+"active": true,
+"knowledgeKind": "horticultural_specification",
+"confidence": 0.65,
+"origin": "layer",
+"layer": "Design case records (flowering, foliage, origin)",
+"basis": "recorded"
+},
+{
+"id": "lupinus-polyphyllus:seasonal_interest:case01",
+"subject": "lupinus-polyphyllus",
+"subjects": [
+"lupinus-polyphyllus"
+],
+"objects": [],
+"field": "seasonal_interest",
+"value": {
+"kind": "qualitative",
+"data": {
+"evergreen": false
+}
+},
+"statement": "Royal Horticultural Society plant pages: Lupinus polyphyllus — deciduous.",
+"place": "place:global",
+"context": {
+"text": "horticultural specification from Royal Horticultural Society plant pages",
+"time": [],
+"conditions": [],
+"cultivar": null,
+"scope": "source"
+},
+"source": {
+"id": "rhs",
+"type": "botanic_garden",
+"url": "https://www.rhs.org.uk/plants/10573/lupinus-polyphyllus/details",
+"accessed": "2026-12-26",
+"also": [],
+"locator": [
+"Strong, upright, deciduous perennial to 1.5m tall"
+],
+"checked": "exact"
+},
+"evidenceStatus": "unverified",
+"active": true,
+"knowledgeKind": "horticultural_specification",
+"confidence": 0.65,
+"origin": "layer",
+"layer": "Design case records (flowering, foliage, origin)",
+"basis": "recorded"
+},
+{
+"id": "lupinus-polyphyllus:seasonal_interest:case02",
+"subject": "lupinus-polyphyllus",
+"subjects": [
+"lupinus-polyphyllus"
+],
+"objects": [],
+"field": "seasonal_interest",
+"value": {
+"kind": "qualitative",
+"data": {
+"resolution": "month",
+"flowering_months": [
+5,
+6,
+7
+]
+}
+},
+"statement": "Minnesota Wildflowers field guide: Lupinus polyphyllus — flowers May, Jun, Jul (in Minnesota, where the species is introduced).",
+"place": "place:north_america",
+"context": {
+"text": "botanical description from Minnesota Wildflowers field guide; in Minnesota, where the species is introduced",
+"time": [],
+"conditions": [
+"in Minnesota, where the species is introduced"
+],
+"cultivar": null,
+"scope": "source"
+},
+"source": {
+"id": "minnesota_wildflowers",
+"type": "academic",
+"url": "https://www.minnesotawildflowers.info/flower/large-leaved-lupine",
+"accessed": "2026-12-26",
+"also": [],
+"locator": [
+"Bloom season: May - July"
+],
+"checked": "exact"
+},
+"evidenceStatus": "unverified",
+"active": true,
+"knowledgeKind": "recorded_botanical",
+"confidence": 0.7,
+"origin": "layer",
+"layer": "Design case records (flowering, foliage, origin)",
+"basis": "recorded"
+},
+{
+"id": "rudbeckia-fulgida:seasonal_interest:case01",
+"subject": "rudbeckia-fulgida",
+"subjects": [
+"rudbeckia-fulgida"
+],
+"objects": [],
+"field": "seasonal_interest",
+"value": {
+"kind": "qualitative",
+"data": {
+"resolution": "month",
+"flowering_months": [
+7,
+8,
+9,
+10
+]
+}
+},
+"statement": "Chicago Botanic Garden plant evaluation reports: Rudbeckia fulgida — flowers Jul, Aug, Sep, Oct (archived Plant Finder page: captured before February 2022, no longer updated).",
+"place": "place:north_america",
+"context": {
+"text": "horticultural specification from Chicago Botanic Garden plant evaluation reports; archived Plant Finder page: captured before February 2022, no longer updated",
+"time": [],
+"conditions": [
+"archived Plant Finder page: captured before February 2022, no longer updated"
+],
+"cultivar": null,
+"scope": "source"
+},
+"source": {
+"id": "chicago_botanic",
+"type": "trial_report",
+"url": "https://www.chicagobotanic.org/plant-information/plant-finder/rudbeckia-fulgida-orange-coneflower",
+"accessed": "2026-12-26",
+"also": [],
+"locator": [
+"blooms profusely from July through October"
+],
+"checked": "exact"
+},
+"evidenceStatus": "unverified",
+"active": true,
+"knowledgeKind": "horticultural_specification",
+"confidence": 0.65,
+"origin": "layer",
+"layer": "Design case records (flowering, foliage, origin)",
+"basis": "recorded"
+},
+{
+"id": "rudbeckia-fulgida:seasonal_interest:case02",
+"subject": "rudbeckia-fulgida",
+"subjects": [
+"rudbeckia-fulgida"
+],
+"objects": [],
+"field": "seasonal_interest",
+"value": {
+"kind": "qualitative",
+"data": {
+"resolution": "month",
+"flowering_months": [
+7,
+8,
+9
+]
+}
+},
+"statement": "Prairie Nursery plant pages: Rudbeckia fulgida — flowers Jul, Aug, Sep.",
+"place": "place:north_america",
+"context": {
+"text": "horticultural specification from Prairie Nursery plant pages",
+"time": [],
+"conditions": [],
+"cultivar": null,
+"scope": "source"
+},
+"source": {
+"id": "prairie_nursery",
+"type": "nursery_spec",
+"url": "https://www.prairienursery.com/orange-coneflower-rudbeckia-fulgida.html",
+"accessed": "2026-12-26",
+"also": [],
+"locator": [
+"Bloom Time July, Aug, Sep"
+],
+"checked": "exact"
+},
+"evidenceStatus": "unverified",
+"active": true,
+"knowledgeKind": "horticultural_specification",
+"confidence": 0.65,
+"origin": "layer",
+"layer": "Design case records (flowering, foliage, origin)",
+"basis": "recorded"
+},
+{
+"id": "sesleria-autumnalis:seasonal_interest:case01",
+"subject": "sesleria-autumnalis",
+"subjects": [
+"sesleria-autumnalis"
+],
+"objects": [],
+"field": "seasonal_interest",
+"value": {
+"kind": "qualitative",
+"data": {
+"resolution": "month",
+"flowering_months": [
+9,
+10
+]
+}
+},
+"statement": "Digging Dog Nursery: Sesleria autumnalis — flowers Sep, Oct.",
+"place": "place:north_america",
+"context": {
+"text": "horticultural specification from Digging Dog Nursery",
+"time": [],
+"conditions": [],
+"cultivar": null,
+"scope": "source"
+},
+"source": {
+"id": "digging_dog",
+"type": "nursery_spec",
+"url": "https://www.diggingdog.com/plant/G-0058",
+"accessed": "2026-12-26",
+"also": [],
+"locator": [
+"Blooms September–October"
+],
+"checked": "exact"
+},
+"evidenceStatus": "unverified",
+"active": true,
+"knowledgeKind": "horticultural_specification",
+"confidence": 0.65,
+"origin": "layer",
+"layer": "Design case records (flowering, foliage, origin)",
+"basis": "recorded"
+},
+{
+"id": "sesleria-autumnalis:seasonal_interest:case02",
+"subject": "sesleria-autumnalis",
+"subjects": [
+"sesleria-autumnalis"
+],
+"objects": [],
+"field": "seasonal_interest",
+"value": {
+"kind": "qualitative",
+"data": {
+"resolution": "month",
+"flowering_months": [
+9,
+10
+]
+}
+},
+"statement": "US Perennials: Sesleria autumnalis — flowers Sep, Oct.",
+"place": "place:north_america",
+"context": {
+"text": "horticultural specification from US Perennials",
+"time": [],
+"conditions": [],
+"cultivar": null,
+"scope": "source"
+},
+"source": {
+"id": "us_perennials",
+"type": "nursery_spec",
+"url": "https://www.usperennials.com/coming-soon-sesleria-autumnalis-autumn-moor-grass-fall-flowering/",
+"accessed": "2026-12-26",
+"also": [],
+"locator": [
+"Blooming Time: September - October"
+],
+"checked": "exact"
+},
+"evidenceStatus": "unverified",
+"active": true,
+"knowledgeKind": "horticultural_specification",
+"confidence": 0.65,
+"origin": "layer",
+"layer": "Design case records (flowering, foliage, origin)",
+"basis": "recorded"
+},
+{
+"id": "taxon:carex-sprengelii:seasonal_interest:case01",
+"subject": "taxon:carex-sprengelii",
+"subjects": [
+"taxon:carex-sprengelii"
+],
+"objects": [],
+"field": "seasonal_interest",
+"value": {
+"kind": "qualitative",
+"data": {
+"resolution": "month",
+"flowering_months": [
+5,
+6,
+7
+]
+}
+},
+"statement": "Prairie Moon Nursery plant pages: Carex sprengelii — flowers May, Jun, Jul.",
+"place": "place:north_america",
+"context": {
+"text": "horticultural specification from Prairie Moon Nursery plant pages",
+"time": [],
+"conditions": [],
+"cultivar": null,
+"scope": "source"
+},
+"source": {
+"id": "prairie_moon",
+"type": "nursery_spec",
+"url": "https://www.prairiemoon.com/carex-sprengelii-long-beaked-sedge",
+"accessed": "2026-12-26",
+"also": [],
+"locator": [
+"Bloom Time May, June, July"
+],
+"checked": "exact"
+},
+"evidenceStatus": "unverified",
+"active": true,
+"knowledgeKind": "horticultural_specification",
+"confidence": 0.65,
+"origin": "layer",
+"layer": "Design case records (flowering, foliage, origin)",
+"basis": "recorded"
+},
+{
+"id": "taxon:carex-sprengelii:seasonal_interest:case02",
+"subject": "taxon:carex-sprengelii",
+"subjects": [
+"taxon:carex-sprengelii"
+],
+"objects": [],
+"field": "seasonal_interest",
+"value": {
+"kind": "qualitative",
+"data": {
+"resolution": "month",
+"flowering_months": [
+5,
+6
+]
+}
+},
+"statement": "Prairie Nursery plant pages: Carex sprengelii — flowers May, Jun.",
+"place": "place:north_america",
+"context": {
+"text": "horticultural specification from Prairie Nursery plant pages",
+"time": [],
+"conditions": [],
+"cultivar": null,
+"scope": "source"
+},
+"source": {
+"id": "prairie_nursery",
+"type": "nursery_spec",
+"url": "https://www.prairienursery.com/long-beaked-sedge-carex-sprengelii.html",
+"accessed": "2026-12-26",
+"also": [],
+"locator": [
+"Bloom Time May, June"
+],
+"checked": "exact"
+},
+"evidenceStatus": "unverified",
+"active": true,
+"knowledgeKind": "horticultural_specification",
+"confidence": 0.65,
+"origin": "layer",
+"layer": "Design case records (flowering, foliage, origin)",
+"basis": "recorded"
+},
+{
+"id": "taxon:deschampsia-cespitosa-goldtau:seasonal_interest:case01",
+"subject": "taxon:deschampsia-cespitosa-goldtau",
+"subjects": [
+"taxon:deschampsia-cespitosa-goldtau"
+],
+"objects": [],
+"field": "seasonal_interest",
+"value": {
+"kind": "qualitative",
+"data": {
+"resolution": "month",
+"flowering_months": [
+7,
+8,
+9,
+10
+]
+}
+},
+"statement": "Digging Dog Nursery: Deschampsia cespitosa 'Goldtau' — flowers Jul, Aug, Sep, Oct.",
+"place": "place:north_america",
+"context": {
+"text": "cultivar description from Digging Dog Nursery",
+"time": [],
+"conditions": [],
+"cultivar": "Goldtau",
+"scope": "cultivar"
+},
+"source": {
+"id": "digging_dog",
+"type": "nursery_spec",
+"url": "https://www.diggingdog.com/plant/G-0556",
+"accessed": "2026-12-26",
+"also": [],
+"locator": [
+"Blooms July–October"
+],
+"checked": "exact"
+},
+"evidenceStatus": "unverified",
+"active": true,
+"knowledgeKind": "cultivar_specific",
+"confidence": 0.65,
+"origin": "layer",
+"layer": "Design case records (flowering, foliage, origin)",
+"basis": "recorded"
+},
+{
+"id": "taxon:deschampsia-cespitosa-goldtau:seasonal_interest:case02",
+"subject": "taxon:deschampsia-cespitosa-goldtau",
+"subjects": [
+"taxon:deschampsia-cespitosa-goldtau"
+],
+"objects": [],
+"field": "seasonal_interest",
+"value": {
+"kind": "qualitative",
+"data": {
+"resolution": "month",
+"flowering_months": [
+6,
+7,
+8,
+9
+]
+}
+},
+"statement": "North Creek Nurseries plant library: Deschampsia cespitosa 'Goldtau' — flowers Jun, Jul, Aug, Sep.",
+"place": "place:north_america",
+"context": {
+"text": "cultivar description from North Creek Nurseries plant library",
+"time": [],
+"conditions": [],
+"cultivar": "Goldtau",
+"scope": "cultivar"
+},
+"source": {
+"id": "north_creek",
+"type": "nursery_spec",
+"url": "https://www.northcreeknurseries.com/plantName/Deschampsia-cespitosa-Goldtau",
+"accessed": "2026-12-26",
+"also": [],
+"locator": [
+"golden-yellow flowers that emerge in June and last through to September"
+],
+"checked": "exact"
+},
+"evidenceStatus": "unverified",
+"active": true,
+"knowledgeKind": "cultivar_specific",
+"confidence": 0.65,
+"origin": "layer",
+"layer": "Design case records (flowering, foliage, origin)",
+"basis": "recorded"
+},
+{
+"id": "tellima-grandiflora:seasonal_interest:case01",
+"subject": "tellima-grandiflora",
+"subjects": [
+"tellima-grandiflora"
+],
+"objects": [],
+"field": "seasonal_interest",
+"value": {
+"kind": "qualitative",
+"data": {
+"resolution": "month",
+"flowering_months": [
+5,
+6,
+7
+]
+}
+},
+"statement": "Beth Chatto's Plants & Gardens: Tellima grandiflora — flowers May, Jun, Jul.",
+"place": "place:global",
+"context": {
+"text": "horticultural specification from Beth Chatto's Plants & Gardens",
+"time": [],
+"conditions": [],
+"cultivar": null,
+"scope": "source"
+},
+"source": {
+"id": "beth_chatto",
+"type": "nursery_spec",
+"url": "https://www.bethchatto.co.uk/conditions/plants-for-shade-conditions/tellima-grandiflora.htm",
+"accessed": "2026-12-26",
+"also": [],
+"locator": [
+"Flowering Period May | Jun | Jul"
+],
+"checked": "exact"
+},
+"evidenceStatus": "unverified",
+"active": true,
+"knowledgeKind": "horticultural_specification",
+"confidence": 0.65,
+"origin": "layer",
+"layer": "Design case records (flowering, foliage, origin)",
+"basis": "recorded"
+},
+{
+"id": "tellima-grandiflora:seasonal_interest:case02",
+"subject": "tellima-grandiflora",
+"subjects": [
+"tellima-grandiflora"
+],
+"objects": [],
+"field": "seasonal_interest",
+"value": {
+"kind": "qualitative",
+"data": {
+"resolution": "month",
+"flowering_months": [
+5,
+6,
+7
+]
+}
+},
+"statement": "US Perennials: Tellima grandiflora — flowers May, Jun, Jul.",
+"place": "place:north_america",
+"context": {
+"text": "horticultural specification from US Perennials",
+"time": [],
+"conditions": [],
+"cultivar": null,
+"scope": "source"
+},
+"source": {
+"id": "us_perennials",
+"type": "nursery_spec",
+"url": "https://www.usperennials.com/tellima-grandiflora-fragrant-fringe-cup/",
+"accessed": "2026-12-26",
+"also": [],
+"locator": [
+"Blooming Time : May - July"
+],
+"checked": "exact"
+},
+"evidenceStatus": "unverified",
+"active": true,
+"knowledgeKind": "horticultural_specification",
+"confidence": 0.65,
+"origin": "layer",
+"layer": "Design case records (flowering, foliage, origin)",
+"basis": "recorded"
+},
+{
+"id": "vancouveria-hexandra:seasonal_interest:case01",
+"subject": "vancouveria-hexandra",
+"subjects": [
+"vancouveria-hexandra"
+],
+"objects": [],
+"field": "seasonal_interest",
+"value": {
+"kind": "qualitative",
+"data": {
+"resolution": "month",
+"flowering_months": [
+4,
+5,
+6
+]
+}
+},
+"statement": "California Flora Nursery plant pages: Vancouveria hexandra — flowers Apr, May, Jun.",
+"place": "place:north_america",
+"context": {
+"text": "horticultural specification from California Flora Nursery plant pages",
+"time": [],
+"conditions": [],
+"cultivar": null,
+"scope": "source"
+},
+"source": {
+"id": "calflora_nursery",
+"type": "nursery_spec",
+"url": "https://www.calfloranursery.com/plants/vancouveria-hexandra/",
+"accessed": "2026-12-26",
+"also": [],
+"locator": [
+"can appear over a long period from April through June"
+],
+"checked": "exact"
+},
+"evidenceStatus": "unverified",
+"active": true,
+"knowledgeKind": "horticultural_specification",
+"confidence": 0.65,
+"origin": "layer",
+"layer": "Design case records (flowering, foliage, origin)",
+"basis": "recorded"
+},
+{
+"id": "asarum-caudatum:origin_status:vascan01",
+"subject": "asarum-caudatum",
+"subjects": [
+"asarum-caudatum"
+],
+"objects": [],
+"field": "origin_status",
+"value": {
+"kind": "categorical",
+"data": {
+"status": "native",
+"occurrence": "native"
+}
+},
+"statement": "VASCAN lists Asarum caudatum var. caudatum as native in British Columbia; it keeps the provinces on the lower taxa of Asarum caudatum and computes the species from them.",
+"place": "place:bc",
+"context": {
+"text": "VASCAN provincial distribution; an origin, not a suitability",
+"time": [],
+"conditions": [],
+"cultivar": null,
+"scope": "source"
+},
+"source": {
+"id": "vascan",
+"type": "database",
+"url": "https://data.canadensys.net/vascan/taxon/2700",
+"accessed": "2026-12-26",
+"also": []
+},
+"evidenceStatus": "unverified",
+"active": true,
+"knowledgeKind": "attribute",
+"confidence": 0.85,
+"origin": "layer",
+"layer": "Design case records (flowering, foliage, origin)",
+"basis": "recorded"
+},
+{
+"id": "astrantia-major:origin_status:wcvp01",
+"subject": "astrantia-major",
+"subjects": [
+"astrantia-major"
+],
+"objects": [],
+"field": "origin_status",
+"value": {
+"kind": "categorical",
+"data": {
+"status": "not native",
+"occurrence": null,
+"readFrom": "astrantia-major:native_range:wcvp01"
+}
+},
+"statement": "WCVP gives the native range of Astrantia major as Albania, Austria, Belarus, Bulgaria, Czechia-Slovakia, France and 11 more areas; British Columbia is not in it. VASCAN lists no British Columbia record for it.",
+"place": "place:bc",
+"context": {
+"text": "read from the WCVP native range already held (astrantia-major:native_range:wcvp01): the list of areas where the species is native; an origin, not a suitability",
+"time": [],
+"conditions": [],
+"cultivar": null,
+"scope": "source"
+},
+"source": {
+"id": "wcvp",
+"type": "database",
+"url": "https://www.gbif.org/species/3034915",
+"accessed": "2026-12-06",
+"also": [
+"https://data.canadensys.net/vascan/taxon/2546"
+]
+},
+"evidenceStatus": "unverified",
+"active": true,
+"knowledgeKind": "attribute",
+"confidence": 0.75,
+"origin": "layer",
+"layer": "Design case records (flowering, foliage, origin)",
+"basis": "derived"
+},
+{
+"id": "camassia-quamash:origin_status:vascan01",
+"subject": "camassia-quamash",
+"subjects": [
+"camassia-quamash"
+],
+"objects": [],
+"field": "origin_status",
+"value": {
+"kind": "categorical",
+"data": {
+"status": "native",
+"occurrence": "native"
+}
+},
+"statement": "VASCAN lists Camassia quamash subsp. maxima and Camassia quamash subsp. quamash as native in British Columbia; it keeps the provinces on the lower taxa of Camassia quamash and computes the species from them.",
+"place": "place:bc",
+"context": {
+"text": "VASCAN provincial distribution; an origin, not a suitability",
+"time": [],
+"conditions": [],
+"cultivar": null,
+"scope": "source"
+},
+"source": {
+"id": "vascan",
+"type": "database",
+"url": "https://data.canadensys.net/vascan/taxon/2727",
+"accessed": "2026-12-26",
+"also": []
+},
+"evidenceStatus": "unverified",
+"active": true,
+"knowledgeKind": "attribute",
+"confidence": 0.85,
+"origin": "layer",
+"layer": "Design case records (flowering, foliage, origin)",
+"basis": "recorded"
+},
+{
+"id": "carex-oshimensis:origin_status:wcvp01",
+"subject": "carex-oshimensis",
+"subjects": [
+"carex-oshimensis"
+],
+"objects": [],
+"field": "origin_status",
+"value": {
+"kind": "categorical",
+"data": {
+"status": "not native",
+"occurrence": null,
+"readFrom": "carex-oshimensis:native_range:wcvp01"
+}
+},
+"statement": "WCVP gives the native range of Carex oshimensis as Japan; British Columbia is not in it. VASCAN lists no British Columbia record for it.",
+"place": "place:bc",
+"context": {
+"text": "read from the WCVP native range already held (carex-oshimensis:native_range:wcvp01): the list of areas where the species is native; an origin, not a suitability",
+"time": [],
+"conditions": [],
+"cultivar": null,
+"scope": "source"
+},
+"source": {
+"id": "wcvp",
+"type": "database",
+"url": "https://www.gbif.org/species/2729842",
+"accessed": "2026-12-06",
+"also": []
+},
+"evidenceStatus": "unverified",
+"active": true,
+"knowledgeKind": "attribute",
+"confidence": 0.75,
+"origin": "layer",
+"layer": "Design case records (flowering, foliage, origin)",
+"basis": "derived"
+},
+{
+"id": "erigeron-glaucus:origin_status:wcvp01",
+"subject": "erigeron-glaucus",
+"subjects": [
+"erigeron-glaucus"
+],
+"objects": [],
+"field": "origin_status",
+"value": {
+"kind": "categorical",
+"data": {
+"status": "not native",
+"occurrence": null,
+"readFrom": "erigeron-glaucus:native_range:wcvp01"
+}
+},
+"statement": "WCVP gives the native range of Erigeron glaucus as California, Oregon; British Columbia is not in it. VASCAN lists no British Columbia record for it.",
+"place": "place:bc",
+"context": {
+"text": "read from the WCVP native range already held (erigeron-glaucus:native_range:wcvp01): the list of areas where the species is native; an origin, not a suitability",
+"time": [],
+"conditions": [],
+"cultivar": null,
+"scope": "source"
+},
+"source": {
+"id": "wcvp",
+"type": "database",
+"url": "https://www.gbif.org/species/3146888",
+"accessed": "2026-12-06",
+"also": []
+},
+"evidenceStatus": "unverified",
+"active": true,
+"knowledgeKind": "attribute",
+"confidence": 0.75,
+"origin": "layer",
+"layer": "Design case records (flowering, foliage, origin)",
+"basis": "derived"
+},
+{
+"id": "hakonechloa-macra:origin_status:wcvp01",
+"subject": "hakonechloa-macra",
+"subjects": [
+"hakonechloa-macra"
+],
+"objects": [],
+"field": "origin_status",
+"value": {
+"kind": "categorical",
+"data": {
+"status": "not native",
+"occurrence": null,
+"readFrom": "hakonechloa-macra:native_range:wcvp01"
+}
+},
+"statement": "WCVP gives the native range of Hakonechloa macra as Japan; British Columbia is not in it. VASCAN lists no British Columbia record for it.",
+"place": "place:bc",
+"context": {
+"text": "read from the WCVP native range already held (hakonechloa-macra:native_range:wcvp01): the list of areas where the species is native; an origin, not a suitability",
+"time": [],
+"conditions": [],
+"cultivar": null,
+"scope": "source"
+},
+"source": {
+"id": "wcvp",
+"type": "database",
+"url": "https://www.gbif.org/species/4125185",
+"accessed": "2026-12-06",
+"also": []
+},
+"evidenceStatus": "unverified",
+"active": true,
+"knowledgeKind": "attribute",
+"confidence": 0.75,
+"origin": "layer",
+"layer": "Design case records (flowering, foliage, origin)",
+"basis": "derived"
+},
+{
+"id": "heuchera-micrantha:origin_status:vascan01",
+"subject": "heuchera-micrantha",
+"subjects": [
+"heuchera-micrantha"
+],
+"objects": [],
+"field": "origin_status",
+"value": {
+"kind": "categorical",
+"data": {
+"status": "native",
+"occurrence": "native"
+}
+},
+"statement": "VASCAN lists Heuchera micrantha var. diversifolia as native in British Columbia; it keeps the provinces on the lower taxa of Heuchera micrantha and computes the species from them.",
+"place": "place:bc",
+"context": {
+"text": "VASCAN provincial distribution; an origin, not a suitability",
+"time": [],
+"conditions": [],
+"cultivar": null,
+"scope": "source"
+},
+"source": {
+"id": "vascan",
+"type": "database",
+"url": "https://data.canadensys.net/vascan/taxon/9239",
+"accessed": "2026-12-26",
+"also": []
+},
+"evidenceStatus": "unverified",
+"active": true,
+"knowledgeKind": "attribute",
+"confidence": 0.85,
+"origin": "layer",
+"layer": "Design case records (flowering, foliage, origin)",
+"basis": "recorded"
+},
+{
+"id": "iris-tenax:origin_status:wcvp01",
+"subject": "iris-tenax",
+"subjects": [
+"iris-tenax"
+],
+"objects": [],
+"field": "origin_status",
+"value": {
+"kind": "categorical",
+"data": {
+"status": "not native",
+"occurrence": null,
+"readFrom": "iris-tenax:native_range:wcvp01"
+}
+},
+"statement": "WCVP gives the native range of Iris tenax as California, Oregon, Washington; British Columbia is not in it. VASCAN lists no British Columbia record for it.",
+"place": "place:bc",
+"context": {
+"text": "read from the WCVP native range already held (iris-tenax:native_range:wcvp01): the list of areas where the species is native; an origin, not a suitability",
+"time": [],
+"conditions": [],
+"cultivar": null,
+"scope": "source"
+},
+"source": {
+"id": "wcvp",
+"type": "database",
+"url": "https://www.gbif.org/species/5298736",
+"accessed": "2026-12-06",
+"also": []
+},
+"evidenceStatus": "unverified",
+"active": true,
+"knowledgeKind": "attribute",
+"confidence": 0.75,
+"origin": "layer",
+"layer": "Design case records (flowering, foliage, origin)",
+"basis": "derived"
+},
+{
+"id": "lupinus-polyphyllus:origin_status:vascan01",
+"subject": "lupinus-polyphyllus",
+"subjects": [
+"lupinus-polyphyllus"
+],
+"objects": [],
+"field": "origin_status",
+"value": {
+"kind": "categorical",
+"data": {
+"status": "native",
+"occurrence": "native"
+}
+},
+"statement": "VASCAN lists Lupinus polyphyllus var. burkei and Lupinus polyphyllus var. humicola and Lupinus polyphyllus var. polyphyllus as native in British Columbia; it keeps the provinces on the lower taxa of Lupinus polyphyllus and computes the species from them.",
+"place": "place:bc",
+"context": {
+"text": "VASCAN provincial distribution; an origin, not a suitability",
+"time": [],
+"conditions": [],
+"cultivar": null,
+"scope": "source"
+},
+"source": {
+"id": "vascan",
+"type": "database",
+"url": "https://data.canadensys.net/vascan/taxon/5819",
+"accessed": "2026-12-26",
+"also": []
+},
+"evidenceStatus": "unverified",
+"active": true,
+"knowledgeKind": "attribute",
+"confidence": 0.85,
+"origin": "layer",
+"layer": "Design case records (flowering, foliage, origin)",
+"basis": "recorded"
+},
+{
+"id": "ribes-sanguineum:origin_status:vascan01",
+"subject": "ribes-sanguineum",
+"subjects": [
+"ribes-sanguineum"
+],
+"objects": [],
+"field": "origin_status",
+"value": {
+"kind": "categorical",
+"data": {
+"status": "native",
+"occurrence": "native"
+}
+},
+"statement": "VASCAN lists Ribes sanguineum var. sanguineum as native in British Columbia; it keeps the provinces on the lower taxa of Ribes sanguineum and computes the species from them.",
+"place": "place:bc",
+"context": {
+"text": "VASCAN provincial distribution; an origin, not a suitability",
+"time": [],
+"conditions": [],
+"cultivar": null,
+"scope": "source"
+},
+"source": {
+"id": "vascan",
+"type": "database",
+"url": "https://data.canadensys.net/vascan/taxon/6085",
+"accessed": "2026-12-26",
+"also": []
+},
+"evidenceStatus": "unverified",
+"active": true,
+"knowledgeKind": "attribute",
+"confidence": 0.85,
+"origin": "layer",
+"layer": "Design case records (flowering, foliage, origin)",
+"basis": "recorded"
+},
+{
+"id": "rudbeckia-fulgida:origin_status:wcvp01",
+"subject": "rudbeckia-fulgida",
+"subjects": [
+"rudbeckia-fulgida"
+],
+"objects": [],
+"field": "origin_status",
+"value": {
+"kind": "categorical",
+"data": {
+"status": "not native",
+"occurrence": null,
+"readFrom": "rudbeckia-fulgida:native_range:wcvp01"
+}
+},
+"statement": "WCVP gives the native range of Rudbeckia fulgida as Alabama, Delaware, Florida, Georgia, Illinois, Indiana and 10 more areas; British Columbia is not in it. VASCAN lists no British Columbia record for it.",
+"place": "place:bc",
+"context": {
+"text": "read from the WCVP native range already held (rudbeckia-fulgida:native_range:wcvp01): the list of areas where the species is native; an origin, not a suitability",
+"time": [],
+"conditions": [],
+"cultivar": null,
+"scope": "source"
+},
+"source": {
+"id": "wcvp",
+"type": "database",
+"url": "https://www.gbif.org/species/7344766",
+"accessed": "2026-12-06",
+"also": []
+},
+"evidenceStatus": "unverified",
+"active": true,
+"knowledgeKind": "attribute",
+"confidence": 0.75,
+"origin": "layer",
+"layer": "Design case records (flowering, foliage, origin)",
+"basis": "derived"
+},
+{
+"id": "sesleria-autumnalis:origin_status:wcvp01",
+"subject": "sesleria-autumnalis",
+"subjects": [
+"sesleria-autumnalis"
+],
+"objects": [],
+"field": "origin_status",
+"value": {
+"kind": "categorical",
+"data": {
+"status": "not native",
+"occurrence": null,
+"readFrom": "sesleria-autumnalis:native_range:wcvp01"
+}
+},
+"statement": "WCVP gives the native range of Sesleria autumnalis as Albania, Greece, Italy, NW. Balkan Pen.; British Columbia is not in it. VASCAN lists no British Columbia record for it.",
+"place": "place:bc",
+"context": {
+"text": "read from the WCVP native range already held (sesleria-autumnalis:native_range:wcvp01): the list of areas where the species is native; an origin, not a suitability",
+"time": [],
+"conditions": [],
+"cultivar": null,
+"scope": "source"
+},
+"source": {
+"id": "wcvp",
+"type": "database",
+"url": "https://www.gbif.org/species/4119674",
+"accessed": "2026-12-06",
+"also": []
+},
+"evidenceStatus": "unverified",
+"active": true,
+"knowledgeKind": "attribute",
+"confidence": 0.75,
+"origin": "layer",
+"layer": "Design case records (flowering, foliage, origin)",
+"basis": "derived"
+},
+{
+"id": "taxon:chionanthus-virginicus:origin_status:wcvp01",
+"subject": "taxon:chionanthus-virginicus",
+"subjects": [
+"taxon:chionanthus-virginicus"
+],
+"objects": [],
+"field": "origin_status",
+"value": {
+"kind": "categorical",
+"data": {
+"status": "not native",
+"occurrence": null,
+"readFrom": "taxon:chionanthus-virginicus:native_range:wcvp01"
+}
+},
+"statement": "WCVP gives the native range of Chionanthus virginicus as Alabama, Arkansas, Delaware, District of Columbia, Florida, Georgia and 17 more areas; British Columbia is not in it. VASCAN lists no British Columbia record for it.",
+"place": "place:bc",
+"context": {
+"text": "read from the WCVP native range already held (taxon:chionanthus-virginicus:native_range:wcvp01): the list of areas where the species is native; an origin, not a suitability",
+"time": [],
+"conditions": [],
+"cultivar": null,
+"scope": "source"
+},
+"source": {
+"id": "wcvp",
+"type": "database",
+"url": "https://www.gbif.org/species/3172303",
+"accessed": "2026-12-06",
+"also": []
+},
+"evidenceStatus": "unverified",
+"active": true,
+"knowledgeKind": "attribute",
+"confidence": 0.75,
+"origin": "layer",
+"layer": "Design case records (flowering, foliage, origin)",
+"basis": "derived"
+}
+]
+}

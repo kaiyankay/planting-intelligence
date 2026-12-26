@@ -32,6 +32,13 @@
    "why": "Overnight 2026-12-07: English common names (Wikidata P1843, CC0) for records without one, species level for cultivars and marked so; photo references linked (not copied) from Wikimedia Commons with author and open licence per file; rebuilt by tools/kb/build_names_photos.py"
   },
   {
+   "id": "design-case-records-2026-12-26",
+   "path": "design_case_records.layer.json",
+   "optional": true,
+   "visibility": "public",
+   "why": "Design cases, 2026-12-26: flowering months, evergreen or deciduous and origin in British Columbia for the plants of the two worked cases, each with its source page and a locator checked against that page. Display records only: no design check reads them, so designs made before stay current; rebuilt by tools/kb/build_case_layer.py"
+  },
+  {
    "id": "regional-supplement-2026-11-29",
    "path": "private/regional_supplement.layer.json",
    "optional": true,

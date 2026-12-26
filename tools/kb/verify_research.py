@@ -24,6 +24,15 @@ NEVER_FETCH = ('plantdatabase.kpu.ca',)
 # sources whose data may not be the basis of a public record (SOURCES.md, class RESTRICTED)
 RESTRICTED_HOSTS = ('plantdatabase.kpu.ca',) + tuple(json.loads((Path(__file__).resolve().parent / 'research_sources.json').read_text())['restricted_hosts'])
 OFFLINE = '--offline' in sys.argv
+# seconds a host asks software to wait between two requests (its robots.txt Crawl-delay, kept in research_sources.json as
+# `crawlDelay`); one second where none is recorded
+DELAY = {h: s['crawlDelay'] for s in json.loads((Path(__file__).resolve().parent / 'research_sources.json').read_text())['sources'] if s.get('crawlDelay') for h in s.get('hosts', [])}
+_last = {}
+
+
+def wait_for(h):
+    d = next((v for k, v in DELAY.items() if k in h), 1.0)
+    if h in _last: time.sleep(max(0.0, d - (time.time() - _last[h])))
 
 
 def host(url):
@@ -43,6 +52,7 @@ def fetch(url):
     if any(h in host(url) for h in NEVER_FETCH):
         return 'not_fetched_by_rule', ''
     status, text = 'ok', ''
+    wait_for(host(url))
     try:
         req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept': 'text/html,application/pdf,*/*'})
         with urllib.request.urlopen(req, timeout=40) as r:
@@ -64,7 +74,7 @@ def fetch(url):
         status = 'error:' + type(e).__name__
     meta.write_text(json.dumps({'url': url, 'status': status, 'fetched': time.strftime('%Y-%m-%d')}))
     if text: body.write_text(text)
-    time.sleep(1.0)
+    _last[host(url)] = time.time()
     return status, text
 
 
