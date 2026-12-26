@@ -1,85 +1,45 @@
 {
- "schema": "planting-intelligence/site-brief",
- "version": 2,
- "siteId": "ubc-scarfe-courtyard",
- "hypothetical": true,
- "label": "Hypothetical brief",
- "disclosure": "Written for this study on 2026-12-25. No client was asked: these are not the words or wishes of UBC, the Faculty of Education or anyone else. Every condition taken from it is an assumption and is recorded as one.",
- "text": "HYPOTHETICAL BRIEF (written for this study, not a client's words). The garden between the library wing and the centre block of the Neville Scarfe Building is already planted. Keep every existing tree, the stream channel, the storm basin and the existing beds as they are: what grows in the beds today has not been surveyed. Add one small planting where the site suits it, small enough to be designed plant by plant: one small tree as its focus, a few shrubs beside it, and a ground layer around them. Prefer plants of the Pacific Northwest where the records support them. Keep mown lawn between the new planting and the paths. No permanent irrigation: hand-watering in the first two summers only. One cut-back a year.",
- "fields": [
-  {
-   "label": "Irrigation planned",
-   "type": "category",
-   "values": [
-    "none",
-    "establishment only",
-    "permanent"
-   ],
-   "description": "What the brief plans for watering. It says nothing about the soil: soil moisture stays unknown until it is observed on site.",
-   "source": "Hypothetical brief, 2026-12-25"
-  },
-  {
-   "label": "Role in the brief",
-   "type": "category",
-   "values": [
-    "existing planting kept",
-    "open to a new planting",
-    "lawn kept"
-   ],
-   "description": "What the brief asks of this ground.",
-   "source": "Hypothetical brief, 2026-12-25"
-  }
- ],
- "conditions": [
-  {
-   "key": "irrigation",
-   "extentIds": [
-    "cp.sc.01",
-    "cp.sc.02",
-    "cp.sc.03",
-    "cp.sc.04",
-    "cp.sc.05",
-    "cp.sc.06",
-    "cp.sc.07"
-   ],
-   "values": {
-    "Irrigation planned": "establishment only"
-   },
-   "note": "No permanent irrigation: hand-watering in the first two summers only."
-  },
-  {
-   "key": "existing-kept",
-   "extentIds": [
-    "cp.sc.01",
-    "cp.sc.02",
-    "cp.sc.04",
-    "cp.sc.06",
-    "cp.sc.07"
-   ],
-   "values": {
-    "Role in the brief": "existing planting kept"
-   },
-   "note": "The existing beds stay as they are. What grows in them today is not on record, so they are not designed in this study."
-  },
-  {
-   "key": "lawn-open",
-   "extentIds": [
-    "cp.sc.05"
-   ],
-   "values": {
-    "Role in the brief": "open to a new planting"
-   },
-   "note": "The larger lawn: the one small new planting may be set here, with mown lawn kept between it and the paths."
-  },
-  {
-   "key": "lawn-kept",
-   "extentIds": [
-    "cp.sc.03"
-   ],
-   "values": {
-    "Role in the brief": "lawn kept"
-   },
-   "note": "The small lawn beside the stream stays lawn."
-  }
- ]
+  "schema": "planting-intelligence/site-brief",
+  "version": 3,
+  "siteId": "ubc-scarfe-courtyard",
+  "hypothetical": true,
+  "label": "Hypothetical brief",
+  "disclosure": "Written for this study on 2026-12-26. No client was asked: these are not the words or wishes of UBC, the Faculty of Education or anyone else. Every condition taken from it is an assumption and is recorded as one.",
+  "text": "HYPOTHETICAL BRIEF (written for this study, not a client's words). A small garden, of the size and kind of a household garden: the courtyard between the library wing and the centre block of the Neville Scarfe Building. Keep every existing tree, the stream channel, the storm basin, the paths and both lawns. The five existing beds are planted again as they lie; what grows in them today has not been surveyed. Four things are asked of the planting. Something to look at through the year: flower where the sun allows it, leaves that stay in winter under the trees. A sense of space in a small garden: one new small tree may be added. Planting that suits the ground: the shade of the trees and the edge of the stream, with plants of the region where the records support them. Little upkeep: no permanent irrigation, hand-watering in the first two summers only, one cut-back a year. A precedent is brought to the study: the plant list of Dan Pearson's Laurent-Perrier Chatsworth Garden (Chelsea Flower Show 2015), to be checked against this site before it is used.",
+  "fields": [
+    {
+      "label": "Irrigation planned",
+      "type": "category",
+      "values": ["none", "establishment only", "permanent"],
+      "description": "What the brief plans for watering. It says nothing about the soil: soil moisture stays unknown until it is observed on site.",
+      "source": "Hypothetical brief, 2026-12-26"
+    },
+    {
+      "label": "Role in the brief",
+      "type": "category",
+      "values": ["existing bed, replanted", "lawn kept"],
+      "description": "What the brief asks of this ground.",
+      "source": "Hypothetical brief, 2026-12-26"
+    }
+  ],
+  "conditions": [
+    {
+      "key": "irrigation",
+      "extentIds": ["cp.sc.01", "cp.sc.02", "cp.sc.03", "cp.sc.04", "cp.sc.05", "cp.sc.06", "cp.sc.07"],
+      "values": { "Irrigation planned": "establishment only" },
+      "note": "No permanent irrigation: hand-watering in the first two summers only."
+    },
+    {
+      "key": "beds-replanted",
+      "extentIds": ["cp.sc.01", "cp.sc.02", "cp.sc.04", "cp.sc.06", "cp.sc.07"],
+      "values": { "Role in the brief": "existing bed, replanted" },
+      "note": "The five existing beds keep their outlines and are planted again. What grows in them today is not on record."
+    },
+    {
+      "key": "lawn-kept",
+      "extentIds": ["cp.sc.03", "cp.sc.05"],
+      "values": { "Role in the brief": "lawn kept" },
+      "note": "Both lawns stay lawn."
+    }
+  ]
 }

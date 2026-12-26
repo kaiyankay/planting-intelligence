@@ -2,6 +2,11 @@
 
 2026-12-25. Branch `feature/scarfe-courtyard`.
 
+> **This describes the earlier round (2026-12-25), kept as a record.** The site no longer comes with these three
+> schemes. Its example since 2026-12-26 is one design on the five existing beds: see [README.md](README.md), *The
+> example*. The three schemes of this document are kept in [round2/schemes.round2.json](round2/schemes.round2.json), and
+> the brief they were made under is in git at `6e6b232` (`data/scarfe/brief.json`, version 2).
+
 The same tool as Main Mall, used on a different kind of problem. Main Mall is eleven beds and about 4,800 plants set out
 by mixes. Here the whole design is one bed of 30 m² in a courtyard that is already planted: one tree, a few shrubs and
 the ground around them, decided plant by plant.

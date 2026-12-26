@@ -1,15 +1,17 @@
 # Neville Scarfe Courtyard · a second design case
 
-Branch `feature/scarfe-courtyard`, started from `main` at `ff6f276` (tag `lock/pre-scarfe-2026-12-25`). 2026-12-25.
-Not merged, not published.
+Branch `feature/scarfe-courtyard`, started from `main` at `ff6f276` (tag `lock/pre-scarfe-2026-12-25`). Last worked on
+2026-12-26. Not merged, not published.
 
 The application holds two design projects in one build: the finished UBC Main Mall project, unchanged, and a courtyard at
-the Neville Scarfe Building. The tool is the same. The application of it is different: Main Mall is eleven beds planted by
-mixes; Scarfe is one bed of 30 m² in a courtyard that is already planted, designed plant by plant.
+the Neville Scarfe Building. The tool is the same. The application of it is different. Main Mall is open lawn: the beds
+are drawn first, from a precedent, and then planted. Scarfe is a small garden that is already laid out: the five existing
+beds are taken as they are, and the design is what is planted in them.
 
 | Read | |
 |---|---|
-| [CASE_STUDY.md](CASE_STUDY.md) | the design, stage by stage, with the screens |
+| *The example*, below | the design the site comes with, step by step |
+| [CASE_STUDY.md](CASE_STUDY.md) | the earlier round (one new bed of 30 m², three schemes), kept as a record |
 | [TOOL_ISSUES.md](TOOL_ISSUES.md) | what the tool could not do or did awkwardly; nothing fixed, listed for review |
 | [SOURCE_MANIFEST.md](SOURCE_MANIFEST.md) | what in the site model is real, calculated or unknown |
 
@@ -20,7 +22,8 @@ python3 -I tools/serve.py --port 8831
 ```
 
 - `http://localhost:8831/?project=scarfe` opens the Scarfe project (published form: `/scarfe/`).
-- On a browser with no saved Scarfe project, the Start page lists the three designs of the site. Each opens in 05.
+- On a browser with no saved Scarfe project, the Start page offers *Open “Scarfe Courtyard example”*. It opens in 05,
+  and every step before it can be opened and changed.
 - "Start from a hypothetical brief" on the Start page begins the case from 01 with an empty design.
 - `http://localhost:8831/` is the Tool on Main Mall as before; `?project=mainmall` is the Main Mall Example.
 
@@ -40,35 +43,83 @@ The model is marked **provisional**.
 | Terrain | NRCan HRDEM, LiDAR 2016, 1 m grid |
 | Soil, drainage, irrigation, shrub layer | unknown, and shown as unknown |
 
-## The design case
+## The example
 
-One bed, *Sun glade*, 30.1 m², drawn in the only sunny part of the lawn. Three schemes, each made by hand in the
-application and saved with its own controls. They are stored in `data/scarfe/schemes.json`.
+One design, made in the application with its own functions and saved with its own controls. It is stored in
+`data/scarfe/schemes.json` and written down as a script in `tools/site/designs/scarfe-example.design.js`, which makes
+it again from an empty project. The garden stands in for a household garden: small, already laid out, already under trees.
 
-| | A · Vine maple | B · White fringetree | C · One flowering currant |
+**01 Site Setup.** The site as recorded: 102 existing trees, the stream, the paths, seven pieces of plantable ground.
+Every tree stands. The brief is hypothetical and says so; its three conditions are assumptions.
+
+**02 Spatial Planning.** Nothing is drawn. The five existing beds are taken whole (214.7 m²); both lawns stay lawn.
+The zones are read by the *Spatial* priority, which splits a bed by two things: beside a path or not, under a crown or
+not. Beds A and B, the two along the stream, each fall into two zones. That is where each theme goes.
+
+| Zone class | Where | Area | Theme |
 |---|---|---|---|
-| Decision changed | | the tree | the shrubs |
-| Plants / species | 122 / 11 | 124 / 11 | 151 / 11 |
-| Set by hand | 1 vine maple, 3 evergreen huckleberry | 1 white fringetree, 3 evergreen huckleberry | 1 vine maple, 1 red-flowering currant |
-| Set by line | 12 fescue in two rows | the same | the same |
-| Set by mix | *Under trees*, painted on a patch and filled | the same | the same |
-| Tree crown area | 22.3 m² | 18.7 m² | 22.3 m² |
-| Bed area under shrubs | 27.9 % | 27.9 % | 16.6 % |
-| Months with a plant in flower | 8 of 12 | 8 of 12 | 9 of 12 |
-| Species native on record | 6 of 11 | 5 of 11 | 5 of 11 |
-| Plants with a confirmed fit | 0 % (soil is unknown) | 0 % | 0 % |
-| Estimated cost | unknown (no price records) | unknown | unknown |
+| Path ≥ 1 m · Under crown | beds A and B | 78.9 m² | Woodland floor |
+| Path < 1 m · Under crown | bed D | 22.6 m² | Woodland floor (the whole bed, 28.3 m²) |
+| Path ≥ 1 m · Open sky | beds A and B | 69.9 m² | Stream edge |
+| Path < 1 m · Open sky | beds C and E | 37.6 m² | Flower |
 
-Every figure is computed by `src/overview/stats.js` from the placed plants and the knowledge records. All three pass the
-placement engine's twelve checks.
+![The zones of the five beds, read by the Spatial priority](screenshots/example/02_zones_spatial_priority.jpg)
 
-The first round's design (four beds, 532 and 545 plants, built by `tools/site/designs/ubc-scarfe-courtyard.design.js`)
-is replaced by this case. It is in git at `de86f20`.
+**03 Planting Strategy.** A theme is one recipe. The precedent is Dan Pearson's Laurent-Perrier Chatsworth Garden
+(RHS Chelsea 2015): the nine plants of its published list that the knowledge base holds. Each recipe goes through the
+same loop: it is made, the tool reads it against the ground it is meant for (*Site fit*), and a plant known not to fit
+more than half of that ground is replaced from the list the tool offers.
+
+| Recipe | How it was made | What the check found | Replaced by (the designer's rule) |
+|---|---|---|---|
+| Woodland floor, after Dan Pearson | *Methods* › Under Trees, with the nine plants marked *Must include*. The preset placed four (Brunnera macrophylla, Dryopteris filix-mas, Luzula sylvatica, Zizia aurea), added two evergreens of its own (Berberis nervosa, Taxus canadensis) and named the five it did not place, each with a reason | Zizia aurea: 89 % of the ground | Tellima grandiflora (the first plant of the list) |
+| Stream edge, after Dan Pearson | *Plants*: the four plants of the list recorded for wet ground and not used above (Matteuccia struthiopteris, Deschampsia cespitosa, Iris fulva, Juncus effusus) | The last three need more sun than this ground has: 72 %, 90 %, 90 % | Juncus patens, Tradescantia ohiensis, Carex bromoides (the first plant recorded for wet ground); Matteuccia stays |
+| Flower through the seasons | *Methods* › Maximal Color alone, marks cleared: *Long season*, eight plants | Asarum 72 %, Persicaria 'Firetail' 72 %, Camassia 95 % | Astilbe 'Visions in Pink', Tradescantia ohiensis, Scutellaria incana (the first plant with flowering months on record) |
+| Vine maple | one plant, by hand | known not to fit 11 % of the open ground of bed B | |
+
+Four of the nine plants of the list are in the design: Brunnera macrophylla, Dryopteris filix-mas, Luzula sylvatica and
+Matteuccia struthiopteris. Iris fulva and Juncus effusus are recorded for full sun only, and no bed of this courtyard has
+six hours of it. Zizia aurea and Deschampsia cespitosa were replaced on the shaded ground they were tried on. Cornus
+canadensis was not placed by the preset and was not used.
+
+![The four recipes in My Palette](screenshots/example/03_my_palette.jpg)
+
+**04 Planting Layout.** The vine maple is set by hand first, in the open ground of bed B. Then each recipe is laid on
+its ground: Stream edge on the open-sky zones of A and B (179 plants), Woodland floor on their under-crown zones (89)
+and on bed D (34), Flower on bed C (85) and bed E (112). One bed carries two themes; one theme runs over three beds.
+
+![The planted plan](screenshots/example/04_plan.jpg)
+
+**05 Design Review.** Computed by `src/overview/stats.js` from the placed plants and the knowledge records.
+
+| | |
+|---|---|
+| Plants / species | 500 / 18 |
+| Beds planted | 5 of 5, 214.7 m² |
+| Bed area under plants | 69.4 % at the recorded spreads |
+| New tree crown | 22.4 m² (one vine maple, 6.1 m high on record) |
+| Months with a plant in flower | 10 of 12 (none on record in December and January); 8 species have no months on record |
+| Evergreen plants | 18 % on record; 62 % have no record |
+| Species native on record | 4 of 18; 13 have no origin record |
+| Plants with a confirmed fit | 0 of 500: soil moisture is not measured |
+| Estimated cost | unknown: no price record |
+| Engine checks | 12 of 12; nothing stale |
+
+![The design in 3D, July](screenshots/example/05_3d_july.jpg)
+
+**What the example does not show**, because the data is not there: cost, upkeep, carbon and the sizing of a rain garden.
+The stream edge is planted as wet ground on an assumption: soil moisture is not measured, and whether the channel holds
+water is not known. A tree planted in 04 does not change the light read in 02.
+
+The earlier designs are kept: the three schemes of the case-study round in
+[round2/schemes.round2.json](round2/schemes.round2.json), and the first round (four beds, 532 and 545 plants, built by
+`tools/site/designs/ubc-scarfe-courtyard.design.js`) in git at `de86f20`.
 
 ## What changed in the application
 
-**In the case-study round: nothing.** The files changed were case data (`data/scarfe/brief.json`,
-`data/scarfe/schemes.json`) and these documents.
+**For the example and in the case-study round: nothing.** The files changed were case data (`data/scarfe/brief.json`,
+`data/scarfe/schemes.json`), the design script and these documents. What was awkward on the way is in
+[TOOL_ISSUES.md](TOOL_ISSUES.md), items 38 to 42.
 
 **On 2026-12-26, two changes Kay asked for** ([TOOL_ISSUES.md](TOOL_ISSUES.md), items 33 and 36):
 
@@ -109,7 +160,8 @@ Run on 2026-12-26, all offline, after the changes above.
 Main Mall regression against the published site (`main` at `ff6f276`):
 
 - Main Mall Example: 4,781 plants, the same hash over every plant's id, species, position and radius (`b4df3cd1`); 12 of 12 checks.
-- Scarfe, opened from the Start page on a browser with no saved state: A 122 plants, B 124, C 151; 12 of 12 checks each.
+- Scarfe, opened from the Start page on a browser with no saved state: the example, 500 plants (`611ba9f8` by the same
+  hash), 12 of 12 checks, nothing stale.
 
 No request was made to a language model. The assistant stays offline unless the local backend is started.
 
@@ -121,6 +173,6 @@ No request was made to a language model. The assistant stays offline unless the 
 3. **Terrain is coarse** (1 m, 2016). The 2022 LiDAR tile has to be downloaded by hand: the portal refuses scripts.
 4. **No price records** in the knowledge base, so cost stays unknown.
 5. **Hardiness zone** is not in the model: the sources disagree (8a and 9a).
-6. **Environment lattice of 1 m** is coarse for a bed of 30 m².
+6. **Environment lattice of 1 m** is coarse for beds 1.4 m and 2.1 m wide (C and E).
 7. **Wording** still written for Main Mall in a few places: "lawn" for plantable ground, the `mallAxis` field name, the
    `cp.mm.*` examples in the assistant's tool descriptions.

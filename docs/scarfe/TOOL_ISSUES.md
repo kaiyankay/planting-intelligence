@@ -244,6 +244,63 @@ Parts:
 - **Main Mall.** No site but Scarfe lists a layer. The Tool and the Example load the same recipes, cases and revision
   as before; the Example is the same 4,781 plants (`b4df3cd1`).
 
+## Found while making the example (2026-12-26)
+
+The example the site now comes with (README, *The example*) was made with the functions the tool has. Nothing was
+changed for it. These are the places where the tool was awkward. Items 38, 39 and 41 are design rules and are left for
+a decision.
+
+### 38. Must include holds for the whole project, not for one recipe · Tool (logic, for review)
+
+- **Problem.** *Must include* is a mark on a plant for the project (Database, Project use). Every candidate asked
+  for afterwards tries the marked plants first, whatever ground it is for. The nine plants of the Pearson list were
+  marked for the woodland floor. Asked next, with the marks still on, *Long season · Maximal color* for bed E came
+  back with four of them, Iris fulva among them, which is known not to fit 97 % of that bed.
+- **Impact.** To ask the next theme of the tool alone, the marks have to be cleared first. The example clears them
+  after its two Pearson recipes, so the Database of the saved example shows no mark. What the marks did is kept in the
+  first recipe only (placed four, not placed five, each with a reason).
+- **Possible solution.** Say *Must include* for one request (this ground, this preset), or offer "use the plants of
+  this case" on the preset (item 37, a). Which of the two is a design rule.
+
+### 39. A preset proposes plants that are known not to fit its own ground · Tool (logic, for review)
+
+- **Problem.** When a candidate is built, a plant with a regional record is tried before a known mismatch is looked at
+  (the order was not changed). For beds C and E, *Long season · Maximal color* came with Asarum caudatum (known not to
+  fit 72 % of that ground), Persicaria 'Firetail' (72 %) and Camassia quamash (95 %). Under the crowns, with the marks
+  on, *Evergreen floor* took Zizia aurea (89 %).
+- **Impact.** Every recipe of the example needed the same second step: read Site fit, replace. Four of the fourteen
+  plants the two presets proposed were replaced. Left alone, the engine would have left most of them out position by
+  position, and the fills would have been off the recipe's shares with nothing said in 03.
+- **Possible solution.** In the trying order, put a plant known not to fit more than half of the ground last, as the
+  replacement list already does (`src/mix/assist.js`, rule 3); or mark such members on the candidate card. A design rule.
+
+### 40. The brief says how many records it added, not what it left out · Tool
+
+- **Problem.** A category value may be at most 24 characters. The first wording of the new brief had one of 27
+  ("existing bed, planted again"): the field was not defined, two of the three conditions were skipped, and the message
+  read "1 condition record added".
+- **Impact.** A brief applied in part looks applied. It was found by counting the records. The value now reads
+  "existing bed, replanted".
+- **Possible solution.** Name the skipped conditions and the reason in the same message (`applyBrief` returns them).
+
+### 41. A tree cannot stand where its crown would reach over the stream · Tool (rule, for review)
+
+- **Problem.** A kept element of the site (here the stream channel) is kept clear by the whole plant at its recorded
+  spread. For a vine maple (5.33 m across) that leaves 39 of 271 points tried in bed B and 7 of 334 in bed A (points
+  0.5 m apart).
+- **Impact.** Along the stream, where one small tree over the water is the obvious move in a small garden, the tree
+  can stand in two pockets of bed B only. The example sets it in the larger one.
+- **Possible solution.** For a canopy plant, test the trunk against a kept element and let the crown reach over it, the
+  way a row may reach over the edge of its bed. A rule of the engine, left as it is.
+
+### 42. A replaced plant keeps the role of the plant it replaced · Tool (small)
+
+- **Problem.** Replace in 03 lists plants of the same growth form by how they fit the ground. The criteria of the role
+  are not applied there. Scutellaria incana took the place of Camassia quamash and is listed under *Ephemerals*.
+- **Impact.** The role names and shares of the recipe say something the plant does not do.
+- **Possible solution.** Apply the role's criteria in the Replace list of 03 as 04 does, or ask for the role after a
+  replacement.
+
 ## 3. Generic changes already on this branch (first round), for the same review
 
 These were made before the boundary of this round was set. They are on `feature/scarfe-courtyard` only; the released
