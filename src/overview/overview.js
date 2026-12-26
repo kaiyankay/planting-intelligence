@@ -36,6 +36,7 @@ import { topBar } from '../project/flow.js';
 import { plantRef, refFigureHtml, nameLinesHtml, cap1, thumbAt } from '../mix/plantref.js';
 import { renderLayerTree, layerHidden } from '../project/layers.js';
 import { DesignTour, CanvasRecorder, recordSupport, mixCam } from './tour.js';
+import { sunAt } from '../site/light.js';
 
 // THE EXAMPLE'S RENDER (2026-12-13): the Main Mall design in early May, rendered into the photograph of the site: its camera
 // matched to the site model, the design's 3D drawn from it, the planting painted inside the beds by an image model, every
@@ -85,7 +86,7 @@ export function toneOf(info, month, look) {
 // The camera of the drawing. A fit may reach FIT_ZOOM px per metre (a bed fills the free part of the window); a close-up
 // and the zoom reach MAX_ZOOM, where the renderer draws a plant of 0.5 m at its close level of detail. CLOSE_EL: the
 // elevation of a close-up (the Plant Representation Lab looks from 28 degrees above the ground).
-const FIT_ZOOM = 240, MAX_ZOOM = 640, CLOSE_EL = 28;
+const FIT_ZOOM = 240, MAX_ZOOM = 640, CLOSE_EL = 28, SUN_HOUR = 14, SUN_MIN = 15;
 // DESIGN TOUR · the steps of a tour, how many beds one tour visits, and what ends or pauses it (an action that sets its own
 // camera ends it; a hand on the camera pauses it)
 const TOUR_STEPS = [['site', 'Site'], ['bed', 'Bed'], ['community', 'Community'], ['close', 'Close-up']], TOUR_BEDS = 4, TOUR_AZ = 292, TOUR_END = ['scale', 'lens', 'estimate'], TOUR_PAUSE = ['fit', 'zoom', 'export', 'fullscreen'];
@@ -156,6 +157,25 @@ class OverviewUI {
   get real() { return this.view === 'realistic'; }
   // the lens of Axo: orthographic (the drawing as measured) or, by choice, a perspective on the same geometry
   get lens() { return this.o.lens === 'persp' && this.view === 'axo' && this.landscape; }
+  // THE LIGHT · 3D in the toned drawing stands in the sun (src/site/light.js). Where the sun stands is astronomy for the site's
+  // latitude: the middle of the month, two in the afternoon by the sun; in midwinter the hour moves towards noon until the
+  // sun clears SUN_MIN degrees, so the drawing is never one long shadow. m may be fractional (the sun glides between months).
+  get lit() { return this.on && this.view === 'axo' && this.landscape && !this.real && !this.cplanOn && this.style === 'B' && this.o.light !== false; }
+  sunOf(m) {
+    const g = this.ui.model.doc.georef || {}, lat = (g.siteLonLat || g.originLonLat || [0, 49.26])[1], day = ((m % 12) + 12) % 12 * 30.4375 + 15; let hour = SUN_HOUR, s = sunAt(lat, day, hour);
+    while (s.el < SUN_MIN && hour > 12.01) { hour = Math.max(12, hour - 0.1); s = sunAt(lat, day, hour); }
+    return { az: s.az, el: Math.max(s.el, 6), hour };
+  }
+  // leaves on the deciduous crowns of the site by month: only how much light their shadow lets through (bare from December to February)
+  leafOf(m) { const L = [0, 0, 0.25, 0.7, 1, 1, 1, 1, 1, 0.8, 0.35, 0], a = Math.floor(((m % 12) + 12) % 12), f = m - Math.floor(m); return L[a] + (L[(a + 1) % 12] - L[a]) * f; }
+  applyLight(m = this.month) {
+    const sc = this.ui.scene, on = this.lit; if (!this._caster) this._caster = (c, texel) => { const g = this.geo; if (g && g.group.visible) g.depthPass(c, texel); };
+    if (!on) { if (sc.lit) { sc.setLit(false); sc.sunCasters.delete(this._caster); } sc.setReveal(null); return; }
+    sc.onLit = (lit) => { if (this.geo) this.geo.setLit(lit ? sc.sunDir : null); };
+    const s = this.sunOf(m); sc.sunCasters.add(this._caster); sc.setSun(s.az, s.el); sc.setLeaf(this.leafOf(m)); sc.setLit(true);
+    // the crowns of the site open over the beds that hold the design (scene.setReveal): the planting is the subject
+    const beds = this.bedsWith(); sc.setReveal(beds.map((b) => b.geometry), beds.map((b) => b.bedId + ':' + b.revision).join('|'));
+  }
   sceneTheme() { return this.landscape && !(this.focusBed() && this.o.context === 'site') ? 'landscape' : 'design'; }
   // CONTEXT · the planted community is the subject: the existing trees, the buildings and the contours are left out of THIS
   // view until 'Site context' asks for them (at every scale: whole site, a bed, a close-up), and while one bed is looked
@@ -205,7 +225,7 @@ class OverviewUI {
   }
   leave() {
     const ui = this.ui; if (this.tour) this.tour.stop(); this._tourFrom = null; this._iso = false; this.pause(); if (this.cmp && this.cmp._cpGuest) this.cmp.cplanOff(); for (const e of [this.top, this.left, this.right, this.season, this.noteEl, this.realEl, this.modalEl, this.toastEl]) e.hidden = true; this.modal = null;
-    ui.scene.setLens(false); if (this._maxZoom) { ui.scene.controls.maxZoom = this._maxZoom; this._maxZoom = null; }
+    ui.scene.setLens(false); if (ui.scene.lit) { ui.scene.setLit(false); if (this._caster) ui.scene.sunCasters.delete(this._caster); } ui.scene.setReveal(null); if (this._maxZoom) { ui.scene.controls.maxZoom = this._maxZoom; this._maxZoom = null; }
     for (const e of this._bl.values()) e.remove(); this._bl.clear(); if (this.layer) this.layer.show(false); this.clearLines(); this.displayOpen = false; this.releaseGeo();
     if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
     // the view and the camera of the stage one came from are put back (as Composition does)
@@ -511,7 +531,7 @@ class OverviewUI {
   syncScene() {
     const P = this.P, ui = this.ui, sc = ui.scene; if (!P) return; if (!this.layer) this.layer = new PlantLayer(sc); const geo = this._geo();
     const iso = this.isolating, fid = iso && this.focusBed() ? this.focus : null, ik = iso ? 'i' + this.view : ''; if (ik !== (this._iso || '')) { this._iso = ik; ui.applyAll(); return; }      // the surroundings follow the focus (view only)
-    sc.setLens(this.lens);
+    sc.setLens(this.lens); this.applyLight();
     const month = this.month, real = false, selId = this.panel === 'plant' && this.sel ? this.sel.plantId : null, L = ui.project.d.layers, hk = JSON.stringify(L.hidden || {}), land = this.landscape, est = this.estimate;
     const lk = [this._gen || 0, P.rev, hk, land, est].join('|'); if (lk !== this._listKey) { this._listKey = lk; const shown = this.D.plants.filter((q) => !this.hidden(q)), none = new Set();
       // a plant whose height is not on record: a visual estimate (the trial height of its habit) for THIS drawing only, when
@@ -756,7 +776,7 @@ ${card('report', 'Design Report', report, fmt('.pdf', 'print', 'Opens the printa
       case 'geometry': return this.download(`${base}_planting_local_xy.json`, JSON.stringify(this.geometryJson(), null, 1), 'application/json');
       // PNG through a Blob, not a data: URL: a canvas of a few megabytes as a data: link is refused as a download by Chromium
       // (the old path: the button answered and nothing was saved). The frame is drawn and taken in the same task.
-      case 'png': { const sc = this.ui.scene, cv = this.ui.canvas, name = `${base}_${this.view}_${MON[this.month]}.png`; sc.renderNow(); if (!cv || !cv.toBlob) { this.toast('The view could not be read from the canvas in this browser.'); return null; }
+      case 'png': { const sc = this.ui.scene, cv = this.ui.canvas, name = `${base}_${this.view}_${MON[this.month]}.png`; sc.renderNow(true); if (!cv || !cv.toBlob) { this.toast('The view could not be read from the canvas in this browser.'); return null; }
         try { cv.toBlob((b) => { if (!b || b.size < 200) { this.toast('The view could not be read from the canvas in this browser.'); return; } this.download(name, b, 'image/png'); this.toast(`Saved ${name} · ${Math.round(b.size / 1024)} KB`); }, 'image/png'); } catch { this.toast('The view could not be read from the canvas in this browser.'); } return { name }; }
       // PRINTABLE PAGE (final refinement): the old path wrote the page into a blank window and called print() on it from this page, which
       // froze this tab behind the print dialog. The page is now a document of its own (a Blob) opened in a separate tab that this page

@@ -17,6 +17,11 @@
 //   volume      style B only: a plant also has BODIES of foliage (role 6, toned in leaf clumps, their outline broken into
 //               leaves) and foliage that fills it out (role 7: more blades, leaves over the bodies). Style A draws neither,
 //               so the fine-line drawing is exactly what it was.
+//   sun         with a sun given (setLit) the plants are lit from it and are drawn once more, depth only, for the sun map of
+//               the site's light (src/site/light.js) instead of their own flat shadow: they shade the ground, each other and
+//               what stands under them. A body of foliage lets part of the light through.
+//   grow        uGrow: every plant can be drawn rising from its foot (0 .. 1), in a wave that runs out from one point. Drawing
+//               only: the plant, its height and its spread are what they are.
 //   dim         a plant may come with `dim` (0..1): it is drawn that much nearer to the paper, so that a picked plant or a
 //               focused bed reads against the rest. A way of drawing only; the default 0 changes nothing.
 import * as THREE from 'three';
@@ -33,7 +38,7 @@ const STEP = 1.14, quant = (v) => Math.pow(STEP, Math.round(Math.log(Math.max(v,
 const NEUTRAL = new THREE.Color('#d9d8cc'), LOD_PX = [42, 150], VARIANTS = 3;
 
 const COMMON = /* glsl */`
-uniform vec3 uLight; uniform vec3 uPaper; uniform vec3 uInk; uniform vec4 uWash; uniform float uLit, uAO, uVary, uMass, uSat;
+uniform vec3 uLight; uniform vec3 uPaper; uniform vec3 uInk; uniform vec4 uWash; uniform float uLit, uAO, uVary, uMass, uSat; uniform vec3 uSunTint;
 vec3 roleColor(float role, vec3 leaf, vec3 flower) {
   if (role > 6.5) return leaf * vec3(1.07, 1.1, 0.95) + 0.025;
   if (role > 5.5) return leaf * vec3(0.8, 0.85, 0.76);
@@ -48,13 +53,15 @@ float vnoise(vec3 x) { vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 *
 float roleWash(float role) { return role < 1.5 ? uWash.x : role < 2.5 ? uWash.y : role < 4.5 ? uWash.z : uWash.w; }
 vec3 toned(float role, vec3 leaf, vec3 flower, float shade, float vary, float lit) {
   vec3 base = roleColor(role, leaf, flower) * (1.0 + (role > 5.5 && role < 6.5 ? 0.0 : vary * (role > 6.5 ? 0.13 : 0.09)) * uVary);
-  float lum = dot(base, vec3(0.3, 0.59, 0.11)); base = max(vec3(0.0), mix(vec3(lum), base, uSat)) * mix(1.0, 0.93, uMass);
+  float lum = dot(base, vec3(0.3, 0.59, 0.11)); base = max(vec3(0.0), mix(vec3(lum), base, uSat)) * mix(1.0, 0.93, uMass) * uSunTint;
   base *= mix(1.0, mix(mix(0.72, 0.6, uMass), 1.07, shade), uAO) * mix(1.0, lit, uLit);
   return mix(uPaper * mix(1.0, mix(0.955, 1.0, shade), uAO), base, roleWash(role));
 }`;
 const INSTANCE = /* glsl */`
 attribute vec3 iPos; attribute vec4 iRS; attribute vec3 iLeaf; attribute vec3 iFlower;
-vec3 placed(vec3 p) { p *= vec3(iRS.y, iRS.z, iRS.y); float c = cos(iRS.x), s = sin(iRS.x); return vec3(c * p.x + s * p.z, p.y, c * p.z - s * p.x) + iPos; }
+uniform vec4 uGrow;      // x, z: where the wave starts · z: how far it has run (m) · w: the width of its front (m)
+float grown() { float g = clamp((uGrow.z - distance(iPos.xz, uGrow.xy)) / uGrow.w, 0.0, 1.0); g = g * g * (3.0 - 2.0 * g); return g + 0.11 * sin(g * 3.14159265) * (1.0 - g) * 2.0; }
+vec3 placed(vec3 p) { p *= vec3(iRS.y, iRS.z, iRS.y) * grown(); float c = cos(iRS.x), s = sin(iRS.x); return vec3(c * p.x + s * p.z, p.y, c * p.z - s * p.x) + iPos; }
 vec3 turned(vec3 v) { float c = cos(iRS.x), s = sin(iRS.x); return vec3(c * v.x + s * v.z, v.y, c * v.z - s * v.x); }
 vec3 shadowAt(vec3 p) { float h = max(p.y - iPos.y, 0.0); return vec3(p.x - uLight.x / uLight.y * h, iPos.y + 0.015, p.z - uLight.z / uLight.y * h); }`;
 
@@ -73,7 +80,11 @@ const FILL_F = /* glsl */`
 varying vec3 vN; varying vec3 vA; varying vec3 vLeaf; varying vec3 vFlower; varying float vDim; varying vec4 vObj; varying float vRim; uniform vec4 uShadow;
 ${COMMON}
 void main() {
-#ifdef SHADOW
+#if defined(DEPTH)
+  // seen from the sun: a body of foliage is not a wall. Light falls through it between its clumps.
+  if (vA.x > 5.5 && vA.x < 6.5) { vec3 q = vObj.xyz / (max(abs(vA.z), 0.008) * 2.6) + vObj.w * 7.31; if (0.6 * vnoise(q) + 0.4 * vnoise(q * 2.2 + 11.0) < 0.43) discard; }
+  gl_FragColor = vec4(1.0);
+#elif defined(SHADOW)
   gl_FragColor = uShadow;
 #else
   vec3 n = normalize(vN); float lit;
@@ -101,8 +112,11 @@ void main() { if (a.x > 5.5 && uMass < 0.5) { gl_Position = vec4(2.0, 2.0, 2.0, 
   vec3 q = shadowAt(p + t * 0.01); p = shadowAt(p); t = q - p;
   if (s.z > 0.5) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
 #endif
+#ifdef DEPTH
+  if (s.z > 0.5) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }      // a drawn line casts nothing
+#endif
   vDim = iRS.w; vec4 mv = modelViewMatrix * vec4(p, 1.0); vec2 d = (modelViewMatrix * vec4(t, 0.0)).xy; float dl = length(d); d = dl > 1e-6 ? d / dl : vec2(0.0, 1.0); vec2 perp = vec2(-d.y, d.x);
-  float upp = uOrtho > 0.5 ? uUpp : uUpp * -mv.z, rail = s.x * iRS.y * (s.z < 0.5 && (a.x < 1.5 || a.x > 6.5) ? uWide : 1.0), hw = 0.0;
+  float upp = uOrtho > 0.5 ? uUpp : uUpp * -mv.z, rail = s.x * iRS.y * grown() * (s.z < 0.5 && (a.x < 1.5 || a.x > 6.5) ? uWide : 1.0), hw = 0.0;
   if (s.z < 0.5) { rail = sign(s.x) * max(abs(rail), uMinPx * 0.5 * upp); }
   else { hw = uLinePx * mix(0.62, 1.0, min(1.0, s.w)) * 0.5; mv.z += 0.008 + abs(rail) * 0.5; }
   mv.xy += perp * (rail + s.y * (hw + 1.0 / uDpr) * upp);
@@ -111,7 +125,9 @@ const STROKE_F = /* glsl */`
 varying vec3 vA; varying vec3 vLeaf; varying vec3 vFlower; varying vec4 vS; varying float vDim; uniform float uInkTone, uInkAlpha, uInner, uDpr; uniform vec4 uShadow;
 ${COMMON}
 void main() {
-#ifdef SHADOW
+#if defined(DEPTH)
+  gl_FragColor = vec4(1.0);
+#elif defined(SHADOW)
   gl_FragColor = uShadow;
 #else
   if (vS.y < 0.5) { gl_FragColor = vec4(toned(vA.x, vLeaf, vFlower, vA.y, vA.z, 1.0 - 0.16 * vS.z), 1.0); }
@@ -128,14 +144,25 @@ export class PlantRenderer {
   constructor({ style = 'A' } = {}) {
     this.group = new THREE.Group(); this.group.name = 'plants'; this.kinds = new Map(); this.geos = new Map(); this.detail = 'auto'; this.budget = 7e6; this.stats = { plants: 0, drawn: 0, kinds: 0, calls: 0, verts: 0, lod: [0, 0, 0], trial: 0 };
     this.u = { uLight: { value: new THREE.Vector3(-0.3, 0.88, 0.36).normalize() }, uPaper: { value: new THREE.Color() }, uInk: { value: new THREE.Color() }, uWash: { value: new THREE.Vector4() }, uLit: { value: 0 }, uAO: { value: 0 }, uVary: { value: 0 },
-      uUpp: { value: 0.01 }, uOrtho: { value: 1 }, uLinePx: { value: 1 }, uMinPx: { value: 1.1 }, uDpr: { value: 1 }, uInkTone: { value: 0 }, uInkAlpha: { value: 1 }, uInner: { value: 0.5 }, uMass: { value: 0 }, uSat: { value: 1 }, uWide: { value: 1 }, uShadow: { value: new THREE.Vector4(0.36, 0.38, 0.34, 0) } };
+      uUpp: { value: 0.01 }, uOrtho: { value: 1 }, uLinePx: { value: 1 }, uMinPx: { value: 1.1 }, uDpr: { value: 1 }, uInkTone: { value: 0 }, uInkAlpha: { value: 1 }, uInner: { value: 0.5 }, uMass: { value: 0 }, uSat: { value: 1 }, uWide: { value: 1 }, uShadow: { value: new THREE.Vector4(0.36, 0.38, 0.34, 0) }, uGrow: { value: new THREE.Vector4(0, 0, 1e9, 1) }, uSunTint: { value: new THREE.Vector3(1, 1, 1) } };
+    this.sun = false; this.reach = 0; this._light0 = this.u.uLight.value.clone();
     const mat = (vs, fs, o = {}) => new THREE.ShaderMaterial({ uniforms: this.u, vertexShader: vs, fragmentShader: fs, side: THREE.DoubleSide, ...o });
     const shadow = { defines: { SHADOW: 1 }, transparent: true, depthWrite: false, stencilWrite: true, stencilRef: 1, stencilFunc: THREE.NotEqualStencilFunc, stencilZPass: THREE.ReplaceStencilOp, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 };
-    this.mats = { fill: mat(FILL_V, FILL_F, { polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }), stroke: mat(STROKE_V, STROKE_F, { alphaToCoverage: true }), fillShadow: mat(FILL_V, FILL_F, shadow), strokeShadow: mat(STROKE_V, STROKE_F, shadow) };
+    this.mats = { fill: mat(FILL_V, FILL_F, { polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }), stroke: mat(STROKE_V, STROKE_F, { alphaToCoverage: true }), fillShadow: mat(FILL_V, FILL_F, shadow), strokeShadow: mat(STROKE_V, STROKE_F, shadow),
+      fillDepth: mat(FILL_V, FILL_F, { defines: { DEPTH: 1 } }), strokeDepth: mat(STROKE_V, STROKE_F, { defines: { DEPTH: 1 } }) };
     this._fr = new THREE.Frustum(); this._m = new THREE.Matrix4(); this._sp = new THREE.Sphere(); this.setStyle(style);
   }
-  setStyle(name) { const s = STYLES[name] || STYLES.A, u = this.u; this.style = name; this.styleDef = s; u.uPaper.value.set(s.paper); u.uInk.value.set(s.ink); u.uWash.value.set(...s.wash); u.uLit.value = s.lit; u.uAO.value = s.ao; u.uVary.value = s.vary; u.uLinePx.value = s.linePx; u.uInkTone.value = s.inkTone; u.uInkAlpha.value = s.inkAlpha; u.uInner.value = s.inner; u.uMass.value = s.mass || 0; u.uSat.value = s.sat || 1; u.uWide.value = s.wide || 1; u.uMinPx.value = s.minPx || 1.1; u.uShadow.value.w = s.shadow; this._dirty = true; }
+  setStyle(name) { const s = STYLES[name] || STYLES.A, u = this.u; this.style = name; this.styleDef = s; u.uPaper.value.set(s.paper); u.uInk.value.set(s.ink); u.uWash.value.set(...s.wash); u.uLit.value = s.lit; u.uAO.value = s.ao; u.uVary.value = s.vary; u.uLinePx.value = s.linePx; u.uInkTone.value = s.inkTone; u.uInkAlpha.value = s.inkAlpha; u.uInner.value = s.inner; u.uMass.value = s.mass || 0; u.uSat.value = (s.sat || 1) * (this.sun ? 1.14 : 1); u.uWide.value = s.wide || 1; u.uMinPx.value = s.minPx || 1.1; u.uShadow.value.w = s.shadow; this._dirty = true; }
   setDetail(d) { this.detail = d; this._dirty = true; }
+  // THE SUN of the site's light (a unit vector towards it, world), or null: the renderer's own fixed light and flat shadows
+  setLit(dir) { const on = !!dir, s = this.styleDef; this.u.uSat.value = (s.sat || 1) * (on ? 1.14 : 1); if (on) this.u.uSunTint.value.set(1.13, 1.1, 1.0); else this.u.uSunTint.value.set(1, 1, 1); if (on) { this.u.uLight.value.copy(dir).normalize(); this.reach = Math.min(5, Math.sqrt(Math.max(0, 1 - dir.y * dir.y)) / Math.max(0.15, dir.y)); } else { this.u.uLight.value.copy(this._light0); this.reach = 0; } this.sun = on; this._dirty = true; }
+  // seen from the sun (the sun map of light.js): the same instances, depth only, a blade at least one texel wide
+  depthPass(on, texelM = 0.05) {
+    const u = this.u; if (on) { this._save = [u.uUpp.value, u.uOrtho.value]; u.uUpp.value = texelM; u.uOrtho.value = 1; } else if (this._save) { [u.uUpp.value, u.uOrtho.value] = this._save; this._save = null; }
+    for (const k of this.kinds.values()) { const L = k.lods[k.lod]; if (!L || !(k.vis > 0)) continue; for (const m of L.meshes) { if (m.userData.shadow) continue; m.material = on ? m.userData.depth : m.userData.main; } }
+  }
+  // the wave of growth: from (x, z), `run` metres out, a front `front` metres wide. run = Infinity: every plant stands whole.
+  setGrow(x, z, run, front = 6) { this.u.uGrow.value.set(x, z, Number.isFinite(run) ? run : 1e9, Math.max(0.01, front)); }
 
   // the planting model, as given. Nothing is added, moved or resized.
   set(plants) {
@@ -156,7 +183,7 @@ export class PlantRenderer {
   _level(k, lod) {
     if (k.lods[lod]) return k.lods[lod]; const g = this.built(k, lod), meshes = [];
     const make = (src, names, mat, shadowMat, order) => { if (!src.index.length) return; const geo = new THREE.InstancedBufferGeometry(); for (const [n, size, as] of names) geo.setAttribute(as || n, new THREE.BufferAttribute(src[n], size)); geo.setIndex(new THREE.BufferAttribute(src.index, 1)); for (const [n, a] of Object.entries(k.attr)) geo.setAttribute(n, a);
-      const m = new THREE.Mesh(geo, mat); m.frustumCulled = false; m.renderOrder = order; const sh = new THREE.Mesh(geo, shadowMat); sh.frustumCulled = false; sh.renderOrder = 2; sh.userData.shadow = true; meshes.push(m, sh); this.group.add(m, sh); };
+      const m = new THREE.Mesh(geo, mat); m.frustumCulled = false; m.renderOrder = order; m.layers.enable(1); m.userData.main = mat; m.userData.depth = mat === this.mats.fill ? this.mats.fillDepth : this.mats.strokeDepth; const sh = new THREE.Mesh(geo, shadowMat); sh.frustumCulled = false; sh.renderOrder = 2; sh.userData.shadow = true; meshes.push(m, sh); this.group.add(m, sh); };
     make(g.fill, [['position', 3], ['normal', 3], ['a', 3]], this.mats.fill, this.mats.fillShadow, 10); make(g.stroke, [['position', 3], ['tangent', 3, 'tangent3'], ['s', 4], ['a', 3]], this.mats.stroke, this.mats.strokeShadow, 11);
     return (k.lods[lod] = { meshes, verts: g.fill.position.length / 3 + g.stroke.position.length / 3 });
   }
@@ -165,10 +192,10 @@ export class PlantRenderer {
     const u = this.u; u.uDpr.value = dpr; const ortho = !!camera.isOrthographicCamera; camera.updateMatrixWorld(); this._m.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
     const sig = this._m.elements.join(',') + '|' + width + '|' + height; if (!this._dirty && sig === this._sig) return false; this._sig = sig; this._dirty = false;
     let ppm; if (ortho) { u.uUpp.value = (camera.top - camera.bottom) / camera.zoom / height; ppm = 1 / u.uUpp.value; } else { u.uUpp.value = (2 * Math.tan((camera.fov * Math.PI) / 360)) / height; ppm = 1 / (u.uUpp.value * Math.max(0.5, camera.userData.distance || 10)); }
-    u.uOrtho.value = ortho ? 1 : 0; this._fr.setFromProjectionMatrix(this._m); const S = this.stats, sp = this._sp, shadows = this.styleDef.shadow > 0; S.drawn = 0; S.calls = 0; S.verts = 0; S.lod = [0, 0, 0]; S.ppm = ppm;
+    u.uOrtho.value = ortho ? 1 : 0; this._fr.setFromProjectionMatrix(this._m); const S = this.stats, sp = this._sp, shadows = this.styleDef.shadow > 0 && !this.sun, reach = this.reach; S.drawn = 0; S.calls = 0; S.verts = 0; S.lod = [0, 0, 0]; S.ppm = ppm;
     const live = [];
     for (const k of this.kinds.values()) { const { pos, rs, leaf, flower } = k.src, A = k.attr; let c = 0;
-      for (let i = 0; i < k.n; i++) { sp.center.set(pos[i * 3], pos[i * 3 + 1] + k.H0 * 0.5, pos[i * 3 + 2]); sp.radius = k.rad; if (!this._fr.intersectsSphere(sp)) continue;
+      for (let i = 0; i < k.n; i++) { sp.center.set(pos[i * 3], pos[i * 3 + 1] + k.H0 * 0.5, pos[i * 3 + 2]); sp.radius = k.rad + k.H0 * reach; if (!this._fr.intersectsSphere(sp)) continue;
         A.iPos.array.set(pos.subarray(i * 3, i * 3 + 3), c * 3); A.iRS.array.set(rs.subarray(i * 4, i * 4 + 4), c * 4); A.iLeaf.array.set(leaf.subarray(i * 3, i * 3 + 3), c * 3); A.iFlower.array.set(flower.subarray(i * 3, i * 3 + 3), c * 3); c++; }
       k.vis = c; for (const a of Object.values(A)) { a.clearUpdateRanges?.(); a.needsUpdate = true; }
       const px = Math.max(k.H0, k.S0) * ppm * (k.hb.lodScale || 1), h = k.lod === 2 ? 0.88 : 1, h1 = k.lod >= 1 ? 0.88 : 1; let lod = this.detail === 'auto' ? (px > LOD_PX[1] * h ? 2 : px > LOD_PX[0] * h1 ? 1 : 0) : this.detail; k.want = lod; if (c) live.push(k); }
