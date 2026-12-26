@@ -172,7 +172,7 @@ class OverviewUI {
   leafOf(m) { const L = [0, 0, 0.25, 0.7, 1, 1, 1, 1, 1, 0.8, 0.35, 0], a = Math.floor(((m % 12) + 12) % 12), f = m - Math.floor(m); return L[a] + (L[(a + 1) % 12] - L[a]) * f; }
   applyLight(m = this.month) {
     const sc = this.ui.scene, on = this.lit; if (!this._caster) this._caster = (c, texel) => { const g = this.geo; if (g && g.group.visible) g.depthPass(c, texel); };
-    if (!on) { this.motionStop(); this._sunM = null; if (sc.lit) { sc.setLit(false); sc.sunCasters.delete(this._caster); } sc.setReveal(null); return; }
+    if (!on) { this.motionStop(); this._sunM = null; if (sc.lit) { sc.setLit(false); sc.sunCasters.delete(this._caster); } sc.setReveal(null); sc.setRevealColumns(null); return; }
     sc.onLit = (lit) => { if (this.geo) this.geo.setLit(lit ? sc.sunDir : null); };
     sc.sunCasters.add(this._caster);
     // a new month: the sun glides to it (the opening, while it runs, holds the sun itself and ends on the month shown)
@@ -180,6 +180,8 @@ class OverviewUI {
     this._sunGoal = m; sc.setLit(true);
     // the crowns of the site open over the beds that hold the design (scene.setReveal): the planting is the subject
     const beds = this.bedsWith(); sc.setReveal(beds.map((b) => b.geometry), beds.map((b) => b.bedId + ':' + b.revision).join('|'));
+    // and in front of what stands tall in it (the four tallest plants over 2.5 m: a new tree is seen whole from any side)
+    sc.setRevealColumns((this.drawn || []).filter((q) => q.heightM >= 2.5).sort((a, b) => b.heightM - a.heightM).slice(0, 4).map((q) => ({ x: q.x, y: q.y, r: q.radiusM + 0.5, top: q.heightM })));
   }
   // ---- motion of the light. None of it with reduced motion, and none of it changes what is drawn once it has ended.
   get still() { const sc = this.ui.scene; return !!(sc.opts && sc.opts.noMotion) || !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
@@ -259,7 +261,7 @@ class OverviewUI {
   leave() {
     const ui = this.ui; if (this.tour) this.tour.stop(); this._tourFrom = null; this._iso = false; this.pause(); if (this.cmp && this.cmp._cpGuest) this.cmp.cplanOff(); for (const e of [this.top, this.left, this.right, this.season, this.noteEl, this.realEl, this.modalEl, this.toastEl]) e.hidden = true; this.modal = null;
     this.motionStop(); this._sunM = null;
-    ui.scene.setLens(false); if (ui.scene.lit) { ui.scene.setLit(false); if (this._caster) ui.scene.sunCasters.delete(this._caster); } ui.scene.setReveal(null); if (this._maxZoom) { ui.scene.controls.maxZoom = this._maxZoom; this._maxZoom = null; }
+    ui.scene.setLens(false); if (ui.scene.lit) { ui.scene.setLit(false); if (this._caster) ui.scene.sunCasters.delete(this._caster); } ui.scene.setReveal(null); ui.scene.setRevealColumns(null); if (this._maxZoom) { ui.scene.controls.maxZoom = this._maxZoom; this._maxZoom = null; }
     for (const e of this._bl.values()) e.remove(); this._bl.clear(); if (this.layer) this.layer.show(false); this.clearLines(); this.displayOpen = false; this.releaseGeo();
     if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
     // the view and the camera of the stage one came from are put back (as Composition does)

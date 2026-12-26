@@ -19,9 +19,14 @@ const DEG = Math.PI / 180;
 // beds of Design Review), it is not drawn: its outline ends there and what grows under it is seen. The crown is still there
 // for the sun, so its shade lies on the planting. tReveal: R = how much the ground at a place is shown (feathered), G = its
 // height; the place is where the line of sight through the crown meets the ground.
-const REVEAL_GLSL = `uniform sampler2D tReveal; uniform mat3 uRevealMat; uniform vec4 uRevealV; uniform vec3 uRevealEye; uniform vec3 uRevealK;
-float revealAt(vec3 wp) { if (uRevealK.x < 0.5) return 0.0; vec3 d = uRevealV.w > 0.5 ? uRevealV.xyz : normalize(wp - uRevealEye); if (d.y > -0.03) return 0.0;
-  float y = uRevealK.y + 0.5 * uRevealK.z; vec4 t = vec4(0.0); for (int i = 0; i < 2; i++) { vec3 g = wp + d * ((y - wp.y) / d.y); t = texture2D(tReveal, (uRevealMat * vec3(g.xz, 1.0)).xy); y = uRevealK.y + t.g * uRevealK.z; } return t.r; }`;
+const REVEAL_GLSL = `uniform sampler2D tReveal; uniform mat3 uRevealMat; uniform vec4 uRevealV; uniform vec3 uRevealEye; uniform vec3 uRevealK; uniform vec4 uRevealCol[4]; uniform vec4 uRevealColY;
+float revealAt(vec3 wp) { if (uRevealK.x < 0.5) return 0.0; vec3 d = uRevealV.w > 0.5 ? uRevealV.xyz : normalize(wp - uRevealEye); float r = 0.0;
+  // what stands tall in the design (a tree): the line of sight passes through its column
+  float dd = dot(d.xz, d.xz); for (int i = 0; i < 4; i++) { vec4 c = uRevealCol[i]; if (c.z <= 0.0) continue; vec2 o = c.xy - wp.xz; float s = dd > 1e-6 ? max(0.0, dot(o, d.xz) / dd) : 0.0, y = wp.y + d.y * s - uRevealColY[i];
+    r = max(r, (1.0 - smoothstep(c.z, c.z + 1.4, length(o - d.xz * s))) * step(-0.6, y) * (1.0 - smoothstep(c.w, c.w + 1.2, y))); }
+  // the ground that is shown: the line of sight ends on it
+  if (d.y > -0.03) return r;
+  float y = uRevealK.y + 0.5 * uRevealK.z; vec4 t = vec4(0.0); for (int i = 0; i < 2; i++) { vec3 g = wp + d * ((y - wp.y) / d.y); t = texture2D(tReveal, (uRevealMat * vec3(g.xz, 1.0)).xy); y = uRevealK.y + t.g * uRevealK.z; } return max(r, t.r); }`;
 const REVEAL_PX = 2, REVEAL_GROW = 1.0, REVEAL_FEATHER = 2.4;      // px per metre of the map · metres a shown bed reaches beyond its edge · metres of feather
 const CROWN_LIT = 0.9;              // how solid a crown is drawn while the drawing is lit
 const LENS_MIN = 3.2, LENS_EYE = 1.6;      // the perspective lens: metres between the eye and the point looked at, and the least height of the eye above the ground
@@ -229,7 +234,7 @@ export class SiteScene {
       // so a lobe's rim is hidden where another lobe of the crown lies behind it and only the outline of the whole crown is drawn
       vertexShader: 'uniform float uW; uniform float uBias; varying vec3 vRevW; void main(){ mat3 m3 = mat3(instanceMatrix); vec3 s2 = vec3(dot(m3[0],m3[0]), dot(m3[1],m3[1]), dot(m3[2],m3[2])); vec3 nW = normalize(mat3(modelMatrix) * (m3 * (normal / s2))); vec4 wp = modelMatrix * instanceMatrix * vec4(position, 1.0); vRevW = wp.xyz; wp.xyz += nW * uW; gl_Position = projectionMatrix * viewMatrix * wp; gl_Position.z += uBias * sqrt(s2.x) * (-projectionMatrix[2][2]); }',
       fragmentShader: 'uniform vec3 uColor; varying vec3 vRevW;\n' + REVEAL_GLSL + '\nvoid main(){ if (revealAt(vRevW) > 0.46) discard; gl_FragColor = vec4(uColor, 1.0); \n#include <colorspace_fragment>\n }' });
-    this.revealU = { tReveal: { value: null }, uRevealMat: { value: new THREE.Matrix3() }, uRevealV: { value: new THREE.Vector4(0, -1, 0, 1) }, uRevealEye: { value: new THREE.Vector3() }, uRevealK: { value: new THREE.Vector3(0, 0, 1) } };
+    this.revealU = { tReveal: { value: null }, uRevealMat: { value: new THREE.Matrix3() }, uRevealV: { value: new THREE.Vector4(0, -1, 0, 1) }, uRevealEye: { value: new THREE.Vector3() }, uRevealK: { value: new THREE.Vector3(0, 0, 1) }, uRevealCol: { value: [0, 1, 2, 3].map(() => new THREE.Vector4()) }, uRevealColY: { value: new THREE.Vector4() } };
     Object.assign(hullMat.uniforms, this.revealU);
     this.hullMat = hullMat;
     this.crownDepth = new THREE.MeshBasicMaterial({ colorWrite: false, transparent: true });
@@ -598,6 +603,11 @@ export class SiteScene {
     return this._wb;
   }
   // THE CUT-AWAY: the ground that is being shown (geometries in local metres), or null. A crown between the eye and it is not drawn.
+  // what stands tall in the shown design: up to four columns [{ x, y (site metres), r, top (m) }], or none. A crown in front of one opens too.
+  setRevealColumns(list) {
+    const U = this.revealU, C = U.uRevealCol.value, Y = U.uRevealColY.value, key = (list || []).map((q) => [q.x, q.y, q.r, q.top].join(',')).join('|'); if (key === this._revealCols) return; this._revealCols = key;
+    for (let i = 0; i < 4; i++) { const q = list && list[i]; if (q) { C[i].set(q.x - this.cx, -(q.y - this.cy), q.r, q.top); Y.setComponent(i, this.zAt(q.x, q.y) - this.z0); } else C[i].set(0, 0, 0, 0); } this.requestRender();
+  }
   setReveal(geoms, key = '') {
     const U = this.revealU; if (!geoms || !geoms.length) { if (U.uRevealK.value.x) { U.uRevealK.value.x = 0; this._revealKey = ''; this.requestRender(); } return; }
     if (key && key === this._revealKey) { if (!U.uRevealK.value.x) { U.uRevealK.value.x = 1; this.requestRender(); } return; } this._revealKey = key;
