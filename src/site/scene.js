@@ -447,6 +447,17 @@ export class SiteScene {
     this.dCanvas = document.createElement('canvas'); this.dCanvas.width = Math.round((u1 - u0) * this.dk); this.dCanvas.height = Math.round((v1 - v0) * this.dk);
     this.dTex = new THREE.CanvasTexture(this.dCanvas); this.dTex.colorSpace = THREE.SRGBColorSpace; this.dTex.anisotropy = this.renderer.capabilities.getMaxAnisotropy(); this.dTex.generateMipmaps = true; this.dTex.minFilter = THREE.LinearMipmapLinearFilter;
     this.dMesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: this.dTex, transparent: true, depthWrite: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 2 }));
+    // THE GRAIN OF SOIL (setGrain): where a stage paints soil on this surface, it is crumbed and flecked in metres of the ground,
+    // at any zoom (the painted canvas alone is a blur close up). Off, the surface is exactly what is painted.
+    this.grainU = { uGrain: { value: new THREE.Vector3(0, (u1 - u0), (v1 - v0)) } };
+    this.dMesh.material.onBeforeCompile = (sh) => { sh.uniforms.uGrain = this.grainU.uGrain;
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>
+uniform vec3 uGrain;
+float gh21(vec2 p) { vec3 q = fract(vec3(p.xyx) * vec3(0.1031, 0.1030, 0.0973)); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
+float gvn(vec2 x) { vec2 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f); return mix(mix(gh21(i), gh21(i + vec2(1.0, 0.0)), f.x), mix(gh21(i + vec2(0.0, 1.0)), gh21(i + vec2(1.0, 1.0)), f.x), f.y); }`).replace('#include <map_fragment>', `#include <map_fragment>
+  if (uGrain.x > 0.0) { vec2 gm = vMapUv * uGrain.yz; float gw = max(fwidth(gm.x), fwidth(gm.y)), k1 = clamp(1.5 - gw * 18.0, 0.0, 1.0), k2 = clamp(1.5 - gw * 52.0, 0.0, 1.0);
+    float crumb = 0.55 * gvn(gm * 8.0) + 0.45 * gvn(gm * 21.0 + 7.3), speck = gvn(gm * 58.0 + 3.1);
+    diffuseColor.rgb *= 1.0 + uGrain.x * ((crumb - 0.5) * 0.34 * k1 + (0.2 * smoothstep(0.66, 0.9, speck) - 0.3 * smoothstep(0.64, 0.9, 1.0 - speck)) * k2); }`); };
     this.dMesh.renderOrder = 11; this.dMesh.visible = false; this.layers.ground.add(this.dMesh);
     this.designG = this._group('design'); this.dLines = new Map();
   }
@@ -603,6 +614,8 @@ export class SiteScene {
     return this._wb;
   }
   // THE CUT-AWAY: the ground that is being shown (geometries in local metres), or null. A crown between the eye and it is not drawn.
+  // the grain of soil on the design surface: 0 (none, the default) .. 1
+  setGrain(k) { const u = this.grainU && this.grainU.uGrain.value; if (!u || u.x === k) return; u.x = k; this.requestRender(); }
   // what stands tall in the shown design: up to four columns [{ x, y (site metres), r, top (m) }], or none. A crown in front of one opens too.
   setRevealColumns(list) {
     const U = this.revealU, C = U.uRevealCol.value, Y = U.uRevealColY.value, key = (list || []).map((q) => [q.x, q.y, q.r, q.top].join(',')).join('|'); if (key === this._revealCols) return; this._revealCols = key;

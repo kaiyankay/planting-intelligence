@@ -22,6 +22,11 @@
 //               what stands under them. A body of foliage lets part of the light through.
 //   grow        uGrow: every plant can be drawn rising from its foot (0 .. 1), in a wave that runs out from one point. Drawing
 //               only: the plant, its height and its spread are what they are.
+//   ground      style B: under every plant that is not a tree the ground is toned in the plant's own leaf colour, as far as
+//               its spread reaches (a wash with a soft, lobed edge, deeper under the plant than at the reach of its leaves).
+//               Plants that stand shoulder to shoulder close the ground between them, as they do in a bed; where the model
+//               leaves room, the soil shows. It is the plant's own spread drawn on the ground: nothing is added. A plant at
+//               rest leaves only a faint mark. `tilt` ([rise per metre along x, along z]) lays the wash on sloping ground.
 //   dim         a plant may come with `dim` (0..1): it is drawn that much nearer to the paper, so that a picked plant or a
 //               focused bed reads against the rest. A way of drawing only; the default 0 changes nothing.
 import * as THREE from 'three';
@@ -31,7 +36,7 @@ import { hash } from './build.js';
 
 export const STYLES = {
   A: { name: 'Fine-line botanical drawing', paper: '#fbfaf6', ink: '#3c4a41', wash: [0.14, 0.2, 0.55, 0.3], lit: 0.25, ao: 0.45, vary: 0.25, linePx: 1.0, inkTone: 0.22, inkAlpha: 1, inner: 0.55, shadow: 0, ground: '#f6f4ee', edge: '#aeb5a8' },
-  B: { name: 'Toned landscape, plants as volumes', paper: '#fbfaf6', ink: '#3c4a41', wash: [1, 1, 1, 1], lit: 1, ao: 1, vary: 1, linePx: 0.8, inkTone: 0.92, inkAlpha: 0.55, inner: 0.5, shadow: 0.2, mass: 1, minPx: 1.6, sat: 1.16, wide: 1.9, ground: '#ebe5d6', edge: '#a9ad98' },
+  B: { name: 'Toned landscape, plants as volumes', paper: '#fbfaf6', ink: '#3c4a41', wash: [1, 1, 1, 1], lit: 1, ao: 1, vary: 1, linePx: 0.8, inkTone: 0.92, inkAlpha: 0.55, inner: 0.5, shadow: 0.2, mass: 1, minPx: 1.6, sat: 1.16, wide: 1.9, ground: '#ebe5d6', edge: '#a9ad98', soil: '#927f68', under: 1 },
 };
 const STATE = { flower: 'full', season: 'full', none: 'full', leaf: 'leaf', quiet: 'rest', rest: 'rest' };
 const STEP = 1.14, quant = (v) => Math.pow(STEP, Math.round(Math.log(Math.max(v, 0.02)) / Math.log(STEP)));
@@ -105,6 +110,35 @@ void main() {
   #include <colorspace_fragment>
 #endif
 }`;
+// THE GROUND UNDER A PLANT (style B). One quad per plant, lying on the ground at its foot. UNDER_EXT: the half side of the
+// quad in units of the plant's radius (the lobes and the feather of the wash reach beyond the radius itself).
+const UNDER_EXT = 1.62, UNDER = { flower: 1, season: 1, none: 1, leaf: 1, quiet: 0.62, rest: 0.2 };
+const UNDER_V = /* glsl */`
+attribute vec3 gPos; attribute vec4 gRS; attribute vec3 gCol; attribute vec2 gTilt; uniform vec4 uGrow;
+varying vec2 vQ; varying vec3 vCol; varying vec3 vK; varying vec2 vW;
+void main() {
+  float g = clamp((uGrow.z - distance(gPos.xz, uGrow.xy)) / uGrow.w, 0.0, 1.0); g = g * g * (3.0 - 2.0 * g);
+  // a wide plant (a shrub) covers its own ground: its wash ends at its spread and does not run out over what lies beside the bed
+  vec2 o = position.xy * gRS.x * ${UNDER_EXT.toFixed(2)} * mix(0.3, 1.0, g) * mix(1.0, 0.84, smoothstep(0.3, 0.75, gRS.x)); vec3 p = gPos + vec3(o.x, 0.03 + dot(gTilt, o), o.y);
+  vQ = position.xy * ${UNDER_EXT.toFixed(2)}; vCol = gCol; vK = vec3(gRS.y, gRS.z * g, gRS.w); vW = p.xz;
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0); }`;
+const UNDER_F = /* glsl */`
+uniform vec3 uPaper; uniform vec3 uSunTint; uniform float uSat, uUnder; varying vec2 vQ; varying vec3 vCol; varying vec3 vK; varying vec2 vW;
+float h21(vec2 p) { vec3 q = fract(vec3(p.xyx) * vec3(0.1031, 0.1030, 0.0973)); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
+float vn(vec2 x) { vec2 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f); return mix(mix(h21(i), h21(i + vec2(1.0, 0.0)), f.x), mix(h21(i + vec2(0.0, 1.0)), h21(i + vec2(1.0, 1.0)), f.x), f.y); }
+void main() {
+  float d = length(vQ), ang = atan(vQ.y, vQ.x), s = vK.x * 6.2832;
+  // the edge of the wash is not a circle: leaves reach out here and stay back there
+  float lobe = 1.0 + 0.11 * sin(ang * 3.0 + s * 5.0) + 0.07 * sin(ang * 5.0 - s * 9.0) + 0.045 * sin(ang * 8.0 + s * 3.0);
+  // and it is not flat: leaf and gap, in metres of the ground (it fades where a leaf is smaller than a pixel)
+  float fw = max(fwidth(vW.x), fwidth(vW.y)), n = mix(0.5, 0.6 * vn(vW * 11.0 + s) + 0.4 * vn(vW * 29.0 - s), clamp(1.5 - fw * 24.0, 0.0, 1.0));
+  float r = d / lobe + (n - 0.5) * 0.28, a = (1.0 - smoothstep(0.74, 1.2, r)) * vK.y * uUnder; if (a < 0.004) discard;
+  // deeper under the plant than at the reach of its leaves
+  vec3 c = vCol * vec3(0.8, 0.86, 0.74) * mix(0.72, 0.98, smoothstep(0.1, 1.05, r)) * (0.92 + 0.16 * n);
+  float lum = dot(c, vec3(0.3, 0.59, 0.11)); c = max(vec3(0.0), mix(vec3(lum), c, uSat)) * uSunTint;
+  gl_FragColor = vec4(mix(c, uPaper, vK.z), a * (1.0 - 0.75 * vK.z));
+  #include <colorspace_fragment>
+}`;
 const STROKE_V = /* glsl */`
 attribute vec3 tangent3; attribute vec4 s; attribute vec3 a; varying vec3 vA; varying vec3 vLeaf; varying vec3 vFlower; varying vec4 vS; varying float vDim;
 uniform float uUpp, uOrtho, uLinePx, uMinPx, uDpr, uWide;
@@ -146,15 +180,17 @@ export class PlantRenderer {
   constructor({ style = 'A' } = {}) {
     this.group = new THREE.Group(); this.group.name = 'plants'; this.kinds = new Map(); this.geos = new Map(); this.detail = 'auto'; this.budget = 7e6; this.stats = { plants: 0, drawn: 0, kinds: 0, calls: 0, verts: 0, lod: [0, 0, 0], trial: 0 };
     this.u = { uLight: { value: new THREE.Vector3(-0.3, 0.88, 0.36).normalize() }, uPaper: { value: new THREE.Color() }, uInk: { value: new THREE.Color() }, uWash: { value: new THREE.Vector4() }, uLit: { value: 0 }, uAO: { value: 0 }, uVary: { value: 0 },
-      uUpp: { value: 0.01 }, uOrtho: { value: 1 }, uLinePx: { value: 1 }, uMinPx: { value: 1.1 }, uDpr: { value: 1 }, uInkTone: { value: 0 }, uInkAlpha: { value: 1 }, uInner: { value: 0.5 }, uMass: { value: 0 }, uSat: { value: 1 }, uWide: { value: 1 }, uShadow: { value: new THREE.Vector4(0.36, 0.38, 0.34, 0) }, uGrow: { value: new THREE.Vector4(0, 0, 1e9, 1) }, uSunTint: { value: new THREE.Vector3(1, 1, 1) } };
+      uUpp: { value: 0.01 }, uOrtho: { value: 1 }, uLinePx: { value: 1 }, uMinPx: { value: 1.1 }, uDpr: { value: 1 }, uInkTone: { value: 0 }, uInkAlpha: { value: 1 }, uInner: { value: 0.5 }, uMass: { value: 0 }, uSat: { value: 1 }, uWide: { value: 1 }, uShadow: { value: new THREE.Vector4(0.36, 0.38, 0.34, 0) }, uGrow: { value: new THREE.Vector4(0, 0, 1e9, 1) }, uSunTint: { value: new THREE.Vector3(1, 1, 1) }, uUnder: { value: 0 } };
     this.sun = false; this.reach = 0; this._light0 = this.u.uLight.value.clone();
     const mat = (vs, fs, o = {}) => new THREE.ShaderMaterial({ uniforms: this.u, vertexShader: vs, fragmentShader: fs, side: THREE.DoubleSide, ...o });
     const shadow = { defines: { SHADOW: 1 }, transparent: true, depthWrite: false, stencilWrite: true, stencilRef: 1, stencilFunc: THREE.NotEqualStencilFunc, stencilZPass: THREE.ReplaceStencilOp, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 };
     this.mats = { fill: mat(FILL_V, FILL_F, { polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }), stroke: mat(STROKE_V, STROKE_F, { alphaToCoverage: true }), fillShadow: mat(FILL_V, FILL_F, shadow), strokeShadow: mat(STROKE_V, STROKE_F, shadow),
-      fillDepth: mat(FILL_V, FILL_F, { defines: { DEPTH: 1 } }), strokeDepth: mat(STROKE_V, STROKE_F, { defines: { DEPTH: 1 } }) };
+      fillDepth: mat(FILL_V, FILL_F, { defines: { DEPTH: 1 } }), strokeDepth: mat(STROKE_V, STROKE_F, { defines: { DEPTH: 1 } }),
+      under: mat(UNDER_V, UNDER_F, { transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }) };
+    this.underMesh = null;
     this._fr = new THREE.Frustum(); this._m = new THREE.Matrix4(); this._sp = new THREE.Sphere(); this.setStyle(style);
   }
-  setStyle(name) { const s = STYLES[name] || STYLES.A, u = this.u; this.style = name; this.styleDef = s; u.uPaper.value.set(s.paper); u.uInk.value.set(s.ink); u.uWash.value.set(...s.wash); u.uLit.value = s.lit; u.uAO.value = s.ao; u.uVary.value = s.vary; u.uLinePx.value = s.linePx; u.uInkTone.value = s.inkTone; u.uInkAlpha.value = s.inkAlpha; u.uInner.value = s.inner; u.uMass.value = s.mass || 0; u.uSat.value = (s.sat || 1) * (this.sun ? 1.14 : 1); u.uWide.value = s.wide || 1; u.uMinPx.value = s.minPx || 1.1; u.uShadow.value.w = s.shadow; this._dirty = true; }
+  setStyle(name) { const s = STYLES[name] || STYLES.A, u = this.u; this.style = name; this.styleDef = s; u.uUnder.value = s.under || 0; if (this.underMesh) this.underMesh.visible = u.uUnder.value > 0; u.uPaper.value.set(s.paper); u.uInk.value.set(s.ink); u.uWash.value.set(...s.wash); u.uLit.value = s.lit; u.uAO.value = s.ao; u.uVary.value = s.vary; u.uLinePx.value = s.linePx; u.uInkTone.value = s.inkTone; u.uInkAlpha.value = s.inkAlpha; u.uInner.value = s.inner; u.uMass.value = s.mass || 0; u.uSat.value = (s.sat || 1) * (this.sun ? 1.14 : 1); u.uWide.value = s.wide || 1; u.uMinPx.value = s.minPx || 1.1; u.uShadow.value.w = s.shadow; this._dirty = true; }
   setDetail(d) { this.detail = d; this._dirty = true; }
   // THE SUN of the site's light (a unit vector towards it, world), or null: the renderer's own fixed light and flat shadows
   setLit(dir) { const on = !!dir, s = this.styleDef; this.u.uSat.value = (s.sat || 1) * (on ? 1.14 : 1); if (on) this.u.uSunTint.value.set(1.13, 1.1, 1.0); else this.u.uSunTint.value.set(1, 1, 1); if (on) { this.u.uLight.value.copy(dir).normalize(); this.reach = Math.min(5, Math.sqrt(Math.max(0, 1 - dir.y * dir.y)) / Math.max(0.15, dir.y)); } else { this.u.uLight.value.copy(this._light0); this.reach = 0; } this.sun = on; this._dirty = true; }
@@ -177,9 +213,19 @@ export class PlantRenderer {
         col.set(q.color || '#9fb38f'); k.src.leaf.set([col.r, col.g, col.b], i * 3); if (q.flower) col.set(q.flower); else col.copy(NEUTRAL); k.src.flower.set([col.r, col.g, col.b], i * 3); });
       k.attr = { iPos: new THREE.InstancedBufferAttribute(new Float32Array(n * 3), 3), iRS: new THREE.InstancedBufferAttribute(new Float32Array(n * 4), 4), iLeaf: new THREE.InstancedBufferAttribute(new Float32Array(n * 3), 3), iFlower: new THREE.InstancedBufferAttribute(new Float32Array(n * 3), 3) };
       for (const a of Object.values(k.attr)) a.setUsage(THREE.DynamicDrawUsage); }
-    this.stats.plants = plants.length; this.stats.kinds = kinds.size; this.stats.trial = trial; this._dirty = true;
+    this._under(plants); this.stats.plants = plants.length; this.stats.kinds = kinds.size; this.stats.trial = trial; this._dirty = true;
   }
-  clear() { for (const k of this.kinds.values()) for (const L of k.lods) if (L) for (const m of L.meshes) { this.group.remove(m); m.geometry.dispose(); } this.kinds.clear(); }
+  // the ground under the plants (see `ground` above): every plant that is not a tree, one quad each, in one draw call
+  _under(plants) {
+    if (this.underMesh) { this.group.remove(this.underMesh); this.underMesh.geometry.dispose(); this.underMesh = null; }
+    const list = plants.filter((q) => q.form !== 'Tree' && q.spread > 0 && (UNDER[q.state] ?? 1) > 0), n = list.length; this.stats.under = n; if (!n) return;
+    const pos = new Float32Array(n * 3), rs = new Float32Array(n * 4), col = new Float32Array(n * 3), tilt = new Float32Array(n * 2), c = new THREE.Color();
+    list.forEach((q, i) => { pos.set([q.x, q.y, q.z], i * 3); rs.set([q.spread / 2, hash(q.id + 'u'), UNDER[q.state] ?? 1, Math.max(0, Math.min(1, q.dim || 0))], i * 4); c.set(q.color || '#9fb38f'); col.set([c.r, c.g, c.b], i * 3); if (q.tilt) tilt.set(q.tilt, i * 2); });
+    const geo = new THREE.InstancedBufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0]), 3)); geo.setIndex([0, 1, 2, 0, 2, 3]);
+    for (const [name, a, size] of [['gPos', pos, 3], ['gRS', rs, 4], ['gCol', col, 3], ['gTilt', tilt, 2]]) geo.setAttribute(name, new THREE.InstancedBufferAttribute(a, size)); geo.instanceCount = n;
+    const m = new THREE.Mesh(geo, this.mats.under); m.frustumCulled = false; m.renderOrder = 12; m.visible = this.u.uUnder.value > 0; this.underMesh = m; this.group.add(m);
+  }
+  clear() { for (const k of this.kinds.values()) for (const L of k.lods) if (L) for (const m of L.meshes) { this.group.remove(m); m.geometry.dispose(); } this.kinds.clear(); if (this.underMesh) { this.group.remove(this.underMesh); this.underMesh.geometry.dispose(); this.underMesh = null; } }
   // one plant of a kind as plain arrays (cached): the geometry every instance of that kind and level shares
   built(k, lod) { const key = k.key + '|' + lod; let g = this.geos.get(key); if (!g) { g = GENERATORS[k.hb.gen](k.H0, k.S0, Math.floor(hash(k.hb.key) * 1e6) + k.v * 7919 + 13, lod, k.st, k.hb.p).arrays(); this.geos.set(key, g); if (this.geos.size > 900) this.geos.delete(this.geos.keys().next().value); } return g; }
   _level(k, lod) {

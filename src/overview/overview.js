@@ -261,7 +261,7 @@ class OverviewUI {
   leave() {
     const ui = this.ui; if (this.tour) this.tour.stop(); this._tourFrom = null; this._iso = false; this.pause(); if (this.cmp && this.cmp._cpGuest) this.cmp.cplanOff(); for (const e of [this.top, this.left, this.right, this.season, this.noteEl, this.realEl, this.modalEl, this.toastEl]) e.hidden = true; this.modal = null;
     this.motionStop(); this._sunM = null;
-    ui.scene.setLens(false); if (ui.scene.lit) { ui.scene.setLit(false); if (this._caster) ui.scene.sunCasters.delete(this._caster); } ui.scene.setReveal(null); ui.scene.setRevealColumns(null); if (this._maxZoom) { ui.scene.controls.maxZoom = this._maxZoom; this._maxZoom = null; }
+    ui.scene.setLens(false); if (ui.scene.lit) { ui.scene.setLit(false); if (this._caster) ui.scene.sunCasters.delete(this._caster); } ui.scene.setReveal(null); ui.scene.setRevealColumns(null); ui.scene.setGrain(0); if (this._maxZoom) { ui.scene.controls.maxZoom = this._maxZoom; this._maxZoom = null; }
     for (const e of this._bl.values()) e.remove(); this._bl.clear(); if (this.layer) this.layer.show(false); this.clearLines(); this.displayOpen = false; this.releaseGeo();
     if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
     // the view and the camera of the stage one came from are put back (as Composition does)
@@ -517,8 +517,28 @@ class OverviewUI {
   }
 
   // ================================================================ the site scene
-  paintKey() { const P = this.P; return P ? [P.rev, this.focus, this.isolating ? 'i' : '', this.landscape ? 'l' + this.style : ''].join('~') : 'x'; }
-  paintBed(g, P, b, path) { g.globalAlpha = 1; g.fillStyle = this.landscape ? STYLES[this.style].ground : '#f4f7f0'; g.fill(path, 'evenodd'); }
+  paintKey() { const P = this.P; return P ? [P.rev, this.focus, this.isolating ? 'i' : '', this.landscape ? 'l' + this.style : '', this.soil ? 's' : ''].join('~') : 'x'; }
+  // how the ground lies under a plant: its rise per metre to the east and to the south (the scene's x and z). The wash under
+  // the plant lies on the ground with it.
+  tiltOf(q) { const T = this._tilt || (this._tilt = new Map()), key = q.id + '|' + q.x + '|' + q.y; let t = T.get(key); if (!t) { if (T.size > 20000) T.clear(); const sc = this.ui.scene, e = Math.max(0.2, q.radiusM); t = [(sc.zAt(q.x + e, q.y) - sc.zAt(q.x - e, q.y)) / (2 * e), (sc.zAt(q.x, q.y - e) - sc.zAt(q.x, q.y + e)) / (2 * e)]; T.set(key, t); } return t; }
+  // THE GROUND OF A BED. In the toned 3D (style B) a bed is SOIL, not paper: an earth tone with lighter and darker patches,
+  // shaded along its edge (a bed lies a little below what surrounds it). The plants stand in it and tone it (the renderer's
+  // ground wash); where the model leaves room between them, the soil is what shows. Everywhere else: the pale ground as before.
+  get soil() { return this.view === 'axo' && this.landscape && !this.real && !this.cplanOn && !!STYLES[this.style].soil; }
+  soilTile() {
+    if (this._soilTile) return this._soilTile; const N = 256, c = document.createElement('canvas'); c.width = c.height = N; const g = c.getContext('2d'); let s = 20261226;
+    const rnd = () => { s |= 0; s = (s + 0x6d2b79f5) | 0; let x = Math.imul(s ^ (s >>> 15), 1 | s); x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x; return ((x ^ (x >>> 14)) >>> 0) / 4294967296; };
+    for (let i = 0; i < 90; i++) { const x = rnd() * N, y = rnd() * N, r = 8 + rnd() * rnd() * 46, light = rnd() < 0.46, a = 0.05 + rnd() * 0.09;
+      for (const ox of [-N, 0, N]) for (const oy of [-N, 0, N]) { if (x + ox + r < 0 || x + ox - r > N || y + oy + r < 0 || y + oy - r > N) continue; const gr = g.createRadialGradient(x + ox, y + oy, 0, x + ox, y + oy, r); gr.addColorStop(0, light ? `rgba(236,214,178,${a})` : `rgba(58,40,24,${a})`); gr.addColorStop(1, light ? 'rgba(236,214,178,0)' : 'rgba(58,40,24,0)'); g.fillStyle = gr; g.fillRect(x + ox - r, y + oy - r, 2 * r, 2 * r); } }
+    return (this._soilTile = c);
+  }
+  paintBed(g, P, b, path) {
+    g.globalAlpha = 1; const S = STYLES[this.style]; if (!this.soil) { g.fillStyle = this.landscape ? S.ground : '#f4f7f0'; g.fill(path, 'evenodd'); return; }
+    const k = this.ui.scene.dk || 12; g.fillStyle = S.soil; g.fill(path, 'evenodd'); g.save(); g.clip(path, 'evenodd');
+    g.fillStyle = g.createPattern(this.soilTile(), 'repeat'); g.fill(path, 'evenodd');
+    g.strokeStyle = '#3f2f1e'; g.lineJoin = 'round'; g.globalAlpha = 0.075; for (const w of [0.1, 0.22, 0.38, 0.58, 0.82]) { g.lineWidth = w * 2 * k; g.stroke(path); }
+    g.restore(); g.globalAlpha = 1;
+  }
   // THE RENDERER, in this scene. One PlantRenderer lives as long as the page; its group hangs in the site scene and is
   // told the camera before every frame (scene.onBefore). Leaving the stage frees what it holds on the graphics card.
   _geo() {
@@ -556,7 +576,7 @@ class OverviewUI {
     const t0 = performance.now(), list = [], flat = []; let est = 0; this._mi.clear();
     for (const q0 of plants) { let q = q0; if (!(q.heightM > 0)) { if (!estimate) { flat.push(q); continue; } q = { ...q0, heightM: this.habit(q0).hb.trial.height, estimated: true }; est++; }
       const info = this.infoOf(q), look = lookOf(info, month), c = this.colours(info, month, look, style);
-      list.push({ id: q.id, plantId: this.habit(q).ref.plantId, form: info.form, x: q.x - sc.cx, y: sc.zAt(q.x, q.y) - sc.z0, z: -(q.y - sc.cy), height: q.heightM, spread: q.radiusM * 2, color: c.leaf, flower: c.flower, state: look.state, dim: dimOf ? dimOf(q0) : 0, trial: !!q.estimated }); }
+      list.push({ id: q.id, plantId: this.habit(q).ref.plantId, form: info.form, x: q.x - sc.cx, y: sc.zAt(q.x, q.y) - sc.z0, z: -(q.y - sc.cy), height: q.heightM, spread: q.radiusM * 2, tilt: this.tiltOf(q), color: c.leaf, flower: c.flower, state: look.state, dim: dimOf ? dimOf(q0) : 0, trial: !!q.estimated }); }
     geo.set(list); this._liveList = list; geo.group.visible = true; this._liveKey = k; this._geoKey = null; this._listKey = null; sc.requestRender();
     return (this._liveStats = { drawn: plants.length, standing: list.length, flat, estimated: est, ms: Math.round(performance.now() - t0), stats: geo.stats });
   }
@@ -567,7 +587,7 @@ class OverviewUI {
   syncScene() {
     const P = this.P, ui = this.ui, sc = ui.scene; if (!P) return; if (!this.layer) this.layer = new PlantLayer(sc); const geo = this._geo();
     const iso = this.isolating, fid = iso && this.focusBed() ? this.focus : null, ik = iso ? 'i' + this.view : ''; if (ik !== (this._iso || '')) { this._iso = ik; ui.applyAll(); return; }      // the surroundings follow the focus (view only)
-    sc.setLens(this.lens); this.applyLight();
+    sc.setLens(this.lens); this.applyLight(); sc.setGrain(this.soil ? 1 : 0);
     const month = this.month, real = false, selId = this.panel === 'plant' && this.sel ? this.sel.plantId : null, L = ui.project.d.layers, hk = JSON.stringify(L.hidden || {}), land = this.landscape, est = this.estimate;
     const lk = [this._gen || 0, P.rev, hk, land, est].join('|'); if (lk !== this._listKey) { this._listKey = lk; const shown = this.D.plants.filter((q) => !this.hidden(q)), none = new Set();
       // a plant whose height is not on record: a visual estimate (the trial height of its habit) for THIS drawing only, when
@@ -589,7 +609,7 @@ class OverviewUI {
       const gk = [lk, month, selId || '', fid || '', this.style].join('|');
       if (gk !== this._geoKey) { this._geoKey = gk; const list = [], flat = [];
         for (const q of this.drawn) { if (!(q.heightM > 0)) { flat.push(q); continue; } const info = this.infoOf(q), k = lookOf(info, month), c = this.colours(info, month, k, this.style);
-          list.push({ id: q.id, plantId: this.habit(q).ref.plantId, form: info.form, x: q.x - sc.cx, y: sc.zAt(q.x, q.y) - sc.z0, z: -(q.y - sc.cy), height: q.heightM, spread: q.radiusM * 2, color: c.leaf, flower: c.flower, state: k.state, dim: dimOf(q), trial: !!q.estimated }); }
+          list.push({ id: q.id, plantId: this.habit(q).ref.plantId, form: info.form, x: q.x - sc.cx, y: sc.zAt(q.x, q.y) - sc.z0, z: -(q.y - sc.cy), height: q.heightM, spread: q.radiusM * 2, tilt: this.tiltOf(q), color: c.leaf, flower: c.flower, state: k.state, dim: dimOf(q), trial: !!q.estimated }); }
         geo.set(list);
         // what has no height and no estimate lies as ground foliage (the drawing of R3.3), never as a standing form
         this.layer.set(flat, (q) => { const info = this.infoOf(q), k = lookOf(info, month); return { color: k.color, form: info.form, state: k.state, leafColor: info.color, flowerTone: info.flowerTone || null, kindKey: q.plantId, opacity: Math.max(k.opacity, 0.85) * (1 - dimOf(q) * 0.9) }; }, { key: gk, volumes: true, mode: 'landscape', footprints: false }); this._flat = flat.length; }
