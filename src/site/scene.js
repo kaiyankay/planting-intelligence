@@ -582,6 +582,8 @@ export class SiteScene {
   // where the sun stands: azimuth clockwise from grid north and elevation above the horizon, in degrees
   setSun(azDeg, elDeg) {
     const a = azDeg * DEG, e = Math.max(3, Math.min(89, elDeg)) * DEG, d = new THREE.Vector3(Math.sin(a) * Math.cos(e), Math.sin(e), -Math.cos(a) * Math.cos(e)); this.sunDir = d; this.sunAz = azDeg; this.sunEl = elDeg;
+    // a low sun is a weak sun: its shadows are long, so they are paler and softer (the drawing is never one dark stripe)
+    if (this.sun) { const k = Math.max(0, Math.min(1, (elDeg - 12) / 30)), s = k * k * (3 - 2 * k); this.sun.shadeK = 0.42 + 0.58 * s; this.sun.soft = 0.085 - 0.04 * s; }
     if (this.lit) this._walls(azDeg); this.crownSun.uSun.value.copy(d); if (this.sun) { this.sun.setSun(d); const c = this.sun.shade; this.crownSun.uSunShade.value.setRGB(Math.pow(c.r, 2.2), Math.pow(c.g, 2.2), Math.pow(c.b, 2.2)); } if (this.onLit) this.onLit(this.lit); this.requestRender();
   }
   // the walls of the massing are lighter towards the light: the sun while the drawing is lit, else the fixed drawing light (from 235 degrees)

@@ -86,7 +86,7 @@ export function toneOf(info, month, look) {
 // The camera of the drawing. A fit may reach FIT_ZOOM px per metre (a bed fills the free part of the window); a close-up
 // and the zoom reach MAX_ZOOM, where the renderer draws a plant of 0.5 m at its close level of detail. CLOSE_EL: the
 // elevation of a close-up (the Plant Representation Lab looks from 28 degrees above the ground).
-const FIT_ZOOM = 240, MAX_ZOOM = 640, CLOSE_EL = 28, SUN_HOUR = 14, SUN_MIN = 15;
+const FIT_ZOOM = 240, MAX_ZOOM = 640, CLOSE_EL = 28, SUN_HOUR = 14, SUN_MIN = 24;
 // DESIGN TOUR · the steps of a tour, how many beds one tour visits, and what ends or pauses it (an action that sets its own
 // camera ends it; a hand on the camera pauses it)
 const TOUR_STEPS = [['site', 'Site'], ['bed', 'Bed'], ['community', 'Community'], ['close', 'Close-up']], TOUR_BEDS = 4, TOUR_AZ = 292, TOUR_END = ['scale', 'lens', 'estimate'], TOUR_PAUSE = ['fit', 'zoom', 'export', 'fullscreen'];
@@ -166,16 +166,48 @@ class OverviewUI {
     while (s.el < SUN_MIN && hour > 12.01) { hour = Math.max(12, hour - 0.1); s = sunAt(lat, day, hour); }
     return { az: s.az, el: Math.max(s.el, 6), hour };
   }
+  // what the light of the drawing is, said in words (the month's tooltip): a drawn sun, not a reading
+  sunWord(m) { const h = this.sunOf(m).hour, hh = Math.floor(h + 1e-6), mm = Math.round((h - hh) * 60); return `Sun drawn for mid-${MONTHS[m]}, ${((hh + 11) % 12) + 1}${mm ? ':' + String(mm).padStart(2, '0') : ''} ${hh >= 12 ? 'pm' : 'am'} solar time`; }
   // leaves on the deciduous crowns of the site by month: only how much light their shadow lets through (bare from December to February)
   leafOf(m) { const L = [0, 0, 0.25, 0.7, 1, 1, 1, 1, 1, 0.8, 0.35, 0], a = Math.floor(((m % 12) + 12) % 12), f = m - Math.floor(m); return L[a] + (L[(a + 1) % 12] - L[a]) * f; }
   applyLight(m = this.month) {
     const sc = this.ui.scene, on = this.lit; if (!this._caster) this._caster = (c, texel) => { const g = this.geo; if (g && g.group.visible) g.depthPass(c, texel); };
-    if (!on) { if (sc.lit) { sc.setLit(false); sc.sunCasters.delete(this._caster); } sc.setReveal(null); return; }
+    if (!on) { this.motionStop(); this._sunM = null; if (sc.lit) { sc.setLit(false); sc.sunCasters.delete(this._caster); } sc.setReveal(null); return; }
     sc.onLit = (lit) => { if (this.geo) this.geo.setLit(lit ? sc.sunDir : null); };
-    const s = this.sunOf(m); sc.sunCasters.add(this._caster); sc.setSun(s.az, s.el); sc.setLeaf(this.leafOf(m)); sc.setLit(true);
+    sc.sunCasters.add(this._caster);
+    // a new month: the sun glides to it (the opening, while it runs, holds the sun itself and ends on the month shown)
+    if (!this._op) { if (this._sunM == null || this.still || !sc.lit) this.sunSet(m); else if (m !== this._sunGoal) this.glide(m); }
+    this._sunGoal = m; sc.setLit(true);
     // the crowns of the site open over the beds that hold the design (scene.setReveal): the planting is the subject
     const beds = this.bedsWith(); sc.setReveal(beds.map((b) => b.geometry), beds.map((b) => b.bedId + ':' + b.revision).join('|'));
   }
+  // ---- motion of the light. None of it with reduced motion, and none of it changes what is drawn once it has ended.
+  get still() { const sc = this.ui.scene; return !!(sc.opts && sc.opts.noMotion) || !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
+  sunSet(f, at = null) { const sc = this.ui.scene, s = at || this.sunOf(f); sc.setSun(s.az, s.el); sc.setLeaf(this.leafOf(f)); this._sunM = f; }
+  // the sun GLIDES from the month shown to the month asked for, the short way round the year
+  glide(m) {
+    const from = this._sunM; let d = (((m - from) % 12) + 12) % 12; if (d > 6) d -= 12; cancelAnimationFrame(this._gl || 0); this._gl = 0; if (!d) return;
+    const t0 = performance.now(), dur = 420 + 260 * Math.min(2, Math.abs(d)), step = () => { this._gl = 0; if (!this.lit || this._op) return; const t = Math.min(1, (performance.now() - t0) / dur); this.sunSet(t < 1 ? from + d * t * t * (3 - 2 * t) : m); if (t < 1) this._gl = requestAnimationFrame(step); };
+    this._gl = requestAnimationFrame(step);
+  }
+  // THE OPENING of the lit drawing, once per visit: the sun comes round from the morning to where it stands for the month,
+  // and the planting stands up under it from the middle outwards. It is a way in to the drawing: no plant is grown or
+  // forecast by it, and when it ends the drawing is exactly the one that opens without it.
+  opening() {
+    const sc = this.ui.scene, geo = this.geo; if (this._opened || !this.lit || !geo || !geo.group.visible || !this.drawn || !this.drawn.length) return; this._opened = true; if (this.still) return;
+    let x0 = Infinity, x1 = -Infinity, z0 = Infinity, z1 = -Infinity; for (const q of this.drawn) { const x = q.x - sc.cx, z = -(q.y - sc.cy); if (x < x0) x0 = x; if (x > x1) x1 = x; if (z < z0) z0 = z; if (z > z1) z1 = z; }
+    const cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, far = Math.hypot(x1 - x0, z1 - z0) / 2 + 0.5, front = Math.max(2.5, far * 0.5), m = this.month, end = this.sunOf(m);
+    const g = this.ui.model.doc.georef || {}, lat = (g.siteLonLat || g.originLonLat || [0, 49.26])[1], day = m * 30.4375 + 15; let h0 = 7.5; while (h0 < end.hour - 1.5 && sunAt(lat, day, h0).el < 10) h0 += 0.25;
+    // it waits for the page to come to rest (a frame that follows the one before it closely; the first load is busy), then runs by the clock
+    let t0 = 0, last = performance.now(); const born = last, dur = 2600, out = (t) => 1 - Math.pow(1 - t, 3);
+    const step = () => { this._op = 0; if (!this.lit || this.geo !== geo) return this.motionStop(); const now = performance.now();
+      if (!t0) { if (now - last < 60 || now - born > 1800) t0 = now; else { last = now; sc.requestRender(); this._op = requestAnimationFrame(step); return; } }
+      const t = Math.min(1, (now - t0) / dur);
+      if (t >= 1) { geo.setGrow(0, 0, Infinity); this.sunSet(this.month); sc.requestRender(); return; }
+      const s = sunAt(lat, day, h0 + (end.hour - h0) * out(t)); this.sunSet(m, { az: s.az, el: Math.max(s.el, 6) }); geo.setGrow(cx, cz, (far + front) * out(Math.min(1, t / 0.86)), front); sc.requestRender(); this._op = requestAnimationFrame(step); };
+    { const s = sunAt(lat, day, h0); this.sunSet(m, { az: s.az, el: Math.max(s.el, 6) }); } geo.setGrow(cx, cz, 0, front); this._op = requestAnimationFrame(step);
+  }
+  motionStop() { if (this._gl) cancelAnimationFrame(this._gl); if (this._op) cancelAnimationFrame(this._op); this._gl = this._op = 0; if (this.geo) this.geo.setGrow(0, 0, Infinity); }
   sceneTheme() { return this.landscape && !(this.focusBed() && this.o.context === 'site') ? 'landscape' : 'design'; }
   // CONTEXT · the planted community is the subject: the existing trees, the buildings and the contours are left out of THIS
   // view until 'Site context' asks for them (at every scale: whole site, a bed, a close-up), and while one bed is looked
@@ -209,6 +241,7 @@ class OverviewUI {
   // ---------------------------------------------------------------- entering and leaving the stage
   enter(from) {
     const ui = this.ui; if (!this.camBefore) this.camBefore = { cam: ui.scene.getCamera(), view: ui.S.view === 'section' ? 'plan' : ui.S.view };
+    this._opened = false; this._sunM = null;
     this._mi.clear(); this._gen = (this._gen || 0) + 1; this._bp = null; this.loadError = null; if (ui.mix.ready && this.cmp) { try { this.cmp.sync(); } catch (e) { this.loadError = e.message || String(e); } }
     // the bed last looked at in Composition is where the overview opens, when it holds committed plants (resolveFocus checks)
     this._hint = null;
@@ -225,6 +258,7 @@ class OverviewUI {
   }
   leave() {
     const ui = this.ui; if (this.tour) this.tour.stop(); this._tourFrom = null; this._iso = false; this.pause(); if (this.cmp && this.cmp._cpGuest) this.cmp.cplanOff(); for (const e of [this.top, this.left, this.right, this.season, this.noteEl, this.realEl, this.modalEl, this.toastEl]) e.hidden = true; this.modal = null;
+    this.motionStop(); this._sunM = null;
     ui.scene.setLens(false); if (ui.scene.lit) { ui.scene.setLit(false); if (this._caster) ui.scene.sunCasters.delete(this._caster); } ui.scene.setReveal(null); if (this._maxZoom) { ui.scene.controls.maxZoom = this._maxZoom; this._maxZoom = null; }
     for (const e of this._bl.values()) e.remove(); this._bl.clear(); if (this.layer) this.layer.show(false); this.clearLines(); this.displayOpen = false; this.releaseGeo();
     if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
@@ -557,7 +591,7 @@ class OverviewUI {
         geo.set(list);
         // what has no height and no estimate lies as ground foliage (the drawing of R3.3), never as a standing form
         this.layer.set(flat, (q) => { const info = this.infoOf(q), k = lookOf(info, month); return { color: k.color, form: info.form, state: k.state, leafColor: info.color, flowerTone: info.flowerTone || null, kindKey: q.plantId, opacity: Math.max(k.opacity, 0.85) * (1 - dimOf(q) * 0.9) }; }, { key: gk, volumes: true, mode: 'landscape', footprints: false }); this._flat = flat.length; }
-      geo.group.visible = true; this.layer.show(this._flat > 0); sc.requestRender();
+      geo.group.visible = true; this.layer.show(this._flat > 0); sc.requestRender(); this.opening();
     } else {
       if (geo.group.visible) { geo.group.visible = false; geo.clear(); this._geoKey = null; }
       this.layer.set(this.drawn, (q) => { const info = this.infoOf(q), k = lookOf(info, month); return { color: k.color, form: info.form, state: k.state, leafColor: info.color, flowerTone: info.flowerTone || null, kindKey: q.plantId, opacity: k.opacity * (selId && q.plantId !== selId ? 0.26 : 1) * (fid && this.D.bedOf.get(q.id) !== fid ? 0.2 : 1) }; }, { key: [lk, month, selId || '', fid || ''].join('|'), volumes: ui.S.view === 'axo', mode: 'working', footprints: sym ? this.footprints : true, rings: sym ? this.footprints : true });
@@ -720,7 +754,7 @@ ${this.assetRows(list)}
     const play = el.querySelector('[data-ovw-play]'); play.textContent = playing ? 'Ⅱ' : '▶'; play.setAttribute('aria-label', playing ? 'Pause' : 'Play the year'); play.setAttribute('aria-pressed', String(playing));
     if (Number(this.range.value) !== m) this.range.value = String(m); this.range.setAttribute('aria-valuetext', MONTHS[m]); el.querySelector('[data-ovw-month]').textContent = MONTHS[m]; el.dataset.month = String(m);
     for (const b of el.querySelectorAll('[data-ovw-m]')) { const on = Number(b.dataset.ovwM) === m; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); }
-    const sp = [...D.species.values()]; let fl = 0; for (const x of sp) if (lookOf(x.info, m).state === 'flower') fl++; el.querySelector('[data-ovw-key]').innerHTML = ''; el.querySelector('[data-ovw-month]').title = `${fl} of ${sp.length} species in flower on record`;
+    const sp = [...D.species.values()]; let fl = 0; for (const x of sp) if (lookOf(x.info, m).state === 'flower') fl++; el.querySelector('[data-ovw-key]').innerHTML = ''; el.querySelector('[data-ovw-month]').title = `${fl} of ${sp.length} species in flower on record` + (this.lit ? ` · ${this.sunWord(m)}` : '');
   }
   renderNote() {
     const D = this.D, el = this.noteEl, parts = [], out = [D.trial ? plural(D.trial, 'trial placement') : null, D.stale ? plural(D.stale, 'out-of-date assignment') : null, D.open ? plural(D.open, 'assignment') + ' without a placement' : null].filter(Boolean);

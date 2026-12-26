@@ -209,15 +209,13 @@ function woody(H, S, seed, lod, state, p, isTree) {
       // a hanging raceme of small bells at some shoot tips (salal)
       if (state === 'full' && p.raceme && lod > 0 && i % (7 * stride) === 0) { const pts = arch(o, V.norm([out[0], 0.1, out[2]]), size * 1.1, 0.5, 3); g.line(pts, { role: 1, weight: 0.6 }); for (let j = 1; j <= 3; j++) g.disc(V.add(pts[j], [0, -size * 0.07, 0]), [0, 1, 0], size * 0.07, 5, { role: 3, edges: lod === 2 ? 'all' : 'none', weight: 0.6 }); }
     } }
-  // the crown as bodies of foliage: one about the middle and several about it, each lumpy, none reaching past the plant
-  const LV = (n) => ({ n, len: p.leaf.len * [2.6, 1.9, 1.35][lod], wid: Math.min(1.15, p.leaf.wid), shape: SHAPE[lod === 2 ? p.leaf.shape : p.leaf.mid || p.leaf.shape], droop: p.leaf.hang ?? 0.1, up: 0.25, curl: p.leaf.curl ?? 0.12 });
   // A TREE carries its foliage on its boughs: about each group of shoot tips a body of shade, wider than high, and over it
   // the leaves themselves, lying out from its middle and catching the light on top. The crown is then built of masses with
   // shade and air between them, it follows the branching of the species, and its outline is leaves. A smaller body stands
   // behind them about the stem and gives the crown its depth. All of it stays inside the height and the reach of the plant.
   if (!rest && isTree) { const m = massRng(seed), C = p.crown || {}, F = p.leaf, clear = H * (F.clear ?? 0.26), y0 = H * Math.max(0.3, (F.clear ?? 0.26) + 0.06), ch = H * 0.96 - y0, pads = [];
     const tips = sk.tips.map((t) => fit(t.o)).filter((q) => q[1] >= clear), B = boughs(tips, (C.pads || [8, 14, 20])[lod], C.tier ?? 1.25), body = { prof: PROF.crown, lump: 0.2, cell: cl(lod, F.len * 1.1), role: lod ? 6.25 : 6 };   /* 6.25: a body that is the shade behind leaves (renderer.js) */
-    g.mass([0, y0 + ch * 0.1, 0], R * (C.core ?? 0.36) * (lod ? 0.8 : 1), ch * (lod ? 0.52 : 0.66), [7, 9, 11][lod], [3, 4, 5][lod], m, { ...body, lump: 0.16 }); pads.push({ c: [0, y0 + ch * 0.08, 0], rr: R * (C.core ?? 0.36), hh: ch * 0.6, core: true });
+    /* seen small, a body about the stem closes the crown; seen larger, leaves alone stand there and the far side shows between the boughs */ if (!lod) g.mass([0, y0 + ch * 0.1, 0], R * (C.core ?? 0.36), ch * 0.66, 7, 3, m, { ...body, lump: 0.16 }); pads.push({ c: [0, y0 + ch * 0.08, 0], rr: R * (C.core ?? 0.36), hh: ch * 0.6, core: true });
     for (const b of B) { const rr = Math.min(clamp(b.sh * 1.35 + F.len * 0.6, R * 0.17, R * 0.42) * (0.92 + 0.16 * m()), R * 0.6), hh = clamp(b.sv * 2.6 + F.len, rr * 0.62, rr * 1.3) * (C.flat ?? 0.9);
       const d = Math.hypot(b.c[0], b.c[2]), k = d + rr > R * 0.98 ? Math.max(0, R * 0.98 - rr) / Math.max(d, 1e-6) : 1, c = [b.c[0] * k, clamp(b.c[1] - hh * 0.47, clear * 0.92, Math.max(clear * 0.92, H * 0.975 - hh)), b.c[2] * k];
       g.mass([c[0], c[1] + hh * 0.08, c[2]], rr * (lod ? 0.82 : 1), hh * (lod ? 0.84 : 1), [7, 9, 11][lod], [3, 4, 5][lod], m, body); pads.push({ c, rr, hh }); }
@@ -235,10 +233,18 @@ function woody(H, S, seed, lod, state, p, isTree) {
         for (let i = 0; i < n; i++) { const v = 0.05 + 0.9 * Math.pow(m(), 0.8), a = m() * 6.2832, o = on(q, v, a, 0.98 + 0.12 * m()), L = Fr.len * (0.7 + 0.6 * m()) * big, od = Math.hypot(o[0], o[2]), ok = od > R * 0.93 ? (R * 0.93) / od : 1; o[0] *= ok; o[2] *= ok; o[1] = Math.min(o[1], H * 0.97);   /* a flower never measures the plant: it stays inside its reach */
           for (let s = 0; s < strands; s++) { const sa = a + m.s() * 1.6, sp = Fr.splay * (0.35 + m()), dir = V.norm([Math.cos(sa) * sp, -1, Math.sin(sa) * sp]);
             g.poly([o[0] + m.s() * L * 0.22, o[1] + m.s() * L * 0.14, o[2] + m.s() * L * 0.22], dir, V.norm([Math.cos(a), 0.25, Math.sin(a)]), L * (0.6 + 0.5 * m()), L * Fr.wid, { shape: SHAPE.lance, role: 3, vary: m.s(), edges: lod === 2 ? 'half' : 'none', weight: 0.45, curl: -0.25 }); } } } } }
-  if (!rest && !isTree) { const m = massRng(seed), y0 = isTree ? H * Math.max(0.3, (p.leaf.clear ?? 0.26) + 0.06) : H * 0.1, ch = H * 0.96 - y0, nb = isTree ? [4, 6, 8][lod] : [3, 4, 5][lod];
-    g.mass([0, y0 + ch * (isTree ? 0.18 : 0), 0], R * (isTree ? 0.56 : 0.62), ch * (isTree ? 0.8 : 0.96), N_MASS[lod] + (isTree ? [2, 4, 7][lod] : 0), R_MASS[lod] + (isTree ? [0, 1, 3][lod] : 0), m, { prof: isTree ? PROF.crown : PROF.mound, lump: isTree ? 0.17 : 0.22, smooth: isTree ? [0.5, 0.7, 0.9][lod] : SM[lod], tone: isTree ? 0.45 : 0.8, cell: cl(lod, p.leaf.len * (isTree ? 1.1 : 0.85)), leaves: LV(isTree ? [0, 90, 200][lod] : [0, 30, 64][lod]) });
-    for (let i = 0; i < nb; i++) { const a = (i / nb) * 6.2832 + m() * 0.7, d = R * (isTree ? 0.46 + 0.14 * m() : 0.36 + 0.14 * m()), rr = R * (isTree ? 0.34 + 0.1 * m() : 0.36 + 0.1 * m()), yy = y0 + ch * (isTree ? 0.02 + 0.42 * m() : 0.0 + 0.18 * m()), hh = Math.min(ch * (isTree ? 0.5 + 0.2 * m() : 0.62 + 0.24 * m()), H * 0.97 - yy);
-      g.mass([Math.cos(a) * d, yy, Math.sin(a) * d], Math.min(rr, R * 0.97 - d), hh, N_MASS[Math.max(0, lod - 1)] + (isTree ? [1, 3, 5][lod] : 0), R_MASS[Math.max(0, lod - 1)] + (isTree ? [0, 1, 2][lod] : 0), m, { prof: isTree ? PROF.crown : PROF.mound, lump: isTree ? 0.19 : 0.24, smooth: isTree ? [0.5, 0.7, 0.9][lod] : SM[lod], tone: isTree ? 0.45 : 0.8, cell: cl(lod, p.leaf.len * (isTree ? 1.1 : 0.85)), leaves: LV(isTree ? [0, 40, 90][lod] : [0, 16, 36][lod]) }); } }
+  // A SHRUB is one mound and several about it. Seen small it is those bodies; seen larger, each is the shade behind its
+  // leaves, which stand over it and are its outline (as the boughs of a tree above).
+  if (!rest && !isTree) { const m = massRng(seed), F = p.leaf, y0 = H * 0.1, ch = H * 0.96 - y0, nb = [3, 4, 5][lod], pads = [], k = lod ? 0.86 : 1;
+    const body = (lump) => ({ prof: PROF.mound, lump, cell: cl(lod, F.len * 0.85), role: lod ? 6.25 : 6 });
+    g.mass([0, y0, 0], R * 0.62 * k, ch * 0.96 * k, N_MASS[lod], R_MASS[lod], m, body(0.22)); pads.push({ c: [0, y0, 0], rr: R * 0.62, hh: ch * 0.96 });
+    for (let i = 0; i < nb; i++) { const a = (i / nb) * 6.2832 + m() * 0.7, d = R * (0.36 + 0.14 * m()), rr = Math.min(R * (0.36 + 0.1 * m()), R * 0.97 - d), yy = y0 + ch * 0.18 * m(), hh = Math.min(ch * (0.62 + 0.24 * m()), H * 0.97 - yy), c = [Math.cos(a) * d, yy, Math.sin(a) * d];
+      g.mass(c, rr * k, hh * k, N_MASS[Math.max(0, lod - 1)], R_MASS[Math.max(0, lod - 1)], m, body(0.24)); pads.push({ c, rr, hh }); }
+    if (lod > 0) { const size = F.len * [0, 2.7, 1.5][lod], shape = SHAPE[lod === 2 ? F.shape : F.mid || F.shape], area = pads.reduce((s, q) => s + q.rr * (q.rr + q.hh), 0) || 1, total = Math.min([0, 260, 1500][lod], Math.round(([0, 0.9, 1.15][lod] * area * 4.2) / (size * size * Math.max(0.3, Math.min(1.2, F.wid)))));
+      for (const q of pads) { const n = Math.round(total * q.rr * (q.rr + q.hh) / area);
+        for (let i = 0; i < n; i++) { const v = 0.05 + 0.93 * Math.pow(m(), 0.8), a = m() * 6.2832, rr = q.rr * Math.max(0.05, PROF.mound(v)) * (0.8 + 0.26 * m()), o = [q.c[0] + Math.cos(a) * rr, q.c[1] + q.hh * v, q.c[2] + Math.sin(a) * rr], ox = Math.cos(a), oz = Math.sin(a);
+          const dir = V.norm([ox + m.s() * 0.6, 0.25 + 1.0 * (v - 0.35) - (F.hang ?? 0.05) + m.s() * 0.35, oz + m.s() * 0.6]), nu = V.norm([ox * 0.5 + m.s() * 0.35, 0.85, oz * 0.5 + m.s() * 0.35]);
+          g.poly(o, dir, nu, size * (0.7 + 0.6 * m()), size * F.wid, { shape, role: 7, vary: m.s(), edges: 'none', curl: F.curl ?? 0.16 }); } } } }
   return g.finish(H, R, { y0: isTree ? H * 0.28 : 0 });
 }
 export const shrub = (H, S, seed, lod, state, p) => woody(H, S, seed, lod, state, p, false);
