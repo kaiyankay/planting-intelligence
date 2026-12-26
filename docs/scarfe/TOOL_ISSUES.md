@@ -10,7 +10,7 @@ Parts:
 
 1. Issues that shaped the design (read these first).
 2. Smaller issues, by stage.
-- Found in review: three more, with the cause of the broken-looking condition grid.
+- Found in review: four more, with the cause of the broken-looking condition grid, and the one that matters most (36).
 3. Generic changes already on this branch from the first round, listed for the same review.
 
 ## 1. Issues that shaped the design
@@ -172,6 +172,20 @@ Parts:
   "this is replaced". The case so far avoided the question by planting a piece of lawn.
 - **Possible solution.** A survey of the existing beds on site, recorded first as conditions in 02 (the tool has manual
   input and custom fields); later a layer of existing plants with keep / remove / replace.
+
+### 36. Decisions about trees do not change the conditions · Tool (logic, for review)
+
+- **Problem.** On a planted site the designer decides about trees first: keep one, remove one, plant a new one. Each
+  changes the shade and the crown cover that everything else is chosen for. In the tool the conditions are fixed inputs
+  of the site. *Remove* in 01 is a statement only: sun exposure and crown cover are marked outdated, not recomputed, and
+  nothing else reads the statement. A tree planted in 04 is not a crown for the conditions either (item 1).
+- **Checked.** Marking the 13.9 m willow *Remove*: the classification of the lawn under it is the same to a tenth of a
+  square metre, with a note that two analyses are outdated.
+- **Impact.** This is the difference between the two cases. On Main Mall the conditions are given and the design is
+  the planting. At Scarfe the design changes the conditions, and the tool cannot show it.
+- **Possible solution.** Let the three tree decisions feed the conditions: a removed tree stops counting as crown and
+  obstacle; a planted tree counts at its recorded size, marked as designed; sun exposure is computed again for the
+  changed set of trees. The last part is the largest and needs an estimate before it is started.
 
 ## 3. Generic changes already on this branch (first round), for the same review
 
