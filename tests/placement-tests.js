@@ -596,6 +596,47 @@ await run('F', 'the schedule is counted from the plants: a plant used by two mix
   P.remove(R.points.assignment.id); const S2 = P.schedule(); eq([S2.plants, S2.bySpecies.find((x) => x.plantId === 'achillea-millefolium').mixes.length], [90, 1], 'a cleared assignment leaves no count behind'); return { bySpecies: S.bySpecies.map((x) => [x.plantId, x.quantity, x.unknown, x.mixes]), areaM2: S.areaM2, rowLengthM: S.rowLengthM };
 });
 
+// ========================================================================================================= H · ONE PLANT SET BY HAND
+// Individual planting (src/place/assignment.js · isSingle): one plant of a mix at a point the designer supplies. The positions
+// used here are positions the engine itself found for that plant on bed.003, so that the conditions there are known to pass.
+const handCase = () => { const P0 = project(), F0 = P0.apply({ mixId: C.ids.area, target: { kind: 'bed', bedId: 'bed.003' }, seed: 20261130 }), pl = F0.result.plants, m0 = pl[0].memberId, same = pl.filter((q) => q.memberId === m0), a = same[0], b = same.slice().sort((u, v) => Math.hypot(v.x - a.x, v.y - a.y) - Math.hypot(u.x - a.x, u.y - a.y))[0]; return { memberId: m0, a: [a.x, a.y], b: [b.x, b.y], n0: pl.length }; };
+const one = (H, at, seed = 5) => PL.singleSpec({ mixId: C.ids.area, memberId: H.memberId, bedId: 'bed.003', x: at[0], y: at[1], seed });
+await run('H', 'one plant set by hand: exactly one plant, of the member asked for, at the supplied point; it holds only the ground of its stem; a second one on the same spot and a point outside the bed are refused and change nothing', () => {
+  const H = handCase(), P = project(), R = P.apply(one(H, H.a), { overlap: 'replace' }), a = R.assignment, q = R.result.plants[0];
+  eq([R.result.plants.length, q.memberId, q.x, q.y, PL.isSingle(a), a.pattern, a.points.source, P.targetLabel(a).endsWith('set by hand')], [1, H.memberId, H.a[0], H.a[1], true, 'points', 'supplied', true]); near(a.areaM2, Math.PI * PL.SINGLE_HOLD_M ** 2, 0.02, 'the ground it holds'); yes(P.verify().ok, 'the independent check passes');
+  const before = JSON.stringify(coords(P)), e1 = throws(() => P.apply(one(H, H.a), { overlap: 'replace' }), 'OCCUPIED'), e2 = throws(() => P.apply(one(H, [H.a[0] + 500, H.a[1]]), { overlap: 'replace' })); eq(JSON.stringify(coords(P)), before, 'a refused plant leaves the design as it was'); eq(P.plan.list.length, 1);
+  return { at: H.a, member: H.memberId, heldM2: a.areaM2, refused: [e1.code, e2.code] };
+});
+await run('H', 'a fill applied over a plant set by hand asks nothing: the plant stays, the fill takes the rest of the bed and keeps the engine\'s distances to it; a plant set into a fill that is there takes only the plants in its way', () => {
+  const H = handCase(), P = project(), S = P.apply(one(H, H.a), { overlap: 'replace' }), F = P.apply({ mixId: C.ids.area, target: { kind: 'bed', bedId: 'bed.003' }, seed: 20261130 }), bed = OUT.beds.find((b) => b.bedId === 'bed.003'), q = S.result.plants[0];
+  near(F.assignment.areaM2, bed.areaM2 - S.assignment.areaM2, 0.01, 'the fill holds the bed less the stem'); eq([F.replaced.length, P.plants().filter((x) => x.id === q.id).length], [0, 1]); const B = brute(P.plants(), mpOf(OUT, 'bed.003'), { edge: 'centre_inside' }); eq([B.outside, B.pairs], [0, 0], 'no plant outside, no pair too close'); yes(P.verify().ok, 'the independent check passes');
+  // the other way round: the fill first, the plant set into it
+  const P2 = project(), F2 = P2.apply({ mixId: C.ids.area, target: { kind: 'bed', bedId: 'bed.003' }, seed: 20261130 }), ids0 = new Set(F2.result.plants.map((x) => x.id)), S2 = P2.apply(one(H, [H.a[0] + 0.11, H.a[1] + 0.07]), { overlap: 'replace' }), left = P2.result(F2.assignment.id).plants, q2 = S2.result.plants[0];
+  const gone = [...ids0].filter((id) => !left.some((x) => x.id === id)).map((id) => F2.result.plants.find((x) => x.id === id)); yes(gone.length >= 1 && gone.every((g) => Math.hypot(g.x - q2.x, g.y - q2.y) < g.radiusM + q2.radiusM + 1e-3), 'only plants that stood in its way left the fill'); yes(P2.verify().ok, 'the independent check passes');
+  return { fill: F.result.plants.length, alone: H.n0, tookOutOfFill: gone.length };
+});
+await run('H', 'moving and deleting a plant set by hand: it keeps its identity; the ground it left goes back to the fill, which closes the gap while its other plants stay; a move off the beds is refused; undo restores every plant', () => {
+  const H = handCase(), P = project(), S = P.apply(one(H, H.a), { overlap: 'replace' }), F = P.apply({ mixId: C.ids.area, target: { kind: 'bed', bedId: 'bed.003' }, seed: 20261130 }), pid = S.result.plants[0].id, fid = F.assignment.id, bed = OUT.beds.find((b) => b.bedId === 'bed.003'), c0 = JSON.stringify(coords(P));
+  eq([P.editable(pid).ok, P.editable(pid).single], [true, true]); const no = P.checkMove(pid, H.a[0] + 500, H.a[1]); eq(no.ok, false); eq(JSON.stringify(coords(P)), c0, 'a check changes nothing');
+  const ok = P.checkMove(pid, H.b[0], H.b[1]); eq(ok.ok, true, 'the position passes: ' + (ok.note || '')); eq(JSON.stringify(coords(P)), c0, 'a check that passes changes nothing either');
+  const stay0 = new Map(P.result(fid).plants.map((q) => [q.id, [q.x, q.y]])), M = P.move(pid, H.b[0], H.b[1]), q = P.find(pid).q; eq([q.id, q.x, q.y, q.moved.from, P.plan.list.filter((a) => PL.isSingle(a)).length], [pid, H.b[0], H.b[1], H.a, 1]); yes(M.verification.ok, 'verified after the move');
+  const after = P.result(fid).plants, kept = after.filter((x) => stay0.has(x.id)); yes(kept.every((x) => { const o = stay0.get(x.id); return o[0] === x.x && o[1] === x.y; }), 'the plants of the fill that stayed did not move'); yes(after.some((x) => Math.hypot(x.x - H.a[0], x.y - H.a[1]) < 0.6), 'the gap it left is planted again'); near(P.plan.get(fid).areaM2, bed.areaM2 - P.find(pid).a.areaM2, 0.01, 'the fill holds the bed less the stem, at its new place');
+  P.undo(); eq(JSON.stringify(coords(P)), c0, 'undo of the move restores every plant'); P.redo();
+  const c1 = JSON.stringify(coords(P)), E = P.erasePlants([pid]); eq([E.erased, P.plan.list.length, P.find(pid)], [[pid], 1, null]); near(P.plan.get(fid).areaM2, bed.areaM2, 0.01, 'the whole bed is the fill\'s again'); yes(P.verify().ok, 'verified after the delete'); P.undo(); eq(JSON.stringify(coords(P)), c1, 'undo of the delete restores every plant');
+  return { movedTo: H.b, fillBefore: stay0.size, fillAfterMove: after.length };
+});
+
+await run('H', 'a row on a line that turns: where two plants would stand closer in the air than along the line, the later one is moved on along the line; every pair keeps its centre distance (V04), and a straight line is set out exactly as before', () => {
+  const mp = mpOf(OUT, 'bed.002'), L = axisLine(OUT, 'bed.002'), [a, b] = L.coordinates, len = Math.hypot(b[0] - a[0], b[1] - a[1]), n = [-(b[1] - a[1]) / len, (b[0] - a[0]) / len], mid = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+  const bent = [0.2, -0.2, 0.12, -0.12, 0.06, -0.06].map((k) => [a, [mid[0] + n[0] * k * len, mid[1] + n[1] * k * len], b]).find((c) => PL.checkLine(mp, c).ok); yes(bent, 'a line with a turn fits the bed');
+  const S = project(), s = S.apply({ mixId: C.ids.row, line: L, seed: 1 }); yes(s.result.ok && !s.result.row.movedOn && s.result.row.note.indexOf('moved on') < 0, 'a straight line: no plant is moved on'); eq(S.verify().checks.find((c) => c.id === 'V04').failureCount, 0);
+  const P = project(), r = P.apply({ mixId: C.ids.row, line: { bedId: 'bed.002', coordinates: bent }, seed: 1 }), row = r.result.row, V = P.verify().checks.find((c) => c.id === 'V04');
+  yes(r.result.ok && r.result.plants.length > 3, 'the row is set'); eq([V.ok, V.failureCount], [true, 0], 'every pair of the row keeps its centre distance');
+  yes(Array.isArray(row.movedOn) && row.movedOn.length >= 1 && row.movedOn.every((m) => m.addedM > 0 && m.addedM < 1) && row.movedOnM > 0, 'the plants moved on at the turn are reported');
+  const pl = r.result.plants; for (let i = 1; i < pl.length; i++) yes(pl[i].arcM > pl[i - 1].arcM, 'the order along the line is kept');
+  return { straight: s.result.plants.length, bent: pl.length, movedOn: row.movedOn, movedOnM: row.movedOnM };
+});
+
 // ========================================================================================================= N · NO NETWORK, NO MODEL
 await run('N', 'every request of this page is a GET of this server\'s own static files; no model, no API path, no private knowledge layer', () => {
   const bad = NET.calls.filter((c) => c.method !== 'GET' || !(c.url.startsWith(location.origin) || c.url.startsWith('.') || c.url.startsWith('/'))); eq(bad, []); const paths = NET.calls.map((c) => new URL(c.url, location.href).pathname);

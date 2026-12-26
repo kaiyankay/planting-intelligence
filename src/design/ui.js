@@ -47,7 +47,8 @@ export function initDesign(ctx) { return new DesignUI(ctx); }
 
 class DesignUI {
   constructor(ctx) {
-    Object.assign(this, ctx);                              // model, scene, S, app, h, fmt, applyAll, setView, homeCamera, planAz, writeUrl, Q
+    Object.assign(this, ctx);                              // model, scene, S, app, h, fmt, applyAll, setView, homeCamera, planAz, axoAz, writeUrl, Q
+    if (!this.axoAz) this.axoAz = () => 292;               // the 3D bearing a site states (site.view.axoAzDeg); a host that names none keeps the standard one
     const storage = storageFor(this.Q);
     this.ws = new DesignWorkspace(this.model, { storage, today: todayLocal(), scheme: 'habitat' });
     this.loadInfo = this.ws.load();
@@ -77,7 +78,10 @@ class DesignUI {
     this.api = this._api();
     this.example = new ExampleBuilder(this); if (this.example.space === 'example') setTimeout(() => this.example.ensure(), 0);      // the Composition Example makes itself in its own project space
     const dv = this.model.doc.site.dataVersion || '1.0.0', foot = document.querySelector('#foot');
-    if (foot) foot.append(' · ', this.h('a', { href: 'https://github.com/kaiyankay/planting-intelligence/blob/main/docs/phase-02/PLANTABLE_AUDIT.md', target: '_blank', rel: 'noopener', title: 'Site data version. 1.1 holds every central lawn panel whole, up to its paving edge; 1.0 is the Phase 01 record (?data=1.0).', 'data-site-data': dv }, 'Site data ' + dv.split('.').slice(0, 2).join('.')));
+    // the footer names the site of the page: its own source document, and its own note on the data version (sites.js)
+    const info = this.model.siteInfo || {}, note = info.dataNote || { href: info.sources || null, title: 'Site data version.' + (this.model.doc.site.provisional ? ' This site model is provisional: see what is still to verify in Site Setup.' : '') };
+    if (foot && info.space && info.sources) { const s = foot.querySelector('a'); if (s) s.href = info.sources; }
+    if (foot) foot.append(' · ', this.h(note.href ? 'a' : 'span', { ...(note.href ? { href: note.href, target: '_blank', rel: 'noopener' } : {}), title: note.title, 'data-site-data': dv }, 'Site data ' + dv.split('.').slice(0, 2).join('.')));
     if (this.loadInfo && this.loadInfo.migratedFrom) this.hint(`Your saved design was drawn on site data ${this.loadInfo.migratedFrom}. The plantable area now also holds the lawn beside the diagonal path and at the cairn; your beds are unchanged and the overlay was recomputed.`);
     else if (this.ws.upgradedScheme) this.hint('Classes now combine light and tree crowns (Habitat). Your beds are unchanged; the earlier one-limit sun rule is under Classification › Advanced.');
   }
@@ -682,7 +686,7 @@ class DesignUI {
   // ---------------------------------------------------------------- examples and files
   // A deterministic example made by the same bed engine as a hand drawing: planting bands about 2 m wide along both long edges of one
   // lawn, the middle left as lawn. It is a sample to edit, not a design by anyone, and no language model is involved.
-  exampleLawn() { const sel = this.S.sel.find((i) => i.startsWith('cp.')); if (sel) return sel; const sc = this.scene, g = sc.groundAt(sc.w / 2, sc.h / 2), c = g && this.model.aCand.at(g.x, g.y); return c ? c.id : 'cp.mm.04'; }
+  exampleLawn() { const sel = this.S.sel.find((i) => i.startsWith('cp.')); if (sel) return sel; const sc = this.scene, g = sc.groundAt(sc.w / 2, sc.h / 2), c = g && this.model.aCand.at(g.x, g.y); return c ? c.id : (this.model.byId.get('cp.mm.04') ? 'cp.mm.04' : this.model.candidates[0].id); }
   loadExample() {
     const id = this.exampleLawn(), lawn = this.ws.lawnOf(id), P = this.ws.tools.preview({ type: 'edgeBand', frameworkId: id, sides: 'both', widthM: 2, waveAmplitudeM: 0.5, waveLengthM: 16, name: `Sample bands · ${lawn ? lawn.name : id}`, demo: true, method: 'sample: edge bands (deterministic)' });
     if (this.proposal) this.cancelProposal(); this.mode = this.bed() ? 'bed' : 'idle';

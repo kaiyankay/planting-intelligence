@@ -161,7 +161,7 @@ export class DesignWorkspace {
   get lawns() {
     if (this._lawns) return this._lawns; const by = new Map();
     for (const c of this.model.candidates) { const k = c.lawnId || c.id; let e = by.get(k); if (!e) by.set(k, e = { lawnId: k, ids: [], areaM2: 0, sectionIds: [] }); e.ids.push(c.id); e.areaM2 += c.areaM2; if (!e.sectionIds.includes(c.sectionId)) e.sectionIds.push(c.sectionId); }
-    return (this._lawns = [...by.values()].map((e, i) => ({ ...e, areaM2: r4(e.areaM2), name: 'Lawn ' + String(i + 1).padStart(2, '0') })));
+    return (this._lawns = [...by.values()].map((e, i) => ({ ...e, areaM2: r4(e.areaM2), name: (this.model.byId.get(e.lawnId) || {}).name || 'Lawn ' + String(i + 1).padStart(2, '0') })));      /* a site model may name its parcels (lawn or existing bed) */
   }
   lawnOf(candidateId) { return this.lawns.find((l) => l.ids.includes(candidateId)) || null; }
   // whole lawns only: any piece of a lawn stands for the lawn

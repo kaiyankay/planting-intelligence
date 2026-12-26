@@ -92,7 +92,7 @@ export class DesignCamera {
   // the window or a panel changed size: keep an automatic fit valid, leave a view the user set by hand alone
   relayout() { if (!this.target || this.scene._userMoved) return false; if (this.ui.busy()) { this.pending = { t: this.target }; return true; } const cam = this.cameraFor(this.target, { maxZoom: this.targetMax, rect: this.targetRect }); if (!cam) return false; this.scene.setCamera(cam); this.scene._after(); return true; }
   // same place on the ground, another view: used when a step or a drawing tool needs the plan
-  sameSpot(view, planAz) { const c = this.scene.getCamera(); return view === 'plan' ? { ...c, az: planAz, el: 90, zoom: c.el < 89 ? c.zoom * 1.12 : c.zoom } : { ...c, az: 292, el: 38, zoom: c.el >= 89 ? c.zoom / 1.12 : c.zoom }; }
+  sameSpot(view, planAz, axoAz = 292) { const c = this.scene.getCamera(); return view === 'plan' ? { ...c, az: planAz, el: 90, zoom: c.el < 89 ? c.zoom * 1.12 : c.zoom } : { ...c, az: axoAz, el: 38, zoom: c.el >= 89 ? c.zoom / 1.12 : c.zoom }; }
   // QA: where the target lies on screen against the free rectangle and the panels
   report(t = this.target) {
     if (!t) return null; const sc = this.scene, pts = this.points(t.kind === 'site' ? { kind: 'ids', ids: [] } : t), fitPts = this.points(t); let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;      // the framework itself must be inside; the fit also keeps a little of its surroundings

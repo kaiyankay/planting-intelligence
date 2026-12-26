@@ -284,15 +284,24 @@ export function solveRow(spec) {
     for (let N = Nmax; N >= 1 && !seq; N--) { const cand = propSeq(w, N), pos = lay(cand); if (pos[pos.length - 1] <= usable + 1e-9) seq = cand; } seq = seq || [due(w, new Array(m).fill(0), 0, new Array(m).fill(true))]; }
   let pos = lay(seq); const used0 = pos[pos.length - 1], stretch = rules.fit === 'justify' && seq.length > 1 && used0 > 0 ? usable / used0 : 1; if (stretch !== 1) pos = pos.map((s) => s * stretch);
   const own = new DiscIndex(1), placed = [], gaps = [];
-  seq.forEach((i, k) => { const s = s0 + pos[k], [x, y] = pointAtArc(line, s).map(r4), pr = probe(x, y, C), J = pr.inside ? judge(plants[i], pr, C, rules.edgeRule) : { ok: false, reason: 'outside' }; let why = J.ok ? null : { reason: J.reason, detail: J.detail || null };
+  // WHERE THE LINE TURNS, two plants one pitch apart along the line stand a little closer in the air (the chord is shorter than
+  // the arc). The plant is then moved on along the line until its centre distance to the plants of this row already set holds
+  // (never back, and by less than half its own pitch: a sharper turn leaves the position empty, as before). Every later
+  // position moves on by the same length, so the distances along the line stay those of the contract. A straight line never
+  // turns, so nothing moves on it: positions are stored to 0.1 mm, which alone can shorten a distance by up to 0.15 mm
+  // (TURN_TOL), and only a shortfall beyond that is a turn.
+  const TURN_TOL = 1.5e-4; let slid = 0; const slides = [], short = (i, s) => { const [x, y] = pointAtArc(line, s).map(r4), o = clearOf(own, plants[i], x, y, C); return o.hit ? o.hit.neededM - o.hit.distanceM : 0; };
+  const slideFor = (i, k, s) => { if (!(short(i, s) > TURN_TOL)) return 0; const max = Math.min(0.5 * (k ? pos[k] - pos[k - 1] : 0), L - s); if (!(max > 0) || short(i, s + max) > 0) return 0; let lo = 0, hi = max; for (let n = 0; n < 24 && hi - lo > 2e-5; n++) { const mid = (lo + hi) / 2; if (short(i, s + mid) > 0) lo = mid; else hi = mid; } return hi; };
+  seq.forEach((i, k) => { const add = slideFor(i, k, s0 + pos[k] + slid); if (add) { slid += add; slides.push({ index: k, addedM: r4(add) }); }
+    const s = s0 + pos[k] + slid, [x, y] = pointAtArc(line, s).map(r4), pr = probe(x, y, C), J = s > L + 1e-9 ? { ok: false, reason: 'outside' } : pr.inside ? judge(plants[i], pr, C, rules.edgeRule) : { ok: false, reason: 'outside' }; let why = J.ok ? null : { reason: J.reason, detail: J.detail || null };
     if (!why) { const nb = clearOf(C.fixed, plants[i], x, y, C); if (nb.hit) why = { reason: 'neighbour', detail: nb.hit }; }
-    if (!why) { const o = clearOf(own, plants[i], x, y, C); if (o.hit && o.hit.neededM - o.hit.distanceM > 10 * STORE_TOL) why = { reason: 'own', detail: { ...o.hit, note: 'the line turns so sharply here that two of its plants would stand closer in the air than along the line' } }; }
+    if (!why) { const o = clearOf(own, plants[i], x, y, C); if (o.hit && o.hit.neededM - o.hit.distanceM > TURN_TOL) why = { reason: 'own', detail: { ...o.hit, note: 'the line turns so sharply here that two of its plants would stand closer in the air than along the line' } }; }
     if (why) { gaps.push({ index: k, arcM: r4(s), x: r4(x), y: r4(y), memberId: plants[i].memberId, name: plants[i].name, ...why, note: REASONS[why.reason] }); return; }
     const q = plantOut(a, plants[i], x, y, pr, J, placed.length + 1, { arcM: r4(s), rowIndex: k }); placed.push(q); own.add(q); });
-  const used = pos[pos.length - 1], gapsBy = {}; for (const g of gaps) gapsBy[g.reason] = (gapsBy[g.reason] || 0) + 1;
+  const used = Math.min(pos[pos.length - 1] + slid, L - s0), gapsBy = {}; for (const g of gaps) gapsBy[g.reason] = (gapsBy[g.reason] || 0) + 1;
   return { plants: placed, counts: tally(plants, placed), stopped: null, exhausted: [],
-    row: { lengthM: r4(L), startOffsetM: r4(s0), positions: seq.length, placed: placed.length, usedM: r4(s0 + used), remainderM: r4(Math.max(0, L - s0 - used)), fit: rules.fit, stretch: r4(stretch), sequence: seq.map((i) => plants[i].memberId), pitchesM: seq.slice(1).map((i, k) => r4(pair(seq[k], i) * stretch)), gaps, gapsByReason: gapsBy,
-      note: 'positions by arc length from the start of the line; centre distances are those of the Mix Contract' + (stretch !== 1 ? `, stretched by ${r4(stretch)} so that the last plant stands at the end` : '; the remainder is the length left after the last plant') },
+    row: { lengthM: r4(L), startOffsetM: r4(s0), positions: seq.length, placed: placed.length, usedM: r4(s0 + used), remainderM: r4(Math.max(0, L - s0 - used)), fit: rules.fit, stretch: r4(stretch), sequence: seq.map((i) => plants[i].memberId), pitchesM: seq.slice(1).map((i, k) => r4(pair(seq[k], i) * stretch)), gaps, gapsByReason: gapsBy, ...(slides.length ? { movedOn: slides, movedOnM: r4(slid) } : {}),
+      note: 'positions by arc length from the start of the line; centre distances are those of the Mix Contract' + (stretch !== 1 ? `, stretched by ${r4(stretch)} so that the last plant stands at the end` : '; the remainder is the length left after the last plant') + (slides.length ? `; where the line turns, ${slides.length} plant(s) were moved on along it (${r4(slid)} m in all) so that the distance between two centres holds in the air as well` : '') },
     notApplied: ['packing ratio: a row has no packing', ...(plants.some((p) => isNum(p.clusterRadiusM)) ? ['cluster radius: a row has no groups'] : [])], rulesUsed: { ...rules }, warnings: [] };
 }
 // each member as often as its share over n positions, spread evenly (the same rule as proportionalSequence of the mix engine, on indices)

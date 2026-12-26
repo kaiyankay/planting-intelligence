@@ -1,0 +1,83 @@
+{
+  "id": "ubc-scarfe-courtyard",
+  "name": "Neville Scarfe Building Courtyard, UBC",
+  "shortName": "Scarfe Courtyard",
+  "extentDescription": "The open ground held by the Neville Scarfe Building (2125 Main Mall): between the Education Library, the office block and the classroom block, open towards the Douglas T. Kenny Building",
+  "out": "data/scarfe",
+  "raw": "private-inputs/scarfe/raw",
+  "prefix": "sc",
+  "anchorBuilding": "VBL10095",
+  "boundary": {
+    "rule": "footprint-pocket",
+    "pocket": "largest",
+    "wholeParcelShare": 0.5,
+    "statement": "study boundary of this project, not an official one: the largest concavity of the Neville Scarfe Building footprint (its convex hull minus the footprint), extended by every soft-landscape parcel that lies at least half inside it so that no lawn or bed is cut by a drawn line"
+  },
+  "axis": {
+    "rule": "anchor-footprint",
+    "towardsBearingDeg": 150,
+    "definition": "u along the long side of the Neville Scarfe Building (parallel to Main Mall, towards the south-east), v to the left of u (towards the office block and Main Mall); u = 0, v = 0 at the centre of the study boundary, moved to whole metres"
+  },
+  "contextMarginM": 22,
+  "analysisHalfM": 450,
+  "sectionName": "Courtyard",
+  "cuts": [
+    {
+      "id": "long",
+      "label": "Along the courtyard",
+      "along": "u",
+      "at": 0
+    },
+    {
+      "id": "cross",
+      "label": "Across the courtyard",
+      "along": "v",
+      "at": 0
+    }
+  ],
+  "defaultCut": "cross",
+  "climateFrom": "data/main-mall/climate.json",
+  "toVerify": [
+    {
+      "what": "Study boundary",
+      "state": "provisional",
+      "why": "calculated from the building footprint; UBC publishes no outline of the courtyard"
+    },
+    {
+      "what": "Ground with no landscape record inside the boundary",
+      "state": "unknown",
+      "why": "the UBC landscape layers leave parts of the courtyard unclassified (a winding strip through the northern beds, a round patch in the lawn); the surface is not known"
+    },
+    {
+      "what": "Existing trees",
+      "state": "source, to verify",
+      "why": "UBC tree records (measured 2019, some positions updated to 2024); removals, new planting and growth since then are not in the model"
+    },
+    {
+      "what": "Shrubs, perennials and ground cover in the planting beds",
+      "state": "unknown",
+      "why": "only trees are inventoried; what grows in the beds today is not recorded in any open source"
+    },
+    {
+      "what": "Terrain",
+      "state": "source, coarse",
+      "why": "NRCan HRDEM, LiDAR 2016, 1 m: steps, retaining edges, planters and paving levels of a courtyard this small are not resolved"
+    },
+    {
+      "what": "Soil, drainage, irrigation, buried services, roof drainage outlets",
+      "state": "unknown",
+      "why": "no record collected; nothing is assumed"
+    },
+    {
+      "what": "Windows, doors and uses of the facades onto the courtyard",
+      "state": "unknown",
+      "why": "building entrances are in the UBC data as points; sill heights, glazing and room uses are not"
+    },
+    {
+      "what": "Furniture, lighting, art, signage",
+      "state": "unknown",
+      "why": "not in any layer used"
+    }
+  ],
+  "contextAround": "boundary"
+}

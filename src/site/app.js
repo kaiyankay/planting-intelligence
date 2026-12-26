@@ -8,7 +8,9 @@ import '../lib/select.js';   // one dropdown for every <select> of the product
 import './devices.js';       // phones and tablets: the stage menu, sheets and the dock grip (layout itself is in devices.css)
 import { restoreAssembly } from '../project/assembly.js';
 import { seedSpace, seedFailed } from '../project/seed.js';
-import { releasedPage } from '../project/space.js';
+import { releasedPage, storageFor } from '../project/space.js';
+import { Schemes, loadSiteSchemes } from '../project/schemes.js';
+import { siteOf, axisOf } from '../project/sites.js';
 import { legendBox, inspectRows, layerRows, renderSelectionBar } from '../design/panels.js';
 import { classesFor, displayLattice, latticeAt, isolines, clipSegments, simplifySegments, classShares, PROXIMITY, LINE_COLOR, NODATA_FILL } from './analysis.js';
 
@@ -41,13 +43,16 @@ async function main() {
   // its own project space before anything reads it. Like the Tool, a visit without a stage in the address opens at the Intro.
   const seeded = await seedSpace(Q);
   // site data versions: 1.1 (default) corrects the plantable framework; 1.0 is the Phase 01 record. ?data=1.0 opens the older one, a path opens any other folder.
-  const DATA = { '1.0': 'data/main-mall/', '1.1': 'data/main-mall/v1.1/' };
-  model = await SiteModel.load(DATA[Q.get('data')] || Q.get('data') || DATA['1.1']);
+  // the site of this page's project (sites.js): Main Mall for the Tool and its Example, another site for a project space of its own
+  const SITE = siteOf(Q), DATA = SITE.dataVersions || {};
+  // a scheme asked for before this start (Design Review · Schemes) becomes the working design now, before anything reads the storage
+  try { const SC = new Schemes(storageFor(Q), { siteId: SITE.id }); if (SC.pending) { if (SC.pending.startsWith('site.')) await loadSiteSchemes(SITE); SC.applyPending(); } } catch (e) { console.warn('scheme', e); }
+  model = await SiteModel.load(DATA[Q.get('data')] || Q.get('data') || SITE.data); model.siteInfo = SITE;
   model.assemblyState = await restoreAssembly(model, Q);      // R3.2: a terrain the project assembled from an input drawing is in the model before anything is drawn or analysed
   if (Q.get('ui') === '0') app.dataset.ui = '0';
   scene = new SiteScene($('#c3d'), model, { noMotion: Q.get('motion') === '0', preserve: Q.has('preserve') });
-  S.cut = model.sectionPresets().find((p) => p.id === S.cutPreset).cut;
-  design = initDesign({ model, scene, S, app, h, fmt, Q, legacyNav, applyAll: () => applyAll(), setView: (v) => setView(v), fit: () => fit(), homeCamera: (v) => homeCamera(v), siteRefit: () => siteRefit(), planAz: () => planAz(), writeUrl: () => writeUrl() });
+  { const pre = model.sectionPresets(); if (model.doc.site.defaultCut) S.cutPreset = model.doc.site.defaultCut; S.cut = (pre.find((p) => p.id === S.cutPreset) || pre[0]).cut; if (!pre.some((p) => p.id === S.cutPreset)) S.cutPreset = pre[0].id; }
+  design = initDesign({ model, scene, S, app, h, fmt, Q, legacyNav, applyAll: () => applyAll(), setView: (v) => setView(v), fit: () => fit(), homeCamera: (v) => homeCamera(v), siteRefit: () => siteRefit(), planAz: () => planAz(), axoAz: () => AXO_AZ(), writeUrl: () => writeUrl() });
   buildChrome(); readUrl();
   if (!Q.has('base') && design.project.started && design.project.d.layers.base) for (const k of Object.keys(S.base)) if (k in design.project.d.layers.base) S.base[k] = !!design.project.d.layers.base[k];      // R3.1: the layer visibility of the project, unless the address states one
   scene.onRender = afterRender;
@@ -64,13 +69,15 @@ async function main() {
 
 // plan azimuth that lays the mall horizontally, Agricultural Road on the left (as on the official site map)
 const mallAz = () => (model.doc.georef.mallAxis.bearingGridDeg - 90 + 360) % 360, planAz = () => (S.planNorth ? 0 : mallAz());
+// the 3D viewing direction: the one the site model states (a courtyard is looked into from its open side), else the preset
+const AXO_AZ = () => model.doc.site.view?.axoAzDeg ?? VIEW_PRESETS.axo.az;
 function homeCamera(view = S.view) {
   // in the design steps "home" is the plantable framework, fitted into the part of the window the floating panels leave free
-  if (design && design.cam && S.step !== 'site' && view !== 'section') { const c = design.cam.cameraFor({ kind: 'site' }, view === 'plan' ? { az: planAz(), el: 90 } : { az: VIEW_PRESETS.axo.az, el: VIEW_PRESETS.axo.el }); if (c) return c; }
+  if (design && design.cam && S.step !== 'site' && view !== 'section') { const c = design.cam.cameraFor({ kind: 'site' }, view === 'plan' ? { az: planAz(), el: 90 } : { az: AXO_AZ(), el: VIEW_PRESETS.axo.el }); if (c) return c; }
   if (view === 'section') return scene.frame(scene.sitePoints().filter((q) => q[2] < scene.z0 + 6), mallAz(), 90, innerWidth < 760 ? { l: 10, r: 10, t: 92, b: 8 } : { l: 30, r: 30, t: 62, b: 14 });
   if (S.step === 'site' && design && design.cam) { const c = siteCamera(view); if (c) return c; }
   const left = 40;
-  if (view === 'axo') return scene.frame(scene.sitePoints(), VIEW_PRESETS.axo.az, VIEW_PRESETS.axo.el, INSET());
+  if (view === 'axo') return scene.frame(scene.sitePoints(), AXO_AZ(), VIEW_PRESETS.axo.el, INSET());
   // plan sheet: the drawing on the left, a column on the right for the legends (the site is height-limited, so this costs no scale)
   return scene.frame(scene.sitePoints().filter((q) => q[2] < scene.z0 + 6), S.planNorth ? 0 : mallAz(), 90, innerWidth < 900 ? INSET() : { l: left, r: 292, t: innerHeight < 640 ? 74 : 92, b: innerHeight < 640 ? 66 : 84 });
 }
@@ -103,7 +110,7 @@ function labelSize(e) { let z = LSIZE.get(e); if (z) return z; const was = e.sty
 const siteAir = (r) => Math.round(Math.max(24, Math.min(64, 0.06 * Math.min(r[2] - r[0], r[3] - r[1]))));
 // the Site Setup camera of a view; k = lift of the exploded stack (0 assembled … 1 apart); rect: keep this free area (a movement)
 function siteCamera(view = S.view, k = scene.exploded ? scene.liftK ?? 1 : 0, az, el, rect) {
-  const plan = view === 'plan', A = az ?? (plan ? planAz() : VIEW_PRESETS.axo.az), E = el ?? (plan ? 90 : VIEW_PRESETS.axo.el + (EXPLODE_EL - VIEW_PRESETS.axo.el) * k);
+  const plan = view === 'plan', A = az ?? (plan ? planAz() : AXO_AZ()), E = el ?? (plan ? 90 : VIEW_PRESETS.axo.el + (EXPLODE_EL - VIEW_PRESETS.axo.el) * k);
   const pts = k > 0 ? scene.explodePoints(k) : scene.sitePoints(true);      // seen from above a roof or a crown lands on its own ground, so one set serves every direction (and every step of a turn)
   // the words drawn on the model are part of the picture: the scale always, the names where the view shows them (not while the
   // stack is apart). Each is fitted at its drawn size around its anchor, so a name at the edge keeps the same air as the drawing.
@@ -129,7 +136,7 @@ function explodeTo(on, first) {
 }
 // a fitted move to a view of the Site step (and a lift): one free area for the whole move, so the frame never switches area half-way
 function siteFly(view, k1, { ms = 640, onEnd } = {}) {
-  const plan = view === 'plan', az1 = plan ? planAz() : VIEW_PRESETS.axo.az, el1 = plan ? 90 : k1 > 0 ? EXPLODE_EL : VIEW_PRESETS.axo.el, rect = siteCamera(view, k1, az1, el1).rect;
+  const plan = view === 'plan', az1 = plan ? planAz() : AXO_AZ(), el1 = plan ? 90 : k1 > 0 ? EXPLODE_EL : VIEW_PRESETS.axo.el, rect = siteCamera(view, k1, az1, el1).rect;
   scene.fitFly(k1, (k, az, el) => siteCamera(view, k, az, el, rect), { az1, el1, ms, onEnd });
 }
 
@@ -158,7 +165,7 @@ function applyAll(first) {
   const urlCam = first ? camFromUrl() : null;
   if (first) { scene.setCamera(urlCam || homeCamera()); if (urlCam) scene._userMoved = true; }
   applyOverlay(); applySelection(); scene.setCut(S.view === 'section' ? S.cut : null);
-  design.apply(); if (S.step === 'compose') design.compose.afterApply(); $('#title p').textContent = S.step === 'site' ? 'UBC Main Mall · Existing site' : 'UBC Main Mall · Working design';
+  design.apply(); if (S.step === 'compose') design.compose.afterApply(); $('#title p').textContent = `${model.siteInfo.name} · ${S.step === 'site' ? 'Existing site' : 'Working design'}`;
   renderLayers(); renderExtent(); renderInspector(); renderLegend(); drawSection(); writeUrl();
   // the Start page closed onto Site Setup: the stage's panels are now on screen, so the site is fitted into what they leave free
   { const io = !!(design.intro && design.intro.open); if (introWas && !io) measureTop(); if (introWas && !io && S.step === 'site' && !scene._userMoved && !scene._tween && !Q.has('zoom')) scene.setCamera(homeCamera()); introWas = io; }
@@ -171,7 +178,7 @@ function setView(v, byUser) {
   if (byUser && S.step !== 'site') S.viewUser = true;
   S.view = v; applyAll();
   // while designing, Axo and Plan are two looks at the same place: the position and the scale stay
-  if (S.step !== 'site' && v !== 'section' && prev !== 'section') { design.cam.target = null; scene.flyTo(design.cam.sameSpot(v, planAz())); return; }
+  if (S.step !== 'site' && v !== 'section' && prev !== 'section') { design.cam.target = null; scene.flyTo(design.cam.sameSpot(v, planAz(), AXO_AZ())); return; }
   if (S.step === 'site' && scene._tweenEnd) { /* the explode move started by applyAll carries the camera to this view */ }
   else if (S.step === 'site' && v !== 'section' && prev !== 'section' && !(cams[v] && cams[v].moved)) siteFly(v, scene.exploded ? 1 : 0);
   else scene.flyTo(cams[v] && cams[v].moved ? cams[v] : homeCamera(v));
@@ -267,7 +274,7 @@ function buildChrome() {
   $('#btnLayers').addEventListener('click', () => { S.layersOpen = !S.layersOpen; $('#btnLayers').setAttribute('aria-expanded', String(S.layersOpen)); $('#layers').hidden = !S.layersOpen; app.dataset.layers = S.layersOpen ? '1' : '0'; writeUrl(); requestAnimationFrame(() => design.relayout()); });
   $('#btnFit').addEventListener('click', fit); $('#btnReset').addEventListener('click', resetAll);
   $('#north').addEventListener('click', () => { if (S.view === 'plan') setPlanNorth(!S.planNorth); });
-  const or = h('div', { id: 'orient', class: 'seg', role: 'group', 'aria-label': 'Plan orientation' }, h('button', { 'data-orient': 'mall', title: 'Mall aligned: long axis horizontal, Agricultural Road on the left. Camera only.', onclick: () => setPlanNorth(false) }, 'Mall aligned'), h('button', { 'data-orient': 'north', title: 'Grid north up. Camera only.', onclick: () => setPlanNorth(true) }, 'North up')); app.append(or);
+  const or = h('div', { id: 'orient', class: 'seg', role: 'group', 'aria-label': 'Plan orientation' }, h('button', { 'data-orient': 'mall', title: axisOf(model.siteInfo).tip, onclick: () => setPlanNorth(false) }, axisOf(model.siteInfo).word), h('button', { 'data-orient': 'north', title: 'Grid north up. Camera only.', onclick: () => setPlanNorth(true) }, 'North up')); app.append(or);
   app.append(h('button', { id: 'ctxbtn', type: 'button', hidden: '', 'aria-pressed': 'false', title: 'Buildings, paving, tree crowns and terrain lines at full strength again. A view only: the model and every analysis stay as they are.', onclick: () => design.setContext(!S.context) }, 'Site context'));
   const lab = $('#labels'); labels = [];
   const add = (cls, text, pos, layer) => { const e = h('div', { class: 'lab ' + cls }, text); lab.append(e); labels.push({ e, pos, layer }); };

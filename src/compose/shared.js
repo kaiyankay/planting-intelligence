@@ -22,6 +22,9 @@ export const OPEN_STATES = ['blocked', 'provisional', 'unsolved'];
 export const KINDS = ['area_fill', 'points', 'row'];
 export const KIND_WORD = { area_fill: 'Area', points: 'Pattern', row: 'Row' };
 export const KIND_TIP = { area_fill: 'Area fill: the plants of the mix spread over the ground, by their shares', points: 'Pattern fill: one plant on each point of a lattice', row: 'Row: the plants in order along a line you draw' };
+// one plant set by hand (src/place/assignment.js · isSingle) is the engine's pattern on one supplied point; for the designer it is "One plant"
+export const isOne = (a) => !!(a && a.pattern === 'points' && a.points && a.points.source === 'supplied' && a.options && a.options.single === true);
+export const kindWord = (a) => (isOne(a) ? 'One plant' : (a && KIND_WORD[a.pattern]) || null);
 export const legacyKind = (m) => { const p = m && m.placementRules ? m.placementRules.pattern : null; return KINDS.includes(p) ? p : null; };
 // how close the plan is looked at (pixels per metre): the whole site, one bed, single plants
 export const LEVELS = { bed: 11, plant: 26 };

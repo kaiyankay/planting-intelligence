@@ -317,6 +317,7 @@ export class SiteModel {
 
   // presets for the section view, from the model's own geometry
   sectionPresets() {
+    const given = this.doc.site.sectionCuts; if (given && given.length) return given.map((c) => ({ id: c.id, label: c.label, cut: c.cut.slice() }));      // a site that states its own cuts (tools/site)
     const mid = (id) => { const c = this.candidates.filter((k) => k.sectionId === id); const us = c.flatMap((k) => polysOf(k.geometry).flatMap((p) => p[0].map((q) => this.uv(q[0], q[1])[0]))); return (Math.min(...us) + Math.max(...us)) / 2; };
     const cross = (u, w = 62) => [...this.xy(u, -w), ...this.xy(u, w)];
     const u0 = this.ctxUV[0] + 6, u1 = this.ctxUV[2] - 6;

@@ -43,11 +43,11 @@
 // the fill is clearly underfilled, and whether the shares came out away from what the mix asks for.
 import { PlaceError, r4, hashText, DiscIndex, partAt, areaMP, requiredDistance } from './geometry.js';
 import { makeContext, checkPosition, plantOut, checkLine, tally, REASONS, STORE_TOL } from './solvers.js';
-import { staleness, resolveTarget, fingerprintFor, SOLVE_ORDER } from './assignment.js';
+import { staleness, resolveTarget, fingerprintFor, SOLVE_ORDER, isSingle, singleSpec, SINGLE_HOLD_M } from './assignment.js';
 import { fitChecker } from './environment.js';
 import { verifyPlacement } from './verify.js';
 import { createPlacementEngine, plantsOf, rulesFor, PLACEMENT_ENGINE } from './index.js';
-import { intersection, difference, toMP, clean } from '../design/geomops.js';
+import { intersection, difference, union, toMP, clean } from '../design/geomops.js';
 
 export const COMPOSITION_DOC = { schema: 'planting-intelligence/composition', schemaVersion: '1.1.0' };   // 1.1.0 (R3.1): an assignment records who chose its kind (kindSource); 1.0.0 files are read as they are
 export const ARRANGEMENT_NAME = { area_fill: 'Area fill', points: 'Pattern fill', row: 'Linear planting' };
@@ -129,6 +129,7 @@ export class CompositionProject {
     if (a.pattern === 'row') return bed(a.line.bedId); const t = a.target;
     if (t.kind === 'bed') return bed(t.bedId); if (t.kind === 'zone') { const z = this.out.zones.find((x) => x.zoneId === t.zoneId); return `${bed(a.bedIds[0])} · ${z ? z.label : 'zone'}`; }
     if (t.kind === 'classGroup') { const z = this.out.zones.find((x) => x.classKey === t.classKey); return `${z ? z.label : 'class'} · ${a.bedIds.length} bed${a.bedIds.length === 1 ? '' : 's'}`; }
+    if (isSingle(a)) return `${bed(t.bedId)} · set by hand`;
     return `${bed(t.bedId)} · drawn region`;
   }
 
@@ -257,7 +258,40 @@ export class CompositionProject {
     finally { this._restore(before); this.undoStack.length = nu; this.redoStack = redo; this.rev = rev; this.plan.undoStack = pu; this.plan.redoStack = pr; }
   }
   _forget(id) { this.results.delete(id); for (const k of [...this.locks]) if (k.startsWith(id + ':')) this.locks.delete(k); for (const k of [...this.decisions.keys()]) if (k.startsWith(id + '|')) this.decisions.delete(k); }
-  remove(id) { const a = this.plan.get(id); if (!a) throw new PlaceError('NO_ASSIGNMENT', `no assignment ${id}`); return this._do(`clear ${a.mixName}`, () => { this.plan.list = this.plan.list.filter((x) => x.id !== id); this._forget(id); return { removed: id }; }); }
+  remove(id) { const a = this.plan.get(id); if (!a) throw new PlaceError('NO_ASSIGNMENT', `no assignment ${id}`); return this._do(`clear ${a.mixName}`, () => { const dirty = isSingle(a) ? this._release(a) : null; this.plan.list = this.plan.list.filter((x) => x.id !== id); this._forget(id); const notes = dirty && dirty.size ? this._settle(dirty) : []; return { removed: id, notes }; }); }
+  // ---- ONE PLANT SET BY HAND (assignment.js · isSingle) -----------------------------------------------------------------------
+  // The ground a plant set by hand held goes back to the fill around it when the plant leaves (deleted or moved): the fill
+  // whose own target covers that ground and whose plants stand around it. Ground that was trimmed out of a fill, or that
+  // another placement holds, is not given to anyone. -> the assignments to settle again (their plants stay, the gap is filled)
+  _release(a) {
+    const dirty = new Map(), pt = a.points && a.points.coordinates && a.points.coordinates[0]; if (!pt) return dirty;
+    const ring = (r) => { const c = []; for (let i = 0; i < 24; i++) { const t = (i / 24) * 2 * Math.PI; c.push([r4(pt[0] + r * Math.cos(t)), r4(pt[1] + r * Math.sin(t))]); } c.push(c[0].slice()); return [[c]]; }, around = difference(ring(SINGLE_HOLD_M + 0.15), a.region), A = areaMP(around);
+    for (const x of this.plan.list) { if (x.id === a.id || x.pattern === 'row' || isSingle(x) || !x.region) continue; let T; try { T = resolveTarget(this.out, x.target); } catch { continue; }
+      if (A <= 0 || areaMP(intersection(x.region, around)) < 0.5 * A) continue;      // it does not stand around the plant: trimmed there, or another bed
+      let back = intersection(T.mp, a.region); for (const y of this.plan.list) if (y.id !== x.id && y.id !== a.id && y.pattern !== 'row' && y.region) back = difference(back, y.region); if (areaMP(back) < 1e-6) continue;
+      x.region = union(x.region, back); x.areaM2 = r4(areaMP(x.region)); if (x.clippedBy) { x.clippedBy = x.clippedBy.filter((c) => c !== a.id); if (!x.clippedBy.length) delete x.clippedBy; } x.revision++; x.key = keyOf(x); dirty.set(x.id, 'keep'); break; }
+    return dirty;
+  }
+  bedAt(x, y) { return this.out.beds.find((b) => partAt(toMP(b.geometry), x, y) >= 0) || null; }
+  // why a point of a pattern stayed empty, as a sentence
+  _whyEmpty(res) { const u = res && res.points && res.points.unfilled && res.points.unfilled[0]; if (!res || !res.ok) return (res && res.reasons && res.reasons[0]) || 'the mix cannot be placed as it is now'; return u ? (REASONS[u.reason] || u.reason) : 'no plant fits there'; }
+  // MOVE the plant of a single placement to (x, y), in the same bed or another: its old ground goes back to the fill around it,
+  // the new position is tested like any position of the engine, and a fill it now stands in makes room (its other plants stay).
+  // One step of undo. Its identity (assignment and plant id) is kept.
+  _moveSingle(f, x, y) {
+    const a0 = f.a, q0 = f.q; x = r4(x); y = r4(y); const bed = this.bedAt(x, y); if (!bed) throw new PlaceError('BAD_MOVE', 'that position is not on a bed: nothing is planted outside a bed');
+    const dirty = this._release(a0), old = clone(a0); this.plan.list = this.plan.list.filter((z) => z.id !== a0.id); this._forget(a0.id);
+    const mo = old.options && old.options.memberOrder, seq0 = this.plan.seq, u0 = this.plan.undoStack.length;
+    const r = this.plan.add(singleSpec({ mixId: old.mixId, memberId: q0.memberId || (mo && mo.memberIds && mo.memberIds[0]) || null, bedId: bed.bedId, x, y, seed: old.seed, createdBy: old.createdBy, options: old.options }), { overlap: 'replace' });
+    this.plan.undoStack.length = u0; const a = r.assignment, newId = a.id; a.id = old.id; a.order = old.order; a.revision = (old.revision || 1) + 1; a.idSeq = old.idSeq || 0; this.plan.seq = seq0; a.key = keyOf(a);
+    for (const z of this.plan.list) if (z.clippedBy) z.clippedBy = z.clippedBy.map((c) => (c === newId ? a.id : c));
+    dirty.set(a.id, 'fresh'); for (const z of r.replaced) { if (z.removed) this._forget(z.id); else dirty.set(z.id, 'keep'); }
+    const notes = this._settle(dirty), res = this.results.get(a.id); if (!res || !res.ok || !res.plants.length) throw new PlaceError('BAD_MOVE', this._whyEmpty(res), { reason: res && res.points && res.points.unfilled[0] ? res.points.unfilled[0].reason : 'blocked' });
+    const moved = { ...res.plants[0], id: q0.id, moved: { from: (q0.moved && q0.moved.from) || [q0.x, q0.y], times: ((q0.moved && q0.moved.times) || 0) + 1 } }; this.results.set(a.id, this._recount({ ...res, plants: [moved], edited: { moves: ((f.r.edited && f.r.edited.moves) || 0) + 1, at: this.now() } }));
+    return { plant: moved, notes };
+  }
+  // the same move, tried and taken back: nothing of the project changes
+  _dry(fn) { const snap = this._snap(), rev = this.rev; try { return fn(); } finally { this._restore(snap); this.rev = rev; } }
   clear() { if (!this.plan.list.length) return null; return this._do('clear the composition', () => { const n = this.plan.list.length; this.plan.list = []; this.results.clear(); this.locks.clear(); this.decisions.clear(); return { removed: n }; }); }
   // what the placement step may choose for one assignment, and nothing of the mix: trial, continue past an exhausted plant
   setOptions(id, patch, label = 'change an option') {
@@ -283,6 +317,7 @@ export class CompositionProject {
   // ---- one plant --------------------------------------------------------------------------------------------------------------
   // may this plant be edited by hand: only in an area fill that is current
   editable(plantId) { const f = this.find(plantId); if (!f) return { ok: false, reason: 'no such plant' }; if (staleness(f.a, this.E).stale) return { ok: false, reason: 'stale', note: 'This assignment is stale. Re-check it before editing.' };
+    if (isSingle(f.a)) return { ok: true, single: true, ...f };      // set by hand: its position is the designer's
     if (f.a.pattern === 'points') return { ok: false, reason: 'pattern', note: 'Its position is a point of the pattern. Moving it would break the pattern the mix asks for.' }; if (f.a.pattern === 'row') return { ok: false, reason: 'row', note: 'Its position follows the order and spacing of the row. Moving it would break the row.' }; return { ok: true, ...f }; }
   setLock(plantId, on) { const e = this.editable(plantId); if (!e.ok) throw new PlaceError('NOT_EDITABLE', e.note || e.reason); const { a, r } = e; if (this.locks.has(plantId) === !!on) return { locked: !!on };
     return this._do(on ? 'keep a plant' : 'release a plant', () => { if (on) this.locks.add(plantId); else this.locks.delete(plantId); this.results.set(a.id, { ...r, plants: r.plants.map((q) => (q.id === plantId ? { ...q, locked: !!on } : q)) }); return { locked: !!on }; }); }
@@ -293,7 +328,9 @@ export class CompositionProject {
     return { plants, rules, widen: 1 / Math.sqrt(rules.packingRatio), C: makeContext({ region: this._regionOf(a), physical: this.E.physicalOf(a), env: { fragAt: this.E.fragAt, fit: fitChecker() }, obstacles: this.E.obstacles(), rules, plants }) }; }
   // would this plant pass at (x, y)? The solver's own tests on one point. Nothing is changed.
   checkMove(plantId, x, y) {
-    const e = this.editable(plantId); if (!e.ok) return e; const { a, q } = e, { C, plants, widen } = this._ctx(a), plant = plants.find((p) => p.memberId === q.memberId); if (!plant) return { ok: false, reason: 'member', note: 'its member is no longer in the mix' };
+    const e = this.editable(plantId); if (!e.ok) return e;
+    if (e.single) { try { const r = this._dry(() => this._moveSingle(e, x, y)); return { ok: true, x: r.plant.x, y: r.plant.y, fit: r.plant.fit, a: e.a, q: e.q, single: true }; } catch (err) { if (!(err instanceof PlaceError)) throw err; return { ok: false, reason: (err.detail && err.detail.reason) || err.code, note: err.message }; } }
+    const { a, q } = e, { C, plants, widen } = this._ctx(a), plant = plants.find((p) => p.memberId === q.memberId); if (!plant) return { ok: false, reason: 'member', note: 'its member is no longer in the mix' };
     x = r4(x); y = r4(y); const idx = new DiscIndex(1); for (const o of this._worldPlants(a)) if (o.id !== plantId) idx.add(o);
     const chk = checkPosition(plant, x, y, C, { index: idx, req: (p, d) => requiredDistance(p, d) * (d.assignmentId === a.id ? widen : 1) });
     if (chk.ok) return { ok: true, x, y, fit: chk.J.fit.state, a, q, plant, chk };
@@ -304,6 +341,7 @@ export class CompositionProject {
   // move one plant of an area fill. It keeps its identity and is kept (locked) where it was put.
   move(plantId, x, y) {
     const m = this.checkMove(plantId, x, y); if (!m.ok) throw new PlaceError('BAD_MOVE', m.note || m.reason, m);
+    if (m.single) return this._do('move a plant', () => { const r = this._moveSingle(this.find(plantId), x, y), V = this.verify(); if (!V.ok) throw new PlaceError('VERIFY_FAILED', this.conflictsOf(V, 'the move').note, V); return { ...r, verification: V }; });
     return this._do('move a plant', () => { const { a, q, plant, chk } = m, r = this.results.get(a.id), moved = { ...plantOut(a, plant, m.x, m.y, chk.P, chk.J, 0), id: q.id, locked: true, moved: { from: (q.moved && q.moved.from) || [q.x, q.y], times: ((q.moved && q.moved.times) || 0) + 1 }, ...(q.cluster ? { cluster: q.cluster } : {}) };
       this.locks.add(plantId); this.results.set(a.id, this._recount({ ...r, plants: r.plants.map((p) => (p.id === plantId ? moved : p)), edited: { moves: ((r.edited && r.edited.moves) || 0) + 1, at: this.now() } })); if (this.trials().length) this._settle();
       const V = this.verify(); if (!V.ok) throw new PlaceError('VERIFY_FAILED', this.conflictsOf(V, 'the move').note, V); return { plant: moved, verification: V }; });
@@ -313,9 +351,11 @@ export class CompositionProject {
   // schedule and the Composition file can say that it is empty on purpose. A later re-placement of the assignment sets its
   // plants out anew and these openings end with the result they belonged to.
   erasePlants(ids) {
-    const by = new Map(); for (const pid of ids) { const f = this.find(pid); if (!f) continue; if (staleness(f.a, this.E).stale) throw new PlaceError('STALE', 'this assignment is stale: re-check it first'); if (!by.has(f.a.id)) by.set(f.a.id, []); by.get(f.a.id).push(f.q); }
-    const n = [...by.values()].reduce((s, l) => s + l.length, 0); if (!n) throw new PlaceError('NO_CHANGE', 'no placed plant was chosen');
+    const by = new Map(), ones = []; for (const pid of ids) { const f = this.find(pid); if (!f) continue; if (staleness(f.a, this.E).stale) throw new PlaceError('STALE', 'this assignment is stale: re-check it first'); if (isSingle(f.a)) { ones.push(f); continue; } if (!by.has(f.a.id)) by.set(f.a.id, []); by.get(f.a.id).push(f.q); }
+    const n = [...by.values()].reduce((s, l) => s + l.length, 0) + ones.length; if (!n) throw new PlaceError('NO_CHANGE', 'no placed plant was chosen');
     return this._do(n === 1 ? 'erase a plant' : `erase ${n} plants`, () => { const out = [];
+      // a plant set by hand leaves with its placement: the ground it held goes back to the fill around it, which closes the gap
+      if (ones.length) { const dirty = new Map(); for (const f of ones) { for (const [k, v] of this._release(f.a)) dirty.set(k, v); this.plan.list = this.plan.list.filter((x) => x.id !== f.a.id); this._forget(f.a.id); out.push(f.q.id); } if (dirty.size) this._settle(dirty); }
       for (const [id, qs] of by) { const a = this.plan.get(id), r = this.results.get(id), gone = new Set(qs.map((q) => q.id)), left = r.plants.filter((q) => !gone.has(q.id)), { plants } = this._ctx(a), discs = qs.reduce((s, q) => s + Math.PI * q.radiusM * q.radiusM, 0);
         for (const q of qs) { this.locks.delete(q.id); this.decisions.set(`${id}|erased|${q.id}`, { assignmentId: id, kind: 'erased', plantId: q.id, x: r4(q.x), y: r4(q.y), reason: 'erased', memberId: q.memberId, decision: 'kept_as_gap', note: null, by: 'designer', at: this.now() }); out.push(q.id); }
         this.results.set(id, this._recount({ ...r, plants: left, counts: tally(plants, left), ...(r.area ? { area: { ...r.area, discsM2: r4(Math.max(0, r.area.discsM2 - discs)) } } : {}), edited: { ...(r.edited || {}), moves: (r.edited && r.edited.moves) || 0, erased: ((r.edited && r.edited.erased) || 0) + qs.length, at: this.now() } })); }
@@ -505,7 +545,7 @@ export class CompositionProject {
   // ---- schedule: counted from the plants that stand, never from a swatch --------------------------------------------------------
   schedule() {
     const rows = [], species = new Map(), trials = [], blocked = [], stale = []; let areaM2 = 0, rowM = 0, plants = 0, unknown = 0;
-    for (const a of this.plan.list) { const r = this.results.get(a.id), st = this.stateOf(a.id), base = { assignmentId: a.id, target: this.targetLabel(a), bedIds: a.bedIds, mixId: a.mixId, mix: a.mixName, pattern: a.pattern, arrangement: ARRANGEMENT_NAME[a.pattern], areaM2: a.pattern === 'row' ? null : a.areaM2, lengthM: a.pattern === 'row' ? a.line.lengthM : null, state: st.state };
+    for (const a of this.plan.list) { const r = this.results.get(a.id), st = this.stateOf(a.id), base = { assignmentId: a.id, target: this.targetLabel(a), bedIds: a.bedIds, mixId: a.mixId, mix: a.mixName, pattern: a.pattern, arrangement: isSingle(a) ? 'One plant, set by hand' : ARRANGEMENT_NAME[a.pattern], ...(isSingle(a) ? { single: true } : {}), areaM2: a.pattern === 'row' ? null : a.areaM2, lengthM: a.pattern === 'row' ? a.line.lengthM : null, state: st.state };
       if (st.state === 'stale') { stale.push({ ...base, plants: st.plants, reasons: st.reasons }); rows.push({ ...base, placed: null, unknown: null }); continue; }
       if (st.state === 'blocked' || st.state === 'provisional' || st.state === 'unsolved') { blocked.push({ ...base, code: st.code || null, reasons: st.reasons || [] }); rows.push({ ...base, placed: null, unknown: null }); continue; }
       const n = r.plants.length, u = r.plants.filter((q) => q.fit === 'unknown').length, row = { ...base, placed: n, unknown: u, trial: !!r.trial, ...(this.keptGaps(a.id).length ? { keptGaps: this.keptGaps(a.id).filter((d) => d.kind === 'position').length, fillAccepted: this.keptGaps(a.id).some((d) => d.kind === 'fill') } : {}), ...(r.points ? { emptyPoints: r.points.unfilled.length, candidatePoints: r.points.candidates, emptyByReason: r.points.unfilledByReason } : {}), ...(r.row ? { remainderM: r.row.remainderM, gaps: r.row.gaps.length } : {}), ...(r.stopped ? { stopped: r.stopped.reason } : {}), ...(r.area ? { openCentresM2: r.area.unresolved.openCentresM2 } : {}), ...(a.pattern === 'area_fill' && fillReportOf(r) ? { fill: (({ end, endedEarly, underfilled, flags, summary, lines, ground, shares }) => ({ end, endedEarly, underfilled, sharesOff: shares.off, maxDeviation: shares.maxDeviation, flags, summary, lines, openShare: ground.openShare, noPlantFitsShare: ground.noPlantFitsShare, coverShare: ground.coverShare }))(fillReportOf(r)) } : {}) }; rows.push(row);

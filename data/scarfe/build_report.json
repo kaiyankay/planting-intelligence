@@ -1,0 +1,493 @@
+{
+ "built": "2026-12-26T04:01:27Z",
+ "config": "tools/site/sites/ubc-scarfe-courtyard.json",
+ "boundary": {
+  "rule": "footprint-pocket",
+  "pocketsM2": [
+   625.641,
+   589.814,
+   382.91,
+   261.703,
+   110.383,
+   27.519
+  ],
+  "pocketAreaM2": 625.641,
+  "areaM2": 656.893,
+  "wholeParcels": [
+   2240,
+   11404,
+   11405,
+   11415,
+   11417,
+   11419,
+   11421
+  ],
+  "partialParcelsNotInFramework": [
+   {
+    "objectId": 2176,
+    "type": "PlantingBed",
+    "insideM2": 15.635,
+    "parcelM2": 256.517
+   },
+   {
+    "objectId": 2220,
+    "type": "PlantingBed",
+    "insideM2": 6.363,
+    "parcelM2": 177.449
+   }
+  ]
+ },
+ "axis": {
+  "origin": [
+   32.0,
+   -203.0
+  ],
+  "bearingGridDeg": 151.978,
+  "from": "long side of the minimum rotated rectangle of the anchor building footprint"
+ },
+ "elevationSource": {
+  "id": "hrdem-2016",
+  "date": "2016-09-12",
+  "cellM": 1.0,
+  "label": "HRDEM, LiDAR 2016, 1 m"
+ },
+ "registration": {
+  "method": "overlap of building footprints completed before the survey (UBC) with LiDAR 2016 height above ground > 4 m, integer metre shifts -3..3",
+  "bestShiftEastNorthM": [
+   0,
+   0
+  ],
+  "overlapAtBestM2": 213658,
+  "overlapAtZeroM2": 213658,
+  "footprintAreaM2": 218305
+ },
+ "candidate": {
+  "pieces": 7,
+  "totalAreaM2": 398.207,
+  "overlapWithHardscapeM2": 50.475,
+  "bySurface": {
+   "Lawn": 183.481,
+   "PlantingBed": 214.726
+  },
+  "overlapBetweenPiecesM2": 0.0,
+  "sourceConflicts": [
+   {
+    "objectId": 11404,
+    "with": [
+     "hs.692"
+    ],
+    "overlapM2": 28.266,
+    "note": "this soft-landscape record lies on a hard-landscape record: one of the two is out of date. Kept as plantable because the soft record is the newer edit; verify on site"
+   },
+   {
+    "objectId": 11405,
+    "with": [
+     "hs.692"
+    ],
+    "overlapM2": 22.224,
+    "note": "this soft-landscape record lies on a hard-landscape record: one of the two is out of date. Kept as plantable because the soft record is the newer edit; verify on site"
+   }
+  ],
+  "boundaryAreaM2": 656.893,
+  "hardscapeInBoundaryM2": 226.358,
+  "unclassifiedInBoundaryM2": 0.0
+ },
+ "sun": {
+  "spring-equinox.buildingsOnly": {
+   "meanH": 3.98,
+   "maxH": 8.5,
+   "minH": 0.0
+  },
+  "spring-equinox.seasonal": {
+   "meanH": 3.67,
+   "maxH": 8.5,
+   "minH": 0.0
+  },
+  "spring-equinox.allCanopy": {
+   "meanH": 1.93,
+   "maxH": 6.83,
+   "minH": 0.0
+  },
+  "summer-solstice.buildingsOnly": {
+   "meanH": 7.61,
+   "maxH": 13.0,
+   "minH": 0.0
+  },
+  "summer-solstice.seasonal": {
+   "meanH": 4.14,
+   "maxH": 10.33,
+   "minH": 0.0
+  },
+  "summer-solstice.allCanopy": {
+   "meanH": 4.14,
+   "maxH": 10.33,
+   "minH": 0.0
+  },
+  "autumn-equinox.buildingsOnly": {
+   "meanH": 3.97,
+   "maxH": 8.67,
+   "minH": 0.0
+  },
+  "autumn-equinox.seasonal": {
+   "meanH": 1.92,
+   "maxH": 6.5,
+   "minH": 0.0
+  },
+  "autumn-equinox.allCanopy": {
+   "meanH": 1.92,
+   "maxH": 6.5,
+   "minH": 0.0
+  },
+  "winter-solstice.buildingsOnly": {
+   "meanH": 1.97,
+   "maxH": 5.17,
+   "minH": 0.0
+  },
+  "winter-solstice.seasonal": {
+   "meanH": 1.62,
+   "maxH": 5.17,
+   "minH": 0.0
+  },
+  "winter-solstice.allCanopy": {
+   "meanH": 0.6,
+   "maxH": 3.67,
+   "minH": 0.0
+  }
+ },
+ "sunOnFramework": {
+  "spring-equinox.buildingsOnly": {
+   "cells": 382,
+   "meanH": 3.99,
+   "minH": 0.0,
+   "maxH": 6.8
+  },
+  "spring-equinox.seasonal": {
+   "cells": 382,
+   "meanH": 2.79,
+   "minH": 0.0,
+   "maxH": 6.7
+  },
+  "spring-equinox.allCanopy": {
+   "cells": 382,
+   "meanH": 1.62,
+   "minH": 0.0,
+   "maxH": 5.8
+  },
+  "summer-solstice.buildingsOnly": {
+   "cells": 382,
+   "meanH": 4.91,
+   "minH": 0.0,
+   "maxH": 9.0
+  },
+  "summer-solstice.seasonal": {
+   "cells": 382,
+   "meanH": 2.77,
+   "minH": 0.0,
+   "maxH": 8.7
+  },
+  "summer-solstice.allCanopy": {
+   "cells": 382,
+   "meanH": 2.77,
+   "minH": 0.0,
+   "maxH": 8.7
+  },
+  "autumn-equinox.buildingsOnly": {
+   "cells": 382,
+   "meanH": 3.99,
+   "minH": 0.0,
+   "maxH": 6.8
+  },
+  "autumn-equinox.seasonal": {
+   "cells": 382,
+   "meanH": 1.62,
+   "minH": 0.0,
+   "maxH": 6.0
+  },
+  "autumn-equinox.allCanopy": {
+   "cells": 382,
+   "meanH": 1.62,
+   "minH": 0.0,
+   "maxH": 6.0
+  },
+  "winter-solstice.buildingsOnly": {
+   "cells": 382,
+   "meanH": 2.1,
+   "minH": 0.0,
+   "maxH": 4.0
+  },
+  "winter-solstice.seasonal": {
+   "cells": 382,
+   "meanH": 1.15,
+   "minH": 0.0,
+   "maxH": 3.5
+  },
+  "winter-solstice.allCanopy": {
+   "cells": 382,
+   "meanH": 0.3,
+   "minH": 0.0,
+   "maxH": 2.5
+  }
+ },
+ "context": {
+  "uv": [
+   -47.0,
+   -46.0,
+   44.0,
+   40.0
+  ],
+  "areaM2": 7826.0,
+  "bboxLocal": [
+   -30.688,
+   -263.453,
+   87.982,
+   -142.717
+  ],
+  "hardscapeM2": 2205.108,
+  "softscapeM2": 2369.854,
+  "buildingsM2": 3277.491,
+  "hardSoftOverlapM2": 54.114,
+  "unclassifiedM2": 72.897,
+  "trees": {
+   "inContext": 102,
+   "inStudyArea": 25,
+   "present": 100,
+   "heightMeasured": 77,
+   "heightEstimated": 25,
+   "heightUnknown": 0,
+   "crownMeasured": 77,
+   "taxonKnown": 102,
+   "studyAreaTaxa": [
+    "Acer circinatum",
+    "Acer palmatum",
+    "Arbutus unedo",
+    "Cornus florida",
+    "Magnolia",
+    "Malus domestica",
+    "Parrotia persica",
+    "Pinus strobes pendula",
+    "Salix sp.",
+    "Thuja plicata",
+    "Tsuga heterophylla"
+   ]
+  },
+  "buildings": {
+   "inContext": 2,
+   "inAnalysis": 153,
+   "withRoofZones": 13
+  },
+  "softscapeByType": {
+   "PlantingBed": 1554.143,
+   "Lawn": 815.711
+  },
+  "hardscapeByType": {
+   "Driveway": 1166.369,
+   "Pedestrian": 1039.89
+  }
+ },
+ "terrain": {
+  "minM": 89.763,
+  "maxM": 94.205,
+  "meanM": 93.058,
+  "contours": 38,
+  "studyArea": {
+   "minM": 92.68,
+   "maxM": 94.163,
+   "meanM": 93.51,
+   "cells": 659
+  }
+ },
+ "sections": {
+  "section.courtyard": 656.893
+ },
+ "lawnParcels": [
+  {
+   "id": "lawn.sc.01",
+   "softscapeId": "ss.11417",
+   "sectionIds": [
+    "section.courtyard"
+   ],
+   "areaM2": 82.127,
+   "netAreaM2": 81.187,
+   "uRangeM": [
+    -24.65,
+    -3.048
+   ],
+   "surface": "PlantingBed",
+   "name": "Existing bed A"
+  },
+  {
+   "id": "lawn.sc.02",
+   "softscapeId": "ss.11419",
+   "sectionIds": [
+    "section.courtyard"
+   ],
+   "areaM2": 67.705,
+   "netAreaM2": 67.622,
+   "uRangeM": [
+    -22.709,
+    2.961
+   ],
+   "surface": "PlantingBed",
+   "name": "Existing bed B"
+  },
+  {
+   "id": "lawn.sc.03",
+   "softscapeId": "ss.11421",
+   "sectionIds": [
+    "section.courtyard"
+   ],
+   "areaM2": 20.699,
+   "netAreaM2": 20.563,
+   "uRangeM": [
+    -15.799,
+    -0.211
+   ],
+   "surface": "Lawn",
+   "name": "Lawn A"
+  },
+  {
+   "id": "lawn.sc.04",
+   "softscapeId": "ss.11415",
+   "sectionIds": [
+    "section.courtyard"
+   ],
+   "areaM2": 16.07,
+   "netAreaM2": 15.42,
+   "uRangeM": [
+    -0.064,
+    1.377
+   ],
+   "surface": "PlantingBed",
+   "name": "Existing bed C"
+  },
+  {
+   "id": "lawn.sc.05",
+   "softscapeId": "ss.2240",
+   "sectionIds": [
+    "section.courtyard"
+   ],
+   "areaM2": 164.047,
+   "netAreaM2": 162.918,
+   "uRangeM": [
+    -7.797,
+    9.37
+   ],
+   "surface": "Lawn",
+   "name": "Lawn B"
+  },
+  {
+   "id": "lawn.sc.06",
+   "softscapeId": "ss.11404",
+   "sectionIds": [
+    "section.courtyard"
+   ],
+   "areaM2": 28.326,
+   "netAreaM2": 28.286,
+   "uRangeM": [
+    5.949,
+    8.976
+   ],
+   "surface": "PlantingBed",
+   "name": "Existing bed D",
+   "sourceConflict": {
+    "with": [
+     "hs.692"
+    ],
+    "overlapM2": 28.266,
+    "note": "this soft-landscape record lies on a hard-landscape record: one of the two is out of date. Kept as plantable because the soft record is the newer edit; verify on site"
+   }
+  },
+  {
+   "id": "lawn.sc.07",
+   "softscapeId": "ss.11405",
+   "sectionIds": [
+    "section.courtyard"
+   ],
+   "areaM2": 22.224,
+   "netAreaM2": 22.211,
+   "uRangeM": [
+    9.023,
+    19.971
+   ],
+   "surface": "PlantingBed",
+   "name": "Existing bed E",
+   "sourceConflict": {
+    "with": [
+     "hs.692"
+    ],
+    "overlapM2": 22.224,
+    "note": "this soft-landscape record lies on a hard-landscape record: one of the two is out of date. Kept as plantable because the soft record is the newer edit; verify on site"
+   }
+  }
+ ],
+ "versions": {
+  "geometry": "1afc1f2340989caf",
+  "terrain": "f659fb02d373b34c",
+  "sun": "275b4810327e46b8"
+ },
+ "files": {
+  "site.json": 262805,
+  "terrain.bin": 41756,
+  "sun.bin": 93912
+ },
+ "counts": {
+  "buildings": 2,
+  "hardscape": 3,
+  "softscape": 26,
+  "existingTrees": 102,
+  "fixedElements": 3,
+  "lawnParcels": 7,
+  "candidatePlantable": 7
+ },
+ "sourcesFetched": {
+  "fetched": "2026-12-26T03:52:56Z",
+  "site": "ubc-scarfe-courtyard",
+  "items": [
+   {
+    "id": "ubc-geodata",
+    "url": "https://github.com/UBCGeodata/ubc-geospatial-opendata",
+    "commit": "885732d332a20a59143f655c83fb15e1367ebe4d",
+    "commitDate": "2026-08-04T16:36:13-07:00",
+    "license": "ODC PDDL 1.0"
+   },
+   {
+    "id": "hrdem-dtm",
+    "url": "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/BC-Lower_Mainland_2016-1m-dtm.tif",
+    "stac": "https://datacube.services.geo.ca/stac/api/collections/hrdem-lidar/items/BC-Lower_Mainland_2016-1m",
+    "crs": "EPSG:3979",
+    "resolutionM": 1.0,
+    "shape": [
+     1410,
+     1410
+    ],
+    "acquisition": "2016:09:12 12:00:00",
+    "nodata": -32767.0,
+    "bytes": 6644558,
+    "sha256": "ad9d7e9877bfb2e58608294ce50aaa97aae82b5d47a9140a5fc3ff51df2a7d55",
+    "license": "Open Government Licence - Canada 2.0"
+   },
+   {
+    "id": "hrdem-dsm",
+    "url": "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/BC-Lower_Mainland_2016-1m-dsm.tif",
+    "stac": "https://datacube.services.geo.ca/stac/api/collections/hrdem-lidar/items/BC-Lower_Mainland_2016-1m",
+    "crs": "EPSG:3979",
+    "resolutionM": 1.0,
+    "shape": [
+     1410,
+     1410
+    ],
+    "acquisition": "2016:09:12 12:00:00",
+    "nodata": -32767.0,
+    "bytes": 6860536,
+    "sha256": "1637cf4d6c7143193cae0630c88ddff65e78d3524c054147a77b31b9204642b9",
+    "license": "Open Government Licence - Canada 2.0"
+   },
+   {
+    "id": "cov-lidar-2022-481000_5456000",
+    "url": "https://webtransfer.vancouver.ca/opendata/2022LiDAR/481000_5456000.zip",
+    "license": "Open Government Licence - Vancouver",
+    "status": "blocked for automated clients (HTTP 403, server: cloudflare)"
+   }
+  ]
+ }
+}

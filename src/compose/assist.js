@@ -15,7 +15,7 @@ import { replacementsFor, GROUP_WORD } from '../mix/assist.js';
 import { roleFillOf } from '../mix/candidates.js';
 import { evalFragment } from '../mix/niche.js';
 import { buildMember } from '../mix/member.js';
-import { esc, f1, f2, plural, short, KIND_WORD, WHY, LOCAL_RE } from './shared.js';
+import { esc, f1, f2, plural, short, KIND_WORD, WHY, LOCAL_RE, kindWord } from './shared.js';
 import { nameLinesHtml } from '../mix/plantref.js';
 
 const pc = (v) => Math.round(v * 100) + ' %';
@@ -89,7 +89,7 @@ const assist = {
   swapLocal(plantId) {
     const S = this.swap, a = S ? this.P.plan.get(S.asgId) : null; if (!a) return; const V = this.swapVariant(a, S.memberId, plantId); if (!V) return this.ui.refresh();
     this.swap = null; this.plantId = null; this.issue = null; this.mixId = V.mixId; this.kind = a.pattern; this.kindUser = true; this.app = { spacing: '', layout: null, order: false }; this.tool = 'place'; this.bedId = a.bedIds[0]; this.scope = 'region'; this.resetDraft();
-    this.toast(`${V.name} is in hand as ${KIND_WORD[a.pattern]}. Draw the local area: it replaces ${short(a.mixName)} only there.`); if (this.ui.S.view !== 'plan') return this.setView('plan'); this.ui.refresh();
+    this.toast(`${V.name} is in hand as ${kindWord(a)}. Draw the local area: it replaces ${short(a.mixName)} only there.`); if (this.ui.S.view !== 'plan') return this.setView('plan'); this.ui.refresh();
   },
   // a variant made for a trial that was not applied is taken out of the palette again (nothing was placed with it)
   swapDrop(variantId = null) { const id = variantId || (this.refine && this.refine.swap && this.refine.swap.variantId) || null; if (!id || !this.P) return; if (this.P.plan.list.some((x) => x.mixId === id)) return; try { this.s.remove(id); this.ui.mix.save(); this.sync(); } catch { /* already gone */ } },

@@ -23,7 +23,7 @@
 import { PlaceError, estimatePlacement, layerOf, LAYER_WORD, DENSE_PER_M2 } from '../place/index.js';
 import { MixError } from '../mix/util.js';
 import { hasShare } from '../mix/shape.js';
-import { esc, f1, f2, plural, short, KIND_WORD, LOCAL_RE } from './shared.js';
+import { esc, f1, f2, plural, short, KIND_WORD, LOCAL_RE, kindWord, isOne } from './shared.js';
 
 const num = (v) => { const t = String(v ?? '').trim().replace(',', '.'); if (!t) return null; const n = Number(t); return Number.isFinite(n) ? n : null; };
 const r3 = (v) => Math.round(v * 1000) / 1000, pc = (v) => Math.round(v * 100) + ' %';
@@ -115,12 +115,12 @@ ${placed.length ? `<div class="eyebrow">Placed with this mix · ${placed.length}
   },
   editPanel() {
     const E = this.edit, P = this.P; if (E && !E.asgId) return this.quickPanel(); const a = E ? P.plan.get(E.asgId) : null, r = a ? P.result(a.id) : null; if (!a || !r) { this.edit = null; return this.inspPlanting(); }
-    const rows = this.editRows(E), est = this.editEstimate(E), area = a.pattern === 'area_fill', pts = a.pattern === 'points', locks = r.plants.filter((q) => q.locked).length, cuts = typeof P.exclusions === 'function' ? P.exclusions(a.id).length : 0;
+    const rows = this.editRows(E), est = this.editEstimate(E), area = a.pattern === 'area_fill', one = isOne(a), pts = a.pattern === 'points' && !one, locks = r.plants.filter((q) => q.locked).length, cuts = typeof P.exclusions === 'function' ? P.exclusions(a.id).length : 0;
     const dens = area ? `<label class="edline"><span>Density</span><select data-change="editSet" data-field="density" data-cmp-editdensity>${DENSITIES.map(([v, t]) => `<option value="${v}" ${Math.abs(v - (num(E.density) || 1)) < 1e-6 ? 'selected' : ''}>${Math.round(v * 100)} % · ${t}</option>`).join('')}</select></label>` : '';
     const grid = pts ? `<label class="edline"><span>Grid spacing</span><span class="numfield"><input type="text" inputmode="decimal" class="edin" value="${esc(E.grid)}" data-change="editSet" data-field="grid" data-cmp-editgrid aria-label="Grid spacing, metres"><i>m</i></span></label>` : '';
-    return `<div class="section edit" data-cmp-edit="${esc(a.id)}"><button class="link" data-act="editBack">← Back</button><h2 style="margin-top:12px">${esc(short(a.mixName))}</h2><div class="eyebrow">Edit · this placement only</div><p class="minor">${esc(P.targetLabel(a))} · ${a.pattern === 'row' ? f1(a.line.lengthM) + ' m line' : f1(a.areaM2) + ' m²'} · ${esc(KIND_WORD[a.pattern] || a.pattern)}. My Palette keeps the mix as it is.</p>
+    return `<div class="section edit" data-cmp-edit="${esc(a.id)}"><button class="link" data-act="editBack">← Back</button><h2 style="margin-top:12px">${esc(short(a.mixName))}</h2><div class="eyebrow">Edit · this placement only</div><p class="minor">${esc(P.targetLabel(a))} · ${a.pattern === 'row' ? f1(a.line.lengthM) + ' m line' : f1(a.areaM2) + ' m²'} · ${esc(kindWord(a) || a.pattern)}. My Palette keeps the mix as it is.</p>
 ${this.editTable(rows, E, est, { pts })}${dens}${grid}
-<p class="small" data-cmp-editmode="auto">${area ? `How far a change reaches is decided by the engine and said with the trial: a changed spread or spacing sets only those plants out again and every other plant stays; a share or the density sets the whole placement out again${locks || cuts ? ` (${[locks ? plural(locks, 'kept plant') : '', cuts ? plural(cuts, 'excluded area') : ''].filter(Boolean).join(' and ')} stay${locks + cuts === 1 ? 's' : ''})` : ''}.` : `${pts ? 'A pattern is set by its lattice' : 'A row is set by its line and its order'}: every position is set out again with the new values.`}</p>
+<p class="small" data-cmp-editmode="auto">${area ? `How far a change reaches is decided by the engine and said with the trial: a changed spread or spacing sets only those plants out again and every other plant stays; a share or the density sets the whole placement out again${locks || cuts ? ` (${[locks ? plural(locks, 'kept plant') : '', cuts ? plural(cuts, 'excluded area') : ''].filter(Boolean).join(' and ')} stay${locks + cuts === 1 ? 's' : ''})` : ''}.` : one ? 'One plant, set by hand: it stays at its position and is tested there again with the new values. A fill around it makes room where a neighbour would now stand too close; its other plants stay.' : `${pts ? 'A pattern is set by its lattice' : 'A row is set by its line and its order'}: every position is set out again with the new values.`}</p>
 ${this.estimateHtml(est, { now: r.plants.length })}
 <div class="inline"><button class="primary" data-act="editTry" data-cmp-edittry>Try these values</button><button data-act="editBack">Cancel</button></div><p class="minor">Original and Trial are shown on the plan before anything is applied. Other placements are not read and not changed.</p></div>`;
   },

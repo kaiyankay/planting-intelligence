@@ -9,6 +9,9 @@
 //                documents it links). Development material (docs, tests, tools, labs, trials, lab) is not published.
 //   /example/    the UBC Main Mall Example: index.html again, with <html data-space="mainmall"> and <base href="../">. Same code,
 //                same files; src/project/seed.js fills its own project space from data/examples/ubc-main-mall/project.json.
+//   /<folder>/   every further site of the build (src/project/sites.js: a site with a project space and a folder, such as
+//                /scarfe/): index.html again, with <html data-space="…"> and <base href="../">, its own site files preloaded.
+//                A site added to the registry is published by this loop; nothing here names one.
 //   /about/      the introduction (about/, made from the Narrative): its own page, its own files. It was served at /presentation/
 //                until 2026-12-13; that address forwards here, query and #chapter kept.
 //                Its development material (tools/, the .md notes) is not published, and neither is img/local/, the vendor
@@ -21,6 +24,7 @@
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, sep } from 'node:path';
 import { execSync } from 'node:child_process';
+import { pathToFileURL } from 'node:url';
 
 const ROOT = process.cwd(), OUT = join(ROOT, 'dist');
 const say = (...a) => console.log(...a);
@@ -53,9 +57,9 @@ function moduleGraph(entry) {
   return order;
 }
 const MODULES = moduleGraph('src/site/app.js');
-const PRELOAD = [...MODULES.map((m) => `<link rel="modulepreload" href="${m}">`),
-  ...['data/main-mall/v1.1/site.json', 'data/main-mall/terrain.bin', 'data/main-mall/sun.bin'].map((d) => `<link rel="preload" href="${d}" as="fetch" crossorigin>`)].join('\n');
-const withPreload = (html) => { if (!/<\/script>\s*<\/head>/.test(html)) throw new Error('index.html: the import map is expected last in <head>'); return html.replace(/<\/head>/, `${PRELOAD}\n</head>`); };
+const MAIN_MALL_DATA = ['data/main-mall/v1.1/site.json', 'data/main-mall/terrain.bin', 'data/main-mall/sun.bin'];
+const preloadOf = (data) => [...MODULES.map((m) => `<link rel="modulepreload" href="${m}">`), ...data.map((d) => `<link rel="preload" href="${d}" as="fetch" crossorigin>`)].join('\n');
+const withPreload = (html, data = MAIN_MALL_DATA) => { if (!/<\/script>\s*<\/head>/.test(html)) throw new Error('index.html: the import map is expected last in <head>'); return html.replace(/<\/head>/, `${preloadOf(data)}\n</head>`); };
 
 // ---- the Tool
 for (const p of ['index.html', 'src', 'assets', 'data', 'vendor', 'tests/fixtures']) copy(p);
@@ -77,6 +81,21 @@ for (const p of ['docs/main-mall/SOURCE_MANIFEST.md', 'docs/phase-02/PLANTABLE_A
     .replace(/<title>[^<]*<\/title>/, '<title>Planting Intelligence · UBC Main Mall Example</title>');
   if (!/data-space="mainmall"/.test(ex) || !/<base href="\.\.\/">/.test(ex)) throw new Error('index.html: the Example could not be made from it');
   write('example/index.html', withPreload(ex)); }
+
+// ---- every further site of the build: the same page in the site's own project space, and the document of its sources
+const { SITES } = await import(pathToFileURL(join(ROOT, 'src/project/sites.js')).href);
+const SITE_PAGES = [];
+for (const s of Object.values(SITES)) { if (!s.space || !s.folder) continue;
+  const html = readFileSync(join(ROOT, 'index.html'), 'utf8'), folder = s.folder.replace(/\/+$/, '');
+  if (!/^[a-z0-9-]+$/.test(folder) || !/^[a-z0-9-]+$/.test(s.space)) throw new Error(`sites.js: ${s.id} has a folder or a space the build cannot write`);
+  for (const f of ['site.json', 'terrain.bin', 'sun.bin']) if (!existsSync(join(ROOT, s.data, f))) throw new Error(`sites.js: ${s.id} has no ${s.data}${f}`);
+  const page = html.replace(/<html([^>]*)>/, (m, a) => `<html${a} data-space="${s.space}">`)
+    .replace(/<head>/, '<head>\n<base href="../">')
+    .replace(/<title>[^<]*<\/title>/, `<title>Planting Intelligence · ${s.name}</title>`);
+  if (!page.includes(`data-space="${s.space}"`) || !/<base href="\.\.\/">/.test(page)) throw new Error(`index.html: the page of ${s.id} could not be made from it`);
+  write(folder + '/index.html', withPreload(page, ['site.json', 'terrain.bin', 'sun.bin'].map((f) => s.data + f)));
+  if (s.sources) copy(s.sources);
+  SITE_PAGES.push('/' + folder + '/'); }
 
 // ---- the introduction: its own page, without its development material and without the vendor material
 { const P = join(ROOT, 'about');
@@ -116,4 +135,4 @@ for (const p of files) { const rel = relative(OUT, p);
   else if (/\.(html|js|mjs|json|md|css|csv|txt|geojson)$/i.test(rel) && /sk-ant-[A-Za-z0-9_-]{20,}/.test(readFileSync(p, 'utf8'))) bad.push(rel + ' (looks like an API key)'); }
 if (bad.length) { rmSync(OUT, { recursive: true, force: true }); throw new Error('refusing to build, these would be published:\n' + bad.join('\n')); }
 const mb = files.reduce((s, p) => s + statSync(p).size, 0) / 1048576;
-say(`dist/: ${files.length} files, ${mb.toFixed(1)} MB · Tool /, Example /example/, introduction /about/ (/presentation/ forwards), archive /archive/v4.3/ · ${MODULES.length} modules preloaded · commit ${commit || '?'}`);
+say(`dist/: ${files.length} files, ${mb.toFixed(1)} MB · Tool /, Example /example/,${SITE_PAGES.length ? ' sites ' + SITE_PAGES.join(' ') + ',' : ''} introduction /about/ (/presentation/ forwards), archive /archive/v4.3/ · ${MODULES.length} modules preloaded · commit ${commit || '?'}`);

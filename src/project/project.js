@@ -42,7 +42,7 @@ export class Project {
   on(fn) { this.fns.add(fn); return () => this.fns.delete(fn); }
   touch(what = 'change') { this.save(); for (const f of this.fns) f(what); }
   get started() { return !!this.d.entry; }
-  start(entry) { this.d.entry = entry; if (entry !== 'demo') this.d.attachments = this.d.attachments.filter((a) => a.kind !== 'demo-photo'); this.note('intro', entry === 'demo' ? 'Started with the Main Mall demo' : 'Started with an input drawing'); }
+  start(entry, site = null) { this.d.entry = entry; if (site && site.space) this.d.siteId = site.id; if (entry !== 'demo') this.d.attachments = this.d.attachments.filter((a) => a.kind !== 'demo-photo'); this.note('intro', entry === 'demo' ? (site && site.space ? `Started on the ${site.name} site model` : 'Started with the Main Mall demo') : 'Started with an input drawing'); }
   reset() { for (const u of this.urls.values()) URL.revokeObjectURL(u); this.urls.clear(); if (this.storage) tx('readwrite', (st) => st.clear()).catch(() => {}); this.d = fresh(); this.touch('reset'); }
   // A NEW PROJECT: the project and everything designed in it (beds and condition records, mixes and palette, placements) leave
   // this browser. The designer's own plant knowledge is not part of one project and stays. The caller reloads the page.

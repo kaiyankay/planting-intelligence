@@ -15,6 +15,7 @@ import { guidance } from './suggest.js';
 import { barState } from './aistate.js';
 import { icon } from './panels.js';
 import { SCHEMES } from './cells.js';
+import { briefState, applyBrief } from '../project/brief.js';
 
 const put = (el, ...kids) => { for (const k of kids.flat()) if (k != null && k !== false) el.append(k); return el; };
 const STEP_NAME = { site: 'Site Setup', conditions: 'Conditions', beds: 'Beds', mix: 'Planting Strategy' };
@@ -74,6 +75,11 @@ export function renderAiBar(ui) {
   // context chips: step, scope, what was clicked; then the working-area limit, always with its way out
   const out = [h('span', { class: 'chip step', 'data-chip': 'step' }, step === 'beds' && S.zones ? 'Zones' : STEP_NAME[step])];
   const pc = ui.project ? ui.project.contextLine() : ''; if (pc) out.push(h('button', { class: 'chipbtn', 'data-chip': 'project', title: 'The project context from the Intro travels with the conversation. Click to read or change it.', onclick: () => ui.setStage('intro') }, h('span', { class: 'ct' }, pc)));      // R3.1: one conversation chain
+  // THE SITE'S STARTING BRIEF (project/brief.js): while conditions of it are not records yet, one button makes them records, each
+  // an ASSUMPTION with the brief as its source. They are then listed, edited and removed in Conditions like any other record.
+  { const SB = ui.siteBrief, used = ui.project && ui.project.d.intro && ui.project.d.intro.briefFrom, st = SB && used && used.siteId === SB.siteId ? briefState(ws, SB) : null;
+    if (st && st.open.length && (step === 'conditions' || step === 'beds')) out.push(h('button', { class: 'chipbtn', 'data-chip': 'brief', 'data-brief-apply': String(st.open.length), title: `${SB.disclosure || ''} Adds ${st.open.length} condition record${st.open.length === 1 ? '' : 's'}, each marked as an assumption. Nothing about the soil or the terrain is stated.`.trim(), onclick: () => { const r = applyBrief(ws, SB); ws.save(); ui.hint(r.records.length ? `${r.records.length} condition record${r.records.length === 1 ? '' : 's'} added from the ${SB.hypothetical ? 'hypothetical ' : ''}brief, each as an assumption. Edit or remove them in Conditions.` : `Nothing was added: ${(r.skipped[0] && r.skipped[0].why) || 'the brief holds no condition'}.`, r.records.length ? 'info' : 'warn'); ui.applyAll(); } }, h('span', { class: 'ct' }, `Apply the ${SB.hypothetical ? 'hypothetical ' : ''}brief as conditions · ${st.open.length}`)));
+    else if (st && st.total && st.applied && step === 'conditions') out.push(h('span', { class: 'chip', 'data-chip': 'brief', 'data-brief-applied': String(st.applied), title: SB.disclosure || '' }, h('span', { class: 'ct' }, `${SB.hypothetical ? 'Hypothetical brief' : 'Brief'}: ${st.applied} assumption${st.applied === 1 ? '' : 's'} recorded`))); }
   if (step === 'beds' && S.zones) out.push(h('span', { class: 'chip class', 'data-chip': 'priority', title: 'Design priority: the classification the zones are read by' }, h('span', { class: 'ct' }, 'Priority: ' + (ui.bed() ? ws.bedScheme(ui.bed()).schemeLabel : SCHEMES[ws.scheme].label))));
   for (const c of chips(shown)) out.push(h('span', { class: 'chip ' + c.kind, 'data-chip': c.kind, 'data-chip-id': c.id || '', title: c.label }, h('span', { class: 'ct' }, c.label),
     c.removable && !P && !moved ? h('button', { class: 'cx', 'aria-label': `Remove ${c.label}`, title: c.kind === 'scope' ? 'Clear the selection: the whole site again' : 'Remove', onclick: () => ui.aiRemoveChip(c) }, icon('x')) : null));

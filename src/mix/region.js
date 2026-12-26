@@ -10,7 +10,7 @@ export const TIERS = ['direct', 'regional', 'broader', 'elsewhere', 'none'];
 export const TIER_LABEL = { direct: 'Metro Vancouver', regional: 'BC / coastal Pacific Northwest', broader: 'North America / no region', elsewhere: 'another region', none: 'no place recorded' };
 
 // site id -> where its preset lives. One site in this project; the lookup is here so that another site is one more line.
-const PRESETS = { 'ubc-main-mall-s3-5': 'data/main-mall/region.json' };
+const PRESETS = { 'ubc-main-mall-s3-5': 'data/main-mall/region.json', 'ubc-scarfe-courtyard': 'data/scarfe/region.json' };
 
 export async function loadRegion(siteId, { base = '/', fetchImpl = null } = {}) {
   const path = PRESETS[siteId]; if (!path) throw new MixError('NO_REGION', `no region preset for site ${siteId}`);

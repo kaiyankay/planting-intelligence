@@ -13,7 +13,7 @@
 //   - The designer's own project (the Tool) is another space and is never read or written by the Example.
 //   - Reset Example removes the visitor's changes; the checkpoint file is never written.
 //   - The knowledge layer the checkpoint was made with (a supplement for two taxa) is read for this space only.
-import { spaceOf, storageFor, registerBase } from './space.js';
+import { spaceOf, storageFor, registerBase, SPACES } from './space.js';
 
 export const SEEDS = {
   mainmall: {
@@ -53,7 +53,7 @@ export function resetSpace(Q) {
 // said once, over the page, when the Example cannot be opened: the Tool itself still works
 export function seedFailed(res) {
   const el = document.createElement('div'); el.id = 'examplebuild'; el.setAttribute('role', 'alert');
-  const b = document.createElement('strong'); b.textContent = 'The UBC Main Mall Example could not be opened';
+  const b = document.createElement('strong'); b.textContent = `The ${SPACES[spaceOf(new URLSearchParams(location.search))] || 'project'} could not be opened`;
   const s = document.createElement('span'); s.textContent = res.error || '';
   const a = document.createElement('a'); a.href = location.pathname; a.textContent = 'Try again';
   el.append(b, s, a); (document.getElementById('app') || document.body).append(el);

@@ -18,7 +18,8 @@
 //
 // Nothing here computes a position. Every button reaches the same actions the page already had (compose.js · run): the
 // recipe, the engine, the trial and the undo stack are the ones of Phase 03 and of src/place.
-import { esc, f1, plural, short, KIND_WORD, legacyKind, ANGLES, OPEN_STATES } from './shared.js';
+import { esc, f1, plural, short, KIND_WORD, legacyKind, ANGLES, OPEN_STATES, kindWord } from './shared.js';
+import { axisOf } from '../project/sites.js';
 import { BRUSH } from './brush.js';
 import { DENSITIES } from './edit.js';
 import { renderLayerTree } from '../project/layers.js';
@@ -32,6 +33,7 @@ const ICON = {
   paint: I('<path d="M12.2 3.2l4.6 4.6-6.3 6.3-4.6-4.6z"/><path d="M7.4 11l-2.2 2.2c-1.1 1.1-.6 2.4-2 3.3 2.3.6 4.5.2 5.6-.9l2.2-2.2"/>'),
   fill: I('<path d="M9.2 3.4l6 6-5.6 5.6a1.6 1.6 0 0 1-2.2 0L3.8 11.4a1.6 1.6 0 0 1 0-2.2z"/><path d="M4.2 10.6h10.2"/><path d="M16.4 12.6c.9 1.3 1.3 2.1 1.3 2.8a1.3 1.3 0 0 1-2.6 0c0-.7.4-1.5 1.3-2.8z"/>'),
   row: I('<path d="M3.5 15.5L16.5 4.5"/>', '<circle cx="3.5" cy="15.5" r="1.6" fill="#fff"/><circle cx="10" cy="10" r="1.6" fill="#fff"/><circle cx="16.5" cy="4.5" r="1.6" fill="#fff"/>'),
+  single: I('<circle cx="10" cy="10" r="5.6"/><path d="M10 1.8v2.6M10 15.6v2.6M1.8 10h2.6M15.6 10h2.6"/>', '<circle cx="10" cy="10" r="1.5" fill="currentColor" stroke="none"/>'),
   pattern: I('', '<g fill="currentColor" stroke="none"><circle cx="5" cy="5" r="1.25"/><circle cx="10" cy="5" r="1.25"/><circle cx="15" cy="5" r="1.25"/><circle cx="7.5" cy="10" r="1.25"/><circle cx="12.5" cy="10" r="1.25"/><circle cx="5" cy="15" r="1.25"/><circle cx="10" cy="15" r="1.25"/><circle cx="15" cy="15" r="1.25"/></g>'),
   move: I('<path d="M10 2.8v14.4M2.8 10h14.4"/><path d="M7.8 5l2.2-2.2L12.2 5M7.8 15l2.2 2.2 2.2-2.2M5 7.8L2.8 10 5 12.2M15 7.8l2.2 2.2-2.2 2.2"/>'),
   erase: I('<path d="M11.6 3.6l4.8 4.8-7.4 7.4H6.2l-2.6-2.6a1.4 1.4 0 0 1 0-2z"/><path d="M7.4 7.8l4.8 4.8M9 15.8h7.5"/>'),
@@ -47,6 +49,7 @@ const TOOLS = [
   ['fill', 'Fill', 'Fill a whole bed or zone with an Area brush, in one click.'],
   ['row', 'Draw line', 'Draw the line of a Row brush inside a bed: start, then end.'],
   ['pattern', 'Pattern', 'Set a Pattern brush out on a bed: a lattice with an origin and a direction.'],
+  ['single', 'Plant one', 'Set one plant of the brush in hand where you click: a tree, a shrub, one accent. Any brush can be held.'],
   null,
   ['move', 'Move', 'Move the selected plant. Its new position is tested before it is taken.'],
   ['erase', 'Erase', 'Click a planted area to take its planting away. Undo brings it back.'],
@@ -106,9 +109,10 @@ export function installBench(ComposeUI) {
     },
 
     // ---------------------------------------------------------------- tools
-    benchTool() { const T = this.tool; if (this.moving) return 'move'; if (T === 'trim') return 'trim'; if (T === 'erase') return 'erase'; if (T === 'place' && this.mix()) return this.kind === 'row' ? 'row' : this.kind === 'points' ? 'pattern' : (this.paintMode || 'paint') === 'fill' ? 'fill' : 'paint'; return 'select'; },
+    benchTool() { const T = this.tool; if (this.moving) return 'move'; if (T === 'trim') return 'trim'; if (T === 'erase') return 'erase'; if (T === 'place' && this.mix() && this.single) return 'single'; if (T === 'place' && this.mix()) return this.kind === 'row' ? 'row' : this.kind === 'points' ? 'pattern' : (this.paintMode || 'paint') === 'fill' ? 'fill' : 'paint'; return 'select'; },
     setTool(t) {
       if (t === 'erase') { B.setTool.call(this, 'select'); this.tool = 'erase'; this.plantId = null; this.picks = []; this.pop = null; this.issue = null; return this.ui.refresh(); }
+      if (t === 'select') this.single = false;
       return B.setTool.call(this, t);
     },
     benchSet(t) {
@@ -116,6 +120,11 @@ export function installBench(ComposeUI) {
       if (t === 'layers') { this.layersOpen = !this.layersOpen; return this.ui.refresh(); }
       if (t === 'select' || t === 'trim' || t === 'erase') { if (t === 'trim' && !this.trimTargets().length) { this.toast('Select a planted area first: Trim excludes a part of it.', 'warn'); return; } return this.setTool(t); }
       if (t === 'move') return this.run('move');
+      // PLANT ONE: not an arrangement of a recipe but a way to use any brush: one plant of it, where the designer clicks
+      if (t === 'single') { let m = this.mix(this.mixId); if (!m || !this.brushState(m).ok) { const last = this._lastBrush.single, c = last ? this.mix(last) : null; m = c && this.brushState(c).ok ? c : null; }
+        if (!m) { const any = this.mixes().some((x) => !this.isLocal(x.id) && this.brushState(x).ok); this.dockTab = 'compositions'; this.wantTool = 'single'; this.single = true; this.toast(any ? 'Pick a brush in Compositions: Plant one sets one plant of it where you click.' : 'No brush is ready yet. A plant chosen in Planting Strategy becomes a brush of its own.', any ? 'info' : 'warn'); return this.ui.refresh(); }
+        this.single = true; this._lastBrush.single = m.id; this.strokeCancel && this.stroke && this.strokeCancel(true); return this.pickUp(m.id); }
+      this.single = false; this.wantTool = null;
       const kind = BRUSH_KIND[t]; if (!kind) return; let m = this.mix(this.mixId);
       if (!m || legacyKind(m) !== kind) { const last = this._lastBrush[kind], c = last ? this.mix(last) : null; m = c && this.brushState(c).ok ? c : null; }
       if (!m) { const any = this.mixes().some((x) => !this.isLocal(x.id) && legacyKind(x) === kind && this.brushState(x).ok); this.dockTab = 'compositions'; this.wantTool = t;
@@ -145,6 +154,7 @@ export function installBench(ComposeUI) {
       if (this.tool === 'erase') return 'Click a planted area to take its planting away. Undo brings it back. Esc returns to Select.';
       const t = this.benchTool(), m = this.mix(this.mixId), nm = m ? short(m.name) : '';
       if (t === 'paint' && !this.stroke && this.scope !== 'region') return `${nm}: drag over a bed to paint it. Dragging elsewhere, or with the right button, moves the view.`;
+      if (t === 'single') return `${nm}: click inside a bed to set one plant. Dragging moves the view; Esc puts the brush down.`;
       if (t === 'fill' && this.scope !== 'region') return `${nm}: click ${this.scope === 'zone' ? 'a zone' : this.scope === 'class' ? 'a zone: every zone of its class is planted' : 'a bed'} to fill it.`;
       if (t === 'select' && !this.moving && !(this.refine && this.refine.drawing)) return this.P && this.P.plan.list.length ? '' : 'Pick a brush in Compositions, then paint or fill a bed.';
       return B.helpText.call(this);
@@ -295,6 +305,7 @@ export function installBench(ComposeUI) {
     // FILL: the same solve, asked for with a click. Values still open, planted ground, a region or a pattern go the page's own way.
     pickAssign(x, y, b) {
       const m = this.mix(), d = this.draft;
+      if (m && this.single) return this.pickSingle(x, y, b);
       if (m && this.kind === 'area_fill' && this.scope !== 'region' && !this.stroke && !this._filling && performance.now() - (this._strokeAt || 0) >= 350) { const T = this.targetAt(x, y), rd = T ? this.readiness(m, 'area_fill') : null, P = this.P;
         if (T && rd && rd.state === 'validated_input' && !P.plan.list.some((a) => a.pattern !== 'row' && P.at(x, y).includes(a.id))) { const A = this.application('area_fill', m.id), spec = { mixId: m.id, kind: 'area_fill', seed: this.nextSeed(), createdBy: 'designer', ...(Object.keys(A.options).length ? { options: A.options } : {}), target: T.target };
           this._filling = { key: T.key, t0: performance.now() }; this.bedId = T.bedIds[0]; this.toast(`Setting ${short(m.name)} out on ${this.dropWord ? this.dropWord(T) : 'the bed'}…`); this.ui.app.dataset.cmpbusy = '1';
@@ -302,6 +313,13 @@ export function installBench(ComposeUI) {
             const res = this.paint({ mixId: m.id, kind: 'area_fill', target: T.target, seed: spec.seed, keepCamera: true, ...(ok ? { solved: { pv: r.pv, rev: r.rev } } : {}) }); this._fillDone = res && res.result ? { hash: res.result.hash, reused: !!res.reused, plants: res.result.plants.length, solveMs: r.ms, thread: r.thread, waitMs: Math.round(performance.now() - F.t0) } : null; });
           return true; } }
       void d; return B.pickAssign.call(this, x, y, b);
+    },
+
+    // PLANT ONE: the click is the position. Not on a bed: nothing is planted outside a bed, and nothing changes.
+    pickSingle(x, y, b) {
+      const m = this.mix(), x1 = Math.round(x * 1e4) / 1e4, y1 = Math.round(y * 1e4) / 1e4; if (!b) { this.toast('Not on a bed: click inside a bed to set the plant. Nothing was placed.', 'warn'); return true; }
+      const mem = this.singleMember(m); if (!mem) { this.toast(`${short(m.name)} has no plant with a spread on record: give it one in Customize.`, 'warn'); return true; }
+      this.bedId = b.bedId; this.paint({ mixId: m.id, kind: 'points', single: { bedId: b.bedId, x: x1, y: y1, memberId: mem.id } }, 'replace'); return true;
     },
 
     // ---------------------------------------------------------------- render
@@ -320,7 +338,8 @@ export function installBench(ComposeUI) {
       const has = (kind) => this.mixes().some((x) => !this.isLocal(x.id) && legacyKind(x) === kind && this.brushState(x).ok);
       el.setAttribute('aria-orientation', 'vertical'); el.dataset.cmpInhand = this.mixId || ''; el.dataset.cmpKindnow = this.kind || ''; el.dataset.cmpToolnow = this.tool; el.dataset.benchTool = T;
       el.innerHTML = TOOLS.map((t) => { if (!t) return '<span class="tooldivider" aria-hidden="true"></span>'; const [id, label, tip] = t, bk = BRUSH_KIND[id];
-        if (bk) return btn(id, label, tip, { dim: !(k === bk) && !has(bk) });
+        if (id === 'single') return btn(id, label, tip, { dim: !this.mixes().some((x) => !this.isLocal(x.id) && this.brushState(x).ok) });
+        if (bk) return btn(id, label, tip, { on: T === id, dim: !(k === bk) && !has(bk) });
         if (id === 'move') return btn(id, label, nSel === 1 ? tip : 'Select one plant first, then Move.', { dim: nSel !== 1 });
         if (id === 'trim') return btn(id, label, tip, { dim: !this.trimTargets().length });
         return btn(id, label, tip, { on: id === 'select' ? T === 'select' && !(R && R.drawing) : T === id }); }).join('') + `<span class="tooldivider" aria-hidden="true"></span><button type="button" class="${this.layersOpen ? 'on' : ''}" aria-pressed="${this.layersOpen}" data-act="btool" data-tool="layers" data-cmp-btool="layers" aria-label="Layers" title="Layers · the site (buildings, paths, existing trees, terrain) and what is planted: show, hide, lock">${ICON.layers}</button>`;
@@ -335,7 +354,9 @@ export function installBench(ComposeUI) {
       else if (T === 'paint' || T === 'fill') { const Rr = this.brushR || BRUSH.start, region = this.scope === 'region';
         h = `${head(`Area · ${T === 'paint' ? 'paint' : 'fill'}`)}${T === 'paint' && !region ? `<label class="op-row brushsize" title="Width of the brush on the ground. It decides how much one pass shows; the result is the same at any size."><span>Brush</span><input type="range" min="${BRUSH.min}" max="${BRUSH.max}" step="${BRUSH.step}" value="${Rr}" data-input="brushR" data-change="brushR" data-cmp-brushsize aria-label="Brush radius in metres"><output>${f1(Rr)} m</output></label>` : ''}${scopeSel()}${region && d.region.length ? draw('closeRegion', ['clearRegion'], d.region.length >= 3) : ''}`; } // N05: the left panel gives the parameters; what a click or a drag does is said once, in the line over the canvas
       else if (T === 'row') h = `${head('Row · along a line')}${d.line.length ? draw(null, ['clearLine']) : ''}`;
-      else if (T === 'pattern') h = `${head('Pattern · lattice')}${scopeSel()}<label class="op-row"><span>Direction</span><select data-change="angle" aria-label="Direction of the lattice, from the axis of the mall">${ANGLES.map(([v, n]) => `<option value="${v}" ${Number(d.angle) === v ? 'selected' : ''}>${n}</option>`).join('')}</select></label><label class="op-check"><input type="checkbox" data-change="origin" ${d.pickOrigin ? 'checked' : ''}> Origin at the click</label><p class="op-hint">Click a bed: the lattice is set out from ${d.pickOrigin ? 'the point you click' : 'the corner of the bed'}.</p>${this.scope === 'region' && d.region.length ? draw('closeRegion', ['clearRegion'], d.region.length >= 3) : ''}`;
+      else if (T === 'pattern') h = `${head('Pattern · lattice')}${scopeSel()}<label class="op-row"><span>Direction</span><select data-change="angle" aria-label="Direction of the lattice, from the axis of ${esc(axisOf(this.ui.model.siteInfo).of)}">${ANGLES.map(([v, n]) => `<option value="${v}" ${Number(d.angle) === v ? 'selected' : ''}>${v === 0 ? esc(axisOf(this.ui.model.siteInfo).word) : n}</option>`).join('')}</select></label><label class="op-check"><input type="checkbox" data-change="origin" ${d.pickOrigin ? 'checked' : ''}> Origin at the click</label><p class="op-hint">Click a bed: the lattice is set out from ${d.pickOrigin ? 'the point you click' : 'the corner of the bed'}.</p>${this.scope === 'region' && d.region.length ? draw('closeRegion', ['clearRegion'], d.region.length >= 3) : ''}`;
+      else if (T === 'single') { const L = this.singleMembers(m), cur = this.singleMember(m), nmOf = (x) => this.memberName(m.id, x.id) || x.plantName || x.id;
+        h = `${head('One plant · where you click')}${L.length > 1 ? `<label class="op-row"><span>Plant</span><select data-change="singleMember" data-cmp-singlemember aria-label="Which plant of the brush is set">${L.map((x) => `<option value="${esc(x.id)}" ${cur && cur.id === x.id ? 'selected' : ''}>${esc(short(nmOf(x)))}</option>`).join('')}</select></label>` : ''}${cur ? `<p class="op-hint" data-cmp-singlesize>Spread ${f1(cur.radiusM * 2)} m${typeof cur.heightM === 'number' ? ` · height ${f1(cur.heightM)} m` : ''}, as the brush records it. Change it in Recipe details or with Edit values on the placed plant.</p>` : ''}<p class="op-hint">Click inside a bed. The position is tested; a fill around it keeps its distance, and a ground layer may run under a crown, clear of the trunk.</p>`; }
       else if (T === 'trim') h = `<div class="op-head"><div><strong>Trim</strong><small>Exclude an area of the selected planting</small></div></div>${draw('trimClose', ['btool', 'select'], tr && tr.pts.length >= 3)}`;
       else if (T === 'erase') h = `<div class="op-head"><div><strong>Erase</strong><small>Click a planted area</small></div></div><p class="op-hint">Its planting is taken away. Undo brings it back. Locked layers stay.</p>`;
       else if (T === 'move') h = `<div class="op-head"><div><strong>Move</strong><small>Click the new position</small></div></div><p class="op-hint">The position is tested before it is taken. Esc cancels.</p>`;
@@ -425,7 +446,7 @@ export function installBench(ComposeUI) {
         return `<div class="dk-plant" data-dk-plant="${esc(x.id)}" data-count="${n}" title="${esc(s.latin || x.plantName || '')}"><i class="dot" style="background:${(q.plantId && this.planColour(q)) || s.color || '#9aa893'}"></i><div class="dk-m"><strong>${esc(s.common || short(s.latin || x.plantName || x.plantId))}${flower(q)}</strong><small><b data-dk-count>${n}</b>${d ? ` <em class="${d > 0 ? 'up' : 'dn'}">${d > 0 ? '+' : '−'}${Math.abs(d)}</em>` : ''} · ${pc(n / total)} % of plants</small>${cover ? `<label class="dk-share" title="Share of the ground this plant takes in THIS planting. The others are scaled to make 100 %."><input type="range" min="0" max="100" step="1" value="${val}" data-input="dockShare" data-change="dockShare" data-member="${esc(x.id)}" ${can ? '' : 'disabled'} aria-label="Ground share of ${esc(s.common || x.plantId)}, per cent"><output>${val} %</output></label>` : ''}</div>${can ? `<div class="dk-pa"><button type="button" data-act="dockReplace" data-member="${esc(x.id)}" title="Replace this plant in this planting only" aria-label="Replace">⇄</button><button type="button" data-act="dockRemove" data-member="${esc(x.id)}" title="Take this plant out of this planting only" aria-label="Remove" ${members.length > 1 ? '' : 'disabled'}>−</button></div>` : ''}</div>`; }).join('');
       const dens = a.pattern === 'area_fill' ? `<label class="dk-field" title="How densely this placement is filled, against the spacing of its plants"><span>Density</span><select data-change="dockDensity" data-cmp-dockdensity aria-label="Density of this planting" ${can ? '' : 'disabled'}>${DENSITIES.map(([v, t]) => `<option value="${v}" ${Math.abs(v - (Number(E ? E.density : (a.options && a.options.packingRatio) || 1) || 1)) < 1e-6 ? 'selected' : ''}>${Math.round(v * 100)} %</option>`).join('')}</select></label>` : a.pattern === 'points' && r && r.geometry && r.geometry.grid ? `<label class="dk-field" title="The lattice of this pattern"><span>Grid</span><input type="text" inputmode="decimal" value="${esc(E ? E.grid : String(r.geometry.grid.spacingM))}" data-change="dockGrid" ${can ? '' : 'disabled'} aria-label="Grid spacing, metres"><i>m</i></label>` : '';
       const dirty = this.dockDirty();
-      const lead = `<div class="dk-lead" data-cmp-plants="${a.id}"><strong title="${esc(a.mixName)}">${esc(short(a.mixName))}</strong><small>${esc(P.targetLabel(a))} · ${KIND_WORD[a.pattern] || a.pattern} · <b>${plants.length}</b> plants${a.pattern !== 'row' && a.areaM2 > 0 ? ` · ${f1(plants.length / a.areaM2)}/m²` : ''}</small><small class="dk-scope">${pv ? 'Trial · not in the design yet' : open ? 'No current placement' : same ? `This planting only · ${plural(same, 'other')} of this brush stay${same === 1 ? 's' : ''} as ${same === 1 ? 'it is' : 'they are'}` : local ? 'Local version of its brush' : 'This planting only'}</small></div>`;
+      const lead = `<div class="dk-lead" data-cmp-plants="${a.id}"><strong title="${esc(a.mixName)}">${esc(short(a.mixName))}</strong><small>${esc(P.targetLabel(a))} · ${kindWord(a) || a.pattern} · <b>${plants.length}</b> plant${plants.length === 1 ? '' : 's'}${a.pattern !== 'row' && a.areaM2 > 0 && !a.options?.single ? ` · ${f1(plants.length / a.areaM2)}/m²` : ''}</small><small class="dk-scope">${pv ? 'Trial · not in the design yet' : open ? 'No current placement' : same ? `This planting only · ${plural(same, 'other')} of this brush stay${same === 1 ? 's' : ''} as ${same === 1 ? 'it is' : 'they are'}` : local ? 'Local version of its brush' : 'This planting only'}</small></div>`;
       const acts = `<div class="dk-acts">${dens}<div class="dk-edit" data-dk-edit ${dirty ? '' : 'hidden'}><button type="button" class="primary" data-act="dockTry" data-cmp-docktry title="Set this planting out with these values, beside the design: Original | Trial, then Apply or Discard">Try</button><button type="button" data-act="dockReset">Reset</button></div><button type="button" data-act="dockValues" ${can ? '' : 'disabled'} title="Spread, spacing and every other value of this planting">Values…</button>${a.pattern === 'area_fill' ? `<button type="button" data-act="redistribute" data-id="${a.id}" ${can ? '' : 'disabled'} title="Set this planting out again with another seed, as a trial">Redistribute</button>` : ''}${local && can ? `<button type="button" data-act="variantAsk" data-mix="${esc(a.mixId)}" title="Keep this local version as a recipe of My Palette. Nothing placed changes.">Save as variant…</button>` : ''}</div>`;
       return `<div class="dk-row plants" data-cmp-plants="${a.id}">${lead}${cards}${acts}</div>`;
     },

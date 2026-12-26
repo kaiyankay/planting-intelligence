@@ -36,6 +36,21 @@ export const SOLVE_ORDER = { row: 0, points: 1, area_fill: 2 };
 const clone = (v) => JSON.parse(JSON.stringify(v));
 const MIN_OVERLAP_M2 = 1e-4;
 
+// ONE PLANT SET BY HAND (Individual planting). No fourth kind of placement: it is a pattern whose one point the designer
+// supplies, on a small disc of ground around that point, marked options.single. What makes it its own thing:
+//   - it HOLDS only the ground its stem stands on (SINGLE_HOLD_M): a fill of the same bed keeps that disc free and sets its own
+//     plants out around it by the layer rule (geometry.js · LAYER_RULE), so a ground layer runs under a crown, clear of the trunk;
+//   - a fill applied later never asks "replace or keep": the plant stays, the fill takes the rest of the bed;
+//   - its position is the designer's, so it can be moved, replaced and deleted by hand (project.js).
+// Nothing here is special to a tree: a shrub or one accent plant is set the same way.
+export const SINGLE_HOLD_M = 0.3;
+export const isSingle = (a) => !!(a && a.pattern === 'points' && a.points && a.points.source === 'supplied' && a.options && a.options.single === true);
+export function singleTarget(bedId, x, y, holdM = SINGLE_HOLD_M) { const ring = []; for (let i = 0; i < 16; i++) { const t = (i / 16) * 2 * Math.PI; ring.push([r4(x + holdM * Math.cos(t)), r4(y + holdM * Math.sin(t))]); } ring.push(ring[0].slice()); return { kind: 'region', bedId, geometry: { type: 'Polygon', coordinates: [ring] } }; }
+// the application of one plant, as add() takes it: { mixId, memberId, bedId, x, y, seed, createdBy? }
+export function singleSpec({ mixId, memberId = null, bedId, x, y, seed, createdBy = 'designer', options = null }) {
+  return { mixId, kind: 'points', target: singleTarget(bedId, x, y), points: [[r4(x), r4(y)]], seed, createdBy, options: { ...(options || {}), single: true, edgeRule: 'centre_inside', ...(memberId ? { memberOrder: { kind: 'explicit', memberIds: [memberId] } } : {}) } };
+}
+
 // What Composition has to offer for a palette. R3.1 (contract 0.4.0): the placement kind is chosen where a mix is placed, so
 // every saved mix is offered as an area fill, a pattern and a row, each with its own readiness read from what the mix holds.
 //   operations        the three kinds, as soon as one mix is saved (none for an empty palette)
@@ -126,14 +141,19 @@ export class Composition {
       a = { ...base, line: { bedId: spec.line.bedId, part: chk.part, coordinates: spec.line.coordinates.map((q) => [q[0], q[1]]), lengthM: chk.lengthM }, bedIds: [spec.line.bedId], fingerprint: fingerprintFor(this.out, this.palette, mix, [spec.line.bedId]) };
     } else {
       if (!spec.target) throw new PlaceError('NO_TARGET', `${pattern === 'points' ? 'a pattern' : 'an area fill'} needs a target: a bed, a zone, a class group, or a region drawn inside one bed`);
-      const T = resolveTarget(this.out, spec.target); let region = T.mp; const taken = this.list.filter((x) => x.pattern !== 'row').map((x) => ({ x, shared: areaMP(intersection(x.region, region)) })).filter((e) => e.shared > MIN_OVERLAP_M2);
+      const T = resolveTarget(this.out, spec.target); let region = T.mp; const one = pattern === 'points' && !!(spec.options && spec.options.single === true);
+      if (one && !(Array.isArray(spec.points) && spec.points.length === 1)) throw new PlaceError('BAD_POINTS', 'one plant set by hand is one supplied point: [[x, y]] in metres');
+      // a plant set by hand keeps the ground it stands on: what fills ground takes the rest of its target, without a question
+      if (!one) { for (const x of this.list) if (isSingle(x)) region = difference(region, x.region); if (areaMP(region) < MIN_OVERLAP_M2) throw new PlaceError('EMPTY_TARGET', 'nothing of this target is free: plants set by hand hold all of it'); }
+      const taken = this.list.filter((x) => x.pattern !== 'row' && (one || !isSingle(x))).map((x) => ({ x, shared: areaMP(intersection(x.region, region)) })).filter((e) => e.shared > MIN_OVERLAP_M2);
+      if (one) { const other = taken.find((e) => isSingle(e.x)); if (other) throw new PlaceError('OCCUPIED', `a plant set by hand already stands here (${other.x.mixName}): move or delete it first`, { with: [{ id: other.x.id }] }); }
       if (taken.length && overlap === 'reject') throw new PlaceError('OVERLAP', `this target shares ${taken.map((e) => `${r4(e.shared)} m² with ${e.x.id} (${e.x.mixName})`).join(', ')}. Say what should happen: replace it there, or keep it and take only the free ground.`, { with: taken.map((e) => ({ id: e.x.id, mixId: e.x.mixId, sharedM2: r4(e.shared) })) });
       a = { ...base, target: clone(spec.target), targetAreaM2: T.areaM2, ...(T.clipped ? { clippedToBed: true, drawnM2: T.drawnM2 } : {}), bedIds: T.bedIds, region: null, fingerprint: fingerprintFor(this.out, this.palette, mix, T.bedIds) };
       if (pattern === 'points') { if (spec.points) { if (!Array.isArray(spec.points) || spec.points.some((q) => !Array.isArray(q) || !isNum(q[0]) || !isNum(q[1]))) throw new PlaceError('BAD_POINTS', 'supplied points are [x, y] pairs in metres'); a.points = { source: 'supplied', coordinates: spec.points.map((q) => [q[0], q[1]]) }; }
         else { const g = spec.grid || {}; if (g.angleDeg !== undefined && !isNum(g.angleDeg)) throw new PlaceError('BAD_GRID', 'the angle of a grid is a number of degrees'); if (g.origin && (!isNum(g.origin[0]) || !isNum(g.origin[1]))) throw new PlaceError('BAD_GRID', 'the origin of a grid is [x, y] in metres'); const own = g.spacingM !== undefined && g.spacingM !== null; if (own && (!isNum(g.spacingM) || g.spacingM <= 0)) throw new PlaceError('BAD_GRID', 'the spacing of a grid is a number of metres > 0'); if (g.layout !== undefined && g.layout !== null && (!own || !POINT_LAYOUTS.includes(g.layout))) throw new PlaceError('BAD_GRID', `a grid set here is { spacingM > 0, layout: ${POINT_LAYOUTS.join(' | ')} }`);
           a.points = { source: 'generated', grid: { angleDeg: g.angleDeg ?? 0, origin: g.origin ? [g.origin[0], g.origin[1]] : null, originRule: g.origin ? 'given' : 'the centre of the target\'s bounding box', ...(own ? { spacingM: g.spacingM, layout: g.layout || null, spacingSource: 'assignment' } : {}) } }; } }
       this._checkpoint(`apply ${mix.name}`);
-      if (taken.length && overlap === 'replace') { for (const { x, shared } of taken) { const rest = difference(x.region, region); if (areaMP(rest) < MIN_OVERLAP_M2) { this.list = this.list.filter((y) => y.id !== x.id); replaced.push({ id: x.id, mixId: x.mixId, removed: true, takenM2: r4(shared) }); } else { x.region = rest; x.revision++; x.clippedBy = [...(x.clippedBy || []), null]; replaced.push({ id: x.id, mixId: x.mixId, removed: false, takenM2: r4(shared), leftM2: r4(areaMP(rest)) }); } } }
+      if (taken.length && overlap === 'replace') { for (const { x, shared } of taken) { const rest = difference(x.region, region); if (areaMP(rest) < MIN_OVERLAP_M2) { this.list = this.list.filter((y) => y.id !== x.id); replaced.push({ id: x.id, mixId: x.mixId, removed: true, takenM2: r4(shared) }); } else { x.region = rest; x.revision++; if (one) x.areaM2 = r4(areaMP(rest));      /* a plant set by hand takes the ground of its stem: the fill's area says so */ x.clippedBy = [...(x.clippedBy || []), null]; replaced.push({ id: x.id, mixId: x.mixId, removed: false, takenM2: r4(shared), leftM2: r4(areaMP(rest)) }); } } }
       if (taken.length && overlap === 'keep_existing') { for (const { x } of taken) region = difference(region, x.region); clipped = { byExisting: taken.map((e) => e.x.id), leftM2: r4(areaMP(region)) }; if (areaMP(region) < MIN_OVERLAP_M2) { this.undoStack.pop(); throw new PlaceError('EMPTY_TARGET', 'nothing of this target is free: the assignments that are there hold all of it'); } }
       a.region = region; a.areaM2 = r4(areaMP(region));
     }

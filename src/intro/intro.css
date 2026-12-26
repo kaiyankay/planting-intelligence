@@ -107,3 +107,12 @@
 #siteinput details.others > summary { cursor: pointer; font-size: 13px; font-weight: 550; padding: 8px 2px; color: var(--ink, #2f3a2b); }
 #siteinput details.others > summary small { font-weight: 400; color: var(--muted, #8a8f86); }
 #siteinput details.others .slot { margin-top: 8px; }
+/* SITES (sites.js): one card per site model of the build. Four cards keep one row; a card that leads to another site's
+   project is a link and reads as the same card. */
+#intro .ways[data-ways="4"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+#intro a.way.sitelink { text-decoration: none; color: inherit; background: var(--paper, #fff); box-sizing: border-box; }
+@media (max-width: 860px) { #intro .ways[data-ways="4"] { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 650px) { #intro .ways[data-ways="4"] { grid-template-columns: 1fr; } }
+
+/* the notes over the site cards: a starting brief of the site, the designs made on it */
+#intro .stacknotes { display: grid; gap: 4px; margin-bottom: 12px; }

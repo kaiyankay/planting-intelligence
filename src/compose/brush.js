@@ -112,7 +112,7 @@ export function installBrush(ComposeUI) {
       // two fingers became a pinch: the pass the first finger began ends where it is (the painted passes before it are kept)
       window.addEventListener('pi:gesturestart', () => { if (this._stroking) this.strokeUp({ pointerId: this._stroking.id }); });
     },
-    canStroke() { return !!(this.on && this.P && !this.heldTrial() && this.tab === 'assign' && this.tool === 'place' && this.kind === 'area_fill' && (this.paintMode || 'paint') === 'paint' && this.scope !== 'region' && !this.modal && !this.schedOpen && this.ui.S.view !== 'section' && !(this.refine && (this.refine.preview || this.refine.drawing)) && this.mix()); },
+    canStroke() { return !!(this.on && this.P && !this.heldTrial() && this.tab === 'assign' && this.tool === 'place' && !this.single && this.kind === 'area_fill' && (this.paintMode || 'paint') === 'paint' && this.scope !== 'region' && !this.modal && !this.schedOpen && this.ui.S.view !== 'section' && !(this.refine && (this.refine.preview || this.refine.drawing)) && this.mix()); },
     gAt(e) { const r = this.ui.canvas.getBoundingClientRect(); return this.ui.scene.groundAt(e.clientX - r.left, e.clientY - r.top); },
     brushRing(g) { const on = !!g; if (!on && !this._ring) return; this._ring = on; const R = this.brushR || BRUSH.start; this.ui.scene.designLines('cmpBrush', on ? { rings: [ringOf(g.x, g.y, R, 40)], color: '#2f5931', width: 1.5, order: 19.9, lift: 0.22 } : null); },
     // the engine sets out the whole target, once: -> the stroke, or null where a stroke cannot start (the click path says why)

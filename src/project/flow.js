@@ -1,4 +1,5 @@
 import { SPACES, homeHref } from './space.js';
+import { siteOf } from './sites.js';
 import { seedOf, resetSpace } from './seed.js';
 // R3.1 · the project stages, one list for every page of the workspace. Intro, 01 Site Setup, 02 Spatial Design,
 // 03 Intention & Mix, 04 Composition, 05 Overview: one project, visited in any order.
@@ -27,12 +28,12 @@ export const flowHtml = (ui, current = stageOf(ui)) => `<nav class="workflow" ar
 export function topBar(ui, current = stageOf(ui), ...right) {
   const el = document.createElement('header'); el.className = 'pitop'; el.dataset.top = current;
   const brand = document.createElement('button'); brand.type = 'button'; brand.className = 'brand'; brand.dataset.flowHome = ''; brand.title = 'Start'; brand.append('Planting Intelligence');
-  const sm = document.createElement('small'); sm.textContent = ui.project && !ui.project.started ? 'New project' : (ui.project && ui.project.d && ui.project.d.name) || 'UBC Main Mall · Sections 3–5'; brand.append(sm); brand.addEventListener('click', () => ui.setStage('intro'));
+  const sm = document.createElement('small'); sm.textContent = ui.project && !ui.project.started ? 'New project' : (ui.project && ui.project.d && ui.project.d.name) || siteOf(ui.Q).line; brand.append(sm); brand.addEventListener('click', () => ui.setStage('intro'));
   // the project's name is said once: beside the product name where there is room, else in the brand tooltip and on the Project button
   const space = ui.example && ui.example.space ? ui.example.space : null; if (space) { sm.textContent = SPACES[space]; el.dataset.space = space; }
   const side = document.createElement('div'); side.className = 'side'; let pv = null; try { pv = ui.provider.describe(); } catch { pv = null; }
   const st = document.createElement('span'); st.className = 'aistate'; st.dataset.aiState = pv && pv.live ? 'live' : 'offline'; st.textContent = pv && pv.live ? 'AI connected' : 'AI offline'; st.title = (pv && (pv.detail || pv.label)) || 'No model is connected. Nothing is sent anywhere.';
-  if (space) { const back = document.createElement('a'); back.className = 'spaceback'; back.href = homeHref(); back.dataset.spaceBack = ''; back.title = 'Leave the example. Your own project is as you left it: the example is kept apart from it.'; back.textContent = 'My project'; side.append(back); }
+  if (space) { const back = document.createElement('a'); back.className = 'spaceback'; back.href = homeHref(); back.dataset.spaceBack = ''; const own = !!siteOf(ui.Q).space; back.title = own ? 'Back to the Tool and its other projects. This project stays saved in this browser, apart from them.' : 'Leave the example. Your own project is as you left it: the example is kept apart from it.'; back.textContent = own ? 'Other projects' : 'My project'; side.append(back); }
   brand.title = `Planting Intelligence · ${sm.textContent} · Start`; const pm = projectMenu(ui, current); if (pm) pm.querySelector('.pmbtn').title = sm.textContent;
   // GATE B · F09: "AI offline" is said where a request would be sent (the composer of Start, the bars of 02 and 03, Ask AI in 04),
   // not in the header of every stage. A connected model stays marked here: requests may then cost.
