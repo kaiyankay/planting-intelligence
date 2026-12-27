@@ -315,6 +315,41 @@ a decision.
   Main Mall Example does, so it is offered to every browser and opening it replaces nothing. The line of designs on the
   Start page is gone. The schemes of a site are still numbered by position; in 05 the panel is unchanged.
 
+## Import a site (2026-12-26)
+
+Built at Kay's request ("开始做import"): the first card of the Start page now builds a site from a designer's layered
+drawing, in the page. It is a generic feature, not part of the Scarfe case; Scarfe only lends the sample drawing. How
+it works, what it states and its limits: `docs/site-import/README.md`. It is on this branch only.
+
+What it does not change: the site models of Main Mall and Scarfe, their data, the stages 02 to 05, the placement
+engine, the checkpoints. Site Assembly (terrain for the open site) reads the same files the same way.
+
+Open points for review:
+
+### 44. What stands outside the drawing casts no shade · Import (stated, not solved)
+
+- **What happens.** The sun analysis of an imported site knows only what the drawing holds. On the Scarfe sample the
+  imported site reads 1.1 h more sun a day on average than the pipeline site, which has 126 buildings and 3,746 trees
+  around it against 7 and 100 in the drawing.
+- **Impact.** Sun exposure near the edges is an upper bound. A plant placed for sun there may stand in shade.
+- **Stated where.** 01 Site Setup, *What is still to verify*, and the evidence of the sun analysis.
+- **Possible solution.** *Choose a site* (the second card, not built): fetch the buildings and trees around the place
+  from public data and add them to the drawing's own. Or let the designer draw neighbours on a layer of their own.
+
+### 45. Own plant knowledge does not follow to an imported site · Tool (storage, for review)
+
+- **What happens.** Own plant knowledge is stored per site id. An imported site gets a new id at every build, so
+  knowledge entered on Main Mall, or on an earlier build of the same drawing, is not there.
+- **Impact.** A designer who added plants of their own adds them again. Nothing is deleted.
+- **Possible solution.** Keep own plant knowledge per browser instead of per site. This changes where existing
+  records are read from, so it is not done here.
+
+### 46. The imported site is kept in one browser only · Import (limit)
+
+- **What happens.** One imported site at a time, kept in the browser that built it. It is not part of an exported
+  design file. If the browser clears its data the page opens Main Mall and says the site has to be built again.
+- **Possible solution.** Export and import the built site as a file, beside the design file.
+
 ## 3. Generic changes already on this branch (first round), for the same review
 
 These were made before the boundary of this round was set. They are on `feature/scarfe-courtyard` only; the released

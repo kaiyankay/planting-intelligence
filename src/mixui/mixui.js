@@ -109,7 +109,7 @@ class MixUI {
     try {
       const storage = storageFor(this.ui.Q);
       // ?layers=public: the tracked public seed alone, without the local knowledge layers (what a public checkout has)
-      this.engine = await createMixEngine({ workspace: this.ui.ws, base: './', storage, provider: this.ui.provider, layers: this.ui.Q.get('layers') === 'public' ? false : undefined, extraLayers: (spaceSeed(this.ui.Q) || {}).layers || (siteOf(this.ui.Q) || {}).knowledge || null });      // a seeded space's layers, else those its site comes with (sites.js)
+      this.engine = await createMixEngine({ workspace: this.ui.ws, base: './', storage, provider: this.ui.provider, region: (siteOf(this.ui.Q) || {}).regionDoc || null, layers: this.ui.Q.get('layers') === 'public' ? false : undefined, extraLayers: (spaceSeed(this.ui.Q) || {}).layers || (siteOf(this.ui.Q) || {}).knowledge || null });      // a seeded space's layers, else those its site comes with (sites.js)
       this.s.setPlantChoices(() => this.plantPrefs());   // GATE B · F03: the same choices travel with every AI request of this stage
       try { this.ST = await (await fetch('./src/mixui/starters.json')).json(); } catch { this.ST = null; }
       try { const r = await fetch('./data/knowledge/system_directions.json'); this.DIR = r.ok ? await r.json() : null; } catch { this.DIR = null; }

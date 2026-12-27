@@ -82,7 +82,8 @@ class DesignUI {
     const info = this.model.siteInfo || {}, note = info.dataNote || { href: info.sources || null, title: 'Site data version.' + (this.model.doc.site.provisional ? ' This site model is provisional: see what is still to verify in Site Setup.' : '') };
     if (foot && info.space && info.sources) { const s = foot.querySelector('a'); if (s) s.href = info.sources; }
     if (foot) foot.append(' · ', this.h(note.href ? 'a' : 'span', { ...(note.href ? { href: note.href, target: '_blank', rel: 'noopener' } : {}), title: note.title, 'data-site-data': dv }, 'Site data ' + dv.split('.').slice(0, 2).join('.')));
-    if (this.loadInfo && this.loadInfo.migratedFrom) this.hint(`Your saved design was drawn on site data ${this.loadInfo.migratedFrom}. The plantable area now also holds the lawn beside the diagonal path and at the cairn; your beds are unchanged and the overlay was recomputed.`);
+    if (this.model.ownSiteMissing) this.hint(`The site this project imported (${this.model.ownSiteMissing.name}) is no longer kept in this browser, so the Main Mall model is shown. Build it again under Import a site.`, 'warn');
+    else if (this.loadInfo && this.loadInfo.migratedFrom) this.hint(`Your saved design was drawn on site data ${this.loadInfo.migratedFrom}. The plantable area now also holds the lawn beside the diagonal path and at the cairn; your beds are unchanged and the overlay was recomputed.`);
     else if (this.ws.upgradedScheme) this.hint('Classes now combine light and tree crowns (Habitat). Your beds are unchanged; the earlier one-limit sun rule is under Classification › Advanced.');
   }
 

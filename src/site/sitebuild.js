@@ -30,7 +30,7 @@ export const SITE_ROLES = [
 export const ROLE_LABEL = Object.fromEntries(SITE_ROLES);
 const AREA_ROLES = ['boundary', 'buildings', 'paving', 'lawn', 'planting', 'water'];
 // the limits of this build: a 1 m analysis lattice computed in the page
-export const LIMITS = { maxSideM: 400, maxCells: 250000, contextCapM: 80, obstacleReachM: 300, terrainMarginM: 12, minPieceM2: 2, wholeParcelShare: 0.5 };
+export const LIMITS = { maxSideM: 400, maxCells: 250000, contextCapM: 30, obstacleReachM: 300, terrainMarginM: 12, minPieceM2: 2, wholeParcelShare: 0.5 };
 // the layer names a drawing can use so that nothing has to be set by hand (docs/site-import/LAYERS.md lists them for the designer)
 const NAME_RULES = [
   [/frame|^border$|title|sheet|vport|defpoints|\bdim|text|anno|legend|north[-_ ]?arrow|图框|标注/i, 'ignore'],
@@ -44,6 +44,18 @@ const NAME_RULES = [
   [/plant|plnt|\bbeds?\b|shrub|garden|border|soft|veg|perennial|种植|花|绿|灌/i, 'planting'],
   [/pav|path|road|walk|hard|drive|patio|deck|terrace|plaza|court|step|stair|park|铺|路|广场/i, 'paving'],
   [/wall|fence|fixed|furni|bench|seat|light|util|manhole|墙|栏|设施/i, 'fixed'],
+];
+// how to prepare a drawing: [what it is, layer names that are recognised, what to draw]. Shown in the Import dialog; docs/site-import/LAYERS.md says the same.
+export const LAYER_GUIDE = [
+  ['Site boundary', 'SITE-BOUNDARY · BOUNDARY · PROPERTY', 'One closed outline around the ground you design.'],
+  ['Buildings', 'BUILDINGS · A-BLDG', 'Closed outlines. The thickness of an outline is the height of the building.'],
+  ['Paths and paving', 'PAVING · PATHS · HARDSCAPE', 'Closed outlines.'],
+  ['Lawn', 'LAWN · TURF', 'Closed outlines.'],
+  ['Planting beds', 'PLANTING-BEDS · PLANTING · BEDS', 'Closed outlines of the beds that exist.'],
+  ['Existing trees', 'TREES · TREES-DECIDUOUS · TREES-EVERGREEN', 'One circle a tree: centre = trunk, radius = crown, thickness = height.'],
+  ['Water', 'WATER · POND', 'Closed outlines.'],
+  ['Terrain', 'CONTOURS · C-TOPO', 'Contour lines at their elevation, or a mesh. Without it the site is level.'],
+  ['Fixed elements', 'WALLS · FENCE · FIXED', 'Lines, outlines or points that must stay.'],
 ];
 const HABIT_RULES = [[/evergreen|conifer|常绿/i, 'evergreen'], [/decid|落叶/i, 'deciduous']];
 const r3 = (v) => (v === null || v === undefined || !Number.isFinite(v) ? null : Math.round(v * 1000) / 1000);
@@ -69,6 +81,7 @@ export function recogniseSite(input) {
   return input.layers.map((L) => {
     let closed = 0, withHeight = 0; const zs = [];
     for (const l of L.lines) { if (l.closed) closed++; const z = l.pts[0][2]; if (z !== null && z !== undefined && l.pts.every((p) => p[2] !== null && p[2] !== undefined)) { withHeight++; zs.push(z); } }
+    let stated = 0; for (const l of L.lines) if (l.closed && (l.h || propNum(l.props, HEIGHT_KEYS) !== null)) stated++; for (const p of L.points) if (p.h || propNum(p.props, HEIGHT_KEYS) !== null) stated++;
     const distinct = new Set(zs.map((z) => Math.round(z * 1000))).size, circles = L.points.filter((p) => p.r).length, byName = (NAME_RULES.find(([re]) => re.test(L.name)) || [])[1] || null;
     const varies = distinct >= 2 && withHeight >= L.lines.length * 0.8;
     let role = 'reference', why = 'not recognised by its name';
@@ -79,7 +92,7 @@ export function recogniseSite(input) {
     else if (varies) { role = 'contours'; why = `${withHeight} lines at ${distinct} different heights`; }
     else if (!L.lines.length && !L.points.length) { role = 'ignore'; why = 'empty'; }
     const habit = (HABIT_RULES.find(([re]) => re.test(L.name)) || [])[1] || null;
-    return { name: L.name, lines: L.lines.length, closed, open: L.lines.length - closed, faces: L.faces.length, points: L.points.length - circles, circles, withHeight, heights: zs.length ? [Math.min(...zs), Math.max(...zs)] : null, role, why, habit };
+    return { name: L.name, lines: L.lines.length, closed, open: L.lines.length - closed, faces: L.faces.length, points: L.points.length - circles, circles, stated, withHeight, heights: zs.length ? [Math.min(...zs), Math.max(...zs)] : null, role, why, habit };
   });
 }
 // a drawing that holds ground of its own (a boundary, a lawn, a bed) is a site; contours or a mesh alone are terrain for the open site
@@ -133,6 +146,18 @@ function outlines(L, T, k, { circles = true } = {}) {
   }
   if (circles) for (const p of L.points) if (p.r) { const c = T(p.x, p.y); out.push({ rings: [circleRing(c[0], c[1], p.r * k)], src: p }); }
   return { polys: out.map((o) => ({ mp: mend(o.rings), src: o.src })).filter((o) => areaMP(o.mp) > 0.01), open };
+}
+
+// THE OPEN SIDE of a site: the bearing (degrees clockwise from the top of the drawing) from the middle of the boundary towards
+// where the least building stands, so that the 3D view can look into the site from there and not at the back of a wall.
+// Every building outline within `reach` is walked in 2 m steps; a step counts for its height and for how squarely it stands in
+// a direction, and less with distance. null without buildings (the standard view is kept).
+export function openSide(boundary, buildings, reach = 70) {
+  if (!buildings.length) return null; const [cx, cy] = centroidOf(boundary), score = new Float64Array(72); let any = false;
+  for (const b of buildings) { const hgt = b.h ?? 6; for (const p of b.mp) { const r = p[0]; for (let i = 0; i + 1 < r.length; i++) { const L = Math.hypot(r[i + 1][0] - r[i][0], r[i + 1][1] - r[i][1]), n = Math.max(1, Math.ceil(L / 2));
+    for (let k = 0; k < n; k++) { const t = (k + 0.5) / n, x = r[i][0] + (r[i + 1][0] - r[i][0]) * t - cx, y = r[i][1] + (r[i + 1][1] - r[i][1]) * t - cy, d = Math.hypot(x, y); if (d > reach || d < 0.5) continue; any = true;
+      const brg = Math.atan2(x, y), w = (hgt * (L / n)) / (1 + d / 15); for (let q = 0; q < 72; q++) { const c = Math.cos(brg - (q * 5 * Math.PI) / 180); if (c > 0) score[q] += w * c * c * c * c; } } } } }
+  if (!any) return null; let best = 0; for (let q = 1; q < 72; q++) if (score[q] < score[best]) best = q; return best * 5;
 }
 
 // ---------------------------------------------------------------- plan
@@ -253,7 +278,8 @@ export function planSite(input, { mapping, unit = 'm', zUnit = unit, crs = 'loca
     buildings: { n: buildings.length, withHeight: buildings.length - noH }, paving: { n: hardP.length, areaM2: sum(hardP) }, lawn: { n: lawnP.length, areaM2: sum(lawnP) }, planting: { n: bedP.length, areaM2: sum(bedP) },
     water: { n: waterP.length, areaM2: sum(waterP) }, fixed: { n: fixedP.length + fixedPts.length }, trees: { n: trees.length, withHeight: trees.length - tNoH, withCrown: trees.filter((t) => t.a !== null).length, noSize: tNoA },
     plantable: { n: cands.length, areaM2: r3(cands.reduce((s, c) => s + areaMP(c.mp), 0)), framework }, unclassifiedM2: r3(areaMP(uncl)), terrain: terr, location: lat !== null && lon !== null ? { lat, lon, northDeg: drawingNorth } : null };
-  const draft = { input, mapping, name: String(name || '').trim(), unit: lonlat ? 'degrees' : unit, zUnit, crs, kz, T, origin, lat, lon, northDeg: drawingNorth, axis, ctxUV, ctxMP, ctxBox: [cx0, cy0, cx1, cy1], boundary, drawn, bb, buildings, hardP, soft, waterP, fixedP, fixedPts, trees, parcels, cands, uncl, framework, far, terr };
+  const open = openSide(boundary, buildings);
+  const draft = { open, input, mapping, name: String(name || '').trim(), unit: lonlat ? 'degrees' : unit, zUnit, crs, kz, T, origin, lat, lon, northDeg: drawingNorth, axis, ctxUV, ctxMP, ctxBox: [cx0, cy0, cx1, cy1], boundary, drawn, bb, buildings, hardP, soft, waterP, fixedP, fixedPts, trees, parcels, cands, uncl, framework, far, terr };
   return { ok: !problems.length, problems, warnings, summary, draft };
 }
 
@@ -373,6 +399,7 @@ export async function buildSite(draft, { metroRegion = null, onProgress = null, 
     site: { id, name: nm, shortName: nm, extentDescription: `Built in the page from the drawing ${file}: ${bArea} m² inside the site boundary.`, phase: '01 environmental site model', built: now.toISOString(), dataVersion: '0.1.0', provisional: true, origin: 'import', builder: `sitebuild ${SITEBUILD_VERSION}`,
       boundary: { sectionId: 'section.site', statement: S.drawn ? 'the closed outline on the boundary layer of the drawing' : 'not drawn: the rectangle around the ground layers of the drawing', areaM2: bArea },
       plantableFramework: { rule: D.framework, statement: D.framework === 'open-ground' ? 'the plantable framework is the ground inside the site boundary that is not a building, paving or water in the drawing' : 'the plantable framework is every lawn and planting-bed outline of the drawing that lies in the site, whole, minus paving, buildings and water', notIncluded: 'ground the drawing does not classify, and outlines that lie mostly outside the boundary' },
+      ...(D.open === null ? {} : { view: { axoAzDeg: mod(D.open + 180, 360), openSideBearingDeg: D.open, note: 'the 3D view looks into the site from its open side: the bearing from the middle of the boundary towards where the least building stands; the view looks the opposite way' } }),
       sectionCuts: [{ id: 'long', label: 'Along the site', cut: cut([D.bb[0] - 3, vc], [D.bb[2] + 3, vc]) }, { id: 'cross', label: 'Across the site', cut: cut([uc, D.bb[1] - 3], [uc, D.bb[3] + 3]) }], defaultCut: 'cross', toVerify, pieceWord: 'area' },
     georef: { frameId: 'OWN-LOCAL', projectedCrs: null, originEN: D.crs === 'EPSG:4326' ? [0, 0] : D.origin, originLonLat: [D.lon, D.lat], axes: 'x = right of the drawing, y = up of the drawing, z = up; metres', verticalDatum: T.terrain.verticalDatum, meridianConvergenceDeg: -D.northDeg, trueNorthGridAzimuthDeg: D.northDeg, pointScaleFactor: 1,
       frameNote: D.crs === 'EPSG:4326' ? 'local metres on the tangent plane at the middle of the drawing (longitude, latitude of the file)' : `the drawing's own frame in metres, moved so that the middle of the drawing is the origin (${D.origin[0]}, ${D.origin[1]} m in the drawing)`,

@@ -281,3 +281,29 @@
 .pitop .pmpop .pmhead:not(:first-child) { margin-top: 4px; border-top: 1px solid #EEEFEB; }
 .pitop .pmsep { margin: 5px 3px; border: 0; border-top: 1px solid #EEEFEB; }
 .pitop .pmnote { margin: 5px 9px 3px; padding-top: 7px; border-top: 1px solid #EEEFEB; font-size: 11px; color: var(--text-2, #62665F); }
+
+/* IMPORT A SITE (sitedesk.js): the same desk, building a site from a layered drawing */
+#siteinput .asm-layers.site td:last-child { width: auto; } #siteinput .asm-layers.site td:nth-child(3) { width: 150px; }
+#siteinput .asm-layers.site td.more { min-width: 108px; } #siteinput .asm-layers.site td.more > * { margin: 1px 4px 1px 0; vertical-align: middle; }
+#siteinput .asm-layers.site td.more small { color: var(--text-2, #62665F); font-size: 11px; }
+#siteinput .asm-layers.site input.hgt { width: 78px; font-size: 11.5px; padding: 2px 5px; border: 1px solid var(--hair); border-radius: 6px; }
+#siteinput .asm-layers.site select.hab { font-size: 11.5px; max-width: 116px; }
+#siteinput .asm-layers.site select { max-width: 150px; }
+#siteinput .asm-frame.site { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+#siteinput .asm-frame.site .wide { grid-column: span 2; }
+#siteinput .asm-sel input { font-size: 12px; padding: 3px 6px; border: 1px solid var(--hair); border-radius: 6px; min-width: 0; width: 100%; box-sizing: border-box; background: #fff; }
+#siteinput .asm-fig { margin: 0; display: grid; gap: 5px; }
+#siteinput .asm-plan { border: 1px solid #E4E6E0; border-radius: 8px; overflow: hidden; background: #F6F6F2; }
+#siteinput .asm-plan svg { display: block; width: 100%; height: auto; max-height: 300px; }
+#siteinput .asm-fig figcaption { display: flex; flex-wrap: wrap; gap: 3px 12px; font-size: 11px; color: var(--text-2, #62665F); }
+#siteinput .asm-fig figcaption span { display: inline-flex; align-items: center; gap: 5px; }
+#siteinput .asm-fig figcaption i { width: 9px; height: 9px; border-radius: 2px; display: inline-block; }
+#siteinput .asm-warn { margin: 0; padding: 8px 10px 8px 26px; font-size: 12px; line-height: 1.45; color: #6E5A2E; background: #FAF5E8; border-radius: 7px; display: grid; gap: 3px; }
+#siteinput .asm-refused.ask { gap: 6px; } #siteinput .asm-refused.ask .row { margin-top: 2px; }
+#siteinput .asm-progress { margin: 0; display: grid; gap: 5px; font-size: 12px; color: var(--ink); }
+#siteinput .asm-progress b { display: block; height: 4px; border-radius: 2px; background: #E8EAE4; overflow: hidden; } #siteinput .asm-progress i { display: block; height: 100%; background: var(--ink); transition: width .12s linear; }
+#siteinput .asm-switch { margin: 0; font-size: 11.5px; text-align: right; }
+#siteinput .asm-guide { font-size: 12px; line-height: 1.5; color: var(--ink); } #siteinput .asm-guide > summary { cursor: pointer; color: var(--text-2, #62665F); font-size: 12px; }
+#siteinput .asm-guide p { margin: 6px 0; color: var(--text-2, #62665F); }
+#siteinput .asm-layers.guide td:first-child { width: 110px; } #siteinput .asm-layers.guide td:nth-child(2) { width: 190px; font-size: 11px; letter-spacing: .01em; } #siteinput .asm-layers.guide td:last-child { width: auto; color: var(--text-2, #62665F); }
+@media (max-width: 560px) { #siteinput .asm-frame.site { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

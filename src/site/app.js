@@ -8,6 +8,7 @@ import '../lib/select.js';   // one dropdown for every <select> of the product
 import './devices.js';       // phones and tablets: the stage menu, sheets and the dock grip (layout itself is in devices.css)
 import { restoreAssembly } from '../project/assembly.js';
 import { restoreTrees } from '../project/trees.js';
+import { loadOwnSite } from '../project/ownsite.js';
 import { seedSpace, seedFailed } from '../project/seed.js';
 import { releasedPage, storageFor } from '../project/space.js';
 import { Schemes, loadSiteSchemes } from '../project/schemes.js';
@@ -45,10 +46,13 @@ async function main() {
   const seeded = await seedSpace(Q);
   // site data versions: 1.1 (default) corrects the plantable framework; 1.0 is the Phase 01 record. ?data=1.0 opens the older one, a path opens any other folder.
   // the site of this page's project (sites.js): Main Mall for the Tool and its Example, another site for a project space of its own
+  // a site the designer imported (ownsite.js) is read from this browser and registered before the page asks which site it is on
+  const own = await loadOwnSite(Q);
   const SITE = siteOf(Q), DATA = SITE.dataVersions || {};
   // a scheme asked for before this start (Design Review · Schemes) becomes the working design now, before anything reads the storage
   try { const SC = new Schemes(storageFor(Q), { siteId: SITE.id }); if (SC.pending) { if (SC.pending.startsWith('site.')) await loadSiteSchemes(SITE); SC.applyPending(); } } catch (e) { console.warn('scheme', e); }
-  model = await SiteModel.load(DATA[Q.get('data')] || Q.get('data') || SITE.data); model.siteInfo = SITE;
+  model = own && own.model ? own.model : await SiteModel.load(DATA[Q.get('data')] || Q.get('data') || SITE.data); model.siteInfo = SITE;
+  if (own && own.missing) model.ownSiteMissing = own.record;      // the project names an imported site this browser no longer holds: said in 01 and at start, never replaced silently
   model.assemblyState = await restoreAssembly(model, Q);      // R3.2: a terrain the project assembled from an input drawing is in the model before anything is drawn or analysed
   await restoreTrees(model, Q);                               // the existing trees this project removes are out of the model, and the sun analysis is the one without them, before anything is drawn or analysed
   if (Q.get('ui') === '0') app.dataset.ui = '0';

@@ -178,6 +178,7 @@ Run on 2026-12-26, all offline, after the changes above.
 | `tests/sunlive-tests.html` (new: sun exposure after a tree is removed) | 19 of 19 |
 | `tests/knowledge-cases-tests.html` (new: a recorded case in a knowledge layer) | 18 of 18 |
 | `tests/start-tests.html` (new: the three ways in, the examples and their spaces) | 19 of 19 |
+| `tests/import-site-tests.html` (new: a layered drawing becomes a site in the page; see `docs/site-import/`) | 35 of 35 |
 
 Main Mall regression against the published site (`main` at `ff6f276`):
 

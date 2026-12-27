@@ -17,7 +17,9 @@ export const removedOf = (site) => Object.entries((site && site.treeStatus) || {
 let live;            // undefined: not asked for · null: this site has none, or it could not be read · SunLive: loaded
 let loading = null;
 const baseUrl = (model) => (model.siteInfo && model.siteInfo.sunBase) || null;
-function loadBase(model) { if (!loading) loading = SunLive.load(baseUrl(model)).then((L) => { live = L; }, (e) => { console.warn('shade base', e); live = null; }); return loading; }
+// a site of the build names the file of its shade base; a site built in the page (ownsite.js) holds the base itself
+const readBase = (b) => (typeof b === 'string' ? SunLive.load(b) : Promise.resolve().then(() => new SunLive(b.meta, b.buf)));
+function loadBase(model) { if (!loading) loading = readBase(baseUrl(model)).then((L) => { live = L; }, (e) => { console.warn('shade base', e); live = null; }); return loading; }
 
 // the sun analysis for the trees that stand now. model.treeSun says what the values are:
 //   published        no tree removed: the analysis of the site model

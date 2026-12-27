@@ -1,6 +1,9 @@
 // R3.1 · INTRO. Where a project begins: words, pictures, a site. Three ways in (2026-12-26):
-//   Import a site    the designer's own site, from drawings: terrain, references. This build reads contours or a mesh into
-//                    the terrain of the model (assembly.js); every other file is STAGED (named, kept) and said to be so.
+//   Import a site    the designer's own site, from a layered drawing (DXF, GeoJSON): the layers are recognised and a site model
+//                    is BUILT in the page (sitebuild.js, sitedesk.js), kept in this browser, and opened at 01. Contours or a mesh
+//                    alone are read into the terrain of the open site (assembly.js); every other file is STAGED and said to be so.
+//                    In a project space (a site of the build, an example) the card leads to the Tool's own page: that is where a
+//                    project on a site of the designer's own lives.
 //   Choose a site    the designer's own site, chosen by place. Not in this build; said so, not simulated.
 //   Open an example  the finished designs of the build, one per site that has one (sites.js `example`): a picture each,
 //                    which opens the design in its own example space. A site of the build is an example, not a way in of
@@ -11,7 +14,8 @@ import { ExampleBuilder } from '../project/example.js';
 import { AssemblyDesk } from '../project/assembly.js';
 import { topBar } from '../project/flow.js';
 import { seedOf } from '../project/seed.js';
-import { releasedPage } from '../project/space.js';
+import { releasedPage, spaceOf, homeHref } from '../project/space.js';
+import { dropOwnSite } from '../project/ownsite.js';
 import { SITES, siteOf, siteHref, exampleHref } from '../project/sites.js';
 import { loadBrief } from '../project/brief.js';
 
@@ -21,7 +25,7 @@ const KINDS = { 'site-photo': 'Site photo', reference: 'Reference image', drawin
 const ASSEMBLY = [['contours', 'Terrain'], ['hardscape', 'Paths'], ['softscape', 'Lawns and planting'], ['buildings', 'Buildings'], ['existingTrees', 'Existing trees'], ['fixedElements', 'Fixed elements'], ['candidatePlantable', 'Plantable areas'], ['labels', 'Names']];
 // the slots of Import / input: [id, title, what it takes, accept, what this build does with it]
 const SLOTS = [
-  ['terrain', 'Terrain', 'Contours or a surface mesh · DXF, GeoJSON, OBJ', '', ''],
+  ['terrain', 'Site drawing', 'A layered drawing of your site, or contours / a mesh for the open site · DXF, GeoJSON, OBJ', '', ''],
   ['model', 'Other drawings', 'Plans and models kept with the project', '.dwg,.3dm,.vwx,.skp,.ifc,.pdf', 'Kept as a reference by name. DWG, 3DM, Vectorworks, SketchUp, IFC and PDF are not read into the site model.'],
   ['reference', 'Reference', 'Photographs of the site, precedents, sketches', 'image/*', 'Kept with the project in this browser and shown as references. Nothing is recognised in a picture.'],
 ];
@@ -37,6 +41,7 @@ class Intro {
     try { this._auto = sessionStorage.getItem('gp.intro.start'); sessionStorage.removeItem('gp.intro.start'); } catch { this._auto = null; } if (this._auto && !P.started) this.open = true;
     // the address may ask the same of this page: "Start empty on this site" under an example leads here from another site's page.
     // The mark is taken out of the address at once, so a reload or a shared link does not ask again.
+    if (Q.get('start') === 'import' && !spaceOf(Q)) { this._askImport = true; this.open = true; try { const u = new URL(location.href); u.searchParams.delete('start'); history.replaceState(null, '', u.pathname + u.search + u.hash); } catch { /* the address stays as it is */ } }
     if (Q.get('start') === 'site') { this._ask = true; this.open = true; try { const u = new URL(location.href); u.searchParams.delete('start'); history.replaceState(null, '', u.pathname + u.search + u.hash); } catch { /* the address stays as it is */ } }
     this.examples = Q.get('examples') === '1';      // the examples of the build shown in place of the three ways in
     this.el = ui.h('section', { id: 'intro', 'aria-label': 'Intro', hidden: true }); this.dlg = ui.h('div', { id: 'siteinput', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Import / input', hidden: true }); this.chip = ui.h('div', { id: 'assemble', role: 'status', hidden: true });
@@ -56,7 +61,8 @@ class Intro {
   }
   start(entry) {
     const P = this.P, ui = this.ui;
-    if (entry === 'choose' || entry === 'create') { this.confirmNew = null; this.msg = { kind: 'warn', text: 'Choosing a site of your own is not available in this build yet: the analysis needs a site model built from surveyed or published data, and none is made up. Import a site keeps your own drawings with the project; Open an example opens a site that is ready.' }; this.render(true); return; }
+    if (entry === 'choose' || entry === 'create') { this.confirmNew = null; this.msg = { kind: 'warn', text: 'Choosing a site by its place is not available in this build yet: it needs published ground, building and tree data for that place, and none is made up. Import a site builds a site from your own layered drawing; Open an example opens a site that is ready.' }; this.render(true); return; }
+    if (entry === 'import' && spaceOf(ui.Q)) { location.href = homeHref() + '?start=import'; return; }
     if (entry === 'import') { if (P.started) { this.confirmNew = 'import'; this.msg = null; this.render(true); return; } this.confirmNew = null; this.siteInput(); return; }
     // a project is already saved here: opening the demo again would be a second project, so that is asked, never done silently
     // RELEASE · in the UBC Main Mall Example, Main Mall IS the finished design: it opens at 05 Design Review, nothing is replaced
@@ -67,9 +73,11 @@ class Intro {
   }
   continueProject() { this.confirmNew = null; this.msg = null; this.open = false; this.ui.applyAll(); }
   // the saved project is removed and the page starts again on the chosen way in; the words on the page go with the new project
-  startNew(entry) { const P = this.P, text = (P.d.intro.text || '').trim(); P.startNew(); try { sessionStorage.setItem('gp.intro.start', entry); if (text) sessionStorage.setItem('gp.intro.text', text); } catch { /* without session storage the fresh Intro opens and the way in is chosen again */ } location.replace(location.pathname); }
+  startNew(entry) { const P = this.P, text = (P.d.intro.text || '').trim(), own = !!(P.d.site && P.d.site.own); P.startNew(); try { sessionStorage.setItem('gp.intro.start', entry); if (text) sessionStorage.setItem('gp.intro.text', text); } catch { /* without session storage the fresh Intro opens and the way in is chosen again */ }
+    // a site the designer imported goes with the project that stood on it; the page then opens on the site of the build again
+    const go = () => location.replace(location.pathname); if (own) dropOwnSite().then(go, go); else go(); }
   // imported inputs: the files are kept, the workspace opens on the demo model, and both facts are said
-  startImport() { const P = this.P; if ((P.d.intro.text || '').trim() && !P.d.intro.kept) P.d.intro.kept = P.d.intro.text.trim(); P.start('import'); this.dialog = false; this.open = false; this.msg = null; if (this.ui.S.step !== 'site') this.ui.setStep('site'); else this.ui.applyAll(); this.ui.hint('Your files are staged as references. This build cannot build a site model from them, so the workspace shows the Main Mall demo model.', 'info'); }
+  startImport() { const P = this.P; if ((P.d.intro.text || '').trim() && !P.d.intro.kept) P.d.intro.kept = P.d.intro.text.trim(); P.start('import'); this.dialog = false; this.open = false; this.msg = null; if (this.ui.S.step !== 'site') this.ui.setStep('site'); else this.ui.applyAll(); this.ui.hint('Your files are kept as references and the workspace shows the site that is open. To work on a site of your own, bring a layered drawing under Import a site.', 'info'); }
   // the model comes together once, layer by layer: a short moment, not a sequence of steps to click through
   assemble() {
     const ui = this.ui, S = ui.S, still = ui.Q.get('motion') === '0' || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -95,6 +103,7 @@ class Intro {
     const ui = this.ui, h = ui.h, P = this.P, d = P.d;
     if (this._auto) { const e = this._auto; this._auto = null; try { const t = sessionStorage.getItem('gp.intro.text'); sessionStorage.removeItem('gp.intro.text'); if (t) d.intro.text = t; } catch { /* nothing carried */ } if (!P.started && e === 'demo') { setTimeout(() => this.start('demo'), 0); return; } if (!P.started && e === 'import') setTimeout(() => this.siteInput(), 0); }
     if (this._ask) { this._ask = false; setTimeout(() => this.start('demo'), 0); }
+    if (this._askImport) { this._askImport = false; setTimeout(() => this.start('import'), 0); }
     this.chip.hidden = !this.assembling; if (this.assembling) this.chip.textContent = `Assembling the site model · ${this.assembling}`;
     this.renderDialog();
     const key = JSON.stringify([this.open, d.entry, d.intro.kept, d.attachments, this.msg, P.urls.size, this.confirmNew, this.examples]); if (!force && key === this._key) return; this._key = key;
@@ -148,7 +157,7 @@ class Intro {
       h('span', { class: 'right' }, h('a', { class: 'link go about', href: new URL('about/', document.baseURI).pathname, 'data-intro-about': '', title: 'What Planting Intelligence is, how it works and why it was made' }, 'About this project →')));
     // a way in while a project is saved: said plainly what each choice does; Import may also add to the saved project
     const imp = this.confirmNew === 'import';
-    const ask = this.confirmNew ? h('div', { class: 'msg warn confirm', 'data-intro-confirm': this.confirmNew, role: 'alertdialog', 'aria-label': imp ? 'Import a site' : 'Start a new project' }, h('p', {}, imp ? 'A project is saved in this browser. Add the files to it, or start a new project: a new project removes its beds, condition records, mixes and placements here (your own plant knowledge is kept).' : 'A project is saved in this browser. A new project removes its beds, condition records, mixes and placements here. Your own plant knowledge is kept. Export the design file first (Project menu) if you need it again.'),
+    const ask = this.confirmNew ? h('div', { class: 'msg warn confirm', 'data-intro-confirm': this.confirmNew, role: 'alertdialog', 'aria-label': imp ? 'Import a site' : 'Start a new project' }, h('p', {}, imp ? 'A project is saved in this browser. Add files to it (terrain for its site, references), or start a new project to bring a site of your own: a new project removes its beds, condition records, mixes and placements here (your own plant knowledge is not removed; it stays with the site it was entered on).' : 'A project is saved in this browser. A new project removes its beds, condition records, mixes and placements here. Your own plant knowledge is kept. Export the design file first (Project menu) if you need it again.'),
       h('div', { class: 'row' }, imp ? h('button', { class: 'btn', 'data-intro-confirm-add': '', onclick: () => { this.confirmNew = null; this.siteInput(); } }, 'Add files to the saved project') : h('button', { class: 'btn', 'data-intro-confirm-continue': '', onclick: () => this.continueProject() }, 'Continue the saved project'), h('button', { class: 'btn', 'data-intro-confirm-new': '', onclick: () => this.startNew(this.confirmNew) }, 'Start a new project'), h('button', { class: 'link', 'data-intro-confirm-cancel': '', onclick: () => { this.confirmNew = null; this.render(true); } }, 'Cancel'))) : null;
     this.el.replaceChildren(topBar(ui, 'intro'), h('main', {}, h('div', { class: 'introbox' }, h('h1', {}, 'What are you working on?'), composer, note, stackNote, stack, ask, links)));
   }
@@ -163,7 +172,7 @@ class Intro {
           of(id).length ? h('ul', { class: 'files' }, of(id).map((a) => h('li', {}, h('b', {}, a.name), h('span', { class: 'st ' + (a.staged ? 'estimated' : 'source') }, a.staged ? 'staged' : 'reference'), a.grading ? h('span', { class: 'st' }, a.grading) : null, h('button', { class: 'x', 'aria-label': 'Remove ' + a.name, onclick: () => { P.detach(a.id); this.render(true); } }, '×')))) : null);
         const rest = SLOTS.filter((x) => x[0] !== 'terrain'), held = rest.some((x) => of(x[0]).length);
         return [h('div', { class: 'slots' }, slot(SLOTS[0])), h('details', { class: 'slots others', 'data-input-others': '', open: held ? '' : null }, h('summary', {}, 'Other drawings and references', h('small', {}, ' · kept with the project, not read into the model')), ...rest.map(slot))]; })(),
-      h('footer', {}, h('small', {}, 'Files stay in this browser. Conditions and bed outlines are imported in 02.'), h('span', { class: 'sp' }), h('button', { class: 'btn', 'data-input-done': '', onclick: () => this.closeInput() }, P.started ? 'Close' : 'Cancel')));
+      h('footer', {}, h('small', {}, 'Files stay in this browser: a site is built here, nothing is uploaded. Conditions and bed outlines are imported in 02.'), h('span', { class: 'sp' }), h('button', { class: 'btn', 'data-input-done': '', onclick: () => this.closeInput() }, P.started ? 'Close' : 'Cancel')));
     el.replaceChildren(h('div', { class: 'scrim', onclick: () => this.closeInput() }), box);
   }
 }

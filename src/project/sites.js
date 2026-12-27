@@ -39,8 +39,14 @@ export const SITES = {
     example: { space: 'scarfe-example', folder: 'scarfe-example/', name: 'Scarfe Courtyard', line: 'Small scale · the existing beds, planted again', image: 'assets/examples/scarfe-courtyard.jpg', alt: 'The Scarfe Courtyard design in 3D: five planted beds between the wings of the building' },
   },
 };
-// the site of the page: that of its project space, or of the example space made on it, else the default
-export const siteOf = (Q) => { const sp = spaceOf(Q); return Object.values(SITES).find((s) => sp && (s.space === sp || (s.example && s.example.space === sp))) || SITES[DEFAULT_SITE]; };
+// A SITE OF THE DESIGNER'S OWN (ownsite.js): built in this browser from a layered drawing, registered at start when the project
+// of the page names it. It has no folder: its model, sun and region are held by the browser. It is the site of the Tool's own
+// page only; a project space keeps the site it was made for.
+let OWN = null;
+export const setOwnSite = (info) => { OWN = info || null; };
+export const ownSite = () => OWN;
+// the site of the page: that of its project space, or of the example space made on it, else the designer's own, else the default
+export const siteOf = (Q) => { const sp = spaceOf(Q); if (!sp && OWN) return OWN; return Object.values(SITES).find((s) => sp && (s.space === sp || (s.example && s.example.space === sp))) || SITES[DEFAULT_SITE]; };
 export const siteById = (id) => SITES[id] || null;
 // how a site names its own axis (the plan turned to it, a lattice counted from it). A site that names none is 'site aligned'.
 export const axisOf = (site) => (site && site.axis) || { word: 'Site aligned', of: 'the site', tip: 'Site aligned: the long axis of the site horizontal. Camera only.' };
